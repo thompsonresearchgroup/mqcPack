@@ -12,8 +12,8 @@
 !     **    Lee M. Thompson, Xianghai Sheng, Andrew D. Mahler, Dave        **
 !     **    Mullally, and Hrant P. Hratchian                               **
 !     **                                                                   **
-!     **                          Version 26.8.0                           **
-!     **                          August 3, 2026                           **
+!     **                          Version 26.11.0                          **
+!     **                          November 5, 2026                         **
 !     **                                                                   **
 !     **                                                                   **
 !     ** Modules beloning to MQCPack:                                      **
@@ -3660,7 +3660,7 @@
         case(2)
           nDim = SIZE(mqcVariableOut%realArray)
           do i = 1,nDim
-            if(ABS(mqcVariableOut%realArray(i)).gt.MQC_small)  &
+            if(mqcVariableOut%realArray(i).ne.mqc_float(0))  &
               mqcVariableOut%realArray(i) = mqcVariableOut%realArray(i)**intPower
           endDo
         case(3)

@@ -10,8 +10,8 @@
 !     **    Lee M. Thompson, Xianghai Sheng, Andrew D. Mahler, Dave        **
 !     **    Mullally, and Hrant P. Hratchian                               **
 !     **                                                                   **
-!     **                          Version 26.8.0                           **
-!     **                          August 3, 2026                           **
+!     **                          Version 26.11.0                          **
+!     **                          November 5, 2026                         **
 !     **                                                                   **
 !     **                                                                   **
 !     ** Modules beloning to MQCPack:                                      **
@@ -42,15 +42,15 @@
 !           (2)  Printing;
 !           (3)  Character conversion and manipulation;
 !           (4)  Algebra;
-!           (5)  Other; and
-!           (6)  BLAS and LAPACK wrappers.
-!
+!           (5)  Chemistry;
+!           (6)  Other; and
+!           (7)  BLAS and LAPACK wrappers.
 !
 !
 !
 !     Define Types and Classes.
 !
-      use iso_fortran_env, only: int64, real64
+      use iso_fortran_env, only: int32, int64, real64
       implicit none
       real(kind=real64),public,parameter::angPBohr=0.52917706d0                                                          ! Angstom per Bohr
       real(kind=real64),public,parameter::kGPAMU=1.660538921d-27                                                         ! Kilograms per atomic mass unit
@@ -72,6 +72,13 @@
       real(kind=real64),public,parameter::eMPKG = 4.35974434d-18*10000.0d0/(2.99792458d10*1.0d0/137.035999074d0)**2      ! Electron mass in Kg
       real(kind=real64),public,parameter::pi = 4.0d0 * ATan(1.0)                                                         ! Pi
       real(kind=real64),public,parameter::MQC_small = 1.0d-6                                                             ! 10^-6, used as a threshold for near zero.
+      real(kind=real64),public,protected::MQC_very_small = 1.0d-12                                                       ! 10^-12, threshold for near zero; set with mqc_set_very_small.
+      character(len=8),public,protected::MQC_pinv_eigensolver = 'qr'                                                     ! eigensolver used by MQC_Matrix_MPInv: 'qr' (xSPEV/xHPEV) or 'dc' (divide and conquer); set with mqc_set_pinv_eigensolver.
+#ifdef MQC_BLAS_ILP64
+      integer,public,parameter::MQC_BlasInt = int64                                                                     ! integer kind of BLAS/LAPACK arguments (ILP64 library)
+#else
+      integer,public,parameter::MQC_BlasInt = int32                                                                     ! integer kind of BLAS/LAPACK arguments (LP64 library)
+#endif
       complex(kind=real64),public,parameter::im = cmplx(0.0,1.0)                                                         ! Imaginary number.
 !
 !----------------------------------------------------------------
@@ -80,6 +87,38 @@
 !                                                               |
 !----------------------------------------------------------------
 !
+!
+!
+!     The Bragg-Slater table is stored in angstrom and converted to bohr at
+!     the public procedure boundary. Values are from J. C. Slater,
+!     J. Chem. Phys. 41, 3199-3204 (1964), DOI:10.1063/1.1725697.
+!     The table is intentionally limited to elements for which this
+!     compilation provides values; callers must not invent a radius for a
+!     ghost center or an unsupported element.
+!
+      Integer(kind=int64),Parameter,Public::  &
+        MQC_BRAGG_SLATER_MAX_ATOMIC_NUMBER=86_int64
+      Real(kind=real64),Dimension(  &
+        MQC_BRAGG_SLATER_MAX_ATOMIC_NUMBER),Parameter,Private::  &
+        MQC_BRAGG_SLATER_RADII_ANGSTROM = [ Real(kind=real64)::  &
+          0.25,1.40,  & ! H-He
+          1.45,1.05,0.85,0.70,0.65,0.60,0.50,1.50,  & ! Li-Ne
+          1.80,1.50,1.25,1.10,1.00,1.00,1.00,1.80,  & ! Na-Ar
+          2.20,1.80,  & ! K-Ca
+          1.60,1.40,1.35,1.40,1.40,1.40,1.35,1.35,1.35,1.35,  & ! Sc-Zn
+          1.30,1.25,1.15,1.15,1.15,1.90,  & ! Ga-Kr
+          2.35,2.00,  & ! Rb-Sr
+          1.80,1.55,1.45,1.45,1.35,1.30,1.35,1.40,1.60,1.55,  & ! Y-Cd
+          1.55,1.45,1.45,1.40,1.40,2.10,  & ! In-Xe
+          2.60,2.15,  & ! Cs-Ba
+          1.95,1.85,1.85,1.85,1.85,1.85,1.85,  & ! La-Eu
+          1.80,1.75,1.75,1.75,1.75,1.75,1.75,1.75,  & ! Gd-Lu
+          1.55,1.45,1.35,1.35,1.30,1.35,1.35,1.35,1.50,  & ! Hf-Hg
+          1.90,1.80,1.60,1.90,1.45,2.10 ] ! Tl-Rn
+!
+      Public::mqc_element_has_bragg_slater_radius
+      Public::mqc_element_bragg_slater_radius
+      Public::mqc_element_becke_1988_radius
 !
       interface mqc_print
         module procedure MQC_Print_Scalar_Character
@@ -201,6 +240,7 @@
 !                                                               |
 !----------------------------------------------------------------
 !
+!
 !PROCEDURE mqc_version
       subroutine mqc_version(major,minor,revision,versionString)
 !
@@ -216,9 +256,9 @@
       character(len=*),OPTIONAL,intent(out)::versionString
 !
       if(PRESENT(major))         major         = 26
-      if(PRESENT(minor))         minor         = 8
+      if(PRESENT(minor))         minor         = 11
       if(PRESENT(revision))      revision      = 0
-      if(PRESENT(versionString)) versionString = '26.8.0'
+      if(PRESENT(versionString)) versionString = '26.11.0'
 !
       return
       end subroutine mqc_version
@@ -341,6 +381,45 @@
       end subroutine mqc_version_print
 !
 !PROCEDURE mqc_error
+!PROCEDURE mqc_set_very_small
+      subroutine mqc_set_very_small(thresh)
+!
+!     This subroutine sets MQC_very_small, the threshold below which an element is
+!     treated as exactly zero when deciding whether a spin block must exist (e.g. in
+!     mqc_integral_put). Call it once, before any OpenMP parallel region.
+!
+      implicit none
+      real(kind=real64),intent(in)::thresh
+!
+      MQC_very_small = thresh
+!
+      end subroutine mqc_set_very_small
+!
+!
+!PROCEDURE mqc_set_pinv_eigensolver
+      subroutine mqc_set_pinv_eigensolver(solver)
+!
+!     This subroutine sets MQC_pinv_eigensolver, the eigensolver that
+!     MQC_Matrix_MPInv passes to MQC_Matrix_Diagonalize for Hermitian and
+!     anti-Hermitian matrices: 'qr' (packed xSPEV/xHPEV, the default) or 'dc'
+!     (divide and conquer: xSYEVD/xHEEVD for full storage, xSPEVD/xHPEVD for packed
+!     storage). Other diagonalizations are not affected. Call it once, before any
+!     OpenMP parallel region.
+!
+      implicit none
+      character(len=*),intent(in)::solver
+      character(len=8)::mySolver
+!
+      call string_change_case(solver,'l',mySolver)
+      select case(trim(mySolver))
+      case('qr','dc')
+        MQC_pinv_eigensolver = mySolver
+      case default
+        call mqc_error_A('mqc_set_pinv_eigensolver: unknown eigensolver (qr or dc)',6,'solver',solver)
+      end select
+!
+      end subroutine mqc_set_pinv_eigensolver
+!
       Subroutine mqc_error(Message,IOut)
 !
 !     This subroutine is used to kill a MQC job. The character string in
@@ -1926,6 +2005,66 @@
       end function mqc_float
 !
 !
+!PROCEDURE mqc_distance
+      function mqc_distance(point1,point2) result(distance)
+!
+!     Return the Euclidean distance between two points of equal positive
+!     dimension. The distance has the same units as the point coordinates.
+!
+!
+!     H. P. Hratchian, 2026.
+!
+!
+      implicit none
+      real(kind=real64),dimension(:),intent(in)::point1,point2
+      real(kind=real64)::distance
+!
+      if(Size(point1).ne.Size(point2))  &
+        call mqc_error('mqc_distance: Points must have the same dimension.')
+      if(Size(point1).le.0)  &
+        call mqc_error('mqc_distance: Points must have positive dimension.')
+!
+      distance = Sqrt(dot_product(point1-point2,point1-point2))
+!
+      return
+      end function mqc_distance
+!
+!
+!PROCEDURE mqc_distance_matrix
+      function mqc_distance_matrix(points) result(distanceMatrix)
+!
+!     Return the symmetric pairwise Euclidean distance matrix for points
+!     stored by column in points(nDimensions,nPoints). Distances have the
+!     same units as the point coordinates.
+!
+!
+!     H. P. Hratchian, 2026.
+!
+!
+      implicit none
+      real(kind=real64),dimension(:,:),intent(in)::points
+      real(kind=real64),dimension(:,:),allocatable::distanceMatrix
+      integer(kind=int64)::i,j,nDimensions,nPoints
+!
+      nDimensions = Size(points,1)
+      nPoints = Size(points,2)
+      if(nDimensions.le.0)  &
+        call mqc_error(  &
+          'mqc_distance_matrix: Points must have positive dimension.')
+!
+      Allocate(distanceMatrix(nPoints,nPoints))
+      distanceMatrix = 0.0_real64
+      do i = 1,nPoints-1
+        do j = i+1,nPoints
+          distanceMatrix(i,j) = mqc_distance(points(:,i),points(:,j))
+          distanceMatrix(j,i) = distanceMatrix(i,j)
+        endDo
+      endDo
+!
+      return
+      end function mqc_distance_matrix
+!
+!
 !PROCEDURE mqc_normalizeVector
       Subroutine mqc_normalizeVector(vector)
 !
@@ -2924,7 +3063,81 @@
 !
       return
       end subroutine MQC_leastSquaresFit
-
+!
+!
+!----------------------------------------------------------------
+!                                                               |
+!     Chemistry                                                 |
+!                                                               |
+!----------------------------------------------------------------
+!
+!
+!PROCEDURE mqc_element_has_bragg_slater_radius
+      Function mqc_element_has_bragg_slater_radius(atomicNumber)  &
+        Result(hasRadius)
+!
+!     Report whether the explicitly tabulated Bragg-Slater radius is
+!     available for atomicNumber. Ghost centers have atomic number zero and
+!     deliberately return false.
+!
+!     H. P. Hratchian, 2026.
+!
+      Implicit None
+      Integer(kind=int64),Intent(In)::atomicNumber
+      Logical::hasRadius
+!
+      hasRadius = atomicNumber.ge.1_int64.and.  &
+        atomicNumber.le.MQC_BRAGG_SLATER_MAX_ATOMIC_NUMBER
+!
+      Return
+      End Function mqc_element_has_bragg_slater_radius
+!
+!
+!PROCEDURE mqc_element_bragg_slater_radius
+      Function mqc_element_bragg_slater_radius(atomicNumber)  &
+        Result(radiusBohr)
+!
+!     Return the Slater empirical atomic radius in bohr. Hydrogen retains
+!     Slater's 0.25-angstrom value. Use mqc_element_becke_1988_radius when
+!     reproducing Becke's original heteronuclear partition adjustment.
+!
+!     H. P. Hratchian, 2026.
+!
+      Implicit None
+      Integer(kind=int64),Intent(In)::atomicNumber
+      Real(kind=real64)::radiusBohr
+!
+      If(.not.mqc_element_has_bragg_slater_radius(atomicNumber))  &
+        Call mqc_error_i(  &
+          'No Bragg-Slater radius is available for atomic number.',6,  &
+          'atomicNumber',atomicNumber)
+      radiusBohr = MQC_BRAGG_SLATER_RADII_ANGSTROM(atomicNumber)/  &
+        angPBohr
+!
+      Return
+      End Function mqc_element_bragg_slater_radius
+!
+!
+!PROCEDURE mqc_element_becke_1988_radius
+      Function mqc_element_becke_1988_radius(atomicNumber)  &
+        Result(radiusBohr)
+!
+!     Return the atomic-size radius in bohr for the original Becke molecular
+!     partition (J. Chem. Phys. 88, 2547-2553 (1988),
+!     DOI:10.1063/1.454033). This uses the Bragg-Slater table with Becke's
+!     0.35-angstrom hydrogen radius.
+!
+!     H. P. Hratchian, 2026.
+!
+      Implicit None
+      Integer(kind=int64),Intent(In)::atomicNumber
+      Real(kind=real64)::radiusBohr
+!
+      radiusBohr = mqc_element_bragg_slater_radius(atomicNumber)
+      If(atomicNumber.eq.1_int64) radiusBohr = 0.35_real64/angPBohr
+!
+      Return
+      End Function mqc_element_becke_1988_radius
 !
 !
 !----------------------------------------------------------------

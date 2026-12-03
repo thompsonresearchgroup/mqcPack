@@ -1,4 +1,4 @@
-AC_INIT([MQC_Pack], [26.8.0], [hhratchian@ucmerced.edu])
+AC_INIT([MQC_Pack], [26.11.0], [hhratchian@ucmerced.edu])
 AM_INIT_AUTOMAKE([foreign])
 AC_CONFIG_SRCDIR([src/mqc_general.F03])
 
@@ -142,6 +142,13 @@ AS_CASE([$FC],
       [MQC_SPECIFIC_FCFLAGS="$MQC_SPECIFIC_FCFLAGS -openmp"])
   ],
   [AC_MSG_ERROR([unsupported Fortran compiler: $FC])])
+
+AC_ARG_ENABLE([blas-ilp64],
+  [AS_HELP_STRING([--enable-blas-ilp64],
+    [link a BLAS/LAPACK with 64-bit integers (ILP64); default is 32-bit (LP64)])],
+  [mqc_blas_ilp64=$enableval], [mqc_blas_ilp64=no])
+AS_IF([test "x$mqc_blas_ilp64" = xyes],
+  [MQC_CPPFLAGS="$MQC_CPPFLAGS -DMQC_BLAS_ILP64"])
 
 AS_IF([test "x$mqc_with_gauopen" = xyes], [
   MQC_CPPFLAGS="$MQC_CPPFLAGS -DMATRIXFILE"

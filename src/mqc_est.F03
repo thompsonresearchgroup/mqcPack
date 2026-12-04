@@ -35138,6 +35138,34 @@
 !>        spaceDim is Integer,Optional
 !>        The number of linear-independent vectors.
 !>    \endverbatim
+!>
+!>    \param[in] tikhonov
+!>    \verbatim
+!>        tikhonov is Real(kind=real64),Optional
+!>        Tikhonov-regularized inverse (see MQC_Matrix_MPInv). A 'spin' integral is
+!>        then inverted as one full block (lambda from the largest singular value of
+!>        the whole block, not per spin).
+!>    \endverbatim
+!>
+!>    \param[in] tikhonovOrder
+!>    \verbatim
+!>        tikhonovOrder is Integer(kind=int64),Optional (default 1)
+!>    \endverbatim
+!>
+!>    \param[in] rank
+!>    \verbatim
+!>        rank is Integer(kind=int64),Optional
+!>        Fixed rank (see MQC_Matrix_MPInv), counted over the whole integral: a
+!>        'spin' integral is then inverted as one full block.
+!>    \endverbatim
+!>
+!>    \param[in] ForceSym
+!>    \verbatim
+!>        ForceSym is Character(len=*),Optional: 'hermitian', 'antihermitian' or ''
+!>        (see MQC_Matrix_MPInv). Default: the symmetry flag of the integral when
+!>        it is hermitian or antihermitian, else none. The blocks are then
+!>        pseudo-inverted without a numerical symmetry test.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
@@ -35146,12 +35174,17 @@
 !>    \date 2025
 !>    \date 2026
 !
-      function mqc_scf_integral_pinv(integral,tol,spaceDim) result(inverse)
+      function mqc_scf_integral_pinv(integral,tol,spaceDim,tikhonov,tikhonovOrder,rank,&
+        ForceSym) result(inverse)
 !
       implicit none
       class(mqc_scf_integral),intent(in)::integral
       class(*),optional,intent(in)::tol
       Integer(kind=int64),optional::spaceDim
+      real(kind=real64),optional,intent(in)::tikhonov
+      integer(kind=int64),optional,intent(in)::tikhonovOrder,rank
+      character(len=*),optional,intent(in)::ForceSym
+      character(len=16)::mySym
       type(mqc_scf_integral)::inverse
       Integer(kind=int64)::mySpaceDim1,mySpaceDim2
 !
@@ -35162,14 +35195,23 @@
 !     result has that structure, so the flag is set from the storage of the result.
       nDimAlpha=0
       nDimBeta=0
+!     known symmetry (argument, else the integral flag): no numerical test in MPInv
+      mySym = ''
+      if(present(ForceSym)) then
+        call string_change_case(ForceSym,'l',mySym)
+      elseIf(integral%getSymm().eq.'hermitian'.or.integral%getSymm().eq.'antihermitian') then
+        mySym = integral%getSymm()
+      endIf
       select case (integral%type())
       case('space')
         tmpMat1 = integral%getblock('alpha')
         nDimAlpha = integral%blockSize('alpha') 
         if(present(tol)) then
-          tmpMat1 = tmpMat1%pinv(tol,SpaceDim=mySpaceDim1)
+          tmpMat1 = tmpMat1%pinv(tol,SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
         else
-          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1)
+          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
         endIf
         if(present(spaceDim)) spaceDim = mySpaceDim1
         if (mySpaceDim1.eq.0) then
@@ -35183,12 +35225,24 @@
         tmpMat2 = integral%getblock('beta')
         nDimAlpha = integral%blockSize('alpha') 
         nDimBeta = integral%blockSize('beta') 
-        if(present(tol)) then
-          tmpMat1 = tmpMat1%pinv(tol,SpaceDim=mySpaceDim1)
-          tmpMat2 = tmpMat2%pinv(tol,SpaceDim=mySpaceDim2)
+        if((present(tikhonov).or.present(rank)).and.nDimAlpha.gt.0.and.nDimBeta.gt.0) then
+!         one spectrum for both spins: invert the full (block-diagonal) matrix and keep its
+!         diagonal spin blocks
+          fullMat = integral%getblock('full')
+          fullMat = fullMat%pinv(tol,SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
+          mySpaceDim2 = 0
+          call mqc_integral_split_full(fullMat,nDimAlpha,nDimBeta,tmpMat1,tmpMat2,tmpMat3,tmpMat4)
+        elseIf(present(tol)) then
+          tmpMat1 = tmpMat1%pinv(tol,SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
+          tmpMat2 = tmpMat2%pinv(tol,SpaceDim=mySpaceDim2,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
         else
-          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1)
-          tmpMat2 = tmpMat2%pinv(SpaceDim=mySpaceDim2)
+          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
+          tmpMat2 = tmpMat2%pinv(SpaceDim=mySpaceDim2,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
         endIf
         if(present(spaceDim)) spaceDim = mySpaceDim1 + mySpaceDim2
         if ((mySpaceDim1 + mySpaceDim2).eq.0) then
@@ -35202,9 +35256,11 @@
         nDimBeta = integral%blockSize('beta') 
         fullMat = integral%getblock('full')
         if(present(tol)) then
-          fullMat = fullMat%pinv(tol,SpaceDim=mySpaceDim1)
+          fullMat = fullMat%pinv(tol,SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
         else
-          fullMat = fullMat%pinv(SpaceDim=mySpaceDim1)
+          fullMat = fullMat%pinv(SpaceDim=mySpaceDim1,tikhonov=tikhonov,&
+            tikhonovOrder=tikhonovOrder,rank=rank,ForceSym=mySym)
         endIf
         if(present(spaceDim)) spaceDim = mySpaceDim1
         if (mySpaceDim1.eq.0) then

@@ -66,6 +66,7 @@
       Private::mqc_nef_r4_bref,mqc_nef_r4_bref_pairs
       Private::mqc_nef_r4_collapse_part,mqc_nef_r4_pair_spins,mqc_nef_r4_collapse_channel
       Private::mqc_nef_r4_collapse_block
+      Private::mqc_nef_merge_place,mqc_nef_merge_acc
 !
 !----------------------------------------------------------------
 !                                                               |
@@ -75,6 +76,14 @@
 !
 !
 !>    \brief <b> </b>
+
+!>    \brief <b> Dense accumulator of one merged output block (mergeSpace, matrix branch)</b>
+      Type mqc_nef_merge_acc
+        Logical::started = .false.
+        Logical::isCmplx = .false.
+        Real(kind=real64),Dimension(:,:),Allocatable::R
+        Complex(kind=real64),Dimension(:,:),Allocatable::C
+      End Type mqc_nef_merge_acc
       Type MQC_NEF_Vector
         Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Main_Vector
         Logical,Dimension(:),Allocatable,Private::Zero_Flag
@@ -328,6 +337,7 @@
       Interface HermMatMul
         Module Procedure MQC_Matrix_NEFSet_Herm_Sandwich
         Module Procedure MQC_NEFSet_Matrix_Herm_Sandwich
+        Module Procedure MQC_NEFSet_Vector_Herm_Sandwich
         Module Procedure MQC_NEFMatrix_Herm_Sandwich
         Module Procedure MQC_Integral_NEFMatrix_Herm_Sandwich
       End Interface
@@ -6967,6 +6977,200 @@
 !
       end function mqc_nefset_matrix_herm_sandwich
 !
+!     PROCEDURE MQC_NEFSet_Vector_Herm_Sandwich
+!
+!>    \brief <b> MQC_NEFSet_Vector_Herm_Sandwich returns c^dagger S c for a square NEF_Set S
+!>    and a vector c, as a 1 x 1 NEF_Set</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    MQC_NEFSet_Vector_Herm_Sandwich (generic HermMatMul(NEF_Set,vector)) computes, for a
+!>    square NEF_Set S (N x N, any cell kind) and a vector c of length N,
+!>      Out = Sum_{I,J} conj(c(I)) S(I,J) c(J),
+!>    the M = 1 case of HermMatMul(NEF_Set,matrix), returned as a 1 x 1 NEF_Set
+!>    (sameBraKetSpace = .true.). If S is grid-mirrored (hermitian or antihermitian over
+!>    one determinant list), the output keeps S's label and only the stored cells I >= J
+!>    are read:
+!>      Out = Sum_I |c(I)|**2 S(I,I) + B + sigma B^dagger,
+!>      B   = Sum_{I>J} conj(c(I)) c(J) S(I,J),
+!>    sigma = +1 (hermitian) or -1 (antihermitian), with B^dagger = conjg(B) for vector
+!>    cells (the relation the set uses for its mirror cells), so no mirror cell is
+!>    rebuilt. Otherwise every cell is read. Zero cells and zero coefficients are
+!>    skipped. The set builds its cell with its own flags.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSetA
+!>    \verbatim
+!>        NEFSetA is Type(MQC_NEF_Set)
+!>        The middle factor S (square grid).
+!>    \endverbatim
+!>
+!>    \param[in] VecB
+!>    \verbatim
+!>        VecB is Type(MQC_Vector)
+!>        The outer factor c (length NumI).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nefset_vector_herm_sandwich(NEFSetA,VecB) result(NEFSetOut)
+!
+      implicit none
+      type(mqc_nef_set),intent(in)::NEFSetA
+      type(mqc_vector),intent(in)::VecB
+      type(mqc_nef_set)::NEFSetOut
+      type(mqc_nef_vector)::sumVec,offVec
+      type(mqc_nef_matrix)::sumMat,offMat
+      type(mqc_nef_r4)::sumR4,offR4
+      type(mqc_scalar)::cI,cJ,w
+      character(len=16)::outSymm
+      character(len=64)::kindS
+      integer::N,I,J,Jmax
+      logical::haveSum,haveOff,halfGrid,toOff
+!
+      N = NEFSetA%NumI
+      if(NEFSetA%NumJ.ne.N.or.size(VecB).ne.N) &
+        call mqc_error_i('HermMatMul(NEF_Set,vector): S must be square and c must have '//&
+          'NumI elements',6,'NumI',int(N,kind=int64),'NumJ',int(NEFSetA%NumJ,kind=int64),&
+          'size(c)',int(size(VecB),kind=int64))
+      outSymm = 'asymmetric'
+      if(NEFSetA%GridMirrored) outSymm = NEFSetA%Symmetry
+      halfGrid = (outSymm.eq.'hermitian'.or.outSymm.eq.'antihermitian')
+      call NEFSetOut%init(1,1,sameBraKetSpace=.true.,symmetry=outSymm)
+      kindS = NEFSetA%Type()
+      select case(trim(kindS))
+      case('vector','matrix','r4')
+        continue
+      case default
+        call mqc_error_A('HermMatMul(NEF_Set,vector): NEF_Set is open (holds no elements)',&
+             6,'Array_Type',NEFSetA%Type())
+      end select
+      haveSum = .false.
+      haveOff = .false.
+      do I = 1, N
+        cI = VecB%at(I)
+        if(abs(cI).eq.0.0) cycle
+        Jmax = N
+        if(halfGrid) Jmax = I
+        do J = 1, Jmax
+          if(NEFSetA%isZero(I,J)) cycle
+          cJ = VecB%at(J)
+          w = conjg(cI)*cJ
+          if(abs(w).eq.0.0) cycle
+!         off-diagonal stored cells of a mirrored grid go to B (their mirrors follow from B)
+          toOff = halfGrid.and.I.ne.J
+          select case(trim(kindS))
+          case('vector')
+            if(toOff) then
+              if(haveOff) then
+                offVec = offVec + w*NEFSetA%atVector(I,J)
+              else
+                offVec = w*NEFSetA%atVector(I,J)
+              end if
+            else
+              if(haveSum) then
+                sumVec = sumVec + w*NEFSetA%atVector(I,J)
+              else
+                sumVec = w*NEFSetA%atVector(I,J)
+              end if
+            end if
+          case('matrix')
+            if(toOff) then
+              if(haveOff) then
+                offMat = offMat + w*NEFSetA%atMatrix(I,J)
+              else
+                offMat = w*NEFSetA%atMatrix(I,J)
+              end if
+            else
+              if(haveSum) then
+                sumMat = sumMat + w*NEFSetA%atMatrix(I,J)
+              else
+                sumMat = w*NEFSetA%atMatrix(I,J)
+              end if
+            end if
+          case('r4')
+            if(toOff) then
+              if(haveOff) then
+                offR4 = offR4 + w*NEFSetA%atR4(I,J)
+              else
+                offR4 = w*NEFSetA%atR4(I,J)
+              end if
+            else
+              if(haveSum) then
+                sumR4 = sumR4 + w*NEFSetA%atR4(I,J)
+              else
+                sumR4 = w*NEFSetA%atR4(I,J)
+              end if
+            end if
+          end select
+          if(toOff) then
+            haveOff = .true.
+          else
+            haveSum = .true.
+          end if
+        end do
+      end do
+!     B + sigma B^dagger: the mirror cells' contribution
+      if(haveOff) then
+        select case(trim(kindS))
+        case('vector')
+          if(outSymm.eq.'antihermitian') then
+            offVec = offVec - conjg(offVec)
+          else
+            offVec = offVec + conjg(offVec)
+          end if
+          if(haveSum) then
+            sumVec = sumVec + offVec
+          else
+            sumVec = offVec
+          end if
+        case('matrix')
+          if(outSymm.eq.'antihermitian') then
+            offMat = offMat - dagger(offMat)
+          else
+            offMat = offMat + dagger(offMat)
+          end if
+          if(haveSum) then
+            sumMat = sumMat + offMat
+          else
+            sumMat = offMat
+          end if
+        case('r4')
+          if(outSymm.eq.'antihermitian') then
+            offR4 = offR4 - dagger(offR4)
+          else
+            offR4 = offR4 + dagger(offR4)
+          end if
+          if(haveSum) then
+            sumR4 = sumR4 + offR4
+          else
+            sumR4 = offR4
+          end if
+        end select
+        haveSum = .true.
+      end if
+      if(haveSum) then
+        select case(trim(kindS))
+        case('vector')
+          call mqc_nef_set_put_built_vector(NEFSetOut,sumVec,1,1)
+        case('matrix')
+          call mqc_nef_set_put_built_matrix(NEFSetOut,sumMat,1,1)
+        case('r4')
+          call mqc_nef_set_put_built_r4(NEFSetOut,sumR4,1,1)
+        end select
+      end if
+!
+      end function mqc_nefset_vector_herm_sandwich
+!
 !
 !     PROCEDURE MQC_NEFMatrix_Herm_Sandwich
 !
@@ -9988,9 +10192,42 @@
 !>
 !>    \param[out] phaseTimes
 !>    \verbatim
-!>        phaseTimes is Real(kind=real64),Dimension(3),Optional
-!>        Wall-clock seconds of the three phases: (1) collapse of NEFSet,
-!>        (2) mergeSpace, (3) pseudo-inverse and output assembly (profiling).
+!>        phaseTimes is Real(kind=real64),Dimension(:),Optional
+!>        Wall-clock seconds (profiling). Size < 6: (1) collapse of NEFSet,
+!>        (2) mergeSpace, (3) the rest (pseudo-inverse and output). Size >= 6:
+!>        (1) collapse, (2) mergeSpace, (3) output initialization, (4) gathering
+!>        the blocks to invert, (5) pseudo-inverse numerics, (6) putting the
+!>        results back (block iput/whole split and the set output).
+!>    \endverbatim
+!>
+!>    \param[in] tikhonov
+!>    \verbatim
+!>        tikhonov is Real(kind=real64),Optional, 0 < tikhonov < 1
+!>        Tikhonov-regularized inverse of each block (of the whole matrix with wholeMatrix) (MQC_Matrix_MPInv): filter
+!>        [1 - (l**2/(s**2+l**2))**order]/s with l = tikhonov*(largest singular
+!>        value of the block); thresh is not used and spaceDim counts s > l.
+!>    \endverbatim
+!>
+!>    \param[in] tikhonovOrder
+!>    \verbatim
+!>        tikhonovOrder is Integer(kind=int64),Optional (default 1)
+!>    \endverbatim
+!>
+!>    \param[in] blockRank
+!>    \verbatim
+!>        blockRank is Integer(kind=int64),Dimension(:),Optional
+!>        Fixed rank of diagonal space block N (entries beyond size(blockRank)
+!>        are not fixed): the min(blockRank(N),n) largest singular values of the
+!>        block are inverted, thresh is not used. Not combined with tikhonov or
+!>        wholeMatrix.
+!>    \endverbatim
+!>
+!>    \param[out] blockRankOut
+!>    \verbatim
+!>        blockRankOut is Integer(kind=int64),Dimension(:),Allocatable,Optional
+!>        The rank used for each diagonal space block of the merged set (0 for a
+!>        zero block); not with wholeMatrix, e.g.
+!>        to be passed back as blockRank by a later call.
 !>    \endverbatim
 !
 !     Authors:
@@ -9999,7 +10236,7 @@
 !>    \date 2026
 !
       function mqc_nef_set_block_diagonal_pinv(NEFSet,spinType,Order,thresh,spaceDim,wholeMatrix,&
-        phaseTimes) result(NEFMatOut)
+        phaseTimes,tikhonov,tikhonovOrder,blockRank,blockRankOut) result(NEFMatOut)
 !
       implicit none
       class(mqc_nef_set),intent(in)::NEFSet
@@ -10008,13 +10245,19 @@
       real(kind=real64),intent(in),optional::thresh
       Integer(kind=int64),optional::spaceDim
       logical,intent(in),optional::wholeMatrix
-      real(kind=real64),dimension(3),intent(out),optional::phaseTimes
+      real(kind=real64),dimension(:),intent(out),optional::phaseTimes
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder
+      integer(kind=int64),dimension(:),intent(in),optional::blockRank
+      integer(kind=int64),dimension(:),allocatable,intent(out),optional::blockRankOut
       type(mqc_nef_matrix)::TmpMat
       type(mqc_nef_set)::CollapsedMat,NEFMatOut
       real(kind=real64)::myThresh
       Integer(kind=int64)::mySpaceDim
       logical::myWhole
-      integer(kind=int64)::tc0,tc1,tc2,tc3,tcRate
+      integer(kind=int64)::tc0,tc1,tc2,tc2b,tc2c,tc3,tcRate
+      real(kind=real64),dimension(3)::detailT
+      character(len=16)::knownSymm
 !
       call system_clock(tc0,tcRate)
       if(present(thresh)) then
@@ -10024,6 +10267,8 @@
       end if
       myWhole = .false.
       if(present(wholeMatrix)) myWhole = wholeMatrix
+      if(myWhole.and.(present(blockRank).or.present(blockRankOut))) &
+        call mqc_error('mqc_nef_set_block_diagonal_pinv: blockRank/blockRankOut need wholeMatrix=.false.')
 !
       if(.not.NEFset%isR4()) &
         call mqc_error_A('mqc_nef_set_block_diagonal_pinv: NEFSet is not R4-type ',6,&
@@ -10038,6 +10283,12 @@
 !
       CollapsedMat = CollapsedMat%mergeSpace()
       call system_clock(tc2)
+!     the merged cell of an (anti)hermitian set over its whole grid is an (anti)hermitian matrix when
+!     its row and column spaces are the same: the pseudo-inverse is told the structure
+      knownSymm = ''
+      if ((CollapsedMat%getSymm().eq.'hermitian'.or.CollapsedMat%getSymm().eq.'antihermitian').and.&
+          mqc_nef_maps_equal(CollapsedMat%Map_Matrix_1,CollapsedMat%Map_Matrix_2)) &
+        knownSymm = CollapsedMat%getSymm()
 !     the pseudo-inverse keeps the label and bra-ket flag of the merged cell
       call NEFMatOut%init(1,1,sameBraKetSpace=CollapsedMat%isSameBraKetSpace(),&
            symmetry=CollapsedMat%getSymm())
@@ -10045,15 +10296,28 @@
                        initial_map_matrix_col=CollapsedMat%Map_Matrix_2,&
                        symmetry=CollapsedMat%getSymm(),&
                        sameBraKet=CollapsedMat%isSameBraKetSpace())
+      call system_clock(tc2b)
 !
       mySpaceDim=0
+      detailT = 0.0
       if (.not.CollapsedMat%Zero_Flag(1,1)) then
         if (myWhole) then
-          TmpMat = mqc_nef_matrix_whole_pinv(CollapsedMat%Set_Matrix(1,1),myThresh,mySpaceDim)
+          TmpMat = mqc_nef_matrix_whole_pinv(CollapsedMat%Set_Matrix(1,1),myThresh,mySpaceDim,&
+            detailTimes=detailT,tikhonov=tikhonov,tikhonovOrder=tikhonovOrder,ForceSym=knownSymm)
         else
-          TmpMat = CollapsedMat%Set_Matrix(1,1)%pinv(myThresh,mySpaceDim)
+          TmpMat = CollapsedMat%Set_Matrix(1,1)%pinv(myThresh,mySpaceDim,detailTimes=detailT,&
+            tikhonov=tikhonov,tikhonovOrder=tikhonovOrder,blockRank=blockRank,&
+            blockRankOut=blockRankOut,ForceSym=knownSymm)
         end if
       end if
+!     a zero set: every space block has rank 0
+      if(present(blockRankOut)) then
+        if(.not.allocated(blockRankOut)) then
+          allocate(blockRankOut(size(CollapsedMat%Map_Matrix_1)))
+          blockRankOut = 0
+        end if
+      end if
+      call system_clock(tc2c)
       if (mySpaceDim.ne.0) then
         call NEFMatOut%putMatrix(TmpMat,1,1)
       else
@@ -10062,8 +10326,22 @@
       end if
       if (present(spaceDim)) spaceDim = mySpaceDim
       call system_clock(tc3)
-      if (present(phaseTimes)) phaseTimes = &
-        real([tc1-tc0,tc2-tc1,tc3-tc2],kind=real64)/real(tcRate,kind=real64)
+      if (present(phaseTimes)) then
+        phaseTimes = 0.0
+        if (size(phaseTimes).ge.6) then
+!         numerics and gathering from the inner routine; its other time and the set output
+!         count as putting back
+          phaseTimes(1:6) = [real(tc1-tc0,kind=real64)/real(tcRate,kind=real64),&
+            real(tc2-tc1,kind=real64)/real(tcRate,kind=real64),&
+            real(tc2b-tc2,kind=real64)/real(tcRate,kind=real64),&
+            detailT(1),detailT(2),&
+            real(tc3-tc2b,kind=real64)/real(tcRate,kind=real64)-detailT(1)-detailT(2)]
+        else
+          detailT = [real(tc1-tc0,kind=real64),real(tc2-tc1,kind=real64),&
+            real(tc3-tc2,kind=real64)]/real(tcRate,kind=real64)
+          phaseTimes(1:min(size(phaseTimes),3)) = detailT(1:min(size(phaseTimes),3))
+        end if
+      end if
 ! 
       end function mqc_nef_set_block_diagonal_pinv
 !
@@ -10088,24 +10366,50 @@
 !>    alpha or only beta functions is not supported (error).
 !>
 !>    \endverbatim
+!>
+!>    \param[in] ForceSym
+!>    \verbatim
+!>        ForceSym is Character(len=*),Optional: 'hermitian', 'antihermitian' or ''.
+!>        The caller knows that the whole matrix has this structure (the merged cell of a
+!>        hermitian / antihermitian NEF set over its whole grid, from
+!>        mqc_nef_set_block_diagonal_pinv): the numerical symmetry test is skipped. Without it
+!>        only a Mirrored matrix (label .and. sameBraKet) is treated as (anti)hermitian: a label
+!>        alone names the operator, not the stored matrix (an off-diagonal <I|O|J> cell).
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_matrix_whole_pinv(NEFMat,thresh,spaceDim) result(NEFMatOut)
+      function mqc_nef_matrix_whole_pinv(NEFMat,thresh,spaceDim,detailTimes,tikhonov,tikhonovOrder,&
+        ForceSym) &
+        result(NEFMatOut)
 !
       implicit none
       type(mqc_nef_matrix),intent(in)::NEFMat
       real(kind=real64),intent(in)::thresh
       integer(kind=int64),intent(out)::spaceDim
+!     Tikhonov filter of the whole-matrix inverse (MQC_Matrix_MPInv), lambda from its largest
+!     singular value
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder
+      character(len=*),intent(in),optional::ForceSym
+!     profiling: seconds spent (1) assembling the whole matrix, (2) in the pseudo-inverse,
+!     (3) splitting the result into the output blocks
+      real(kind=real64),dimension(3),intent(out),optional::detailTimes
+      integer(kind=int64)::dc0,dc1,dc2,dc3,dcRate
       type(mqc_nef_matrix)::NEFMatOut
       type(mqc_scf_integral)::blk,outInt
-      type(mqc_matrix)::blkFull,wholeMat,wholePinv,sub,pa,pb,pab,pba
+      type(mqc_matrix)::blkFull,wholeMat,wholePinv,wholeFull,sub,pa,pb,pab,pba
+      complex(kind=real64),dimension(:,:),allocatable::wArr,bC
+      real(kind=real64),dimension(:,:),allocatable::bR
+      logical::lowerOnly
+      character(len=16)::knownSymm
       integer(kind=int64),dimension(:),allocatable::naR,nbR,offR,naC,nbC,offC
       integer(kind=int64)::r,c,i,j,nT,mT,nRow,nCol
 !
+      call system_clock(dc0,dcRate)
       allocate(naR(NEFMat%NumSpace_row),nbR(NEFMat%NumSpace_row),offR(NEFMat%NumSpace_row))
       allocate(naC(NEFMat%NumSpace_col),nbC(NEFMat%NumSpace_col),offC(NEFMat%NumSpace_col))
       nT = 0
@@ -10123,21 +10427,78 @@
         mT = mT + naC(c) + nbC(c)
       end do
 !     assemble
-      call wholeMat%init(nT,mT,(0.0,0.0))
+!     the whole matrix as one dense complex array: each block's full (alpha+beta) array is copied
+!     in as a slice (one conversion to an mqc_matrix, no symmetry classification, as the
+!     element-wise puts left it: full complex storage)
+!     A Mirrored hermitian (antihermitian) NEF matrix: the whole matrix has that structure, so
+!     only the stored blocks (row >= col) are gathered, the upper part is the (minus) conjugate
+!     transpose of the lower part (as iat returns the mirror blocks), and the pseudo-inverse is
+!     told the structure (no numerical test)
+      knownSymm = ''
+      if (NEFMat%Mirrored.and.(NEFMat%Symmetry.eq.'hermitian'.or.NEFMat%Symmetry.eq.'antihermitian')) &
+        knownSymm = NEFMat%Symmetry
+!     the caller's ForceSym (merged cell of an (anti)hermitian set): structure known, no test; the
+!     matrix is not Mirrored, so all its blocks are stored and it is assembled in full
+      if (present(ForceSym)) then
+        if (ForceSym.ne.'') then
+          if (ForceSym.ne.'hermitian'.and.ForceSym.ne.'antihermitian') call mqc_error_a(&
+            'mqc_nef_matrix_whole_pinv: invalid ForceSym',6,'ForceSym',ForceSym)
+          knownSymm = ForceSym
+        end if
+      end if
+      lowerOnly = NEFMat%Mirrored.and.knownSymm.ne.''.and.nT.eq.mT
+      allocate(wArr(nT,mT))
+      wArr = (0.0,0.0)
       do r = 1, NEFMat%NumSpace_row
         do c = 1, NEFMat%NumSpace_col
+          if (lowerOnly.and.c.gt.r) cycle
           if (naR(r)+nbR(r).eq.0.or.naC(c)+nbC(c).eq.0) cycle
           if (NEFMat%isBlockZero(r,c)) cycle
           blk = NEFMat%iat(r,c)
           blkFull = blk%getBlock('full')
-          do i = 1, naR(r)+nbR(r)
-            do j = 1, naC(c)+nbC(c)
-              call wholeMat%put(blkFull%at(i,j),offR(r)+i,offC(c)+j)
-            end do
-          end do
+          if (mqc_have_complex(blkFull)) then
+            call MQC_Matrix_To_Array(bC,blkFull,.true.)
+            wArr(offR(r)+1:offR(r)+naR(r)+nbR(r),offC(c)+1:offC(c)+naC(c)+nbC(c)) = bC
+          else
+            call MQC_Matrix_To_Array(bR,blkFull,.true.)
+            wArr(offR(r)+1:offR(r)+naR(r)+nbR(r),offC(c)+1:offC(c)+naC(c)+nbC(c)) = &
+              cmplx(bR,kind=real64)
+          end if
         end do
       end do
-      wholePinv = wholeMat%pinv(thresh,spaceDim=spaceDim)
+      if (lowerOnly) then
+        do r = 1, NEFMat%NumSpace_row
+          do c = r+1, NEFMat%NumSpace_col
+            if (naR(r)+nbR(r).eq.0.or.naC(c)+nbC(c).eq.0) cycle
+            wArr(offR(r)+1:offR(r)+naR(r)+nbR(r),offC(c)+1:offC(c)+naC(c)+nbC(c)) = &
+              conjg(transpose(wArr(offR(c)+1:offR(c)+naR(c)+nbR(c),offC(r)+1:offC(r)+naC(r)+nbC(r))))
+            if (knownSymm.eq.'antihermitian') &
+              wArr(offR(r)+1:offR(r)+naR(r)+nbR(r),offC(c)+1:offC(c)+naC(c)+nbC(c)) = &
+                -wArr(offR(r)+1:offR(r)+naR(r)+nbR(r),offC(c)+1:offC(c)+naC(c)+nbC(c))
+          end do
+        end do
+      end if
+      call MQC_Array_To_Matrix(wholeMat,wArr,Classify=.false.)
+      deallocate(wArr)
+      call system_clock(dc1)
+      if (knownSymm.ne.'') then
+        wholePinv = wholeMat%pinv(thresh,spaceDim=spaceDim,ForceSym=knownSymm,tikhonov=tikhonov,&
+          tikhonovOrder=tikhonovOrder)
+      else
+        wholePinv = wholeMat%pinv(thresh,spaceDim=spaceDim,tikhonov=tikhonov,&
+          tikhonovOrder=tikhonovOrder)
+      end if
+      call system_clock(dc2)
+!     one full copy of the (packed) pseudo-inverse: the %mat slices below then copy array
+!     sections instead of unpacking element by element; %mat returns full storage either way
+      if (mqc_have_complex(wholePinv)) then
+        call MQC_Matrix_To_Array(wArr,wholePinv,.true.)
+        call MQC_Array_To_Matrix(wholeFull,wArr,Classify=.false.)
+        deallocate(wArr)
+      else
+        call MQC_Matrix_To_Array(bR,wholePinv,.true.)
+        call MQC_Array_To_Matrix(wholeFull,bR,Classify=.false.)
+      end if
 !     split back: output space (r,c) = rows of input column space r, columns of input row space c
       call NEFMatOut%init(NEFMat%Map_Matrix_Col,initial_map_matrix_col=NEFMat%Map_Matrix_Row,&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
@@ -10147,7 +10508,7 @@
           nRow = naC(r) + nbC(r)
           nCol = naR(c) + nbR(c)
           if (nRow.eq.0.or.nCol.eq.0) cycle
-          sub = wholePinv%mat([offC(r)+1,offC(r)+nRow],[offR(c)+1,offR(c)+nCol])
+          sub = wholeFull%mat([offC(r)+1,offC(r)+nRow],[offR(c)+1,offR(c)+nCol])
           if (sub%norm().eq.0.0) cycle
           if (naC(r).eq.0.or.nbC(r).eq.0.or.naR(c).eq.0.or.nbR(c).eq.0) &
             call mqc_error_i('mqc_nef_matrix_whole_pinv: a space with only alpha or only beta '//&
@@ -10160,6 +10521,9 @@
           call NEFMatOut%iput(outInt,r,c)
         end do
       end do
+      call system_clock(dc3)
+      if (present(detailTimes)) detailTimes = real([dc1-dc0,dc2-dc1,dc3-dc2],kind=real64)/&
+        real(dcRate,kind=real64)
 !
       end function mqc_nef_matrix_whole_pinv
 !
@@ -11464,23 +11828,74 @@
 !>        spaceDim is Integer,Optional
 !>        The number of linear-independent vectors.
 !>    \endverbatim
+!>
+!>    \param[in] tikhonov
+!>    \verbatim
+!>        tikhonov is Real(kind=real64),Optional, 0 < tikhonov < 1
+!>        Tikhonov-regularized inverse of each block (MQC_Matrix_MPInv): filter
+!>        [1 - (l**2/(s**2+l**2))**order]/s with l = tikhonov*(largest singular
+!>        value of the block); thresh is not used and spaceDim counts s > l.
+!>    \endverbatim
+!>
+!>    \param[in] tikhonovOrder
+!>    \verbatim
+!>        tikhonovOrder is Integer(kind=int64),Optional (default 1)
+!>    \endverbatim
+!>
+!>    \param[in] blockRank
+!>    \verbatim
+!>        blockRank is Integer(kind=int64),Dimension(:),Optional
+!>        Fixed rank of diagonal space block N (entries beyond size(blockRank)
+!>        are not fixed): the min(blockRank(N),n) largest singular values of the
+!>        block are inverted, thresh is not used. Not combined with tikhonov.
+!>    \endverbatim
+!>
+!>    \param[out] blockRankOut
+!>    \verbatim
+!>        blockRankOut is Integer(kind=int64),Dimension(:),Allocatable,Optional
+!>        The rank used for each diagonal space block (0 for a zero block), e.g.
+!>        to be passed back as blockRank by a later call.
+!>    \endverbatim
+!>
+!>    \param[in] ForceSym
+!>    \verbatim
+!>        ForceSym is Character(len=*),Optional: 'hermitian', 'antihermitian' or ''.
+!>        The caller knows that the whole matrix has this structure (the merged cell of a
+!>        hermitian / antihermitian NEF set over its whole grid, from
+!>        mqc_nef_set_block_diagonal_pinv): the numerical symmetry test is skipped. Without it
+!>        only a Mirrored matrix (label .and. sameBraKet) is treated as (anti)hermitian: a label
+!>        alone names the operator, not the stored matrix (an off-diagonal <I|O|J> cell).
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_matrix_block_diagonal_pinv(NEFMat,thresh,spaceDim) result(NEFMatOut)
+      function mqc_nef_matrix_block_diagonal_pinv(NEFMat,thresh,spaceDim,detailTimes,tikhonov,&
+        tikhonovOrder,blockRank,blockRankOut,ForceSym) result(NEFMatOut)
 !
       implicit none
       class(mqc_nef_matrix),intent(in)::NEFMat
       real(kind=real64),intent(in),optional::thresh
       Integer(kind=int64),optional::spaceDim
+!     profiling: seconds spent (1) copying the blocks out (iat), (2) in the pseudo-inverse,
+!     (3) putting the results in (iput)
+      real(kind=real64),dimension(3),intent(out),optional::detailTimes
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder
+      integer(kind=int64),dimension(:),intent(in),optional::blockRank
+      integer(kind=int64),dimension(:),allocatable,intent(out),optional::blockRankOut
+      character(len=*),intent(in),optional::ForceSym
+      logical::haveRank
+      integer(kind=int64)::dc0,dc1,dcRate
+      real(kind=real64),dimension(3)::dT
       type(mqc_nef_matrix)::NEFMatOut
       real(kind=real64)::myThresh
       integer(kind=int64)::N
       type(mqc_scf_integral)::tmpBlock,pinvBlock
       Integer(kind=int64)::mySpaceDim,tmpspacedim
+      character(len=16)::mySym
 !
       if(present(thresh)) then
         myThresh = thresh
@@ -11493,18 +11908,56 @@
            initial_map_matrix_col=NEFMat%Map_Matrix_Col,&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
 !
+!     a diagonal space block of a Mirrored (anti)hermitian matrix (label .and. sameBraKet), or the
+!     caller's ForceSym (merged set cell), is (anti)hermitian: no numerical test in the block
+!     pseudo-inverse; a label alone names the operator only (an off-diagonal <I|O|J> cell)
+      mySym = ''
+      if(NEFMat%Mirrored.and.(NEFMat%Symmetry.eq.'hermitian'.or.NEFMat%Symmetry.eq.'antihermitian')) &
+        mySym = NEFMat%Symmetry
+      if(present(ForceSym)) then
+        if(ForceSym.ne.'') then
+          if(ForceSym.ne.'hermitian'.and.ForceSym.ne.'antihermitian') call mqc_error_a(&
+            'mqc_nef_matrix_block_diagonal_pinv: invalid ForceSym',6,'ForceSym',ForceSym)
+          mySym = ForceSym
+        end if
+      end if
       mySpaceDim = 0
+      dT = 0.0
+      if(present(blockRankOut)) then
+        allocate(blockRankOut(NEFMat%NumSpace_row))
+        blockRankOut = 0
+      end if
+      call system_clock(dc0,dcRate)
       do N = 1, NEFMat%NumSpace_row
         if (.not.NEFMat%isBlockZero(N,N)) then
           tmpBlock = NEFMat%iat(N,N)
-          pinvBlock = tmpBlock%pinv(myThresh,spaceDim=tmpSpaceDim)
+          call system_clock(dc1)
+          dT(1) = dT(1) + real(dc1-dc0,kind=real64)/real(dcRate,kind=real64)
+          dc0 = dc1
+          haveRank = .false.
+          if(present(blockRank)) haveRank = (N.le.size(blockRank))
+          if(haveRank) then
+            pinvBlock = tmpBlock%pinv(myThresh,spaceDim=tmpSpaceDim,tikhonov=tikhonov,&
+              tikhonovOrder=tikhonovOrder,rank=blockRank(N),ForceSym=mySym)
+          else
+            pinvBlock = tmpBlock%pinv(myThresh,spaceDim=tmpSpaceDim,tikhonov=tikhonov,&
+              tikhonovOrder=tikhonovOrder,ForceSym=mySym)
+          end if
+          if(present(blockRankOut)) blockRankOut(N) = tmpSpaceDim
+          call system_clock(dc1)
+          dT(2) = dT(2) + real(dc1-dc0,kind=real64)/real(dcRate,kind=real64)
+          dc0 = dc1
           if(tmpSpaceDim.ne.0) then
             call NEFMatOut%iput(pinvBlock,N,N)
             mySpaceDim = mySpaceDim + tmpSpaceDim
           end if
+          call system_clock(dc1)
+          dT(3) = dT(3) + real(dc1-dc0,kind=real64)/real(dcRate,kind=real64)
+          dc0 = dc1
         end if
       end do
       if (present(spaceDim)) spaceDim = mySpaceDim
+      if (present(detailTimes)) detailTimes = dT
 !
       end function mqc_nef_matrix_block_diagonal_pinv
 !
@@ -17750,6 +18203,9 @@
       type(mqc_nef_r4)::NEFR4Out
       type(mqc_scf_eigenvalues),dimension(:),allocatable::New_Map_1,New_Map_2,New_Map_3,New_Map_4
       type(mqc_scalar)::tmpScalar
+      type(mqc_nef_merge_acc),dimension(:,:),allocatable::mergeAcc
+      type(mqc_matrix)::fullM
+      integer(kind=int64)::nAr,nBr,nAc,nBc
 !
       if(present(jointIJ)) then
         myJointIJ = jointIJ
@@ -17928,25 +18384,32 @@
         call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,symmetry=outSymm,&
              sameBraKet=outSBK)
         started=.false.
-        do r = 1, origNumSpace_row
-          do c = 1, origNumSpace_col
-            matStarted = .false.
-            do I = 1, myNumI
-              do J = 1, myNumJ
-                if(NEFSet%isZero(I,J)) cycle
-                cellMatrix = NEFSet%atMatrix(I,J)
+!       One pass over the cells: each cell's NEF_Matrix is copied once (not once per output
+!       block), and each of its space blocks is placed as whole spin-block slices into the dense
+!       full (alpha+beta rows x alpha+beta columns) array of the output block (r,c), with the
+!       offsets of the element-wise version. Each output block is then built once: the same
+!       zero initialization, then imp of the full array (imp promotes 'space' -> 'spin' ->
+!       'general' as the values require and does not store all-zero blocks).
+        allocate(mergeAcc(origNumSpace_row,origNumSpace_col))
+        do I = 1, myNumI
+          do J = 1, myNumJ
+            if(NEFSet%isZero(I,J)) cycle
+            cellMatrix = NEFSet%atMatrix(I,J)
+            G = (I-1)*myNumJ+J
+            do r = 1, origNumSpace_row
+              do c = 1, origNumSpace_col
                 if(cellMatrix%isBlockZero(r,c)) cycle
                 cellBlk = cellMatrix%iat(r,c)
                 started=.true.
-                if (.not.matStarted) then
-                   blkM = blkMEmpty
-                   call blkM%init(NEFMatOut%Size_vector_alpha_row(r),&
-                                                           NEFMatOut%Size_vector_beta_row(r),&
-                                                    0.0,'',NEFMatOut%Size_vector_alpha_col(c),&
-                                                           NEFMatOut%Size_vector_beta_col(c))
+                nAr = NEFMatOut%Size_vector_alpha_row(r)
+                nBr = NEFMatOut%Size_vector_beta_row(r)
+                nAc = NEFMatOut%Size_vector_alpha_col(c)
+                nBc = NEFMatOut%Size_vector_beta_col(c)
+                if(.not.mergeAcc(r,c)%started) then
+                  allocate(mergeAcc(r,c)%R(nAr+nBr,nAc+nBc))
+                  mergeAcc(r,c)%R = 0.0
+                  mergeAcc(r,c)%started = .true.
                 end if
-                matStarted = .true.
-                G = (I-1)*myNumJ+J
                 if(.not.myJointIJ) then
                   newRowId = (I-1)*NEFSet%Size_vector_alpha_1(r)
                   newRowIdb = (I-1)*NEFSet%Size_vector_beta_1(r)
@@ -17963,40 +18426,33 @@
                   newColId = (G-1)*NEFSet%Size_vector_alpha_2(c)
                   newColIdb = (G-1)*NEFSet%Size_vector_beta_2(c)
                 end if
-                do b1 = 1, NEFSet%Size_vector_alpha_1(r)
-                  do b2 = 1, NEFSet%Size_vector_alpha_2(c)
-                    call blkM%put(&
-                        cellBlk%at(b1,b2,'alpha'),&
-                           newRowId+b1,newColId+b2,'alpha')
-                  end do
-                end do
-                do b1 = 1, NEFSet%Size_vector_beta_1(r)
-                  do b2 = 1, NEFSet%Size_vector_beta_2(c)
-                    call blkM%put(&
-                        cellBlk%at(b1,b2,'beta'),&
-                           newRowIdb+b1,newColIdb+b2,'beta')
-                  end do
-                end do
+                call mqc_nef_merge_place(mergeAcc(r,c),cellBlk%getBlock('alpha'),newRowId,newColId)
+                call mqc_nef_merge_place(mergeAcc(r,c),cellBlk%getBlock('beta'),nAr+newRowIdb,&
+                  nAc+newColIdb)
                 if(cellBlk%Type().eq.'general') then
-                  do b1 = 1, NEFSet%Size_vector_alpha_1(r)
-                    do b2 = 1, NEFSet%Size_vector_beta_2(c)
-                      call blkM%put(&
-                          cellBlk%at(b1,b2,'betaalpha'),&
-                             newRowId+b1,newColIdb+b2,'betaalpha')
-                    end do
-                  end do
-                  do b1 = 1, NEFSet%Size_vector_beta_1(r)
-                    do b2 = 1, NEFSet%Size_vector_alpha_2(c)
-                      call blkM%put(&
-                          cellBlk%at(b1,b2,'alphabeta'),&
-                             newRowIdb+b1,newColId+b2,'alphabeta')
-                    end do
-                  end do
+                  call mqc_nef_merge_place(mergeAcc(r,c),cellBlk%getBlock('betaalpha'),newRowId,&
+                    nAc+newColIdb)
+                  call mqc_nef_merge_place(mergeAcc(r,c),cellBlk%getBlock('alphabeta'),&
+                    nAr+newRowIdb,newColId)
                 end if
               end do
             end do
-!           An all-zero block ('fullsymmetric') stays a zero block.
-            if (matStarted) then
+          end do
+        end do
+        do r = 1, origNumSpace_row
+          do c = 1, origNumSpace_col
+            if(mergeAcc(r,c)%started) then
+              blkM = blkMEmpty
+              call blkM%init(NEFMatOut%Size_vector_alpha_row(r),&
+                             NEFMatOut%Size_vector_beta_row(r),&
+                             0.0,'',NEFMatOut%Size_vector_alpha_col(c),&
+                             NEFMatOut%Size_vector_beta_col(c))
+              if(mergeAcc(r,c)%isCmplx) then
+                call MQC_Array_To_Matrix(fullM,mergeAcc(r,c)%C,Classify=.false.)
+              else
+                call MQC_Array_To_Matrix(fullM,mergeAcc(r,c)%R,Classify=.false.)
+              end if
+              call blkM%imp(fullM)
               if (blkM%getSymm().ne.'fullsymmetric') call NEFMatOut%iput(blkM,r,c)
             end if
           end do
@@ -18017,6 +18473,65 @@
       end select
 !
       end function mqc_nef_set_outer_merge_space
+!
+!     PROCEDURE mqc_nef_merge_place
+!
+!>    \brief <b> mqc_nef_merge_place copies one spin block into the dense array of a
+!>    merged output block</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Used by mqc_nef_set_outer_merge_space (matrix branch): the values of M (unpacked
+!>    to a full array) are written to rows r0+1:r0+nrow, columns c0+1:c0+ncol of the
+!>    accumulator. A complex block turns a real accumulator complex (the element-wise
+!>    puts promoted the output the same way). An empty block writes nothing.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_merge_place(acc,M,r0,c0)
+!
+      implicit none
+      type(mqc_nef_merge_acc),intent(inout)::acc
+      type(mqc_matrix),intent(in)::M
+      integer(kind=int64),intent(in)::r0,c0
+      real(kind=real64),dimension(:,:),allocatable::xr
+      complex(kind=real64),dimension(:,:),allocatable::xc
+      integer(kind=int64)::n1,n2
+!
+      if(mqc_have_complex(M)) then
+        call MQC_Matrix_To_Array(xc,M,.true.)
+        n1 = size(xc,1,kind=int64)
+        n2 = size(xc,2,kind=int64)
+        if(n1*n2.gt.0) then
+          if(.not.acc%isCmplx) then
+            acc%C = cmplx(acc%R,kind=real64)
+            deallocate(acc%R)
+            acc%isCmplx = .true.
+          end if
+          acc%C(r0+1:r0+n1,c0+1:c0+n2) = xc
+        end if
+      else
+        call MQC_Matrix_To_Array(xr,M,.true.)
+        n1 = size(xr,1,kind=int64)
+        n2 = size(xr,2,kind=int64)
+        if(n1*n2.gt.0) then
+          if(acc%isCmplx) then
+            acc%C(r0+1:r0+n1,c0+1:c0+n2) = cmplx(xr,kind=real64)
+          else
+            acc%R(r0+1:r0+n1,c0+1:c0+n2) = xr
+          end if
+        end if
+      end if
+!
+      end subroutine mqc_nef_merge_place
 !
 !
 !     PROCEDURE MQC_NEF_Set_Outer_Unmerge_Space

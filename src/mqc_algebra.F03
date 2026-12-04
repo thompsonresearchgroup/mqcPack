@@ -1107,6 +1107,11 @@
         Module Procedure MQC_Outer
       End Interface
 !
+!>    \brief <b> Returns v v^dagger of a vector, stored packed (hermitian)</b>
+      Interface HermOuter
+        Module Procedure MQC_Vector_Hermitian_Outer
+      End Interface
+!
 !     Matrix operators...
 !
 !     Documentation in scalar operator section
@@ -1309,6 +1314,7 @@
 !----------------------------------------------------------------
 !
 !
+      Private::MQC_Matrix_PInv_Sandwich,MQC_Tikhonov_Gain
       Private::MQC_Tri_Index,MQC_R4Symm_PairIndex,MQC_R4Symm_TwoPairHash, &
         MQC_R4Symm_Hash,MQC_R4Tensor_Slot,MQC_R4Symm_Element_Type,MQC_R4Tensor_Put_Raw, &
         MQC_R4Symm_ToChem,MQC_R4Symm_Is_Order,MQC_R4Tensor_Resolve_Conjg, &
@@ -10361,6 +10367,79 @@
     return
     end function mqc_outer
 !
+!     PROCEDURE MQC_Vector_Hermitian_Outer
+!
+!>    \brief <b> MQC_Vector_Hermitian_Outer returns the outer product v v^dagger of an
+!>    MQC vector, stored packed</b>
+!
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    MQC_Vector_Hermitian_Outer (generic HermOuter) returns C = v v^dagger,
+!>    C(i,j) = v(i) conj(v(j)), the same values as v.outer.dagger(v), stored in the
+!>    lower-triangular packed format of its symmetry: complex StorHerm (exactly real
+!>    diagonal |v(i)|**2), real StorSymm, integer StorSymm (as the hermitian sandwich
+!>    and the pseudo-inverse store real results). Only the lower triangle is computed.
+!>    The orientation of v is not used (v is taken as a column).
+!>    A packed result keeps its storage in sums and differences with matrices of the
+!>    same storage (e.g. Density = P - HermOuter(C) with P from a hermitian pinv).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] V
+!>    \verbatim
+!>        V is Type(MQC_Vector)
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      Function MQC_Vector_Hermitian_Outer(V) Result(C)
+!
+      Implicit None
+      Type(MQC_Vector),Intent(In)::V
+      Type(MQC_Matrix)::C
+      Integer(kind=int64)::I,J,II,N
+!
+      N = V%Length
+      If(V%Data_Type.eq.'Complex') then
+        Call MQC_Allocate_Matrix(N,N,C,'Complex','StorHerm')
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I-1
+            C%MatC(II+J,1) = V%VecC(I)*conjg(V%VecC(J))
+          EndDo
+          C%MatC(II+I,1) = cmplx(real(V%VecC(I))**2+aimag(V%VecC(I))**2,0.0,kind=real64)
+        EndDo
+      ElseIf(V%Data_Type.eq.'Real') then
+        Call MQC_Allocate_Matrix(N,N,C,'Real','StorSymm')
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I
+            C%MatR(II+J,1) = V%VecR(I)*V%VecR(J)
+          EndDo
+        EndDo
+      ElseIf(V%Data_Type.eq.'Integer') then
+        Call MQC_Allocate_Matrix(N,N,C,'Integer','StorSymm')
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I
+            C%MatI(II+J,1) = V%VecI(I)*V%VecI(J)
+          EndDo
+        EndDo
+      Else
+        Call MQC_Error_A('Unknown data type in MQC_Vector_Hermitian_Outer',6,&
+          'V%Data_Type',V%Data_Type)
+      EndIf
+!
+      End Function MQC_Vector_Hermitian_Outer
+!
 !
 !     PROCEDURE MQC_CrossProduct
 !
@@ -14432,6 +14511,15 @@
 !>        EVecs is Type(MQC_Matrix),Optional
 !>        Optional MQC matrix containing the eigenvectors.
 !>    \endverbatim
+!>
+!>    \param[in] ForceSym
+!>    \verbatim
+!>        ForceSym is Character(len=*),Optional: 'hermitian', 'antihermitian' or ''.
+!>        The caller knows that A has this structure (e.g. MQC_Matrix_MPInv after
+!>        its own test): the numerical symmetry tests are skipped. An
+!>        antihermitian A is diagonalized through the hermitian i*A. A wrong
+!>        label gives wrong results without an error. '' = not forced.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
@@ -14439,16 +14527,21 @@
 !>    \author L. M. Thompson
 !>    \date 2017
 !
-      recursive Subroutine MQC_Matrix_Diagonalize(A,EVals,EVecs,solver)
+      recursive Subroutine MQC_Matrix_Diagonalize(A,EVals,EVecs,solver,ForceSym)
 !
 !     Optional solver selects the LAPACK eigensolver for dense symmetric/Hermitian
 !     matrices: 'qr' (default; packed xSPEV/xHPEV) or 'dc' (divide and conquer;
 !     xSYEVD/xHEEVD for full storage, xSPEVD/xHPEVD for packed storage).
+!     Optional ForceSym ('hermitian', 'antihermitian' or '' = not forced): the caller
+!     knows the structure of A; the symmetry tests are skipped (antihermitian: i*A
+!     is diagonalized as hermitian).
 !
       Implicit None
       integer(kind=MQC_BlasInt)::mqcBlasInfo
       Character(len=*),Optional,Intent(In)::solver
       Character(len=8)::mySolver
+      Character(len=*),Optional,Intent(In)::ForceSym
+      Character(len=16)::myForceSym
       integer(kind=MQC_BlasInt)::nBlas,lWorkDC,lRWorkDC,lIWorkDC
       Real(kind=real64),Dimension(:),Allocatable::Work_DC,RWork_DC
       Complex(kind=real64),Dimension(:),Allocatable::CWork_DC
@@ -14479,6 +14572,14 @@
       case default
         call mqc_error_A('MQC_Matrix_Diagonalize: unknown solver (qr or dc)',6,'solver',solver)
       end select
+      myForceSym = ''
+      if(present(ForceSym)) call string_change_case(ForceSym,'l',myForceSym)
+      select case(trim(myForceSym))
+      case('','hermitian','antihermitian')
+        continue
+      case default
+        call mqc_error_A('MQC_Matrix_Diagonalize: invalid ForceSym',6,'ForceSym',ForceSym)
+      end select
 !     StorZero operand: result without the storage dispatch
       If(A%Storage.eq.'StorZero') then
 !       same result as a full zero matrix: diagonalize full zero data
@@ -14486,20 +14587,29 @@
         Call MQC_Matrix_Zero_To_Data(B,'element',.False.)
         Call MQC_Matrix_Diagonalize(B,EVals,EVecs,solver=mySolver)
       Else
-      if(mqc_matrix_test_symmetric(A,'antihermitian',.true.).and.&
-        A%norm().gt.Zero) then
-        call MQC_Matrix_Diagonalize(im*A,EVals,EVecs,solver=mySolver)
+!     antihermitian A: diagonalize the hermitian i*A (ForceSym: no test)
+      if(myForceSym.eq.'antihermitian') then
+        call MQC_Matrix_Diagonalize(im*A,EVals,EVecs,solver=mySolver,ForceSym='hermitian')
         EVals = (-1)*im*EVals
         return
+      elseIf(myForceSym.eq.'') then
+        if(mqc_matrix_test_symmetric(A,'antihermitian',.true.).and.&
+          A%norm().gt.Zero) then
+          call MQC_Matrix_Diagonalize(im*A,EVals,EVecs,solver=mySolver)
+          EVals = (-1)*im*EVals
+          return
+        endIf
       endIf
 !
       typeFlag = a%Data_Type
       if (A%data_type.eq.'Real'.or.A%data_type.eq.'Integer') then
         if(A%data_type.eq.'Integer') call mqc_matrix_copy_int2Real(A)
         if ((A%storage .eq. 'StorFull'.or.A%storage.eq.'StorNoSym')) then
-          if(.not.mqc_matrix_test_symmetric(A,'symmetric',.true.)) &
-            call mqc_error_l('Input matrix not symmetric in MQC_Matrix_Diagonalize', 6, &
-            'mqc_matrix_test_symmetric(A)', mqc_matrix_test_symmetric(A) )
+          if(myForceSym.eq.'') then
+            if(.not.mqc_matrix_test_symmetric(A,'symmetric',.true.)) &
+              call mqc_error_l('Input matrix not symmetric in MQC_Matrix_Diagonalize', 6, &
+              'mqc_matrix_test_symmetric(A)', mqc_matrix_test_symmetric(A) )
+          endIf
           if (A%NRow .eq. A%NCol.and.mySolver.eq.'dc') then
             Allocate(A_EVecs(A%NRow,A%NRow),A_EVals(A%NRow))
             A_EVecs = A%matR
@@ -14579,9 +14689,11 @@
       elseIf(A%data_type.eq.'Complex') then
 
         if((A%storage.eq.'StorFull'.or.A%storage.eq.'StorNoSym')) then
-          if(.not.mqc_matrix_test_symmetric(A,'hermitian',.true.)) &
-            call mqc_error_L('Input matrix not Hermitian in MQC_Matrix_Diagonalize',6, &
-            "mqc_matrix_test_symmetric(A,'hermitian',.true.)",mqc_matrix_test_symmetric(A,'hermitian',.true.))
+          if(myForceSym.eq.'') then
+            if(.not.mqc_matrix_test_symmetric(A,'hermitian',.true.)) &
+              call mqc_error_L('Input matrix not Hermitian in MQC_Matrix_Diagonalize',6, &
+              "mqc_matrix_test_symmetric(A,'hermitian',.true.)",mqc_matrix_test_symmetric(A,'hermitian',.true.))
+          endIf
           if (A%NRow .eq. A%NCol.and.mySolver.eq.'dc') then
             allocate(AC_EVecs(A%NRow,A%NRow),A_EVals(A%NRow))
             AC_EVecs = A%matC
@@ -14628,9 +14740,11 @@
                  'A%NCol', A%NCol )
           endif
         elseIf (A%storage .eq. 'StorHerm' .or. A%storage .eq. 'StorSymm') then
-          if(.not.mqc_matrix_test_symmetric(A,'hermitian',.true.)) &
-            call mqc_error_L('Input matrix not Hermitian in MQC_Matrix_Diagonalize',6, &
-            "mqc_matrix_test_symmetric(A,'hermitian',.true.)",mqc_matrix_test_symmetric(A,'hermitian',.true.))
+          if(myForceSym.eq.'') then
+            if(.not.mqc_matrix_test_symmetric(A,'hermitian',.true.)) &
+              call mqc_error_L('Input matrix not Hermitian in MQC_Matrix_Diagonalize',6, &
+              "mqc_matrix_test_symmetric(A,'hermitian',.true.)",mqc_matrix_test_symmetric(A,'hermitian',.true.))
+          endIf
           allocate(AC_Symm((A%NRow*(A%NRow+1))/2),TempC_Vector(max(1,2*A%NRow-1)),Temp_Vector(max(1,3*A%NRow-2)),&
             AC_EVecs(A%NRow,A%NRow),A_EVals(A%NRow))
           do i = 1,A%NRow
@@ -14663,9 +14777,11 @@
           endIf
           deallocate(AC_Symm)
         elseIf (A%storage .eq. 'StorDiag') then
-          if(.not.mqc_matrix_test_symmetric(A,'hermitian',.true.)) &
-            call mqc_error_L('Input matrix not Hermitian in MQC_Matrix_Diagonalize',6, &
-            "mqc_matrix_test_symmetric(A,'hermitian',.true.)",mqc_matrix_test_symmetric(A,'hermitian',.true.))
+          if(myForceSym.eq.'') then
+            if(.not.mqc_matrix_test_symmetric(A,'hermitian',.true.)) &
+              call mqc_error_L('Input matrix not Hermitian in MQC_Matrix_Diagonalize',6, &
+              "mqc_matrix_test_symmetric(A,'hermitian',.true.)",mqc_matrix_test_symmetric(A,'hermitian',.true.))
+          endIf
           Allocate(AC_EVecs(A%NRow,A%NRow),AC_EVals(A%NRow))
           AC_EVals = A%matC(:,1)
           AC_EVecs = 0.0
@@ -28896,6 +29012,155 @@
       EndIf
       End Function MQC_Matrix_Hermitian_Sandwich
 !
+!     PROCEDURE MQC_Matrix_PInv_Sandwich
+!
+!>    \brief <b> MQC_Matrix_PInv_Sandwich returns U S U^H for a diagonal S, using only the
+!>    columns of U with a non-zero S</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Used by MQC_Matrix_MPInv: S holds the inverted kept eigenvalues and zeros, U the
+!>    eigenvectors. The kept columns of U are scaled by S (T = U_k S_k) and only the lower
+!>    triangle of T U_k^H is formed (ZGEMMT, or DGEMMT for real data). The result is packed
+!>    as in MQC_Matrix_Hermitian_Sandwich with ForceSym = Structure: complex StorHerm
+!>    (diagonal real part) / StorAhrm (diagonal imaginary part), real StorSymm / StorAsym
+!>    (diagonal zero for antihermitian). Cost ~ n^2 k / 2 instead of ~ 1.5 n^3.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] U
+!>    \verbatim
+!>        U is Type(MQC_Matrix), n x m
+!>    \endverbatim
+!>
+!>    \param[in] S
+!>    \verbatim
+!>        S is Type(MQC_Vector), length m (zero entries are skipped)
+!>    \endverbatim
+!>
+!>    \param[in] Structure
+!>    \verbatim
+!>        Structure is Character(len=*): 'hermitian' or 'antihermitian'
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      Function MQC_Matrix_PInv_Sandwich(U,S,Structure) Result(C)
+!
+      Implicit None
+      Type(MQC_Matrix),Intent(In)::U
+      Type(MQC_Vector),Intent(In)::S
+      Character(len=*),Intent(In)::Structure
+      Type(MQC_Matrix)::C
+      Type(MQC_Matrix)::Uf
+      Character(len=16)::myStructure
+      Integer(kind=int64)::I,J,N,M,K,II
+      Integer(kind=int64),Dimension(:),Allocatable::idx
+      Integer(kind=MQC_BlasInt)::N32,K32
+      Logical::isCmplx
+      Complex(kind=real64),Dimension(:),Allocatable::sC
+      Real(kind=real64),Dimension(:),Allocatable::sR
+      Complex(kind=real64),Dimension(:,:),Allocatable::UKC,TKC,CC
+      Real(kind=real64),Dimension(:,:),Allocatable::UKR,TKR,CR
+!
+      call string_change_case(Structure,'l',myStructure)
+      If(myStructure.ne.'hermitian'.and.myStructure.ne.'antihermitian') &
+        Call MQC_Error_A('Invalid Structure sent to MQC_Matrix_PInv_Sandwich',6,&
+          'Structure',Structure)
+      Uf = U
+      If(Uf%Storage.eq.'StorDiag') then
+        Call MQC_Matrix_Diag2Full(Uf)
+      ElseIf(Uf%Storage.ne.'StorFull'.and.Uf%Storage.ne.'StorNoSym') then
+        Call MQC_Matrix_Symm2Full(Uf)
+      EndIf
+      N = MQC_Matrix_Rows(Uf)
+      M = MQC_Matrix_Columns(Uf)
+      If(S%Length.ne.M) Call MQC_Error_I('S and U are not conformable in MQC_Matrix_PInv_Sandwich',&
+        6,'S%Length',S%Length,'M',M)
+      isCmplx = MQC_Matrix_HaveComplex(Uf).or.S%Data_Type.eq.'Complex'
+!     inverted eigenvalues as complex/real, kept columns = non-zero entries
+      If(S%Data_Type.eq.'Complex') then
+        sC = S%VecC(1:M)
+      ElseIf(S%Data_Type.eq.'Real') then
+        sC = cmplx(S%VecR(1:M),0.0,kind=real64)
+      Else
+        sC = cmplx(real(S%VecI(1:M),kind=real64),0.0,kind=real64)
+      EndIf
+      idx = pack([(I,I=1,M)],sC.ne.(0.0,0.0))
+      K = size(idx,kind=int64)
+      N32 = int(N,kind=MQC_BlasInt)
+      K32 = int(K,kind=MQC_BlasInt)
+      If(isCmplx) then
+        Allocate(UKC(N,K),TKC(N,K),CC(N,N))
+        Do J = 1, K
+          If(MQC_Matrix_HaveComplex(Uf)) then
+            UKC(:,J) = Uf%MatC(:,idx(J))
+          ElseIf(MQC_Matrix_HaveReal(Uf)) then
+            UKC(:,J) = cmplx(Uf%MatR(:,idx(J)),0.0,kind=real64)
+          Else
+            UKC(:,J) = cmplx(real(Uf%MatI(:,idx(J)),kind=real64),0.0,kind=real64)
+          EndIf
+          TKC(:,J) = UKC(:,J)*sC(idx(J))
+        EndDo
+        CC = (0.0,0.0)
+        If(K.gt.0) call ZGEMMT('L','N','C',N32,K32,(1.0,0.0),TKC,N32,UKC,N32,(0.0,0.0),CC,N32)
+        If(myStructure.eq.'hermitian') then
+          Call MQC_Allocate_Matrix(N,N,C,'Complex','StorHerm')
+        Else
+          Call MQC_Allocate_Matrix(N,N,C,'Complex','StorAhrm')
+        EndIf
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I-1
+            C%MatC(II+J,1) = CC(I,J)
+          EndDo
+          If(myStructure.eq.'hermitian') then
+            C%MatC(II+I,1) = cmplx(real(CC(I,I)),0.0,kind=real64)
+          Else
+            C%MatC(II+I,1) = cmplx(0.0,aimag(CC(I,I)),kind=real64)
+          EndIf
+        EndDo
+      Else
+        sR = real(sC,kind=real64)
+        Allocate(UKR(N,K),TKR(N,K),CR(N,N))
+        Do J = 1, K
+          If(MQC_Matrix_HaveReal(Uf)) then
+            UKR(:,J) = Uf%MatR(:,idx(J))
+          Else
+            UKR(:,J) = real(Uf%MatI(:,idx(J)),kind=real64)
+          EndIf
+          TKR(:,J) = UKR(:,J)*sR(idx(J))
+        EndDo
+        CR = 0.0
+        If(K.gt.0) call DGEMMT('L','N','T',N32,K32,1.0,TKR,N32,UKR,N32,0.0,CR,N32)
+        If(myStructure.eq.'hermitian') then
+          Call MQC_Allocate_Matrix(N,N,C,'Real','StorSymm')
+        Else
+          Call MQC_Allocate_Matrix(N,N,C,'Real','StorAsym')
+        EndIf
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I-1
+            C%MatR(II+J,1) = CR(I,J)
+          EndDo
+          If(myStructure.eq.'hermitian') then
+            C%MatR(II+I,1) = CR(I,I)
+          Else
+            C%MatR(II+I,1) = 0.0
+          EndIf
+        EndDo
+      EndIf
+!
+      End Function MQC_Matrix_PInv_Sandwich
+!
 !
 !     PROCEDURE MQC_MatrixVectorDotProduct
 !
@@ -33839,6 +34104,41 @@
 !>        spaceDim is Integer,Optional
 !>        The number of linear-independent vectors.
 !>    \endverbatim
+!>
+!>    \param[in] ForceSym
+!>    \verbatim
+!>        ForceSym is Character(len=*),Optional: 'hermitian', 'antihermitian' or ''.
+!>        The caller knows that A has this structure (e.g. a Mirrored NEF matrix with
+!>        that label): the numerical symmetry test is skipped and the eigenvalue path
+!>        is used. A diagonal or zero A keeps its own shortcut.
+!>        '' means not forced (as when absent), so wrappers can always pass a label.
+!>        The structure (forced or found by the test) is passed on to
+!>        MQC_Matrix_Diagonalize, which then skips its own symmetry tests.
+!>    \endverbatim
+!>
+!>    \param[in] tikhonov
+!>    \verbatim
+!>        tikhonov is Real(kind=real64),Optional, 0 < tikhonov < 1.
+!>        Tikhonov-regularized inverse instead of the thresholded one: every singular
+!>        value s (|eigenvalue| on the eigenvalue path) is replaced by the filter
+!>          f(s) = [1 - (l**2/(s**2+l**2))**order] / s,   l = tikhonov*max(s)
+!>        (order 1: f(s) = s/(s**2+l**2)); s = 0 gives 0. tol is not used and
+!>        spaceDim returns the number of s > l. Not combined with rank.
+!>    \endverbatim
+!>
+!>    \param[in] tikhonovOrder
+!>    \verbatim
+!>        tikhonovOrder is Integer(kind=int64),Optional (default 1)
+!>        Order of the iterated Tikhonov filter (values < 1 are taken as 1).
+!>    \endverbatim
+!>
+!>    \param[in] rank
+!>    \verbatim
+!>        rank is Integer(kind=int64),Optional
+!>        Fixed rank: the min(rank,n) largest nonzero singular values are inverted
+!>        and the others discarded; tol is not used (e.g. a rank recorded at an
+!>        earlier call and reused). spaceDim returns the number inverted.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
@@ -33847,11 +34147,20 @@
 !>    \date 2020
 !>    \date 2026
 !
-      Function MQC_Matrix_MPInv(A,tol,spaceDim,solver) Result(PInv)
+      Function MQC_Matrix_MPInv(A,tol,spaceDim,solver,ForceSym,tikhonov,tikhonovOrder,rank) &
+        Result(PInv)
 !
       Implicit None
       Class(MQC_Matrix)::A
       Character(len=*),Optional,Intent(In)::solver
+      Character(len=*),Optional,Intent(In)::ForceSym
+      Real(kind=real64),Optional,Intent(In)::tikhonov
+      Integer(kind=int64),Optional,Intent(In)::tikhonovOrder,rank
+      Real(kind=real64)::lamAbs,absZ,gain
+      Integer(kind=int64)::myOrder,J,nBuild
+      Real(kind=real64),Dimension(:),Allocatable::absVals
+      Logical,Dimension(:),Allocatable::keep
+      Character(len=16)::myForceSym,knownSym
       Character(len=8)::mySolver
       Type(MQC_Matrix)::EUVecs,EVVecs,SMat
       Type(MQC_Vector)::EVals
@@ -33875,27 +34184,54 @@
         PInv = MQC_Matrix_Zero_Matrix(A%NCol,A%NRow,A%Data_Type)
         If(Present(spaceDim)) spaceDim = 0
       Else
+      myForceSym = ''
+      if(present(ForceSym)) then
+        call string_change_case(ForceSym,'l',myForceSym)
+        if(myForceSym.ne.''.and.myForceSym.ne.'hermitian'.and.myForceSym.ne.'antihermitian') &
+          call mqc_error_a('Invalid ForceSym sent to MQC_Matrix_MPInv',6,'ForceSym',ForceSym)
+      endIf
+      if(present(tikhonov)) then
+        if(present(rank)) call mqc_error('MQC_Matrix_MPInv: tikhonov and rank cannot be combined')
+        if(tikhonov.le.0.0.or.tikhonov.ge.1.0) &
+          call mqc_error_r('MQC_Matrix_MPInv: tikhonov must be in (0,1)',6,'tikhonov',tikhonov)
+      endIf
+      myOrder = 1
+      if(present(tikhonovOrder)) myOrder = max(tikhonovOrder,1)
+!     a structure known to the caller replaces the numerical test (not for a diagonal A)
+!     the structure found here (or asserted by ForceSym) is passed to the eigensolver,
+!     which then does not test it again
+      knownSym = ''
+      if(myForceSym.ne.''.and.A%Storage.ne.'StorDiag') then
+        structure = 'normal'
+        knownSym = myForceSym
+      else
       select case (A%Storage)
       case('StorDiag')
         structure = 'diagonal'
       case('StorHerm')
         if(A%Data_Type.ne.'Complex') then
           structure = 'normal'
+          knownSym = 'hermitian'
         elseIf(MQC_Matrix_Test_Symmetric(A,'hermitian',.true.)) then
           structure = 'normal'
+          knownSym = 'hermitian'
         else
           structure = 'svd'
         endIf
       case('StorAhrm')
         if(MQC_Matrix_Test_Symmetric(A,'antihermitian',.true.)) then
           structure = 'normal'
+          knownSym = 'antihermitian'
         else
           structure = 'svd'
         endIf
       case('StorFull','StorNoSym')
-        if(MQC_Matrix_Test_Symmetric(A,'hermitian',.true.).or. &
-          MQC_Matrix_Test_Symmetric(A,'antihermitian',.true.)) then
+        if(MQC_Matrix_Test_Symmetric(A,'hermitian',.true.)) then
           structure = 'normal'
+          knownSym = 'hermitian'
+        elseIf(MQC_Matrix_Test_Symmetric(A,'antihermitian',.true.)) then
+          structure = 'normal'
+          knownSym = 'antihermitian'
         else
           structure = 'svd'
         endIf
@@ -33904,6 +34240,7 @@
       case default
         call mqc_error_a('Unknown storage in MQC_Matrix_MPInv',6,'A%Storage',A%Storage)
       end select
+      endIf
       Zero = 0.0e0
 !
       select case (structure)
@@ -33913,7 +34250,7 @@
         else
           mySolver = MQC_pinv_eigensolver
           if(present(solver)) mySolver = solver
-          call A%diag(EVals,EUVecs,solver=mySolver)
+          call A%diag(EVals,EUVecs,solver=mySolver,ForceSym=knownSym)
         endIf
         maxAbs = 0.0
         do I = 1, Size(EVals)
@@ -33939,6 +34276,42 @@
           if(myThresh.lt.1.0e-10) myThresh = 1.0e-10
         endif
         mySpaceDim = 0
+        if(present(tikhonov)) then
+!         Tikhonov filter on every eigenvalue e: f = g(|e|)/e (keeps the phase of 1/e)
+          lamAbs = tikhonov*maxAbs
+          do I = 1, Size(EVals)
+            Thresh = EVals%at(I)
+            absZ = abs(Thresh%cval())
+            if(absZ.gt.lamAbs) mySpaceDim = mySpaceDim + 1
+            if(absZ.gt.0.0) then
+              gain = MQC_Tikhonov_Gain(absZ,lamAbs,myOrder)
+              call EVals%put(gain/EVals%at(I),I)
+            else
+              call EVals%put(Zero,I)
+            endIf
+          end do
+        elseIf(present(rank)) then
+!         fixed rank: the min(rank,n) largest nonzero |eigenvalues|
+          allocate(absVals(Size(EVals)),keep(Size(EVals)))
+          do I = 1, Size(EVals)
+            Thresh = EVals%at(I)
+            absVals(I) = abs(Thresh%cval())
+          end do
+          keep = .false.
+          do I = 1, min(max(rank,0),Size(EVals))
+            J = maxloc(absVals,1,mask=.not.keep)
+            if(absVals(J).le.0.0) exit
+            keep(J) = .true.
+          end do
+          do I = 1, Size(EVals)
+            if(keep(I)) then
+              call EVals%put(1.0/EVals%at(I),I)
+              mySpaceDim = mySpaceDim + 1
+            else
+              call EVals%put(Zero,I)
+            endIf
+          end do
+        else
         do I = 1, Size(EVals)
           Thresh = EVals%at(I)
           Z = Thresh%cval()
@@ -33949,18 +34322,21 @@
             call EVals%put(Zero,I)
           endIf
         end do
+        endIf
         if(present(spaceDim)) spaceDim = mySpaceDim
         if(mySpaceDim.eq.0) then
           call PInv%init(A%NRow,A%NCol,zero)
         elseIf(structure.eq.'diagonal') then
           PInv = MQC_Matrix_DiagMatrix_Put_Vector_Func(EVals)
         else
-          SMat = MQC_Matrix_DiagMatrix_Put_Vector_Func(EVals)
           dSymmetry = MQC_Vector_Diagonal_Symmetry(EVals)
           if(dSymmetry.eq.'unknown') then
+            SMat = MQC_Matrix_DiagMatrix_Put_Vector_Func(EVals)
             PInv = MQC_Matrix_Hermitian_Sandwich(SMat,dagger(EUVecs))
           else
-            PInv = MQC_Matrix_Hermitian_Sandwich(SMat,dagger(EUVecs),forceSym=dSymmetry)
+!           U S+ U^H from the kept eigenvectors only (same packed result as the sandwich with
+!           ForceSym, without the dense diagonal product)
+            PInv = MQC_Matrix_PInv_Sandwich(EUVecs,EVals,dSymmetry)
           endIf
         endIf
       case('svd')
@@ -33983,8 +34359,36 @@
           if (thresh.lt.1.0e-10) thresh = 1.0e-10
         endif
         Zero = 0.0e0
+        if(present(tikhonov)) then
+!         Tikhonov filter on every nonzero singular value (nBuild of them are used)
+          Thresh = evals%maxval()
+          lamAbs = tikhonov*abs(Thresh%cval())
+          mySpaceDim = 0
+          nBuild = 0
+          Do I = 1, Size(EVals)
+            Thresh = EVals%at(I)
+            absZ = abs(Thresh%cval())
+            if(absZ.gt.lamAbs) mySpaceDim = mySpaceDim + 1
+            if(absZ.gt.0.0) then
+              nBuild = I
+              gain = MQC_Tikhonov_Gain(absZ,lamAbs,myOrder)
+              call EVals%put(gain/EVals%at(I),I)
+            endIf
+          EndDo
+        elseIf(present(rank)) then
+!         fixed rank: the min(rank,n) largest nonzero singular values
+          mySpaceDim = min(max(rank,0),Size(EVals))
+          fixed: Do I = 1, mySpaceDim
+            If(EVals%at(I).gt.Zero) then
+              call EVals%put(1.0/EVals%at(I),I)
+            else
+              mySpaceDim = I - 1
+              exit fixed
+            endIf
+          EndDo fixed
+          nBuild = mySpaceDim
+        else
         mySpaceDim = Size(EVals)
-
         outer: Do I = 1, Size(EVals)
           If(EVals%at(I).gt.Thresh) then
             call EVals%put(1.0/EVals%at(I),I)
@@ -33993,13 +34397,15 @@
             exit outer
           endIf
         EndDo outer
+        nBuild = mySpaceDim
+        endIf
         if(present(spaceDim)) spaceDim = mySpaceDim
-        if (mySpaceDim.eq.0) then
+        if (nBuild.eq.0) then
           call PInv%init(A%NRow,A%NCol,zero)
         else
-          call MQC_Matrix_DiagMatrix_Put_Vector(EVals%vat(1,mySpaceDim),SMat)
-          PInv = matmul(matmul(dagger(EVVecs%mat([1,mySpaceDim],[0])),SMat),&
-                               dagger(EUVecs%mat([0],[1,mySpaceDim])))
+          call MQC_Matrix_DiagMatrix_Put_Vector(EVals%vat(1,nBuild),SMat)
+          PInv = matmul(matmul(dagger(EVVecs%mat([1,nBuild],[0])),SMat),&
+                               dagger(EUVecs%mat([0],[1,nBuild])))
         end if
   !      
       case default
@@ -34008,6 +34414,41 @@
       Return
       EndIf
       End Function MQC_Matrix_MPInv
+!
+!     PROCEDURE MQC_Tikhonov_Gain
+!
+!>    \brief <b> MQC_Tikhonov_Gain (private) returns the iterated Tikhonov gain
+!>    g(s) = 1 - (l**2/(s**2+l**2))**order of a singular value s > 0</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The filtered inverse of s is g(s)/s. Order 1 is evaluated as s**2/(s**2+l**2),
+!>    which keeps full precision for s << l.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      Function MQC_Tikhonov_Gain(s,lam,order) Result(g)
+!
+      Implicit None
+      Real(kind=real64),Intent(In)::s,lam
+      Integer(kind=int64),Intent(In)::order
+      Real(kind=real64)::g
+!
+      if(order.le.1) then
+        g = s**2/(s**2+lam**2)
+      else
+        g = 1.0-(lam**2/(s**2+lam**2))**order
+      endIf
+!
+      End Function MQC_Tikhonov_Gain
 !
 !
 !     PROCEDURE MQC_Matrix_Sum

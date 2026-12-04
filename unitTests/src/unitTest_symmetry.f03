@@ -959,6 +959,7 @@
       call mqc_integral_spinBlockGHF(AG,4_int64,1_int64)
       call check('T17 spinBlockGHF flagged = unflagged', &
         maxdiff(AG%getBlock('full',nosym=.true.),AI%getBlock('full',nosym=.true.)).lt.tol)
+      call t18_pinv_and_hermouter()
 !
 !
 !
@@ -1919,5 +1920,73 @@
       call check(label//': type -> '//typeAfter,IC%type().eq.typeAfter)
       if(flagAfter.ne.'') call check(label//': flag -> '//flagAfter,IC%getSymm().eq.flagAfter)
       end subroutine timp
+!
+      subroutine t18_pinv_and_hermouter()
+      type(mqc_vector)::Vc,Vr
+      type(mqc_matrix)::HO,RefHO,D,P1,P2,Pfk
+      type(mqc_r4tensor)::tC,tD,tE,tF,tG
+      type(mqc_twoERIs)::eriReg,eriInv
+      real(kind=real64),dimension(3),parameter::sigmas=[2.0_real64,0.5_real64,0.01_real64]
+      real(kind=real64),parameter::tikRel=0.1_real64
+      integer(kind=int64)::i
+      real(kind=real64)::lam,e1,e2,got,expected
+      type(mqc_scalar)::sc
+
+      Vc = evec([(1.0_real64,1.0_real64),(2.0_real64,-1.0_real64),(-0.5_real64,2.0_real64)],.false.)
+      HO = HermOuter(Vc)
+      RefHO = Vc.outer.dagger(Vc)
+      call check('T18 HermOuter complex values',maxdiff(fullOf(HO),RefHO).lt.tol)
+      call check('T18 HermOuter complex hermitian flag', &
+        mqc_matrix_test_symmetric(fullOf(HO),'hermitian',.true.))
+
+      Vr = evec([(1.5_real64,0.0_real64),(-0.5_real64,0.0_real64),(2.0_real64,0.0_real64)],.true.)
+      HO = HermOuter(Vr)
+      RefHO = Vr.outer.dagger(Vr)
+      call check('T18 HermOuter real values',maxdiff(fullOf(HO),RefHO).lt.tol)
+
+      P1 = MQC_Matrix_MPInv(H,ForceSym='hermitian')
+      P2 = H%pinv()
+      call check('T18 MPInv ForceSym hermitian values',maxdiff(fullOf(P1),fullOf(P2)).lt.tol2)
+      call check('T18 MPInv ForceSym hermitian flag',P1%getSymm().eq.'hermitian')
+
+      call D%init(3_int64,3_int64,0.0_real64)
+      do i = 1, 3
+        call D%put(sigmas(i),i,i)
+      end do
+      lam = tikRel * sigmas(1)
+      P1 = MQC_Matrix_MPInv(D,tikhonov=tikRel,tikhonovOrder=1_int64)
+      P2 = MQC_Matrix_MPInv(D,tikhonov=tikRel,tikhonovOrder=2_int64)
+      do i = 1, 3
+        e1 = sigmas(i)/(sigmas(i)**2 + lam**2)
+        e2 = (1.0_real64 - (lam**2/(sigmas(i)**2 + lam**2))**2)/sigmas(i)
+        sc = P1%at(i,i)
+        call check('T18 MPInv tikhonov order=1 diag',abs(sc%rval()-e1).lt.tol2)
+        sc = P2%at(i,i)
+        call check('T18 MPInv tikhonov order=2 diag',abs(sc%rval()-e2).lt.tol2)
+      end do
+
+      Pfk = MQC_Matrix_MPInv(D,fixedRank=2_int64)
+      sc = Pfk%at(1_int64,1_int64)
+      call check('T18 MPInv fixedRank=2 sigma(1)',abs(sc%rval()-1.0_real64/sigmas(1)).lt.tol2)
+      sc = Pfk%at(2_int64,2_int64)
+      call check('T18 MPInv fixedRank=2 sigma(2)',abs(sc%rval()-1.0_real64/sigmas(2)).lt.tol2)
+      sc = Pfk%at(3_int64,3_int64)
+      call check('T18 MPInv fixedRank=2 dropped sigma(3)',abs(sc%rval()).lt.tol2)
+
+      call tC%init(2_int64,2_int64,2_int64,2_int64,1.0_real64)
+      call tD%init(2_int64,2_int64,2_int64,2_int64,2.0_real64)
+      call tE%init(2_int64,2_int64,2_int64,2_int64,3.0_real64)
+      call tF%init(2_int64,2_int64,2_int64,2_int64,4.0_real64)
+      call tG%init(2_int64,2_int64,2_int64,2_int64,5.0_real64)
+      call mqc_twoeris_allocate(eriReg,'full-coulomb','spin',tC,tD,tE)
+      sc = eriReg%at(1_int64,1_int64,1_int64,1_int64,'abab')
+      call check('T18 twoERIs at(abab) regular spin returns zero',abs(sc%rval()).lt.tol)
+      sc = eriReg%at(1_int64,1_int64,1_int64,1_int64,'baba')
+      call check('T18 twoERIs at(baba) regular spin returns zero',abs(sc%rval()).lt.tol)
+      call mqc_twoeris_allocate(eriInv,'full-inverted','spin',tC,tD,tF,tG)
+      sc = tF%at(1_int64,1_int64,1_int64,1_int64); expected = sc%rval()
+      sc = eriInv%at(1_int64,1_int64,1_int64,1_int64,'abab'); got = sc%rval()
+      call check('T18 twoERIs at(abab) inverted falls back to alphaBeta',abs(got-expected).lt.tol)
+      end subroutine t18_pinv_and_hermouter
 !
       end program unitTest_symmetry

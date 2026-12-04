@@ -585,6 +585,11 @@
         Module Procedure MQC_Matrix_Hermitian_Sandwich
       End Interface
 !
+!>    \brief <b> Returns v dagger(v), packed as a Hermitian matrix</b>
+      Interface HermOuter
+        Module Procedure MQC_Vector_Herm_Outer
+      End Interface
+!
 !>    \brief <b> Returns the transpose</b>
       Interface Transpose
         Module Procedure MQC_Vector_Transpose
@@ -10360,6 +10365,60 @@
 
     return
     end function mqc_outer
+!
+!>    \brief <b> Returns v dagger(v), packed as a Hermitian (or real symmetric) matrix</b>
+    Function MQC_Vector_Herm_Outer(VA) Result(M)
+!
+      Implicit None
+      Type(MQC_Vector),Intent(In)::VA
+      Type(MQC_Matrix)::M
+      Integer(kind=int64)::I,J,II,N
+!
+      N = VA%length
+      If(N.le.0) then
+        M = MQC_Matrix_Zero_Matrix(0_int64,0_int64,VA%Data_Type)
+        Return
+      EndIf
+      If(mqc_have_int(VA)) then
+        If(all(VA%VecI.eq.0)) then
+          M = MQC_Matrix_Zero_Matrix(N,N,'Integer')
+          Return
+        EndIf
+        Call MQC_Allocate_Matrix(N,N,M,'Integer','StorSymm')
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I
+            M%MatI(II+J,1) = VA%VecI(I)*VA%VecI(J)
+          EndDo
+        EndDo
+      ElseIf(mqc_have_real(VA)) then
+        If(maxval(abs(VA%VecR)).eq.0.0_real64) then
+          M = MQC_Matrix_Zero_Matrix(N,N,'Real')
+          Return
+        EndIf
+        Call MQC_Allocate_Matrix(N,N,M,'Real','StorSymm')
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I
+            M%MatR(II+J,1) = VA%VecR(I)*VA%VecR(J)
+          EndDo
+        EndDo
+      Else
+        If(maxval(abs(VA%VecC)).eq.0.0_real64) then
+          M = MQC_Matrix_Zero_Matrix(N,N,'Complex')
+          Return
+        EndIf
+        Call MQC_Allocate_Matrix(N,N,M,'Complex','StorHerm')
+        Do I = 1, N
+          II = (I*(I-1))/2
+          Do J = 1, I-1
+            M%MatC(II+J,1) = VA%VecC(I)*conjg(VA%VecC(J))
+          EndDo
+          M%MatC(II+I,1) = cmplx(real(VA%VecC(I)*conjg(VA%VecC(I)),kind=real64),0.0_real64,kind=real64)
+        EndDo
+      EndIf
+!
+    End Function MQC_Vector_Herm_Outer
 !
 !
 !     PROCEDURE MQC_CrossProduct
@@ -33847,34 +33906,67 @@
 !>    \date 2020
 !>    \date 2026
 !
-      Function MQC_Matrix_MPInv(A,tol,spaceDim,solver) Result(PInv)
+      Function MQC_Matrix_MPInv(A,tol,spaceDim,solver,tikhonov,tikhonovOrder,fixedRank,ForceSym) Result(PInv)
 !
       Implicit None
       Class(MQC_Matrix)::A
-      Character(len=*),Optional,Intent(In)::solver
+      Character(len=*),Optional,Intent(In)::solver,ForceSym
+      real(kind=real64),Optional,Intent(In)::tikhonov
+      integer(kind=int64),Optional,Intent(In)::tikhonovOrder,fixedRank
       Character(len=8)::mySolver
-      Type(MQC_Matrix)::EUVecs,EVVecs,SMat
+      Type(MQC_Matrix)::B,EUVecs,EVVecs,SMat
       Type(MQC_Vector)::EVals
       Type(MQC_Matrix)::PInv
       Type(MQC_Scalar)::Thresh,Zero
       class(*),optional::tol
       Integer(kind=int64),optional::spaceDim
-      Integer(kind=int64)::I,mySpaceDim
+      Integer(kind=int64)::I,J,K,nVals,mySpaceDim,myTikOrder,nKeep
+      Integer(kind=int64),Dimension(:),Allocatable::perm
       Character(len=16)::structure,dSymmetry
-      Real(kind=real64)::myThresh,maxAbs
-      Complex(kind=real64)::Z
+      Character(len=64)::myForceSym
+      Real(kind=real64)::myThresh,maxAbs,myTik,lam,val,rVal,wReal
+      Complex(kind=real64)::Z,wComplex
+      Logical::useTik,useRank,useForceSym
 !
 !     A diagonal matrix is pseudo-inverted element by element. A Hermitian or
 !     anti-Hermitian matrix uses its eigenvalues (the singular values are their
 !     absolute values) and unitary eigenvectors: PInv = U D+ dagger(U), formed with
 !     HermMatMul, which keeps the (anti-)Hermitian structure packed. Any other matrix
 !     uses the SVD.
+      useTik = .false.
+      myTik = 0.0_real64
+      if(present(tikhonov)) then
+        if(tikhonov.gt.0.0_real64) then
+          useTik = .true.
+          myTik = tikhonov
+        endIf
+      endIf
+      myTikOrder = 1_int64
+      if(present(tikhonovOrder)) myTikOrder = tikhonovOrder
+      useRank = present(fixedRank)
+      useForceSym = .false.
+      myForceSym = ''
+      if(present(ForceSym)) then
+        call string_change_case(ForceSym,'l',myForceSym)
+        if(myForceSym.ne.'hermitian'.and.myForceSym.ne.'antihermitian') &
+          call mqc_error_a('Invalid ForceSym in MQC_Matrix_MPInv',6,'ForceSym',ForceSym)
+        useForceSym = .true.
+      endIf
 !     StorZero operand: result without the storage dispatch
       If(A%Storage.eq.'StorZero') then
 !       the pseudo-inverse of a zero matrix is zero (transposed shape); no independent vector
         PInv = MQC_Matrix_Zero_Matrix(A%NCol,A%NRow,A%Data_Type)
         If(Present(spaceDim)) spaceDim = 0
       Else
+      if(useForceSym) then
+        if(A%NRow.ne.A%NCol) call mqc_error_i('A must be square with ForceSym in MQC_Matrix_MPInv',6,&
+          'A%NRow',A%NRow,'A%NCol',A%NCol)
+        if(A%Storage.eq.'StorDiag') then
+          structure = 'diagonal'
+        else
+          structure = 'normal'
+        endIf
+      else
       select case (A%Storage)
       case('StorDiag')
         structure = 'diagonal'
@@ -33904,6 +33996,7 @@
       case default
         call mqc_error_a('Unknown storage in MQC_Matrix_MPInv',6,'A%Storage',A%Storage)
       end select
+      endIf
       Zero = 0.0e0
 !
       select case (structure)
@@ -33913,50 +34006,132 @@
         else
           mySolver = MQC_pinv_eigensolver
           if(present(solver)) mySolver = solver
-          call A%diag(EVals,EUVecs,solver=mySolver)
+          if(useForceSym.and.(A%Storage.eq.'StorFull'.or.A%Storage.eq.'StorNoSym')) then
+            if(myForceSym.eq.'hermitian') then
+              B = 0.5_real64 * (A + dagger(A))
+            else
+              B = 0.5_real64 * (A - dagger(A))
+            endIf
+            call B%diag(EVals,EUVecs,solver=mySolver)
+          else
+            call A%diag(EVals,EUVecs,solver=mySolver)
+          endIf
         endIf
-        maxAbs = 0.0
-        do I = 1, Size(EVals)
+        nVals = Size(EVals)
+        maxAbs = 0.0_real64
+        do I = 1, nVals
           Thresh = EVals%at(I)
           maxAbs = max(maxAbs,abs(Thresh%cval()))
         end do
-        if(present(tol)) then
-          select type (tol)
-          type is (integer)
-            thresh = tol
-          type is (real)
-            thresh = tol
-          type is (complex)
-            thresh = tol
-          type is (mqc_scalar)
-            thresh = tol
-          class default
-            call mqc_error('Tolerance type not defined in MQC_Matrix_MPInv')
-          end select
-          myThresh = abs(thresh%cval())
-        else
-          myThresh = maxAbs*epsilon(1.0e0)*max(size(A,1),size(A,2))
-          if(myThresh.lt.1.0e-10) myThresh = 1.0e-10
-        endif
-        mySpaceDim = 0
-        do I = 1, Size(EVals)
-          Thresh = EVals%at(I)
-          Z = Thresh%cval()
-          if(abs(Z).gt.myThresh) then
-            call EVals%put(1.0/EVals%at(I),I)
-            mySpaceDim = mySpaceDim + 1
+        if(useTik) then
+          lam = myTik * maxAbs
+          mySpaceDim = 0
+          if(lam.le.0.0_real64) then
+            do I = 1, nVals
+              call EVals%put(Zero,I)
+            end do
           else
-            call EVals%put(Zero,I)
+            do I = 1, nVals
+              Thresh = EVals%at(I)
+              if(A%Data_Type.eq.'Complex') then
+                Z = Thresh%cval()
+                val = abs(Z)
+                if(val.gt.lam) mySpaceDim = mySpaceDim + 1
+                if(myTikOrder.le.1) then
+                  wComplex = conjg(Z)/(val**2 + lam**2)
+                elseIf(val.eq.0.0_real64) then
+                  wComplex = (0.0_real64,0.0_real64)
+                else
+                  wComplex = (1.0_real64 - (lam**2/(val**2 + lam**2))**myTikOrder)/Z
+                endIf
+                call EVals%put(wComplex,I)
+              else
+                rVal = float(Thresh)
+                val = abs(rVal)
+                if(val.gt.lam) mySpaceDim = mySpaceDim + 1
+                if(myTikOrder.le.1) then
+                  wReal = rVal/(val**2 + lam**2)
+                elseIf(val.eq.0.0_real64) then
+                  wReal = 0.0_real64
+                else
+                  wReal = (1.0_real64 - (lam**2/(val**2 + lam**2))**myTikOrder)/rVal
+                endIf
+                call EVals%put(wReal,I)
+              endIf
+            end do
           endIf
-        end do
+        elseIf(useRank) then
+          nKeep = min(max(fixedRank,0_int64),nVals)
+          allocate(perm(nVals))
+          do I = 1, nVals
+            perm(I) = I
+          end do
+          do I = 2, nVals
+            K = perm(I)
+            Thresh = EVals%at(K)
+            val = abs(Thresh%cval())
+            J = I - 1
+            do while(J.ge.1)
+              Thresh = EVals%at(perm(J))
+              if(abs(Thresh%cval()).ge.val) exit
+              perm(J+1) = perm(J)
+              J = J - 1
+            end do
+            perm(J+1) = K
+          end do
+          mySpaceDim = 0
+          do I = 1, nVals
+            K = perm(I)
+            Thresh = EVals%at(K)
+            Z = Thresh%cval()
+            if(I.le.nKeep.and.abs(Z).gt.0.0_real64) then
+              call EVals%put(1.0/EVals%at(K),K)
+              mySpaceDim = mySpaceDim + 1
+            else
+              call EVals%put(Zero,K)
+            endIf
+          end do
+          deallocate(perm)
+        else
+          if(present(tol)) then
+            select type (tol)
+            type is (integer)
+              thresh = tol
+            type is (real)
+              thresh = tol
+            type is (complex)
+              thresh = tol
+            type is (mqc_scalar)
+              thresh = tol
+            class default
+              call mqc_error('Tolerance type not defined in MQC_Matrix_MPInv')
+            end select
+            myThresh = abs(thresh%cval())
+          else
+            myThresh = maxAbs*epsilon(1.0e0)*max(size(A,1),size(A,2))
+            if(myThresh.lt.1.0e-10) myThresh = 1.0e-10
+          endif
+          mySpaceDim = 0
+          do I = 1, nVals
+            Thresh = EVals%at(I)
+            Z = Thresh%cval()
+            if(abs(Z).gt.myThresh) then
+              call EVals%put(1.0/EVals%at(I),I)
+              mySpaceDim = mySpaceDim + 1
+            else
+              call EVals%put(Zero,I)
+            endIf
+          end do
+        endIf
         if(present(spaceDim)) spaceDim = mySpaceDim
-        if(mySpaceDim.eq.0) then
+        if(mySpaceDim.eq.0.and..not.(useTik.and.maxAbs.gt.0.0_real64)) then
           call PInv%init(A%NRow,A%NCol,zero)
         elseIf(structure.eq.'diagonal') then
           PInv = MQC_Matrix_DiagMatrix_Put_Vector_Func(EVals)
         else
           SMat = MQC_Matrix_DiagMatrix_Put_Vector_Func(EVals)
           dSymmetry = MQC_Vector_Diagonal_Symmetry(EVals)
+          if(useForceSym.and.dSymmetry.eq.'unknown') dSymmetry = myForceSym
           if(dSymmetry.eq.'unknown') then
             PInv = MQC_Matrix_Hermitian_Sandwich(SMat,dagger(EUVecs))
           else
@@ -33965,41 +34140,77 @@
         endIf
       case('svd')
         call A%SVD(EVals,EUVecs,EVVecs)
-        if(present(tol)) then
-          select type (tol)
-          type is (integer)
-            thresh = tol
-          type is (real)
-            thresh = tol
-          type is (complex)
-            thresh = tol
-          type is (mqc_scalar)
-            thresh = tol
-          class default
-            call mqc_error('Tolerance type not defined in MQC_Matrix_MPInv')
-          end select
-        else
-          thresh = evals%maxval()*epsilon(1.0e0)*max(size(A,1),size(A,2))
-          if (thresh.lt.1.0e-10) thresh = 1.0e-10
-        endif
+        nVals = Size(EVals)
         Zero = 0.0e0
-        mySpaceDim = Size(EVals)
-
-        outer: Do I = 1, Size(EVals)
-          If(EVals%at(I).gt.Thresh) then
-            call EVals%put(1.0/EVals%at(I),I)
+        if(useTik) then
+          maxAbs = abs(float(EVals%maxval()))
+          lam = myTik * maxAbs
+          mySpaceDim = 0
+          if(lam.le.0.0_real64) then
+            nKeep = 0
           else
-            mySpaceDim = I - 1
-            exit outer
+            nKeep = nVals
+            do I = 1, nVals
+              val = abs(float(EVals%at(I)))
+              if(val.gt.lam) mySpaceDim = mySpaceDim + 1
+              if(myTikOrder.le.1) then
+                wReal = val/(val**2 + lam**2)
+              elseIf(val.eq.0.0_real64) then
+                wReal = 0.0_real64
+              else
+                wReal = (1.0_real64 - (lam**2/(val**2 + lam**2))**myTikOrder)/val
+              endIf
+              call EVals%put(wReal,I)
+            end do
           endIf
-        EndDo outer
+        elseIf(useRank) then
+          nKeep = min(max(fixedRank,0_int64),nVals)
+          mySpaceDim = 0
+          do I = 1, nKeep
+            if(abs(float(EVals%at(I))).gt.0.0_real64) then
+              call EVals%put(1.0/EVals%at(I),I)
+              mySpaceDim = mySpaceDim + 1
+            else
+              nKeep = I - 1
+              exit
+            endIf
+          end do
+        else
+          if(present(tol)) then
+            select type (tol)
+            type is (integer)
+              thresh = tol
+            type is (real)
+              thresh = tol
+            type is (complex)
+              thresh = tol
+            type is (mqc_scalar)
+              thresh = tol
+            class default
+              call mqc_error('Tolerance type not defined in MQC_Matrix_MPInv')
+            end select
+          else
+            thresh = evals%maxval()*epsilon(1.0e0)*max(size(A,1),size(A,2))
+            if (thresh.lt.1.0e-10) thresh = 1.0e-10
+          endif
+          mySpaceDim = nVals
+          outer: Do I = 1, nVals
+            If(EVals%at(I).gt.Thresh) then
+              call EVals%put(1.0/EVals%at(I),I)
+            else
+              mySpaceDim = I - 1
+              exit outer
+            endIf
+          EndDo outer
+          nKeep = mySpaceDim
+        endIf
         if(present(spaceDim)) spaceDim = mySpaceDim
-        if (mySpaceDim.eq.0) then
+        if (nKeep.eq.0) then
           call PInv%init(A%NRow,A%NCol,zero)
         else
-          call MQC_Matrix_DiagMatrix_Put_Vector(EVals%vat(1,mySpaceDim),SMat)
-          PInv = matmul(matmul(dagger(EVVecs%mat([1,mySpaceDim],[0])),SMat),&
-                               dagger(EUVecs%mat([0],[1,mySpaceDim])))
+          call MQC_Matrix_DiagMatrix_Put_Vector(EVals%vat(1,nKeep),SMat)
+          PInv = matmul(matmul(dagger(EVVecs%mat([1,nKeep],[0])),SMat),&
+                               dagger(EUVecs%mat([0],[1,nKeep])))
         end if
   !      
       case default

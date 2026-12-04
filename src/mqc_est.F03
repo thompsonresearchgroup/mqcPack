@@ -35148,14 +35148,18 @@
 !>    \date 2025
 !>    \date 2026
 !
-      function mqc_scf_integral_pinv(integral,tol,spaceDim) result(inverse)
+      function mqc_scf_integral_pinv(integral,tol,spaceDim,tikhonov,tikhonovOrder,fixedRank) result(inverse)
 !
       implicit none
       class(mqc_scf_integral),intent(in)::integral
       class(*),optional,intent(in)::tol
       Integer(kind=int64),optional::spaceDim
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder,fixedRank
       type(mqc_scf_integral)::inverse
-      Integer(kind=int64)::mySpaceDim1,mySpaceDim2
+      Integer(kind=int64)::mySpaceDim1,mySpaceDim2,myTikOrder
+      real(kind=real64)::myTik
+      logical::useTik,useRank
 !
       type(mqc_matrix)::tmpMat1,tmpMat2,tmpMat3,tmpMat4,fullMat
       integer(kind=int64)::nDimAlpha,nDimBeta
@@ -35164,28 +35168,47 @@
 !     result has that structure, so the flag is set from the storage of the result.
       nDimAlpha=0
       nDimBeta=0
+      useTik = .false.
+      myTik = 0.0_real64
+      if(present(tikhonov)) then
+        if(tikhonov.gt.0.0_real64) then
+          useTik = .true.
+          myTik = tikhonov
+        endIf
+      endIf
+      myTikOrder = 1_int64
+      if(present(tikhonovOrder)) myTikOrder = tikhonovOrder
+      useRank = present(fixedRank)
       select case (integral%type())
       case('space')
         tmpMat1 = integral%getblock('alpha')
         nDimAlpha = integral%blockSize('alpha') 
-        if(present(tol)) then
+        if(useTik) then
+          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1,tikhonov=myTik,tikhonovOrder=myTikOrder)
+        elseIf(useRank) then
+          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1,fixedRank=fixedRank)
+        elseIf(present(tol)) then
           tmpMat1 = tmpMat1%pinv(tol,SpaceDim=mySpaceDim1)
         else
           tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1)
         endIf
         if(present(spaceDim)) spaceDim = mySpaceDim1
-        if (mySpaceDim1.eq.0) then
+        if (mySpaceDim1.eq.0.and..not.(useTik.and..not.tmpMat1%iszero())) then
           call inverse%init(NDimAlpha,NDimAlpha,nAlpha2=NDimAlpha,nBeta2=NDimAlpha)
         else 
           call mqc_integral_allocate(inverse,'integral psuedo inverse','space',tmpMat1)
           call inverse%storageSymm(tmpMat1)
         end if
       case('spin')
+        if(useRank) call mqc_error('mqc_scf_integral_pinv: fixedRank is only supported for space or general integrals')
         tmpMat1 = integral%getblock('alpha')
         tmpMat2 = integral%getblock('beta')
         nDimAlpha = integral%blockSize('alpha') 
         nDimBeta = integral%blockSize('beta') 
-        if(present(tol)) then
+        if(useTik) then
+          tmpMat1 = tmpMat1%pinv(SpaceDim=mySpaceDim1,tikhonov=myTik,tikhonovOrder=myTikOrder)
+          tmpMat2 = tmpMat2%pinv(SpaceDim=mySpaceDim2,tikhonov=myTik,tikhonovOrder=myTikOrder)
+        elseIf(present(tol)) then
           tmpMat1 = tmpMat1%pinv(tol,SpaceDim=mySpaceDim1)
           tmpMat2 = tmpMat2%pinv(tol,SpaceDim=mySpaceDim2)
         else
@@ -35193,7 +35216,8 @@
           tmpMat2 = tmpMat2%pinv(SpaceDim=mySpaceDim2)
         endIf
         if(present(spaceDim)) spaceDim = mySpaceDim1 + mySpaceDim2
-        if ((mySpaceDim1 + mySpaceDim2).eq.0) then
+        if ((mySpaceDim1 + mySpaceDim2).eq.0.and..not.(useTik.and.&
+          (.not.tmpMat1%iszero().or..not.tmpMat2%iszero()))) then
           call inverse%init(NDimAlpha,NDimBeta,nAlpha2=NDimAlpha,nBeta2=NDimBeta)
         else
           call mqc_integral_allocate(inverse,'integral psuedo inverse','spin',tmpMat1,tmpMat2)
@@ -35203,13 +35227,17 @@
         nDimAlpha = integral%blockSize('alpha') 
         nDimBeta = integral%blockSize('beta') 
         fullMat = integral%getblock('full')
-        if(present(tol)) then
+        if(useTik) then
+          fullMat = fullMat%pinv(SpaceDim=mySpaceDim1,tikhonov=myTik,tikhonovOrder=myTikOrder)
+        elseIf(useRank) then
+          fullMat = fullMat%pinv(SpaceDim=mySpaceDim1,fixedRank=fixedRank)
+        elseIf(present(tol)) then
           fullMat = fullMat%pinv(tol,SpaceDim=mySpaceDim1)
         else
           fullMat = fullMat%pinv(SpaceDim=mySpaceDim1)
         endIf
         if(present(spaceDim)) spaceDim = mySpaceDim1
-        if (mySpaceDim1.eq.0) then
+        if (mySpaceDim1.eq.0.and..not.(useTik.and..not.fullMat%iszero())) then
           call inverse%init(NDimAlpha,NDimBeta,nAlpha2=NDimAlpha,nBeta2=NDimBeta)
         else
           call mqc_integral_split_full(fullMat,nDimAlpha,nDimBeta,tmpMat1,tmpMat2,tmpMat3,tmpMat4)
@@ -36161,13 +36189,14 @@
               elseif(interaction.eq.'doublebar') then
                 element = twoERIs%abab%at(myI,myJ,myK,myL) - twoERIs%abab%at(myI,myL,myK,myJ)
               endIf
-            else
+            elseIf(twoERIs%interactionType.eq.'inverted'.and.&
+                   twoERIs%hasSpinBlock('aabb',interactionIn='stored')) then
               if(interaction.eq.'coulomb') then
-                if(twoERIs%hasSpinBlock('aabb',interactionIn='stored')) element = twoERIs%alphaBeta%at(myI,myJ,myK,myL)
+                element = twoERIs%alphaBeta%at(myI,myJ,myK,myL)
               elseif(interaction.eq.'exchange') then
-                if(twoERIs%hasSpinBlock('aabb',interactionIn='stored')) element = twoERIs%alphaBeta%at(myI,myL,myK,myJ)
+                element = twoERIs%alphaBeta%at(myI,myL,myK,myJ)
               elseif(interaction.eq.'doublebar') then
-                if(twoERIs%hasSpinBlock('aabb',interactionIn='stored')) element = twoERIs%alphaBeta%at(myI,myJ,myK,myL) - &
+                element = twoERIs%alphaBeta%at(myI,myJ,myK,myL) - &
                   twoERIs%alphaBeta%at(myI,myL,myK,myJ)
               endIf
             endIf
@@ -36185,13 +36214,14 @@
                 elseif(interaction.eq.'doublebar') then
                   element = conjg(twoERIs%abab%at(myJ,myI,myL,myK)) - conjg(twoERIs%abab%at(myL,myI,myJ,myK))
                 endIf
-              else
+              elseIf(twoERIs%interactionType.eq.'inverted'.and.&
+                     twoERIs%hasSpinBlock('aabb',interactionIn='stored')) then
                 if(interaction.eq.'coulomb') then
-                  if(twoERIs%hasSpinBlock('aabb',interactionIn='stored')) element = twoERIs%alphaBeta%at(myK,myL,myI,myJ)
+                  element = twoERIs%alphaBeta%at(myK,myL,myI,myJ)
                 elseif(interaction.eq.'exchange') then
-                  if(twoERIs%hasSpinBlock('aabb',interactionIn='stored')) element = twoERIs%alphaBeta%at(myK,myJ,myI,myL)
+                  element = twoERIs%alphaBeta%at(myK,myJ,myI,myL)
                 elseif(interaction.eq.'doublebar') then
-                  if(twoERIs%hasSpinBlock('aabb',interactionIn='stored')) element = twoERIs%alphaBeta%at(myK,myL,myI,myJ) - &
+                  element = twoERIs%alphaBeta%at(myK,myL,myI,myJ) - &
                     twoERIs%alphaBeta%at(myK,myJ,myI,myL)
                 endIf
               endIf

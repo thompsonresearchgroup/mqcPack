@@ -1807,14 +1807,19 @@
       character(len=1),intent(in)::upperlower
       character(len=*),optional::stringOut
 !
-      integer(kind=int64)::i,charVal
+      integer(kind=int64)::i,charVal,nChar
 !
 !     Do the work...
 !
-      if(PRESENT(stringOut)) stringOut = ' '
+      if(PRESENT(stringOut)) then
+        stringOut = ' '
+        nChar = min(LEN(string),LEN(stringOut))
+      else
+        nChar = LEN(string)
+      endIf
       select case(upperlower)
       case('U','u')
-        do i = 1,LEN(string)
+        do i = 1,nChar
           select case(string(i:i))
           case ('a':'z')
             charVal = ichar(string(i:i))
@@ -1828,7 +1833,7 @@
           endSelect
         endDo
       case('L','l')
-        do i = 1,LEN(string)
+        do i = 1,nChar
           select case(string(i:i))
           case ('A':'Z')
             charVal = ichar(string(i:i))

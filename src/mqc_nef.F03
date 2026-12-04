@@ -9998,7 +9998,7 @@
 !>    \date 2026
 !
       function mqc_nef_set_block_diagonal_pinv(NEFSet,spinType,Order,thresh,spaceDim,wholeMatrix,&
-        phaseTimes) result(NEFMatOut)
+        phaseTimes,tikhonov,tikhonovOrder,blockRank,blockRankOut) result(NEFMatOut)
 !
       implicit none
       class(mqc_nef_set),intent(in)::NEFSet
@@ -10007,13 +10007,18 @@
       real(kind=real64),intent(in),optional::thresh
       Integer(kind=int64),optional::spaceDim
       logical,intent(in),optional::wholeMatrix
-      real(kind=real64),dimension(3),intent(out),optional::phaseTimes
+      real(kind=real64),dimension(:),intent(out),optional::phaseTimes
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder
+      integer(kind=int64),dimension(:),intent(in),optional::blockRank
+      integer(kind=int64),dimension(:),allocatable,intent(out),optional::blockRankOut
       type(mqc_nef_matrix)::TmpMat
       type(mqc_nef_set)::CollapsedMat,NEFMatOut
       real(kind=real64)::myThresh
+      real(kind=real64),dimension(4)::matPhase
       Integer(kind=int64)::mySpaceDim
-      logical::myWhole
-      integer(kind=int64)::tc0,tc1,tc2,tc3,tcRate
+      logical::myWhole,hasNonzero
+      integer(kind=int64)::tc0,tc1,tc2,tc3,tc4,tcRate
 !
       call system_clock(tc0,tcRate)
       if(present(thresh)) then
@@ -10044,25 +10049,52 @@
                        initial_map_matrix_col=CollapsedMat%Map_Matrix_2,&
                        symmetry=CollapsedMat%getSymm(),&
                        sameBraKet=CollapsedMat%isSameBraKetSpace())
+      call system_clock(tc3)
 !
       mySpaceDim=0
+      matPhase=0.0_real64
+      hasNonzero=.false.
       if (.not.CollapsedMat%Zero_Flag(1,1)) then
         if (myWhole) then
-          TmpMat = mqc_nef_matrix_whole_pinv(CollapsedMat%Set_Matrix(1,1),myThresh,mySpaceDim)
+          TmpMat = mqc_nef_matrix_whole_pinv(CollapsedMat%Set_Matrix(1,1),myThresh,mySpaceDim,&
+            tikhonov=tikhonov,tikhonovOrder=tikhonovOrder,blockRank=blockRank,blockRankOut=blockRankOut)
         else
-          TmpMat = CollapsedMat%Set_Matrix(1,1)%pinv(myThresh,mySpaceDim)
+          TmpMat = mqc_nef_matrix_block_diagonal_pinv(CollapsedMat%Set_Matrix(1,1),myThresh,mySpaceDim,&
+            tikhonov=tikhonov,tikhonovOrder=tikhonovOrder,blockRank=blockRank,blockRankOut=blockRankOut,&
+            phaseTimes=matPhase)
         end if
+        hasNonzero = (mySpaceDim.ne.0) .or. (present(tikhonov) .and. .not.all(TmpMat%Zero_Flag))
+      else if (present(blockRankOut)) then
+        if (myWhole) then
+          allocate(blockRankOut(1))
+        else
+          allocate(blockRankOut(size(CollapsedMat%Map_Matrix_1)))
+        end if
+        blockRankOut = 0
       end if
-      if (mySpaceDim.ne.0) then
+      if (hasNonzero) then
         call NEFMatOut%putMatrix(TmpMat,1,1)
       else
         call mqc_nef_set_allocate(NEFMatOut,'matrix',Map_Matrix_1=CollapsedMat%Map_Matrix_1,&
                                                      Map_Matrix_2=CollapsedMat%Map_Matrix_2)
       end if
       if (present(spaceDim)) spaceDim = mySpaceDim
-      call system_clock(tc3)
-      if (present(phaseTimes)) phaseTimes = &
-        real([tc1-tc0,tc2-tc1,tc3-tc2],kind=real64)/real(tcRate,kind=real64)
+      call system_clock(tc4)
+      if (present(phaseTimes)) then
+        if (size(phaseTimes).ge.6) then
+          phaseTimes(1) = real(tc1-tc0,kind=real64)/real(tcRate,kind=real64)
+          phaseTimes(2) = real(tc2-tc1,kind=real64)/real(tcRate,kind=real64)
+          phaseTimes(3) = real(tc3-tc2,kind=real64)/real(tcRate,kind=real64) + matPhase(1)
+          phaseTimes(4) = matPhase(2)
+          phaseTimes(5) = matPhase(3)
+          phaseTimes(6) = matPhase(4) + real(tc4-tc3,kind=real64)/real(tcRate,kind=real64) - sum(matPhase)
+          if (size(phaseTimes).gt.6) phaseTimes(7:) = 0.0_real64
+        else if (size(phaseTimes).eq.3) then
+          phaseTimes = real([tc1-tc0,tc2-tc1,tc4-tc2],kind=real64)/real(tcRate,kind=real64)
+        else
+          phaseTimes = 0.0_real64
+        end if
+      end if
 ! 
       end function mqc_nef_set_block_diagonal_pinv
 !
@@ -10093,17 +10125,24 @@
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_matrix_whole_pinv(NEFMat,thresh,spaceDim) result(NEFMatOut)
+      function mqc_nef_matrix_whole_pinv(NEFMat,thresh,spaceDim,tikhonov,tikhonovOrder,&
+        blockRank,blockRankOut) result(NEFMatOut)
 !
       implicit none
       type(mqc_nef_matrix),intent(in)::NEFMat
       real(kind=real64),intent(in)::thresh
       integer(kind=int64),intent(out)::spaceDim
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder
+      integer(kind=int64),dimension(:),intent(in),optional::blockRank
+      integer(kind=int64),dimension(:),allocatable,intent(out),optional::blockRankOut
       type(mqc_nef_matrix)::NEFMatOut
       type(mqc_scf_integral)::blk,outInt
       type(mqc_matrix)::blkFull,wholeMat,wholePinv,sub,pa,pb,pab,pba
       integer(kind=int64),dimension(:),allocatable::naR,nbR,offR,naC,nbC,offC
-      integer(kind=int64)::r,c,i,j,nT,mT,nRow,nCol
+      integer(kind=int64)::r,c,i,j,nT,mT,nRow,nCol,myTikOrder
+      real(kind=real64)::myTik
+      logical::useTik,useRank
 !
       allocate(naR(NEFMat%NumSpace_row),nbR(NEFMat%NumSpace_row),offR(NEFMat%NumSpace_row))
       allocate(naC(NEFMat%NumSpace_col),nbC(NEFMat%NumSpace_col),offC(NEFMat%NumSpace_col))
@@ -10136,7 +10175,31 @@
           end do
         end do
       end do
-      wholePinv = wholeMat%pinv(thresh,spaceDim=spaceDim)
+      useTik = .false.
+      myTik = 0.0_real64
+      if(present(tikhonov)) then
+        if(tikhonov.gt.0.0_real64) then
+          useTik = .true.
+          myTik = tikhonov
+        end if
+      end if
+      myTikOrder = 1_int64
+      if(present(tikhonovOrder)) myTikOrder = tikhonovOrder
+      useRank = .false.
+      if(present(blockRank)) then
+        if(size(blockRank).ge.1) useRank = .true.
+      end if
+      if(useTik) then
+        wholePinv = wholeMat%pinv(spaceDim=spaceDim,tikhonov=myTik,tikhonovOrder=myTikOrder)
+      else if(useRank) then
+        wholePinv = wholeMat%pinv(spaceDim=spaceDim,fixedRank=blockRank(1))
+      else
+        wholePinv = wholeMat%pinv(thresh,spaceDim=spaceDim)
+      end if
+      if(present(blockRankOut)) then
+        allocate(blockRankOut(1))
+        blockRankOut(1) = spaceDim
+      end if
 !     split back: output space (r,c) = rows of input column space r, columns of input row space c
       call NEFMatOut%init(NEFMat%Map_Matrix_Col,initial_map_matrix_col=NEFMat%Map_Matrix_Row,&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
@@ -11469,41 +11532,93 @@
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_matrix_block_diagonal_pinv(NEFMat,thresh,spaceDim) result(NEFMatOut)
+      function mqc_nef_matrix_block_diagonal_pinv(NEFMat,thresh,spaceDim,tikhonov,tikhonovOrder,&
+        blockRank,blockRankOut,phaseTimes) result(NEFMatOut)
 !
       implicit none
       class(mqc_nef_matrix),intent(in)::NEFMat
       real(kind=real64),intent(in),optional::thresh
       Integer(kind=int64),optional::spaceDim
+      real(kind=real64),intent(in),optional::tikhonov
+      integer(kind=int64),intent(in),optional::tikhonovOrder
+      integer(kind=int64),dimension(:),intent(in),optional::blockRank
+      integer(kind=int64),dimension(:),allocatable,intent(out),optional::blockRankOut
+      real(kind=real64),dimension(4),intent(out),optional::phaseTimes
       type(mqc_nef_matrix)::NEFMatOut
-      real(kind=real64)::myThresh
-      integer(kind=int64)::N
+      real(kind=real64)::myThresh,myTik
+      integer(kind=int64)::N,myTikOrder,tc0,tc1,tc2,tc3,tc4,tcRate,tGather,tPinv,tPut
       type(mqc_scf_integral)::tmpBlock,pinvBlock
       Integer(kind=int64)::mySpaceDim,tmpspacedim
+      logical::useTik,useRank
 !
+      call system_clock(tc0,tcRate)
       if(present(thresh)) then
         myThresh = thresh
       else
         myThresh = 1.0d-8
       end if
+      useTik = .false.
+      myTik = 0.0_real64
+      if(present(tikhonov)) then
+        if(tikhonov.gt.0.0_real64) then
+          useTik = .true.
+          myTik = tikhonov
+        end if
+      end if
+      myTikOrder = 1_int64
+      if(present(tikhonovOrder)) myTikOrder = tikhonovOrder
+      useRank = present(blockRank)
 !
 !     The pseudo-inverse of a (anti)hermitian operator keeps its label.
       call NEFMatOut%init(NEFMat%Map_Matrix_Row,&
            initial_map_matrix_col=NEFMat%Map_Matrix_Col,&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
+      call system_clock(tc1)
 !
+      if (present(blockRankOut)) then
+        allocate(blockRankOut(NEFMat%NumSpace_row))
+        blockRankOut = 0
+      end if
+      tGather = 0
+      tPinv = 0
+      tPut = 0
       mySpaceDim = 0
       do N = 1, NEFMat%NumSpace_row
+        tmpSpaceDim = 0
         if (.not.NEFMat%isBlockZero(N,N)) then
+          call system_clock(tc2)
           tmpBlock = NEFMat%iat(N,N)
-          pinvBlock = tmpBlock%pinv(myThresh,spaceDim=tmpSpaceDim)
-          if(tmpSpaceDim.ne.0) then
+          call system_clock(tc3)
+          tGather = tGather + (tc3 - tc2)
+          if(useTik) then
+            pinvBlock = tmpBlock%pinv(spaceDim=tmpSpaceDim,tikhonov=myTik,tikhonovOrder=myTikOrder)
+          else if(useRank) then
+            if(N.le.size(blockRank)) then
+              pinvBlock = tmpBlock%pinv(spaceDim=tmpSpaceDim,fixedRank=blockRank(N))
+            else
+              pinvBlock = tmpBlock%pinv(myThresh,spaceDim=tmpSpaceDim)
+            end if
+          else
+            pinvBlock = tmpBlock%pinv(myThresh,spaceDim=tmpSpaceDim)
+          end if
+          call system_clock(tc4)
+          tPinv = tPinv + (tc4 - tc3)
+          if(tmpSpaceDim.ne.0.or.(useTik.and..not.pinvBlock%isZero())) then
             call NEFMatOut%iput(pinvBlock,N,N)
             mySpaceDim = mySpaceDim + tmpSpaceDim
           end if
+          call system_clock(tc2)
+          tPut = tPut + (tc2 - tc4)
         end if
+        if (present(blockRankOut)) blockRankOut(N) = tmpSpaceDim
       end do
       if (present(spaceDim)) spaceDim = mySpaceDim
+      if (present(phaseTimes)) then
+        phaseTimes(1) = real(tc1-tc0,kind=real64)/real(tcRate,kind=real64)
+        phaseTimes(2) = real(tGather,kind=real64)/real(tcRate,kind=real64)
+        phaseTimes(3) = real(tPinv,kind=real64)/real(tcRate,kind=real64)
+        phaseTimes(4) = real(tPut,kind=real64)/real(tcRate,kind=real64)
+      end if
 !
       end function mqc_nef_matrix_block_diagonal_pinv
 !

@@ -13690,7 +13690,7 @@
       call output%init(size(A)*size(B))
       do i=1,size(A)
         do j=1,size(B)
-          call output%put(A%at(i)+B%at(j),(i-1)*size(A)+j)
+          call output%put(A%at(i)+B%at(j),(i-1)*size(B)+j)
         endDo
       endDo
 !
@@ -50795,13 +50795,13 @@
 
       Lab = MQC_Matrix_Get_Symmetry(Mat)
       If(Trim(Lab).eq.'unknown'.and.TestSymm) then
-        If(MQC_Matrix_Test_Symmetric(Mat,'symmetric')) then
+        If(MQC_Matrix_Test_Symmetric(Mat,'symmetric',Math=.true.)) then
           Lab = 'symmetric'
-        ElseIf(MQC_Matrix_Test_Symmetric(Mat,'hermitian')) then
+        ElseIf(MQC_Matrix_Test_Symmetric(Mat,'hermitian',Math=.true.)) then
           Lab = 'hermitian'
-        ElseIf(MQC_Matrix_Test_Symmetric(Mat,'antisymmetric')) then
+        ElseIf(MQC_Matrix_Test_Symmetric(Mat,'antisymmetric',Math=.true.)) then
           Lab = 'antisymmetric'
-        ElseIf(MQC_Matrix_Test_Symmetric(Mat,'antihermitian')) then
+        ElseIf(MQC_Matrix_Test_Symmetric(Mat,'antihermitian',Math=.true.)) then
           Lab = 'antihermitian'
         EndIf
       EndIf

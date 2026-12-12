@@ -135,6 +135,7 @@
       Type MQC_NEF_Matrix
         Type(MQC_SCF_Integral),Dimension(:),Allocatable,Private::Main_Matrix
         Logical,Dimension(:),Allocatable,Private::Zero_Flag
+        Real(kind=real64),Dimension(:),Allocatable,Private::Block_MaxAbs   ! max |element| per stored block; kept by init/imp/iput/allocate_blocks, read by the scalar gate
         Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Map_Matrix_Col,Map_Matrix_Row
         Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_col,Size_vector_beta_col
         Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_row,Size_vector_beta_row
@@ -758,9 +759,10 @@
       EndIf
       c = scalar%cval()
       outSymm = 'asymmetric'
-      if(abs(aimag(c)).lt.Thresh) then
+!     Relative tests: a tiny scalar keeps its phase (absolute tests would call it real).
+      if(abs(aimag(c)).le.Thresh*abs(c)) then
         outSymm = label
-      else if(abs(real(c)).lt.Thresh) then
+      else if(abs(real(c)).le.Thresh*abs(c)) then
         select case(trim(label))
         case('hermitian')
           outSymm = 'antihermitian'
@@ -1216,8 +1218,11 @@
         if(allocated(NEFMat%Zero_Flag)) deallocate(NEFMat%Zero_Flag)
         allocate(NEFMat%Main_matrix(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
         allocate(NEFMat%Zero_Flag(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
+        if(allocated(NEFMat%Block_MaxAbs)) deallocate(NEFMat%Block_MaxAbs)
+        allocate(NEFMat%Block_MaxAbs(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
 !
         NEFMat%Zero_Flag=.true.
+        NEFMat%Block_MaxAbs=0.0
         do i = 1, NEFMat%NumSpace_row
           NEFMat%Size_vector_alpha_row(i) = Size(initial_map_matrix_row(i),'alpha')
           NEFMat%Size_vector_beta_row(i) = Size(initial_map_matrix_row(i),'beta')
@@ -1235,6 +1240,7 @@
                        Size(initial_map_matrix_row(i),'alpha'),&
                        Size(initial_map_matrix_row(i),'beta'),&
                        scalar=scalarCheck)
+                NEFMat%Block_MaxAbs(nef_bidx) = NEFMat%Main_matrix(nef_bidx)%maxAbs()
               !end if
             else
               nef_bidx = NEFMat%blockIndex([1,i],[2,j])
@@ -1246,6 +1252,7 @@
                        scalar=scalarCheck,&
                        nAlpha2=Size(active_map_matrix_col(j),'alpha'),&
                        nBeta2=Size(active_map_matrix_col(j),'beta'))
+                NEFMat%Block_MaxAbs(nef_bidx) = NEFMat%Main_matrix(nef_bidx)%maxAbs()
               !end if
             end if
           end do
@@ -1426,6 +1433,7 @@
                  BetaOrbsIn = col_beta%getArrayI(),axis=2)
             end if
             NEFMat%Zero_Flag(nef_bidx) = (rowSize.eq.0.or.colSize.eq.0)
+            NEFMat%Block_MaxAbs(nef_bidx) = NEFMat%Main_matrix(nef_bidx)%maxAbs()
           end do
         end do
 !
@@ -1527,6 +1535,8 @@
         NEFMat%Main_Matrix(nef_bidx) = (-1)*dagger(integral)
       end if
       NEFMat%Zero_Flag(nef_bidx) = zeroBlock
+!     Max |element| is unchanged by dagger and by (-1): read from the argument.
+      NEFMat%Block_MaxAbs(nef_bidx) = integral%maxAbs()
 !
       end subroutine mqc_nef_matrix_integral_put
 !
@@ -2930,11 +2940,16 @@
         type(mqc_scalar)::scalar
         type(mqc_nef_matrix)::NEFMatOut
         integer::col,row,id,maxCol
-        Real(kind=real64)::Thresh
+        integer(kind=int64)::nef_bidx
+        Real(kind=real64)::Thresh,absScalar
         type(mqc_scf_eigenvalues),dimension(:),allocatable::Map1,Map2
 !
+!       MQC_very_small < 0 disables the gate (every nonzero product block is kept);
+!       = 0 falls back to 1e-10.
         If(MQC_very_small.gt.0.0) then
           Thresh = MQC_very_small
+        Else If(MQC_very_small.lt.0.0) then
+          Thresh = 0.0
         Else
           Thresh = 1e-10
         EndIf
@@ -2958,11 +2973,16 @@
         call NEFMatOut%init(Map1,initial_map_matrix_col=Map2,&
           symmetry=mqc_nef_scalar_symmetry(NEFMat%Symmetry,scalar),&
           sameBraKet=NEFMat%sameBraKet)
-        if(abs(scalar).ge.Thresh) then
+        absScalar = abs(scalar%cval())
+        if(absScalar.gt.0.0) then
           do row = 1, NEFMat%NumSpace_row
             do col = 1, NEFMat%NumSpace_col
               if(NEFMatOut%Mirrored.and.col.gt.row) cycle
               if(NEFMat%isBlockZero(row,col)) cycle
+!             Gate on the product block, not on the scalar alone: a tiny scalar times a
+!             large block (e.g. reduced overlap x 1/sigma terms) is kept.
+              nef_bidx = NEFMat%blockIndex([1,row],[2,col])
+              if(absScalar*NEFMat%Block_MaxAbs(nef_bidx).lt.Thresh) cycle
               call NEFMatOut%iput(scalar*NEFMat%iat(row,col),row,col)
             end do
           end do
@@ -8010,6 +8030,9 @@
       allocate(NEFMat%Main_Matrix(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
       allocate(NEFMat%Zero_Flag(size(NEFMat%Main_Matrix)))
       NEFMat%Zero_Flag = .true.
+      if(allocated(NEFMat%Block_MaxAbs)) deallocate(NEFMat%Block_MaxAbs)
+      allocate(NEFMat%Block_MaxAbs(size(NEFMat%Main_Matrix)))
+      NEFMat%Block_MaxAbs = 0.0
 !
       end subroutine mqc_nef_matrix_allocate_blocks
 !
@@ -17861,9 +17884,11 @@
                    NEFSet%Size_vector_alpha_1(b),0,lengthBeta=NEFSet%Size_vector_beta_1(b))
             end do
           end do
+!         J is a spin-free column (alpha slot only): alpha rows go to the alpha
+!         block, beta rows to the alphaBeta block (beta rows x alpha columns)
           allocate(New_Map_2(myNumJ))
           do J = 1, myNumJ
-            call New_Map_2(J)%init(1,0,lengthBeta=1)
+            call New_Map_2(J)%init(1,0,lengthBeta=0)
           end do
 !         rows (I,u), columns J: bra x ket kept, no dagger pairing ('asymmetric')
           outSymm = 'asymmetric'
@@ -17879,14 +17904,14 @@
                 newRowId = (I-1)*origNumSpace+b
                 call blockTmp%init(&
                      NEFSet%Size_vector_alpha_1(b),NEFSet%Size_vector_beta_1(b),&
-                     nAlpha2=1,nBeta2=1)
+                     nAlpha2=1,nBeta2=0)
                 do ka = 1, NEFSet%Size_vector_alpha_1(b)
                   tmpScalar = blkCV%at(ka,'alpha')
                   call blockTmp%put(tmpScalar,ka,1_int64,'aa')
                 end do
                 do ka = 1, NEFSet%Size_vector_beta_1(b)
                   tmpScalar = blkCV%at(ka,'beta')
-                  call blockTmp%put(tmpScalar,ka,1_int64,'bb')
+                  call blockTmp%put(tmpScalar,ka,1_int64,'ab')
                 end do
                 call NEFMatOut%iput(blockTmp,newRowId,J)
               end do
@@ -19323,9 +19348,11 @@
                    cellVector%Size_vector_alpha(b),0,lengthBeta=cellVector%Size_vector_beta(b))
             end do
           end do
+!         J is a spin-free column (alpha slot only): alpha rows go to the alpha
+!         block, beta rows to the alphaBeta block (beta rows x alpha columns)
           allocate(New_Map_2(myNumJ))
           do J = 1, myNumJ
-            call New_Map_2(J)%init(1,0,lengthBeta=1)
+            call New_Map_2(J)%init(1,0,lengthBeta=0)
           end do
 !         matrix cells collapse to vectors (label 'asymmetric'); rows (I,u), columns J
           outSymm = 'asymmetric'
@@ -19341,14 +19368,14 @@
                 newRowId = (I-1)*origNumSpace+b
                 call blockTmp%init(&
                      cellVector%Size_vector_alpha(b),cellVector%Size_vector_beta(b),&
-                     nAlpha2=1,nBeta2=1)
+                     nAlpha2=1,nBeta2=0)
                 do ka = 1, cellVector%Size_vector_alpha(b)
                   tmpScalar = blkCV%at(ka,'alpha')
                   call blockTmp%put(tmpScalar,ka,1_int64,'aa')
                 end do
                 do ka = 1, cellVector%Size_vector_beta(b)
                   tmpScalar = blkCV%at(ka,'beta')
-                  call blockTmp%put(tmpScalar,ka,1_int64,'bb')
+                  call blockTmp%put(tmpScalar,ka,1_int64,'ab')
                 end do
                 call NEFMatOut%iput(blockTmp,newRowId,J)
               end do

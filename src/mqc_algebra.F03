@@ -235,6 +235,8 @@
         Procedure, Public::set => MQC_Matrix_Set
 !>      \brief <b> Returns the norm of the MQC Matrix</b>
         Procedure, Public::norm => MQC_Matrix_Norm
+!>      \brief <b> Returns the largest absolute element of the MQC Matrix (in place)</b>
+        Procedure, Public::maxAbs => MQC_Matrix_MaxAbs
 !>      \brief <b> Returns the transpose of the MQC Matrix</b>
         Procedure, Public::transpose => MQC_Matrix_Transpose
 !>      \brief <b> Returns the Hermitian transpose of the MQC Matrix</b>
@@ -428,6 +430,7 @@
       Contains
 !>      \brief <b> Print the MQC R4Tensor</b>
         Procedure, Public::print => MQC_Print_r4tensor_Algebra1
+        Procedure, Public::maxAbs => MQC_R4Tensor_MaxAbs
         Procedure, Private::at_sca => MQC_R4Tensor_At_Scalar
         Procedure, Private::at_int => MQC_R4Tensor_At_Int
 !>      \brief <b> Return the specified element in the MQC R4Tensor</b>
@@ -31553,6 +31556,54 @@
       End Function MQC_Matrix_Norm
 !
 !
+!     PROCEDURE MQC_Matrix_MaxAbs
+!
+!>    \brief <b> MQC_Matrix_MaxAbs returns the largest absolute value of the elements
+!>    of an MQC Matrix, read in place (no copy, no unpacking).</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Packed storages (StorSymm, StorAsym, StorHerm, StorAhrm, StorDiag, StorTriD)
+!>    hold every distinct |element|: the mirrored half differs only by sign or
+!>    conjugation. StorZero, an unallocated or an empty matrix returns 0.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Matrix
+!>    \verbatim
+!>    Matrix is Class(MQC_Matrix)
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      Function MQC_Matrix_MaxAbs(Matrix) Result(maxAbs)
+!
+      Implicit None
+      Class(MQC_Matrix),Intent(In)::Matrix
+      Real(kind=real64)::maxAbs
+!
+      maxAbs = 0.0
+      If(Matrix%Storage.ne.'StorZero') then
+        If(Allocated(Matrix%MatR)) then
+          If(Size(Matrix%MatR).gt.0) maxAbs = MaxVal(Abs(Matrix%MatR))
+        ElseIf(Allocated(Matrix%MatC)) then
+          If(Size(Matrix%MatC).gt.0) maxAbs = MaxVal(Abs(Matrix%MatC))
+        ElseIf(Allocated(Matrix%MatI)) then
+          If(Size(Matrix%MatI).gt.0) maxAbs = MaxVal(Abs(Matrix%MatI))
+        EndIf
+      EndIf
+!
+      End Function MQC_Matrix_MaxAbs
+!
+!
 !     PROCEDURE mqc_matrix_determinant
 !
 !>    \brief <b> MQC_Matrix_Determinant is a function that returns the determinant of 
@@ -33380,14 +33431,15 @@
         Call MQC_Matrix_To_Array(RA,MA,Unpack=.True.)
         Call MQC_Matrix_To_Array(RB,MB,Unpack=.True.)
         ZeroIn = All(RA.eq.0.0).or.All(RB.eq.0.0)
-        If(MQC_very_small.gt.0.0) ZeroIn = ZeroIn.or.MaxVal(Abs(RA)).le.MQC_very_small.or. &
-          MaxVal(Abs(RB)).le.MQC_very_small
+!       Gate on the result: max|A (x) B| = max|A|*max|B| exactly (not on either factor alone).
+        If(MQC_very_small.gt.0.0.and..not.ZeroIn) &
+          ZeroIn = (MaxVal(Abs(RA))*MaxVal(Abs(RB))).le.MQC_very_small
       Case(3)
         Call MQC_Matrix_To_Array(CA,MA,Unpack=.True.)
         Call MQC_Matrix_To_Array(CB,MB,Unpack=.True.)
         ZeroIn = All(CA.eq.(0.0,0.0)).or.All(CB.eq.(0.0,0.0))
-        If(MQC_very_small.gt.0.0) ZeroIn = ZeroIn.or.MaxVal(Abs(CA)).le.MQC_very_small.or. &
-          MaxVal(Abs(CB)).le.MQC_very_small
+        If(MQC_very_small.gt.0.0.and..not.ZeroIn) &
+          ZeroIn = (MaxVal(Abs(CA))*MaxVal(Abs(CB))).le.MQC_very_small
       Case Default
         Call MQC_Error_I('MQC_Matrix_Outer_Core: unknown case in Setup', 6, 'TypeCode', TypeCode)
       End Select
@@ -36728,6 +36780,54 @@
       HaveZero = Tensor%Storage(1:2).eq.'Z_'
 
       End Function MQC_R4Tensor_HaveZero
+!
+!
+!     PROCEDURE MQC_R4Tensor_MaxAbs
+!
+!>    \brief <b> MQC_R4Tensor_MaxAbs returns the largest absolute value of the elements
+!>    of an MQC R4Tensor, read in place (no copy, no unpacking).</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    A packed storage holds each distinct element once (symIndexSize slots); the
+!>    elements it stands for differ only by sign or conjugation, and DoConjg does not
+!>    change |element|. A Z_ (zero) or unallocated tensor returns 0.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Tensor
+!>    \verbatim
+!>    Tensor is Class(MQC_R4Tensor)
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      Function MQC_R4Tensor_MaxAbs(Tensor) Result(maxAbs)
+!
+      Implicit None
+      Class(MQC_R4Tensor),Intent(In)::Tensor
+      Real(kind=real64)::maxAbs
+!
+      maxAbs = 0.0
+      If(.not.MQC_R4Tensor_HaveZero(Tensor)) then
+        If(Allocated(Tensor%RTen)) then
+          If(Size(Tensor%RTen).gt.0) maxAbs = MaxVal(Abs(Tensor%RTen))
+        ElseIf(Allocated(Tensor%CTen)) then
+          If(Size(Tensor%CTen).gt.0) maxAbs = MaxVal(Abs(Tensor%CTen))
+        ElseIf(Allocated(Tensor%ITen)) then
+          If(Size(Tensor%ITen).gt.0) maxAbs = MaxVal(Abs(Tensor%ITen))
+        EndIf
+      EndIf
+!
+      End Function MQC_R4Tensor_MaxAbs
 !
 !
 !     PROCEDURE MQC_R4Tensor_Zero2Storage
@@ -46646,7 +46746,7 @@
       Integer(kind=int64),Dimension(4)::Roles,DC
       Logical::PackFast
       Real(kind=real64),Dimension(:,:),Allocatable::MBRe,AccRe,AccIm
-      type(mqc_scalar)::mbNorm
+      Real(kind=real64)::mbMax
       Integer(kind=int64),Dimension(:,:),Allocatable::MBI,AccI
       Real(kind=real64),Dimension(:,:),Allocatable::MBR,AccR
       Complex(kind=real64),Dimension(:,:),Allocatable::MBC,AccC
@@ -46707,10 +46807,11 @@
 
       skipZero = dima.eq.0.or.dimb.eq.0.or.MQC_R4Tensor_HaveZero(RA).or.MB%Storage.eq.'StorZero'
       if (.not.skipZero.and.MQC_very_small.ge.0.0) then
-        if (MQC_Matrix_HaveReal(MB).or.MQC_Matrix_HaveComplex(MB)) then
-          mbNorm = MB%norm('M')
-          skipZero = mbNorm.le.MQC_very_small
-        end if
+!       Gate on a bound of the result, not on MB alone:
+!       |C(c,d)| <= dima*dimb*max|RA|*max|MB|; max|RA| is read only when MB is small.
+        mbMax = MB%maxAbs()
+        if (mbMax.le.MQC_very_small) &
+          skipZero = (real(dima*dimb,kind=real64)*mbMax*MQC_R4Tensor_MaxAbs(RA)).le.MQC_very_small
       end if
 
 !     symmetry of MB

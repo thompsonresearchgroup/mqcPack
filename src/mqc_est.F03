@@ -158,6 +158,7 @@
         Procedure, Public::det => mqc_scf_integral_determinant
 !>      \brief <b> Returns the norm of an MQC_SCF_Integral object</b>
         Procedure, Public::norm => mqc_integral_norm
+        Procedure, Public::maxAbs => mqc_integral_maxabs
 !>      \brief <b> Returns an MQC_SCF_Integral object raised to a power (subroutine)</b>
         Procedure, Public::power => mqc_scf_integral_power
 !>      \brief <b> Returns an MQC_SCF_Integral object raised to a power (function)</b>
@@ -24342,6 +24343,45 @@
       end function mqc_integral_norm
 !
 !
+!     PROCEDURE MQC_Integral_MaxAbs
+!
+!>    \brief <b> MQC_Integral_MaxAbs returns the largest absolute element over the
+!>    stored spin blocks of an MQC SCF Integral, read in place.</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Unstored blocks (fullsymmetric integral, absent alphaBeta/betaAlpha, beta of a
+!>    space integral) contribute 0; a space integral's beta equals its alpha.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Integral
+!>    \verbatim
+!>    Integral is Class(MQC_SCF_Integral)
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_integral_maxabs(integral) result(maxAbs)
+!
+      implicit none
+      class(mqc_scf_integral),intent(in)::integral
+      real(kind=real64)::maxAbs
+!
+      maxAbs = max(integral%alpha%maxAbs(),integral%beta%maxAbs(),&
+        integral%alphaBeta%maxAbs(),integral%betaAlpha%maxAbs())
+!
+      end function mqc_integral_maxabs
+!
+!
 !
 !     PROCEDURE MQC_Matrix_SpinBlockGHF
 !
@@ -37286,6 +37326,17 @@
 !
       if(present(spinBlockIn)) then
         call string_change_case(spinBlockIn,'l',block)
+!       spin-block aliases, as accepted by mqc_integral_output_block
+        select case (block)
+        case('aa','alpha-alpha')
+          block = 'alpha'
+        case('bb','beta-beta')
+          block = 'beta'
+        case('ab','alpha-beta')
+          block = 'alphabeta'
+        case('ba','beta-alpha')
+          block = 'betaalpha'
+        end select
         locI = myI
         locJ = myJ
       else
@@ -37440,7 +37491,11 @@
 !
       if(.not.done) then
         call integral%expandSymm()
-        call mqc_integral_put_raw(integral,element,myI,myJ,spinBlockIn)
+        if(present(spinBlockIn)) then
+          call mqc_integral_put_raw(integral,element,myI,myJ,trim(block))
+        else
+          call mqc_integral_put_raw(integral,element,myI,myJ)
+        endIf
         if(mySymm.ne.''.and..not.diag) then
           mirrorEl = mirror(mySymm,element)
           if(present(spinBlockIn)) then

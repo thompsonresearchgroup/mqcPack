@@ -31882,7 +31882,7 @@
               if(nz_tbaba.or.nz_taabb.or.nz_tbbaa.or.nz_tbaab) call baba%init(nB3b,nB2a,nB1b,nB4a)
               nz_baba = .false.
               if(nz_tbaba) then
-                do i = 1, nB1a
+                do i = 1, nB1b
                   do j = 1, nB3b
                     call baba%tput(ptbaba%tat([i,i],[0],[j,j],[0]),[j,j],[0],[i,i],[0])
                   endDo
@@ -32049,17 +32049,17 @@
               finalAllocVec(5)=.true.
             end if
             if(allocVec(5)) then 
-              if(nz_tabab.or.nz_taabb.or.nz_tabba) call abab%init(nB4a,nB2b,nB3a,nB1b)
-              nz_abab = .false.
+              if(nz_tabab.or.nz_taabb.or.nz_tabba) call betaAlpha%init(nB4b,nB2b,nB3a,nB1a)
+              nz_betaalpha = .false.
               if(nz_tabab) then
-                do i = 1, nB1b
-                  do j = 1, nB4a
-                    call abab%tput(ptabab%tat([i,i],[0],[0],[j,j]),[j,j],[0],[0],[i,i])
+                do i = 1, nB1a
+                  do j = 1, nB4b
+                    call betaAlpha%tput(ptabab%tat([i,i],[0],[0],[j,j]),[j,j],[0],[0],[i,i])
                   endDo
                 endDo
               endIf
-              nz_abab = nz_abab.or.nz_tabab
-              finalAllocVec(5)=.true.
+              nz_betaalpha = nz_betaalpha.or.nz_tabab
+              finalAllocVec(4)=.true.
             end if
             if(allocVec(6)) then 
               if(nz_tabba.or.nz_taabb.or.nz_tabab) call abba%init(nB4a,nB2b,nB3b,nB1a)
@@ -32310,7 +32310,7 @@
                 endDo
               endIf
               nz_betaalpha = nz_betaalpha.or.nz_tbaba
-              finalAllocVec(7)=.true.
+              finalAllocVec(4)=.true.
             end if
             if(allocVec(9)) then 
               if(nz_taaab.or.nz_tabaa.or.nz_taaba) call aaab%init(nB1a,nB3a,nB2a,nB4b)
@@ -32644,8 +32644,8 @@
             if(nz_tbbbb) call beta%init(nB1b,nB2b,nB4b,nB3b)
             nz_beta = .false.
             if(nz_tbbbb) then
-              do i = 1, nB4b
-                do j = 1, nB3b
+              do i = 1, nB3b
+                do j = 1, nB4b
                   call beta%tput(ptbbbb%tat([0],[0],[i,i],[j,j]),[0],[0],[j,j],[i,i])
                 endDo
               endDo

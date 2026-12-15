@@ -60,13 +60,70 @@
       Private::mqc_nef_r4_allocate_slots,mqc_nef_matrix_allocate_blocks
       Private::mqc_nef_symmetry_label,mqc_nef_scalar_symmetry
       Private::mqc_nef_maps_equal,mqc_nef_r4_resolve,mqc_nef_r4_full_storage
+      Private::mqc_nef_map_register,mqc_nef_map_key,mqc_nef_map_identical
+      Private::mqc_nef_grid_swapped,mqc_nef_grid_outer_folded,mqc_nef_grid_report
+      Private::mqc_nef_same_i1,mqc_nef_same_i2,mqc_nef_same_l1,mqc_nef_same_c1,mqc_nef_same_c2
       Private::mqc_nef_set_full_grid,mqc_nef_set_rebuild_cell_matrix
       Private::mqc_nef_set_put_built_vector,mqc_nef_set_put_built_matrix,mqc_nef_set_put_built_r4
       Private::mqc_nef_pair_order_label,mqc_nef_matrix_equal,mqc_nef_plain_matrix_label
       Private::mqc_nef_r4_bref,mqc_nef_r4_bref_pairs
       Private::mqc_nef_r4_collapse_part,mqc_nef_r4_pair_spins,mqc_nef_r4_collapse_channel
       Private::mqc_nef_r4_collapse_block
-      Private::mqc_nef_merge_place,mqc_nef_merge_acc
+      Private::mqc_nef_merge_place,mqc_nef_merge_acc,mqc_nef_pair_entries
+      Private::mqc_nef_space_two_dms,mqc_nef_space_reversed,mqc_nef_space_spin_name
+      Private::mqc_nef_space_slot,mqc_nef_space_same_trail_head,mqc_nef_no_heads
+      Private::mqc_nef_single_space,mqc_nef_axis_head,mqc_nef_head_space,mqc_nef_head_lookup
+      Private::mqc_nef_single_row_col,mqc_nef_spin_slot,mqc_nef_spin_block,mqc_nef_axis_list_size
+      Private::mqc_nef_set_allocate_axes,mqc_nef_axes_equal,mqc_nef_fold_axis,mqc_nef_unfold_axis
+      Private::mqc_nef_pair_kept,mqc_nef_valid_pair_type,mqc_nef_axis_block_map,mqc_nef_axis_orbital
+      Private::mqc_nef_out_axis,mqc_nef_map_axis,mqc_nef_axis_maps,mqc_nef_unmerge_cell_axis,&
+        mqc_nef_unmerge_offset,mqc_nef_free_collapse,mqc_nef_free_expand,&
+        mqc_nef_r4_pair_entries,mqc_nef_r4_free_collapse,mqc_nef_r4_pair_layout,&
+        mqc_nef_r4_side_targets,mqc_nef_r4_free_expand_fill,mqc_nef_stacked_copies,&
+        mqc_nef_free_pair_axes,mqc_nef_r4_check_conform,&
+        mqc_nef_r4_copy_index,mqc_nef_r4_merge_move,mqc_nef_vector_relayout,&
+        mqc_nef_space_reflag,mqc_nef_space_string_heads,mqc_nef_space_blaze_order,&
+        mqc_nef_head_locate
+      Private::mqc_nef_same_sizes,mqc_nef_heads_clash,mqc_nef_r4_pair_space,mqc_nef_pair_heads_axes
+      Private::mqc_nef_space_trail_head_size,mqc_nef_space_id_order,mqc_nef_space_side_empty
+      Private::mqc_nef_space_side_one,mqc_nef_space_side_two,mqc_nef_space_side_index
+      Private::mqc_nef_space_side_spin_types,mqc_nef_space_side_spin_type_size
+      Private::mqc_nef_map_spin_type_size
+      Private::mqc_nef_map_add_trail_head,mqc_nef_map_build,mqc_nef_map_side_blocks
+      Private::mqc_nef_map_heads,mqc_nef_map_equal,mqc_nef_space_set_direction
+      Private::mqc_nef_space_direction_order,mqc_nef_map_trail_head_slice
+      Private::mqc_nef_space_one_sided
+      Private::mqc_nef_map_trail_head_init,mqc_nef_map_init
+      Private::mqc_nef_map_init_string,mqc_nef_map_init_product,mqc_nef_map_is_product
+      Private::mqc_nef_map_get_kinds,mqc_nef_map_single_type_size,mqc_nef_map_locate
+      Private::mqc_nef_map_blaze_core,mqc_nef_map_path_any,mqc_nef_map_path_product
+      Private::mqc_nef_map_rebuild,MQC_NEF_Map_Factor,mqc_nef_map_get_normal_ordered
+      Private::mqc_nef_space_print_string,mqc_nef_map_op_token
+      Private::mqc_nef_space_init_copies,mqc_nef_space_num_copies,mqc_nef_space_get_copy,&
+        mqc_nef_space_is_merged,mqc_nef_space_merged_locate,mqc_nef_space_init_free,&
+        mqc_nef_space_is_free
+      Private::mqc_nef_space_copy_locate,mqc_nef_space_one_copy
+      Private::mqc_nef_grid_init,mqc_nef_grid_num_rows,mqc_nef_grid_num_cols
+      Private::mqc_nef_grid_get_row_ids,mqc_nef_grid_get_col_ids,mqc_nef_grid_is_equal
+      Private::mqc_nef_grid_copy_space,mqc_nef_grid_state_ids,mqc_nef_grid_check_inner
+      Private::mqc_nef_set_get_grid,mqc_nef_set_get_folded_grid,mqc_nef_set_fold_grid
+      Private::mqc_nef_set_unfold_grid
+      Private::mqc_nef_space_init_map
+      Private::mqc_nef_map_get_blaze,mqc_nef_map_get_map,mqc_nef_map_get_path
+      Private::mqc_nef_space_get_path,mqc_nef_map_side_path
+      Private::mqc_nef_map_get_trail_heads,mqc_nef_map_get_offsets,mqc_nef_map_total_size
+      Private::mqc_nef_space_get_trail_heads,mqc_nef_space_get_offsets,mqc_nef_space_total_size
+      Private::mqc_nef_map_is_spin_free,mqc_nef_space_is_spin_free,mqc_nef_map_path_core
+      Private::mqc_nef_map_side_list,mqc_nef_map_side_orbitals
+      Private::mqc_nef_map_get_flip_parity,mqc_nef_space_get_flip_parity
+      Private::mqc_nef_map_shape_size,mqc_nef_map_shape_pos,mqc_nef_map_shape_ij
+      Private::mqc_nef_map_side_same_space,mqc_nef_map_shaped_pos
+      Private::mqc_nef_map_same_key,mqc_nef_map_find_key,mqc_nef_map_check_keys
+      Private::mqc_nef_space_same_representation
+      Private::mqc_nef_vector_init_core,mqc_nef_vector_maps,mqc_nef_vector_block_type
+      Private::mqc_nef_vector_sizes,mqc_nef_matrix_init_core,mqc_nef_space_spin_resolved
+      Private::mqc_nef_r4_init_core,mqc_nef_r4_set_axes,mqc_nef_r4_axes_equal,mqc_nef_r4_identity_axis
+      Private::mqc_nef_set_num_space
 !
 !----------------------------------------------------------------
 !                                                               |
@@ -84,17 +141,227 @@
         Real(kind=real64),Dimension(:,:),Allocatable::R
         Complex(kind=real64),Dimension(:,:),Allocatable::C
       End Type mqc_nef_merge_acc
+!
+!>    \brief <b> R4 entries of one block and slot of a collapsed pair: the R4 index sets
+!>    [axis, block, position, spin] of the pair's two axes, one column per position </b>
+      Type mqc_nef_pair_entries
+        Integer(kind=int64),Dimension(:,:),Allocatable::setA,setB
+      End Type mqc_nef_pair_entries
+!
+!     NEF index hierarchy:
+!
+!     TrailHead --(unique per key)--> Factor --(stringed)--> Map --(concatenated copies)--> Space --(vacuum ids)--> Grid
+!
+!       MQC_NEF_Map_TrailHead  orbital spaces of one basis key(basisRep);
+!                              - basisRep (integer): How the orbitals are represented.
+!                                basisRep = 0: AO
+!                                basisRep > 0: MO-orbitals from |basisRep>
+!                                basisRep < 0: An arbitrary common basis
+!                              a Map point to trailHead, trailHeads are saved in a common List.
+!       MQC_NEF_Map_Factor     saves a string of k creations THEM l annihilations operators, 
+!                              each operator is defined by a TrailHead and is in normal order. 
+!                              - normalOrder = .true. if the NEF-values have the symmetries: 
+!                                               pair sign, same-space triangle, Pauli zero.
+!                                               Only unique values are saved.
+!                              - normalOrdered = .false., all values are saved.
+!                              Ex: ccaa (double); c ; caa (APO); {ccaa} (doubles with normal order sym)
+!       MQC_NEF_Map            the operator string: is a sequence of factors.
+!                              Ex: [{ca}|{ca}] (two singles); [ccaa|{ca}] (doubel+single)
+!       MQC_NEF_Space          Defines problem specific characteristics of a Map
+!                              - to which direction each factor is being applied, bra or ket (opDirection)
+!                              - which combination of spins are allwed  (msChange, i.e. total 2dMs filter)
+!       MQC_NEF_Grid           Defines the vacuum state being applied to a set of MQC_NEF_Space objects
+!                              (<I|...|J>): A vacuum ids pairs (k,l):
+!                              - k,l > 0, defines a determinant;
+!                              - k,l < 0, defines a state;
+!                              - k,l = 0, a mixed assortment of vacuum (deals with outerCollapsed).
+!
+!>    \brief <b> MQC_NEF_Map_TrailHead is the generator of all following maps: one
+!>    orbital space list per space, in one basis representation </b>
+!
+!     orbitalMap(s): original orbital indices of space s (alpha/beta). spaceId(s): original
+!     space id (never renumbered). basisRep: 0 AO, < 0 common basis group (-1 default),
+!     k > 0 MOs of |k>. nBasis: full basis size (also for MO and NO representations; 0 =
+!     not given). The redundancy key of an orbital is (basisRep, spaceId).
+      Type MQC_NEF_Map_TrailHead
+        Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::orbitalMap
+        Integer,Dimension(:),Allocatable,Private::spaceId,sizeAlpha,sizeBeta
+        Integer,Private::basisRep=-1,nBasis=0
+      Contains
+        Procedure, Public::init => mqc_nef_map_trail_head_init
+        Procedure, Public::slice => mqc_nef_map_trail_head_slice
+      End Type
+!
+!>    \brief <b> MQC_NEF_Map describes one operator: its kCre creation and kAnn
+!>    annihilation orbitals, the trailHeads they come from and the block / spin-type layout </b>
+!
+!     Each distinct trailHead is stored once; trailHeadId(i) is the trailHead of orbital i
+!     (creation orbitals first). Each side stores only its block list (space position of each
+!     of its orbitals): one orbital = the trailHead spaces; two-orbital = pairs (s,t) by spaceId. 
+!     Blocks k = (ka-1)*nCreBlocks + kc (annihilation slow); blockOrigin(:,k) = space position of every orbital.
+!     Spin types are the spin strings c1..ck a1..al kept by msChange, sorted by the reversed string, alpha first
+!      (slot = spin of the slowest orbital); their sizes are computed from the trailHead
+!     sizes. Inside a spin type the annihilation entry is slow. The excitation index is
+!     computed on demand (getBlaze / getMap), never stored.
+      Type MQC_NEF_Map_Factor
+        Integer,Private::kCre=0,kAnn=0
+        Type(MQC_NEF_Map_TrailHead),Dimension(:),Allocatable,Private::trailHead
+        Integer,Dimension(:),Allocatable,Private::trailHeadId          ! (kCre+kAnn)
+        Integer,Dimension(:,:),Allocatable,Private::creBlockOrigin     ! (kCre,nCreBlock) side block list
+        Integer,Dimension(:,:),Allocatable,Private::annBlockOrigin     ! (kAnn,nAnnBlock) side block list
+        Integer,Dimension(:,:),Allocatable,Private::blockOrigin        ! (kCre+kAnn,nBlock)
+        Integer,Dimension(:,:),Allocatable,Private::sideBlock          ! (2,nBlock): cre, ann side block
+        Character(Len=8),Dimension(:),Allocatable,Private::spinType    ! spin strings c1..ck a1..al
+        Integer,Dimension(:,:),Allocatable,Private::spinTypePair       ! (2,nSpinType): cre, ann spin type
+        Integer,Dimension(:),Allocatable,Private::sizeAlpha,sizeBeta   ! per block, by slot
+        Logical,Private::spinFree=.false.   ! spin-flip (anti)symmetric: only the alpha slot is stored
+        Character(Len=1),Dimension(:,:),Allocatable,Private::spinTypeShape   ! (2,nSpinType): cre, ann shape
+        Integer,Private::flipParity=1       ! spinFree: c(flipped) = flipParity*c (+1 singlet-like, -1 triplet Ms=0)
+        Integer,Private::nFree=0            ! free (spinless) axis: number of entries; no operators
+      End Type
+!
+!     MQC_NEF_Map: a normal-ordered layout (the MQC_NEF_Map_Factor part), or a product of
+!     factors (operator string, Map%init(heads,kinds)): factor(:) holds the normal-ordered
+!     pieces (a string factor with normalOrdered = .false. is split into one-operator pieces;
+!     factorGroup = string factor of each piece, groupNormalOrdered = flag per string
+!     factor) and the parent part the product layout (spinType = joined factor labels,
+!     blockOrigin/trailHeadId in head order; creBlockOrigin, annBlockOrigin, sideBlock,
+!     spinTypePair and spinTypeShape unused). The factors use the parent type (no component
+!     of the type's own type).
+      Type,Extends(MQC_NEF_Map_Factor)::MQC_NEF_Map
+        Type(MQC_NEF_Map_Factor),Dimension(:),Allocatable,Private::factor   ! normal-ordered factors
+        Integer,Dimension(:,:),Allocatable,Private::factorBlock        ! product: (nFactor,nBlock)
+        Integer,Dimension(:,:),Allocatable,Private::factorType         ! product: (nFactor,nSpinType)
+        Integer,Dimension(:),Allocatable,Private::factorGroup          ! product: string factor of each piece
+        Logical,Dimension(:),Allocatable,Private::groupNormalOrdered   ! product: per string factor
+      Contains
+        Procedure, Private::initSides => mqc_nef_map_init
+        Procedure, Private::initString => mqc_nef_map_init_string
+        Generic, Public::init => initSides, initString
+        Procedure, Public::isProduct => mqc_nef_map_is_product
+        Procedure, Public::getKinds => mqc_nef_map_get_kinds
+        Procedure, Public::getNormalOrdered => mqc_nef_map_get_normal_ordered
+        Procedure, Public::getBlaze => mqc_nef_map_get_blaze
+        Procedure, Public::getPath => mqc_nef_map_get_path
+        Procedure, Public::getTrailHeads => mqc_nef_map_get_trail_heads
+        Procedure, Public::getOffsets => mqc_nef_map_get_offsets
+        Procedure, Public::totalSize => mqc_nef_map_total_size
+        Procedure, Public::isSpinFree => mqc_nef_map_is_spin_free
+        Procedure, Public::getFlipParity => mqc_nef_map_get_flip_parity
+        Procedure, Public::getMap => mqc_nef_map_get_map
+      End Type
+!
+!     Shared Map table (S3): every Map a Space uses lives once in this table and is never
+!     changed after it is registered (mqc_nef_map_register: equal Maps share one entry).
+!     A Space holds a pointer to its entry, so copying a Space (and every Vector, Matrix,
+!     R4 or Set holding Spaces) copies pointers, not the nested Map: gfortran otherwise
+!     writes the nested copy and cleanup inline at each assignment (13.6k lines per Set
+!     assignment), which made SNOWMAN's InterMatrixMod exceed the build machine's memory.
+!     A new Map component must be added to mqc_nef_map_identical, or registration could
+!     merge two Maps that differ in it.
+      Type,Private::MQC_NEF_Map_Ref
+        Type(MQC_NEF_Map),Pointer::p => null()
+      End Type
+      Type,Private::MQC_NEF_Map_Slot
+        Type(MQC_NEF_Map),Pointer::p => null()
+        Integer,Dimension(6)::key = 0
+      End Type
+      Type(MQC_NEF_Map),Target,Save,Private::mqc_nef_empty_map   ! target of an unset Space
+      Type(MQC_NEF_Map_Slot),Dimension(:),Allocatable,Save,Private::mqc_nef_map_table
+      Integer,Save,Private::mqc_nef_map_count = 0
+!
+!>    \brief <b> MQC_NEF_Space describes one NEF axis: an MQC_NEF_Map plus the operator's
+!>    allowed spin changes and side (bra/ket) </b>
+!
+!     msChange: allowed 2*dMs (unallocated = no filter; compounds default [0]). opDirection
+!     labels the side and sets the orbital order of getBlaze / getMap (ket: operator order;
+!     bra: reversed); the stored order is direction-independent.
+      Type MQC_NEF_Space
+        Type(MQC_NEF_Map),Pointer,Private::Map => mqc_nef_empty_map   ! shared table entry (S3)
+        Integer,Dimension(:),Allocatable,Private::msChange
+        Character(Len=3),Private::opDirection='ket'
+!       copies (collapsed Set axes): the operator layout repeated once per grid position, each
+!       copy with its own Map (one stored Map per distinct copy). Map then holds copy 1's
+!       operator description with the block sizes and origins of every copy (copy slowest).
+        Type(MQC_NEF_Map_Ref),Dimension(:),Allocatable,Private::copyMap   ! distinct copy Maps (table entries)
+        Integer,Dimension(:),Allocatable,Private::copyOf              ! (nCopy) copyMap index
+        Integer,Dimension(:),Allocatable,Private::copyBlock0          ! (nCopy+1) blocks before copy
+        Logical,Private::copyMerged = .false.                         ! copies merged in each block
+        Integer,Dimension(:,:,:),Allocatable,Private::copyPos0        ! (nCopy+1,nBlock,2) merged:
+                                                                      ! slot positions before copy
+      Contains
+        Procedure, Private::initTrailHead => mqc_nef_space_init_trail_head
+        Procedure, Private::initMap => mqc_nef_space_init_map
+        Procedure, Private::initCopies => mqc_nef_space_init_copies
+        Generic, Public::init => initTrailHead, initMap, initCopies
+        Procedure, Public::numCopies => mqc_nef_space_num_copies
+        Procedure, Public::getCopy => mqc_nef_space_get_copy
+        Procedure, Public::isMerged => mqc_nef_space_is_merged
+        Procedure, Public::initFree => mqc_nef_space_init_free
+        Procedure, Public::isFree => mqc_nef_space_is_free
+        Procedure, Public::numSpace => mqc_nef_space_num_space
+        Procedure, Public::spaceSize => mqc_nef_space_size
+        Procedure, Public::getSpinTypeSize => mqc_nef_space_get_spin_type_size
+        Procedure, Public::getBlaze => mqc_nef_space_get_blaze
+        Procedure, Public::getPath => mqc_nef_space_get_path
+        Procedure, Public::getTrailHeads => mqc_nef_space_get_trail_heads
+        Procedure, Public::getOffsets => mqc_nef_space_get_offsets
+        Procedure, Public::totalSize => mqc_nef_space_total_size
+        Procedure, Public::isSpinFree => mqc_nef_space_is_spin_free
+        Procedure, Public::getFlipParity => mqc_nef_space_get_flip_parity
+        Procedure, Public::sameRepresentation => mqc_nef_space_same_representation
+        Procedure, Public::printString => mqc_nef_space_print_string
+        Procedure, Public::storedSize => mqc_nef_space_stored_size
+        Procedure, Public::getMap => mqc_nef_space_get_map
+        Procedure, Public::orbIndex => mqc_nef_space_orbital_index
+        Procedure, Public::getTrailHead => mqc_nef_space_get_trail_head
+        Procedure, Public::getSpaceId => mqc_nef_space_get_space_id
+        Procedure, Public::getKCre => mqc_nef_space_get_kcre
+        Procedure, Public::getKAnn => mqc_nef_space_get_kann
+        Procedure, Public::getOpDirection => mqc_nef_space_get_op_direction
+        Procedure, Public::getBasisRep => mqc_nef_space_get_basis_rep
+        Procedure, Public::getNBasis => mqc_nef_space_get_n_basis
+        Procedure, Public::getMsChange => mqc_nef_space_get_ms_change
+        Procedure, Public::getBlockOrigin => mqc_nef_space_get_block_origin
+        Procedure, Public::getGenerator => mqc_nef_space_get_generator
+        Procedure, Public::isTrailHead => mqc_nef_space_is_trail_head
+        Procedure, Public::isEqual => mqc_nef_space_is_equal
+      End Type
+!
+!>    \brief <b> MQC_NEF_Grid: the vacuum ids of a NEF_Set grid <I|...|J> </b>
+!     One id per grid row (bra vacuum I) and per grid column (ket vacuum J), shared by every
+!     axis of the Set. Ids are opaque labels given by the caller: determinants > 0 (default
+!     1..n), contracted states < 0 (default -1..-nRoot); 0 is not allowed. Uncollapsed Set
+!     contractions pair grid positions, so the inner ids must align (mqc_error otherwise).
+!     0 = folded: set only by the grid collapses (outerCollapse, mergeSpace, fullCollapse),
+!     which keep the original grid in the Set's foldedGrid; the expands restore it.
+!     copySpace generates the combined Space of a collapsed axis (copies, no ids).
+      Type MQC_NEF_Grid
+        Integer,Dimension(:),Allocatable,Private::rowId,colId
+      Contains
+        Procedure, Public::init => mqc_nef_grid_init
+        Procedure, Public::numRows => mqc_nef_grid_num_rows
+        Procedure, Public::numCols => mqc_nef_grid_num_cols
+        Procedure, Public::getRowIds => mqc_nef_grid_get_row_ids
+        Procedure, Public::getColIds => mqc_nef_grid_get_col_ids
+        Procedure, Public::isEqual => mqc_nef_grid_is_equal
+        Procedure, Public::copySpace => mqc_nef_grid_copy_space
+      End Type
+!
+!>    \brief <b> MQC_NEF_Vector: block vector over one MQC_NEF_Space axis </b>
       Type MQC_NEF_Vector
         Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Main_Vector
         Logical,Dimension(:),Allocatable,Private::Zero_Flag
-        Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Map_Matrix
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha,Size_vector_beta
-        Integer,Private::NumSpace=0
+        Type(MQC_NEF_Space),Private::Space   ! the vector axis (S1a: replaces Map_Matrix, Size_vector_*, NumSpace)
         Character(Len=16),Private::Symmetry='asymmetric'   ! operator label: hermitian/antihermitian/asymmetric
         Logical,Private::sameBraKet=.false.   ! .true. iff the object is <I|O|I>
       Contains
         Procedure, Public::print => mqc_print_nef_vector
-        Procedure, Public::init => mqc_nef_vector_initialize
+        Procedure, Private::initMaps => mqc_nef_vector_initialize
+        Procedure, Private::initMap => mqc_nef_vector_init_map
+        Procedure, Private::initSpace => mqc_nef_vector_init_space
+        Generic, Public::init => initMaps, initMap, initSpace
+        Procedure, Public::getSpace => mqc_nef_vector_get_space
         Procedure, public::getBlockVec => mqc_nef_vector_output_block_vector
         Procedure, Public::impv => mqc_nef_vector_import_vector
         Procedure, Public::expand => mqc_nef_vector_dimention_expand
@@ -108,6 +375,8 @@
         Procedure, Public::isBlockZero => mqc_nef_vector_is_block_zero
         Procedure, Public::isSameBraKet => mqc_nef_vector_is_same_braket
         Procedure, Public::getSymm => mqc_nef_vector_get_symmetry
+        Procedure, Public::fold => mqc_nef_vector_fold
+        Procedure, Public::unfold => mqc_nef_vector_unfold
       End Type
 !
 !        !!!! TODO:
@@ -136,16 +405,17 @@
         Type(MQC_SCF_Integral),Dimension(:),Allocatable,Private::Main_Matrix
         Logical,Dimension(:),Allocatable,Private::Zero_Flag
         Real(kind=real64),Dimension(:),Allocatable,Private::Block_MaxAbs   ! max |element| per stored block; kept by init/imp/iput/allocate_blocks, read by the scalar gate
-        Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Map_Matrix_Col,Map_Matrix_Row
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_col,Size_vector_beta_col
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_row,Size_vector_beta_row
-        Integer,Private::NumSpace_col=0,NumSpace_row=0
+        Type(MQC_NEF_Space),Private::SpaceRow,SpaceCol   ! row/column axes (S1b: replace Map_Matrix_*, Size_vector_*_*, NumSpace_*)
         Character(Len=16),Private::Symmetry='asymmetric'   ! operator label: hermitian/antihermitian/asymmetric, set at init only (I1)
         Logical,Private::sameBraKet=.false.   ! .true. iff the object is <I|O|I>, set at init only (I6)
         Logical,Private::Mirrored=.false.   ! sameBraKet .and. Symmetry/='asymmetric' .and. equal row/col maps: one block per dagger pair (I1)
       Contains
         Procedure, Public::print => mqc_print_nef_matrix
-        Procedure, Public::init => mqc_nef_matrix_initialize
+        Procedure, Private::initMaps => mqc_nef_matrix_initialize
+        Procedure, Private::initMap => mqc_nef_matrix_init_map
+        Procedure, Private::initSpace => mqc_nef_matrix_init_space
+        Generic, Public::init => initMaps, initMap, initSpace
+        Procedure, Public::getSpace => mqc_nef_matrix_get_space
         Procedure, public::collapseIndex => mqc_nef_matrix_collapse_index
         Procedure, public::collapseMap => mqc_nef_matrix_collapse_map
         Procedure, public::blockIndex => mqc_nef_matrix_index
@@ -186,19 +456,17 @@
       Type MQC_NEF_R4
         Type(MQC_NEF_R4_Slot),Dimension(:),Allocatable,Private::Main_R4
         Logical,Dimension(:),Allocatable,Private::Zero_Flag      ! kept during the I0 transition
-        Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Map_Matrix_1,Map_Matrix_2,&
-                                                                    Map_Matrix_3,Map_Matrix_4
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_1,Size_vector_beta_1
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_2,Size_vector_beta_2
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_3,Size_vector_beta_3
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_4,Size_vector_beta_4
-        Integer,Private::NumSpace_1=0,NumSpace_2=0,NumSpace_3=0,NumSpace_4=0
+        Type(MQC_NEF_Space),Dimension(4),Private::Space   ! the four axes (S1c: replace Map_Matrix_k, Size_vector_*_k, NumSpace_k)
         Character(Len=16),Private::Symmetry='asymmetric'   ! operator label: hermitian/antihermitian/asymmetric, set at init only (I1)
         Logical,Private::sameBraKet=.false.   ! .true. iff the object is <I|O|I>, set at init only (I6)
         Logical,Private::Mirrored=.false.   ! sameBraKet .and. Symmetry/='asymmetric' .and. Map_1=Map_4 .and. Map_2=Map_3: one block per dagger pair (I2)
       Contains
         Procedure, Public::print => mqc_print_nef_r4
-        Procedure, Public::init => mqc_nef_r4_initialize
+        Procedure, Private::initMaps => mqc_nef_r4_initialize
+        Procedure, Private::initMap => mqc_nef_r4_init_map
+        Procedure, Private::initSpace => mqc_nef_r4_init_space
+        Generic, Public::init => initMaps, initMap, initSpace
+        Procedure, Public::getSpace => mqc_nef_r4_get_space
         Procedure, public::at => mqc_nef_r4_at
         Procedure, public::blockSize => mqc_nef_r4_dimension
         Procedure, public::blockSizeVec => mqc_nef_r4_dimension_vector
@@ -232,16 +500,12 @@
         Type(MQC_NEF_Matrix),Dimension(:,:),Allocatable,Private::Set_Matrix
         Type(MQC_NEF_R4),Dimension(:,:),Allocatable,Private::Set_R4
         Logical,Dimension(:,:),Allocatable,Private::Zero_Flag
-        Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,Private::Map_Matrix_1,Map_Matrix_2,&
-                                                                    Map_Matrix_3,Map_Matrix_4
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_1,Size_vector_beta_1
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_2,Size_vector_beta_2
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_3,Size_vector_beta_3
-        Integer,Dimension(:),Allocatable,Private::Size_vector_alpha_4,Size_vector_beta_4
-        Integer,Dimension(4)::NumSpace = -1
+        Type(MQC_NEF_Space),Dimension(4),Private::Space   ! cell axes (S1d: replace Map_Matrix_k, Size_vector_*_k, NumSpace(4)); never set = -1 spaces
         Logical,Private::sameBraKetSpace=.false.   ! .true. iff the (I,J) grid is bra x ket over one determinant list; only when NumI = NumJ (I6)
         Character(Len=16),Private::Symmetry='asymmetric'   ! operator label of every cell (hermitian/antihermitian/asymmetric), set at init only (P6)
         Logical,Private::GridMirrored=.false.   ! sameBraKetSpace .and. Symmetry/='asymmetric' .and. paired cell maps: only I>=J cells stored (P6)
+        Type(MQC_NEF_Grid),Private::Grid   ! vacuum ids of the (I,J) grid (0 = folded)
+        Type(MQC_NEF_Grid),Private::foldedGrid   ! collapsed Set: the grid folded into the axes
       Contains
         Procedure, Public::print => mqc_print_nef_set
         Procedure, Public::init => mqc_nef_set_initialize
@@ -267,6 +531,9 @@
         Procedure, Public::fullCollapse => mqc_nef_set_full_collapse
         Procedure, Public::fullExpand => mqc_nef_set_full_expand
         Procedure, Public::getMap => mqc_nef_set_get_map
+        Procedure, Public::getSpace => mqc_nef_set_get_space
+        Procedure, Public::getGrid => mqc_nef_set_get_grid
+        Procedure, Public::getFoldedGrid => mqc_nef_set_get_folded_grid
         Procedure, Public::pinvR4 => mqc_nef_set_block_diagonal_pinv
         Procedure, Public::isSameBraKetSpace => mqc_nef_set_is_same_braket_space
         Procedure, Public::getSymm => mqc_nef_set_get_symmetry
@@ -510,7 +777,7 @@
           if(blank_at_top) write(iout,1020)
         endif
         write(iout,1000) trim(header)
-        do i = 1, NEFVec%NumSpace
+        do i = 1, NEFVec%Space%numSpace()
           if (NEFVec%Zero_Flag(i)) then
             write(iout,1000) 'Sub-Space '//trim(num2char(i))//' (all zero)'
           else
@@ -536,6 +803,11 @@
 !>    or every element is set to the optional scalar. The operator label and
 !>    the sameBraKet flag are set here only; on a single NEF_Vector they have
 !>    no in-object effect.
+!>
+!>    The axis is the orbital MQC_NEF_Space built from the maps with the same options as
+!>    MQC_NEF_Space init(maps,...) (side, spaceId, basisRep, nBasis, opDirection, spinFree,
+!>    flipParity). The other two forms: init(Map,msChange,opDirection,...) and
+!>    init(Space,...). spinFree absent = legacy rule: spin-free iff every map is 'space'.
 !>
 !>    \endverbatim
 !
@@ -572,6 +844,49 @@
 !>        .true. iff the object is <I|O|I>. Default .false.. Never changed
 !>        after init.
 !>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*),Optional
+!>        'cre' (default) or 'ann': the operator side of the orbital axis.
+!>    \endverbatim
+!>
+!>    \param[in] spaceId
+!>    \verbatim
+!>        spaceId is Integer,Dimension(:),Optional
+!>        Original space id of each map (default 1..size(maps)).
+!>    \endverbatim
+!>
+!>    \param[in] basisRep
+!>    \verbatim
+!>        basisRep is Integer,Optional
+!>        Basis representation of the orbitals (default -1).
+!>    \endverbatim
+!>
+!>    \param[in] nBasis
+!>    \verbatim
+!>        nBasis is Integer,Optional
+!>        Full basis size (default 0 = not given).
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra'.
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        Spin-free axis (data stored once per spin flip). Default: .true. iff every map is
+!>        of type 'space'.
+!>    \endverbatim
+!>
+!>    \param[in] flipParity
+!>    \verbatim
+!>        flipParity is Integer,Optional
+!>        +1 (default) or -1, used when spinFree.
+!>    \endverbatim
 !
 !
 !     Authors:
@@ -579,15 +894,233 @@
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      subroutine mqc_nef_vector_initialize(NEFVec,initial_map_matrix,scalar,symmetry,sameBraKet)
+      subroutine mqc_nef_vector_initialize(NEFVec,initial_map_matrix,scalar,symmetry,sameBraKet,&
+           side,spaceId,basisRep,nBasis,opDirection,spinFree,flipParity)
 !
         implicit none
         class(mqc_nef_vector),intent(inOut)::NEFVec
-        type(mqc_scf_eigenvalues),dimension(:),allocatable,intent(in)::initial_map_matrix
+        type(mqc_scf_eigenvalues),dimension(:),intent(in)::initial_map_matrix
         Class(*),Optional::scalar
         character(len=*),intent(in),optional::symmetry
         logical,intent(in),optional::sameBraKet
+        character(len=*),intent(in),optional::side,opDirection
+        integer,dimension(:),intent(in),optional::spaceId
+        integer,intent(in),optional::basisRep,nBasis,flipParity
+        logical,intent(in),optional::spinFree
+        type(mqc_nef_space)::axis
         integer::i
+        logical::mySpinFree
+!
+!       the maps become an orbital MQC_NEF_Space; legacy default: spin-free when every map is
+!       'space' (restricted storage, sizes beta = alpha)
+        if(present(spinFree)) then
+          mySpinFree = spinFree
+        else
+          mySpinFree = size(initial_map_matrix).gt.0
+          do i = 1, size(initial_map_matrix)
+            if(initial_map_matrix(i)%type().ne.'space') mySpinFree = .false.
+          end do
+        end if
+        call axis%init(initial_map_matrix,side=side,spaceId=spaceId,basisRep=basisRep,&
+          nBasis=nBasis,opDirection=opDirection,spinFree=mySpinFree,flipParity=flipParity)
+        call mqc_nef_vector_init_core(NEFVec,axis,scalar,symmetry,sameBraKet)
+!
+      end subroutine mqc_nef_vector_initialize
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Init_Map
+!
+!>    \brief <b> MQC_NEF_Vector_Init_Map initializes a MQC_NEF_Vector over the
+!>    MQC_NEF_Space made from a Map, as MQC_NEF_Space init(Map,msChange,opDirection) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The layout of the axis (orbital or compound).
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs of the axis (as in MQC_NEF_Space init).
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra'.
+!>    \endverbatim
+!>
+!>    \param[in] scalar
+!>    \verbatim
+!>        scalar is Class(*),Optional
+!>        Value of every element. If not present, the value is 0.0.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label given by the builder: 'hermitian', 'antihermitian'
+!>        or 'asymmetric' (default). Never changed after init.
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false.. Never changed
+!>        after init.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_init_map(NEFVec,Map,msChange,opDirection,scalar,symmetry,&
+           sameBraKet)
+!
+        implicit none
+        class(mqc_nef_vector),intent(inOut)::NEFVec
+        type(mqc_nef_map),intent(in)::Map
+        integer,dimension(:),intent(in),optional::msChange
+        character(len=*),intent(in),optional::opDirection
+        Class(*),Optional::scalar
+        character(len=*),intent(in),optional::symmetry
+        logical,intent(in),optional::sameBraKet
+        type(mqc_nef_space)::axis
+!
+        call axis%init(Map,msChange,opDirection)
+        call mqc_nef_vector_init_core(NEFVec,axis,scalar,symmetry,sameBraKet)
+!
+      end subroutine mqc_nef_vector_init_map
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Init_Space
+!
+!>    \brief <b> MQC_NEF_Vector_Init_Space initializes a MQC_NEF_Vector over a given
+!>    MQC_NEF_Space axis </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Same as the map initializer, but the axis is copied instead of rebuilt from maps
+!>    (used for results that share an operand's axis). Any space (orbital or compound); the
+!>    block storage follows MQC_NEF_Vector_Block_Type.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The vector axis (an orbital space).
+!>    \endverbatim
+!>
+!>    \param[in] scalar
+!>    \verbatim
+!>        scalar is Class(*),Optional
+!>        Value of every element. If not present, the value is 0.0.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label: 'hermitian', 'antihermitian' or 'asymmetric' (default).
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false..
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_init_space(NEFVec,axis,scalar,symmetry,sameBraKet)
+!
+        implicit none
+        class(mqc_nef_vector),intent(inOut)::NEFVec
+        type(mqc_nef_space),intent(in)::axis
+        Class(*),Optional::scalar
+        character(len=*),intent(in),optional::symmetry
+        logical,intent(in),optional::sameBraKet
+!
+        call mqc_nef_vector_init_core(NEFVec,axis,scalar,symmetry,sameBraKet)
+!
+      end subroutine mqc_nef_vector_init_space
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Init_Core
+!
+!>    \brief <b> MQC_NEF_Vector_Init_Core (private) sets the axis, labels and blocks of a
+!>    MQC_NEF_Vector </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The vector axis (an orbital space).
+!>    \endverbatim
+!>
+!>    \param[in] scalar
+!>    \verbatim
+!>        scalar is Class(*),Optional
+!>        Value of every element. If not present, the value is 0.0.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label.
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_init_core(NEFVec,axis,scalar,symmetry,sameBraKet)
+!
+        implicit none
+        class(mqc_nef_vector),intent(inOut)::NEFVec
+        type(mqc_nef_space),intent(in)::axis
+        Class(*),Optional::scalar
+        character(len=*),intent(in),optional::symmetry
+        logical,intent(in),optional::sameBraKet
+        integer::i,nSpace
         type(mqc_scalar)::scalarCheck
         logical::scalarIsZero
 !
@@ -609,44 +1142,189 @@
           scalarIsZero = .true.
         end if
 
+        NEFVec%Space = axis
+        nSpace = NEFVec%Space%numSpace()
         if(allocated(NEFVec%Main_vector)) deallocate(NEFVec%Main_vector)
-        allocate(NEFVec%Main_vector(size(initial_map_matrix)))
+        allocate(NEFVec%Main_vector(nSpace))
         if(allocated(NEFVec%Zero_Flag)) deallocate(NEFVec%Zero_Flag)
-        allocate(NEFVec%Zero_Flag(size(initial_map_matrix)))
-        if(allocated(NEFVec%Size_vector_alpha)) deallocate(NEFVec%Size_vector_alpha)
-        allocate(NEFVec%Size_vector_alpha(size(initial_map_matrix)))
-        if(allocated(NEFVec%Size_vector_beta)) deallocate(NEFVec%Size_vector_beta)
-        allocate(NEFVec%Size_vector_beta(size(initial_map_matrix)))
-        NEFVec%NumSpace = size(initial_map_matrix)
-        NEFVec%Map_Matrix = initial_map_matrix
-        do i = 1, NEFVec%NumSpace
+        allocate(NEFVec%Zero_Flag(nSpace))
+        do i = 1, nSpace
           NEFVec%Zero_Flag(i) = scalarIsZero
-          select case(initial_map_matrix(i)%type())
+          select case(mqc_nef_vector_block_type(NEFVec,i))
           case ('space')
             if (.not.scalarIsZero) &
-              call NEFVec%Main_vector(i)%init(&
-                     Size(initial_map_matrix(i),'alpha'),&
-                     scalar=scalar)
-            NEFVec%Size_vector_alpha(i) = Size(initial_map_matrix(i),'alpha')
-            NEFVec%Size_vector_beta(i) = Size(initial_map_matrix(i),'alpha')
+              call NEFVec%Main_vector(i)%init(NEFVec%Space%storedSize(i,'a'),scalar=scalar)
           case ('spin')
             if (.not.scalarIsZero) &
-              call NEFVec%Main_vector(i)%init(&
-                     Size(initial_map_matrix(i),'alpha'),&
-                     scalar=scalar,&
-                     lengthBeta=Size(initial_map_matrix(i),'beta'))
-            NEFVec%Size_vector_alpha(i) = Size(initial_map_matrix(i),'alpha')
-            NEFVec%Size_vector_beta(i) = Size(initial_map_matrix(i),'beta')
+              call NEFVec%Main_vector(i)%init(NEFVec%Space%storedSize(i,'a'),scalar=scalar,&
+                     lengthBeta=NEFVec%Space%storedSize(i,'b'))
           case default
             call mqc_error_A('type not valid in mqc_nef_vector_initialize', 6, &
-              'initial_map_matrix(i)%type()', initial_map_matrix(i)%type() )
+              'map type', mqc_nef_vector_block_type(NEFVec,i))
           end select
         end do
         NEFVec%Symmetry = mqc_nef_symmetry_label(symmetry,'mqc_nef_vector_initialize')
         NEFVec%sameBraKet = .false.
         if(present(sameBraKet)) NEFVec%sameBraKet = sameBraKet
 !
-      end subroutine mqc_nef_vector_initialize
+      end subroutine mqc_nef_vector_init_core
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Get_Space
+!
+!>    \brief <b> MQC_NEF_Vector_Get_Space returns the vector axis as a MQC_NEF_Space </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_get_space(NEFVec) result(axis)
+!
+        implicit none
+        class(mqc_nef_vector),intent(in)::NEFVec
+        type(mqc_nef_space)::axis
+!
+        axis = NEFVec%Space
+!
+      end function mqc_nef_vector_get_space
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Maps
+!
+!>    \brief <b> MQC_NEF_Vector_Maps (private) returns the legacy per-space orbital maps of a
+!>    vector axis (the trailHead maps; an empty list for an empty vector) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_maps(NEFVec) result(maps)
+!
+        implicit none
+        class(mqc_nef_vector),intent(in)::NEFVec
+        type(mqc_scf_eigenvalues),dimension(:),allocatable::maps
+!
+        if(NEFVec%Space%numSpace().gt.0) then
+          if(.not.NEFVec%Space%isTrailHead()) call mqc_error('mqc_nef_vector_maps: legacy '//&
+            'orbital maps exist only for orbital (trailHead) axes',6)
+          maps = NEFVec%Space%Map%trailHead(1)%orbitalMap
+        else
+          allocate(maps(0))
+        end if
+!
+      end function mqc_nef_vector_maps
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Block_Type
+!
+!>    \brief <b> MQC_NEF_Vector_Block_Type (private) returns the storage type ('space' or
+!>    'spin') of block P </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    'space' (one copy, alpha length) when the axis is spin-free and its beta slot is not
+!>    stored; otherwise, for an orbital axis, the type of the block's trailHead map (read in
+!>    place, no copy: a mixed space/spin legacy vector keeps its per-block types); otherwise
+!>    'spin' with the stored alpha and beta slot lengths.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector.
+!>    \endverbatim
+!>
+!>    \param[in] P
+!>    \verbatim
+!>        P is Integer
+!>        Block number.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_block_type(NEFVec,P) result(blockType)
+!
+        implicit none
+        class(mqc_nef_vector),intent(in)::NEFVec
+        integer,intent(in)::P
+        character(len=64)::blockType
+!
+        if(NEFVec%Space%Map%spinFree.and.NEFVec%Space%storedSize(P,'b').eq.0) then
+          blockType = 'space'
+        elseIf(NEFVec%Space%isTrailHead()) then
+          blockType = NEFVec%Space%Map%trailHead(1)%orbitalMap(P)%type()
+        else
+          blockType = 'spin'
+        end if
+!
+      end function mqc_nef_vector_block_type
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Sizes
+!
+!>    \brief <b> MQC_NEF_Vector_Sizes (private) returns the (logical) block sizes of one spin
+!>    of a vector axis, what Size_vector_alpha / Size_vector_beta held </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFVec
+!>    \verbatim
+!>        NEFVec is Class(MQC_NEF_Vector)
+!>        The MQC NEF Vector.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        'a'/'alpha' or 'b'/'beta'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_sizes(NEFVec,spin) result(sizes)
+!
+        implicit none
+        class(mqc_nef_vector),intent(in)::NEFVec
+        character(len=*),intent(in)::spin
+        integer,dimension(:),allocatable::sizes
+        integer::i
+!
+        allocate(sizes(NEFVec%Space%numSpace()))
+        do i = 1, size(sizes)
+          sizes(i) = NEFVec%Space%spaceSize(i,spin)
+        end do
+!
+      end function mqc_nef_vector_sizes
 !
 !
 !     PROCEDURE MQC_NEF_Symmetry_Label
@@ -867,39 +1545,39 @@
       write(6,*) 'Symmetry = ',NEFMat%getSymm()
       if(allocated(NEFMat%Zero_Flag)) then
         if(all(NEFMat%Zero_Flag)) then
-          write(iout,1000) '(all zero) dims: row alpha='//trim(axisDimsStr(NEFMat%Size_vector_alpha_row))//&
-               ' beta='//trim(axisDimsStr(NEFMat%Size_vector_beta_row))//&
-               ' col alpha='//trim(axisDimsStr(NEFMat%Size_vector_alpha_col))//&
-               ' beta='//trim(axisDimsStr(NEFMat%Size_vector_beta_col))
+          write(iout,1000) '(all zero) dims: row alpha='//trim(axisDimsStr(NEFMat%SpaceRow%Map%sizeAlpha))//&
+               ' beta='//trim(axisDimsStr(NEFMat%SpaceRow%Map%sizeBeta))//&
+               ' col alpha='//trim(axisDimsStr(NEFMat%SpaceCol%Map%sizeAlpha))//&
+               ' beta='//trim(axisDimsStr(NEFMat%SpaceCol%Map%sizeBeta))
           return
         end if
       end if
       line_num = 0
       if (my_block_print) then
         write(6,*) 'Alpha-Alpha'
-        do j = 1, NEFMat%NumSpace_row
+        do j = 1, NEFMat%SpaceRow%numSpace()
           if (j.eq.1) then 
             Line = ' '
-            do i = 1, NEFMat%NumSpace_col
-              do sub_i = 1, NEFMat%Size_vector_alpha_col(i)
-                Line = trim(Line)//'           '//num2char(NEFMat%Map_Matrix_Col(i)%at(sub_i,'alpha'))
+            do i = 1, NEFMat%SpaceCol%numSpace()
+              do sub_i = 1, NEFMat%SpaceCol%Map%sizeAlpha(i)
+                Line = trim(Line)//'           '//num2char(mqc_nef_axis_orbital(NEFMat%SpaceCol,i,sub_i,'alpha'))
               end do
             end do
             write(*,*) Line
           end if
-          do sub_j = 1, NEFMat%Size_vector_alpha_row(j)
+          do sub_j = 1, NEFMat%SpaceRow%Map%sizeAlpha(j)
             line_num = line_num + 1
             col_num = 1 
-            Line = num2char(NEFMat%Map_Matrix_Row(j)%at(sub_j,'alpha'))
-            do i = 1, NEFMat%NumSpace_col
+            Line = num2char(mqc_nef_axis_orbital(NEFMat%SpaceRow,j,sub_j,'alpha'))
+            do i = 1, NEFMat%SpaceCol%numSpace()
               if (NEFMat%isBlockZero(j,i)) then
-                do sub_i = 1, NEFMat%Size_vector_alpha_col(i)
+                do sub_i = 1, NEFMat%SpaceCol%Map%sizeAlpha(i)
                   Line = trim(Line)//'     '//num2char(0.00000)
-                  if (sub_i.ne.NEFMat%Size_vector_alpha_col(i)) Line = trim(Line)//' '
+                  if (sub_i.ne.NEFMat%SpaceCol%Map%sizeAlpha(i)) Line = trim(Line)//' '
                 end do
               else
               tmp_int = NEFMat%iat(j,i)
-              do sub_i = 1, NEFMat%Size_vector_alpha_col(i)
+              do sub_i = 1, NEFMat%SpaceCol%Map%sizeAlpha(i)
                 if (tmp_int%at(sub_j,sub_i,'alpha').eq.0.0) then
                   Line = trim(Line)//'     '//num2char(0.00000)
                 else if (tmp_int%at(sub_j,sub_i,'alpha').lt.0.0) then
@@ -907,33 +1585,33 @@
                 else
                   Line = trim(Line)//'     '//num2char(tmp_int%at(sub_j,sub_i,'alpha'))
                 end if
-                if (sub_i.ne.NEFMat%Size_vector_alpha_col(i)) Line = trim(Line)//' '
+                if (sub_i.ne.NEFMat%SpaceCol%Map%sizeAlpha(i)) Line = trim(Line)//' '
               end do
               end if
-              if(i.ne.NEFMat%NumSpace_col) Line = trim(Line)//'|'
+              if(i.ne.NEFMat%SpaceCol%numSpace()) Line = trim(Line)//'|'
             end do
             write(6,*) Line
           end do
-          if(j.ne.NEFMat%NumSpace_row) &
+          if(j.ne.NEFMat%SpaceRow%numSpace()) &
              write(6,*) '----------------------------------------------------------------------&
                     &----------------------------------------------------------------------'    
         end do
         line_num = 0
         write(6,*) 'Beta-Beta'
-        do j = 1, NEFMat%NumSpace_row
-          do sub_j = 1, NEFMat%Size_vector_beta_row(j)
+        do j = 1, NEFMat%SpaceRow%numSpace()
+          do sub_j = 1, NEFMat%SpaceRow%Map%sizeBeta(j)
             line_num = line_num + 1
             col_num = 1
-            Line = num2char(NEFMat%Map_Matrix_Row(j)%at(sub_j,'beta'))
-            do i = 1, NEFMat%NumSpace_col
+            Line = num2char(mqc_nef_axis_orbital(NEFMat%SpaceRow,j,sub_j,'beta'))
+            do i = 1, NEFMat%SpaceCol%numSpace()
               if (NEFMat%isBlockZero(j,i)) then
-                do sub_i = 1, NEFMat%Size_vector_beta_col(i)
+                do sub_i = 1, NEFMat%SpaceCol%Map%sizeBeta(i)
                   Line = trim(Line)//'     '//num2char(0.00000)
-                  if (sub_i.ne.NEFMat%Size_vector_beta_col(i)) Line = trim(Line)//' '
+                  if (sub_i.ne.NEFMat%SpaceCol%Map%sizeBeta(i)) Line = trim(Line)//' '
                 end do
               else
               tmp_int = NEFMat%iat(j,i)
-              do sub_i = 1, NEFMat%Size_vector_beta_col(i)
+              do sub_i = 1, NEFMat%SpaceCol%Map%sizeBeta(i)
                 if (tmp_int%at(sub_j,sub_i,'beta').eq.0.0) then
                   Line = trim(Line)//'     '//num2char(0.00000)
                 else if (tmp_int%at(sub_j,sub_i,'beta').lt.0.0) then
@@ -941,33 +1619,33 @@
                 else
                   Line = trim(Line)//'     '//num2char(tmp_int%at(sub_j,sub_i,'beta'))
                 end if
-                if (sub_i.ne.NEFMat%Size_vector_beta_col(i)) Line = trim(Line)//' '
+                if (sub_i.ne.NEFMat%SpaceCol%Map%sizeBeta(i)) Line = trim(Line)//' '
               end do
               end if
-              if(i.ne.NEFMat%NumSpace_col) Line = trim(Line)//'|'
+              if(i.ne.NEFMat%SpaceCol%numSpace()) Line = trim(Line)//'|'
             end do
             write(6,*) trim(Line)
           end do
-          if(j.ne.NEFMat%NumSpace_row) &
+          if(j.ne.NEFMat%SpaceRow%numSpace()) &
              write(6,*) '----------------------------------------------------------------------&
                     &----------------------------------------------------------------------'
         end do
         line_num = 0
         write(6,*) 'Alpha-Beta'
-        do j = 1, NEFMat%NumSpace_row
-          do sub_j = 1, NEFMat%Size_vector_beta_row(j)
+        do j = 1, NEFMat%SpaceRow%numSpace()
+          do sub_j = 1, NEFMat%SpaceRow%Map%sizeBeta(j)
             line_num = line_num + 1
             col_num = 1
-            Line = num2char(NEFMat%Map_Matrix_Row(j)%at(sub_j,'beta'))
-            do i = 1, NEFMat%NumSpace_col
+            Line = num2char(mqc_nef_axis_orbital(NEFMat%SpaceRow,j,sub_j,'beta'))
+            do i = 1, NEFMat%SpaceCol%numSpace()
               if (NEFMat%isBlockZero(j,i)) then
-                do sub_i = 1, NEFMat%Size_vector_alpha_col(i)
+                do sub_i = 1, NEFMat%SpaceCol%Map%sizeAlpha(i)
                   Line = trim(Line)//'     '//num2char(0.00000)
-                  if (sub_i.ne.NEFMat%Size_vector_beta_col(i)) Line = trim(Line)//' '
+                  if (sub_i.ne.NEFMat%SpaceCol%Map%sizeBeta(i)) Line = trim(Line)//' '
                 end do
               else
               tmp_int = NEFMat%iat(j,i)
-              do sub_i = 1, NEFMat%Size_vector_alpha_col(i)
+              do sub_i = 1, NEFMat%SpaceCol%Map%sizeAlpha(i)
                 if (tmp_int%at(sub_j,sub_i,'alphabeta').eq.0.0) then
                   Line = trim(Line)//'     '//num2char(0.00000)
                 else if (tmp_int%at(sub_j,sub_i,'alphabeta').lt.0.0) then
@@ -975,33 +1653,33 @@
                 else
                   Line = trim(Line)//'     '//num2char(tmp_int%at(sub_j,sub_i,'alphabeta'))
                 end if
-                if (sub_i.ne.NEFMat%Size_vector_beta_col(i)) Line = trim(Line)//' '
+                if (sub_i.ne.NEFMat%SpaceCol%Map%sizeBeta(i)) Line = trim(Line)//' '
               end do
               end if
-              if(i.ne.NEFMat%NumSpace_col) Line = trim(Line)//'|'
+              if(i.ne.NEFMat%SpaceCol%numSpace()) Line = trim(Line)//'|'
             end do
             write(6,*) trim(Line)
           end do
-          if(j.ne.NEFMat%NumSpace_row) &
+          if(j.ne.NEFMat%SpaceRow%numSpace()) &
              write(6,*) '----------------------------------------------------------------------&
                     &----------------------------------------------------------------------'    
         end do
         line_num = 0
         write(6,*) 'Beta-Alpha'
-        do j = 1, NEFMat%NumSpace_row
-          do sub_j = 1, NEFMat%Size_vector_alpha_row(j)
+        do j = 1, NEFMat%SpaceRow%numSpace()
+          do sub_j = 1, NEFMat%SpaceRow%Map%sizeAlpha(j)
             line_num = line_num + 1
             col_num = 1
-            Line = num2char(NEFMat%Map_Matrix_Row(j)%at(sub_j,'alpha'))
-            do i = 1, NEFMat%NumSpace_col
+            Line = num2char(mqc_nef_axis_orbital(NEFMat%SpaceRow,j,sub_j,'alpha'))
+            do i = 1, NEFMat%SpaceCol%numSpace()
               if (NEFMat%isBlockZero(j,i)) then
-                do sub_i = 1, NEFMat%Size_vector_beta_col(i)
+                do sub_i = 1, NEFMat%SpaceCol%Map%sizeBeta(i)
                   Line = trim(Line)//'     '//num2char(0.00000)
-                  if (sub_i.ne.NEFMat%Size_vector_alpha_col(i)) Line = trim(Line)//' '
+                  if (sub_i.ne.NEFMat%SpaceCol%Map%sizeAlpha(i)) Line = trim(Line)//' '
                 end do
               else
               tmp_int = NEFMat%iat(j,i)
-              do sub_i = 1, NEFMat%Size_vector_beta_col(i)
+              do sub_i = 1, NEFMat%SpaceCol%Map%sizeBeta(i)
                 if (tmp_int%at(sub_j,sub_i,'betaalpha').eq.0.0) then
                   Line = trim(Line)//'     '//num2char(0.00000)
                 else if (tmp_int%at(sub_j,sub_i,'betaalpha').lt.0.0) then
@@ -1009,27 +1687,27 @@
                 else
                   Line = trim(Line)//'     '//num2char(tmp_int%at(sub_j,sub_i,'betaalpha'))
                 end if
-                if (sub_i.ne.NEFMat%Size_vector_alpha_col(i)) Line = trim(Line)//' '
+                if (sub_i.ne.NEFMat%SpaceCol%Map%sizeAlpha(i)) Line = trim(Line)//' '
               end do
               end if
-              if(i.ne.NEFMat%NumSpace_col) Line = trim(Line)//'|'
+              if(i.ne.NEFMat%SpaceCol%numSpace()) Line = trim(Line)//'|'
             end do
             write(6,*) trim(Line)
           end do
-          if(j.ne.NEFMat%NumSpace_row) &
+          if(j.ne.NEFMat%SpaceRow%numSpace()) &
              write(6,*) '----------------------------------------------------------------------&
                     &----------------------------------------------------------------------'
         end do
         write(6,*) ' '
       else
-        do i = 1, NEFMat%NumSpace_col
-          do j = 1, NEFMat%NumSpace_row
+        do i = 1, NEFMat%SpaceCol%numSpace()
+          do j = 1, NEFMat%SpaceRow%numSpace()
             if (NEFMat%isBlockZero(j,i)) then
               write(iOut,1000) 'Sub-Space '//trim(num2char(j))//','//trim(num2char(i))//&
-                   ' (all zero) dims: row alpha='//trim(num2char(NEFMat%Size_vector_alpha_row(j)))//&
-                   ' beta='//trim(num2char(NEFMat%Size_vector_beta_row(j)))//&
-                   ' col alpha='//trim(num2char(NEFMat%Size_vector_alpha_col(i)))//&
-                   ' beta='//trim(num2char(NEFMat%Size_vector_beta_col(i)))
+                   ' (all zero) dims: row alpha='//trim(num2char(NEFMat%SpaceRow%Map%sizeAlpha(j)))//&
+                   ' beta='//trim(num2char(NEFMat%SpaceRow%Map%sizeBeta(j)))//&
+                   ' col alpha='//trim(num2char(NEFMat%SpaceCol%Map%sizeAlpha(i)))//&
+                   ' beta='//trim(num2char(NEFMat%SpaceCol%Map%sizeBeta(i)))
             else
               call mqc_print(NEFMat%iat(j,i),iOut,&
                     'Sub-Space '//trim(num2char(j))//','//trim(num2char(i)))
@@ -1130,11 +1808,277 @@
            symmetry,sameBraKet)
 !
         implicit none
-        integer(kind=int64) :: nef_bidx
         class(mqc_nef_matrix),intent(inOut)::NEFMat
         type(mqc_scf_eigenvalues),dimension(:),allocatable,intent(in)::initial_map_matrix_row
         type(mqc_scf_eigenvalues),dimension(:),allocatable,intent(in),optional::initial_map_matrix_col
-        type(mqc_scf_eigenvalues),dimension(:),allocatable::active_map_matrix_col
+        Class(*),Optional::scalar
+        character(len=*),intent(in),optional::symmetry
+        logical,intent(in),optional::sameBraKet
+        type(mqc_nef_space)::rowSpace,colSpace
+!
+!       S1b: the maps become orbital MQC_NEF_Space axes, spin-resolved (legacy Matrix blocks
+!       hold alpha and beta even for 'space' maps; the sizes are the legacy ones)
+        call rowSpace%init(initial_map_matrix_row,spinFree=.false.)
+        if(present(initial_map_matrix_col)) then
+          call colSpace%init(initial_map_matrix_col,spinFree=.false.)
+          call mqc_nef_matrix_init_core(NEFMat,rowSpace,colSpace,.true.,scalar,symmetry,&
+            sameBraKet)
+        else
+          call mqc_nef_matrix_init_core(NEFMat,rowSpace,rowSpace,.false.,scalar,symmetry,&
+            sameBraKet)
+        end if
+!
+      end subroutine mqc_nef_matrix_initialize
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Init_Map
+!
+!>    \brief <b> MQC_NEF_Matrix_Init_Map initializes a MQC_NEF_Matrix over the spaces made from
+!>    a row Map and an optional column Map, as MQC_NEF_Space init(Map,msChange,opDirection)
+!>    </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFMat
+!>    \verbatim
+!>        NEFMat is Class(MQC_NEF_Matrix)
+!>        The MQC NEF Matrix to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] rowMap
+!>    \verbatim
+!>        rowMap is Type(MQC_NEF_Map)
+!>        Layout of the row axis.
+!>    \endverbatim
+!>
+!>    \param[in] scalar
+!>    \verbatim
+!>        scalar is Class(*),Optional
+!>        Value of every element. If not present, the value is 0.0.
+!>    \endverbatim
+!>
+!>    \param[in] colMap
+!>    \verbatim
+!>        colMap is Type(MQC_NEF_Map),Optional
+!>        Layout of the column axis (absent = the row axis).
+!>    \endverbatim
+!>
+!>    \param[in] rowMsChange
+!>    \verbatim
+!>        rowMsChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs of the row axis.
+!>    \endverbatim
+!>
+!>    \param[in] colMsChange
+!>    \verbatim
+!>        colMsChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs of the column axis (absent with colMap absent = rowMsChange).
+!>    \endverbatim
+!>
+!>    \param[in] rowDirection
+!>    \verbatim
+!>        rowDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra' for the row axis.
+!>    \endverbatim
+!>
+!>    \param[in] colDirection
+!>    \verbatim
+!>        colDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra' for the column axis.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label given by the builder: 'hermitian', 'antihermitian'
+!>        or 'asymmetric' (default). Never changed after init.
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false.. Never changed
+!>        after init.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_init_map(NEFMat,rowMap,scalar,colMap,rowMsChange,colMsChange,&
+           rowDirection,colDirection,symmetry,sameBraKet)
+!
+        implicit none
+        class(mqc_nef_matrix),intent(inOut)::NEFMat
+        type(mqc_nef_map),intent(in)::rowMap
+        Class(*),Optional::scalar
+        type(mqc_nef_map),intent(in),optional::colMap
+        integer,dimension(:),intent(in),optional::rowMsChange,colMsChange
+        character(len=*),intent(in),optional::rowDirection,colDirection,symmetry
+        logical,intent(in),optional::sameBraKet
+        type(mqc_nef_space)::rowSpace,colSpace
+!
+        call rowSpace%init(rowMap,rowMsChange,rowDirection)
+        if(present(colMap)) then
+          call colSpace%init(colMap,colMsChange,colDirection)
+          call mqc_nef_matrix_init_core(NEFMat,rowSpace,colSpace,.true.,scalar,symmetry,&
+            sameBraKet)
+        else
+          call colSpace%init(rowMap,rowMsChange,colDirection)
+          call mqc_nef_matrix_init_core(NEFMat,rowSpace,colSpace,present(colDirection),scalar,&
+            symmetry,sameBraKet)
+        end if
+!
+      end subroutine mqc_nef_matrix_init_map
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Init_Space
+!
+!>    \brief <b> MQC_NEF_Matrix_Init_Space initializes a MQC_NEF_Matrix over given row and
+!>    (optional) column MQC_NEF_Space axes </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFMat
+!>    \verbatim
+!>        NEFMat is Class(MQC_NEF_Matrix)
+!>        The MQC NEF Matrix to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] rowSpace
+!>    \verbatim
+!>        rowSpace is Type(MQC_NEF_Space)
+!>        The row axis.
+!>    \endverbatim
+!>
+!>    \param[in] scalar
+!>    \verbatim
+!>        scalar is Class(*),Optional
+!>        Value of every element. If not present, the value is 0.0.
+!>    \endverbatim
+!>
+!>    \param[in] colSpace
+!>    \verbatim
+!>        colSpace is Type(MQC_NEF_Space),Optional
+!>        The column axis (absent = the row axis).
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label given by the builder: 'hermitian', 'antihermitian'
+!>        or 'asymmetric' (default). Never changed after init.
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false.. Never changed
+!>        after init.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_init_space(NEFMat,rowSpace,scalar,colSpace,symmetry,sameBraKet)
+!
+        implicit none
+        class(mqc_nef_matrix),intent(inOut)::NEFMat
+        type(mqc_nef_space),intent(in)::rowSpace
+        Class(*),Optional::scalar
+        type(mqc_nef_space),intent(in),optional::colSpace
+        character(len=*),intent(in),optional::symmetry
+        logical,intent(in),optional::sameBraKet
+!
+        if(present(colSpace)) then
+          call mqc_nef_matrix_init_core(NEFMat,rowSpace,colSpace,.true.,scalar,symmetry,&
+            sameBraKet)
+        else
+          call mqc_nef_matrix_init_core(NEFMat,rowSpace,rowSpace,.false.,scalar,symmetry,&
+            sameBraKet)
+        end if
+!
+      end subroutine mqc_nef_matrix_init_space
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Init_Core
+!
+!>    \brief <b> MQC_NEF_Matrix_Init_Core (private) sets the axes, labels and blocks of a
+!>    MQC_NEF_Matrix </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Legacy MQC_NEF_Matrix_Initialize body. testSymm = .false. when the column axis is the
+!>    row axis by construction (same_vec = .true. without a test). S1b: spin-free axes are
+!>    not supported (a Matrix block holds alpha and beta; restricted Matrix storage is S2).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFMat
+!>    \verbatim
+!>        NEFMat is Class(MQC_NEF_Matrix)
+!>        The MQC NEF Matrix to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] rowSpace
+!>    \verbatim
+!>        rowSpace is Type(MQC_NEF_Space)
+!>        The row axis.
+!>    \endverbatim
+!>
+!>    \param[in] colSpace
+!>    \verbatim
+!>        colSpace is Type(MQC_NEF_Space)
+!>        The column axis.
+!>    \endverbatim
+!>
+!>    \param[in] testSymm
+!>    \verbatim
+!>        testSymm is Logical
+!>        .true.: decide row = column by MQC_NEF_Matrix_Test_Map_Symmetry.
+!>    \endverbatim
+!>
+!>    \param[in] scalar
+!>    \verbatim
+!>        scalar is Class(*),Optional
+!>        Value of every element. If not present, the value is 0.0.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label given by the builder: 'hermitian', 'antihermitian'
+!>        or 'asymmetric' (default). Never changed after init.
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false.. Never changed
+!>        after init.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_init_core(NEFMat,rowSpace,colSpace,testSymm,scalar,symmetry,&
+           sameBraKet)
+!
+        implicit none
+        integer(kind=int64) :: nef_bidx
+        class(mqc_nef_matrix),intent(inOut)::NEFMat
+        type(mqc_nef_space),intent(in)::rowSpace,colSpace
+        logical,intent(in)::testSymm
         Class(*),Optional::scalar
         character(len=*),intent(in),optional::symmetry
         logical,intent(in),optional::sameBraKet
@@ -1143,6 +2087,9 @@
         type(mqc_scalar)::scalarCheck
         Real(kind=real64)::Thresh
         logical::scalarIsZero,scalarIsReal,scalarIsImag
+!
+        if(rowSpace%isSpinFree().or.colSpace%isSpinFree()) call mqc_error('mqc_nef_matrix_'//&
+          'init: spin-free Matrix axes are not supported yet (S1b)',6)
 !
         If(MQC_very_small.gt.0.0) then
           Thresh = MQC_very_small
@@ -1175,17 +2122,11 @@
           scalarIsZero = .true.
         end if
 !
-        NEFMat%NumSpace_row = size(initial_map_matrix_row)
-        NEFMat%Map_Matrix_row = initial_map_matrix_row
-        if(present(initial_map_matrix_col)) then
-          NEFMat%NumSpace_col = size(initial_map_matrix_col)
-          active_map_matrix_col = initial_map_matrix_col
-          NEFMat%Map_Matrix_col = initial_map_matrix_col
+        NEFMat%SpaceRow = rowSpace
+        NEFMat%SpaceCol = colSpace
+        if(testSymm) then
           same_vec = mqc_NEF_Matrix_Test_Map_Symmetry(NEFMat)
         else
-          NEFMat%NumSpace_col = NEFMat%NumSpace_row
-          active_map_matrix_col = initial_map_matrix_row
-          NEFMat%Map_Matrix_col = initial_map_matrix_row
           same_vec = .true.
         end if
 !
@@ -1204,41 +2145,26 @@
               6,'symmetry',NEFMat%Symmetry)
         end if
 !
-!       !!!Bookkeeping!!!
-        if(allocated(NEFMat%Size_vector_alpha_row)) deallocate(NEFMat%Size_vector_alpha_row)
-        if(allocated(NEFMat%Size_vector_alpha_col)) deallocate(NEFMat%Size_vector_alpha_col)
-        if(allocated(NEFMat%Size_vector_beta_row)) deallocate(NEFMat%Size_vector_beta_row)
-        if(allocated(NEFMat%Size_vector_beta_col)) deallocate(NEFMat%Size_vector_beta_col)
-        allocate(NEFMat%Size_vector_alpha_row(NEFMat%NumSpace_row))
-        allocate(NEFMat%Size_vector_beta_row(NEFMat%NumSpace_row))
-        allocate(NEFMat%Size_vector_alpha_col(NEFMat%NumSpace_col))
-        allocate(NEFMat%Size_vector_beta_col(NEFMat%NumSpace_col))
 !       !!!MainData!!!
         if(allocated(NEFMat%Main_matrix)) deallocate(NEFMat%Main_matrix)
         if(allocated(NEFMat%Zero_Flag)) deallocate(NEFMat%Zero_Flag)
-        allocate(NEFMat%Main_matrix(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
-        allocate(NEFMat%Zero_Flag(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
+        allocate(NEFMat%Main_matrix(NEFMat%SpaceRow%numSpace()*NEFMat%SpaceCol%numSpace()))
+        allocate(NEFMat%Zero_Flag(NEFMat%SpaceRow%numSpace()*NEFMat%SpaceCol%numSpace()))
         if(allocated(NEFMat%Block_MaxAbs)) deallocate(NEFMat%Block_MaxAbs)
-        allocate(NEFMat%Block_MaxAbs(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
+        allocate(NEFMat%Block_MaxAbs(NEFMat%SpaceRow%numSpace()*NEFMat%SpaceCol%numSpace()))
 !
         NEFMat%Zero_Flag=.true.
         NEFMat%Block_MaxAbs=0.0
-        do i = 1, NEFMat%NumSpace_row
-          NEFMat%Size_vector_alpha_row(i) = Size(initial_map_matrix_row(i),'alpha')
-          NEFMat%Size_vector_beta_row(i) = Size(initial_map_matrix_row(i),'beta')
-          do j = 1, NEFMat%NumSpace_col
-            if(i.eq.1) then
-              NEFMat%Size_vector_alpha_col(j) = Size(active_map_matrix_col(j),'alpha')
-              NEFMat%Size_vector_beta_col(j) = Size(active_map_matrix_col(j),'beta')
-            end if
+        do i = 1, NEFMat%SpaceRow%numSpace()
+          do j = 1, NEFMat%SpaceCol%numSpace()
             if (i.lt.j.and.NEFMat%Mirrored) cycle
             if (same_vec.and.i.eq.j) then
               nef_bidx = NEFMat%blockIndex([1,i],[2,i])
               NEFMat%Zero_Flag(nef_bidx) = scalarIsZero
               !if (.not.scalarIsZero) then
                 call NEFMat%Main_matrix(nef_bidx)%init(&
-                       Size(initial_map_matrix_row(i),'alpha'),&
-                       Size(initial_map_matrix_row(i),'beta'),&
+                       NEFMat%SpaceRow%Map%sizeAlpha(i),&
+                       NEFMat%SpaceRow%Map%sizeBeta(i),&
                        scalar=scalarCheck)
                 NEFMat%Block_MaxAbs(nef_bidx) = NEFMat%Main_matrix(nef_bidx)%maxAbs()
               !end if
@@ -1247,18 +2173,60 @@
               NEFMat%Zero_Flag(nef_bidx) = scalarIsZero
               !if (.not.scalarIsZero) then
                 call NEFMat%Main_matrix(nef_bidx)%init(&
-                       Size(initial_map_matrix_row(i),'alpha'),&
-                       Size(initial_map_matrix_row(i),'beta'),&
+                       NEFMat%SpaceRow%Map%sizeAlpha(i),&
+                       NEFMat%SpaceRow%Map%sizeBeta(i),&
                        scalar=scalarCheck,&
-                       nAlpha2=Size(active_map_matrix_col(j),'alpha'),&
-                       nBeta2=Size(active_map_matrix_col(j),'beta'))
+                       nAlpha2=NEFMat%SpaceCol%Map%sizeAlpha(j),&
+                       nBeta2=NEFMat%SpaceCol%Map%sizeBeta(j))
                 NEFMat%Block_MaxAbs(nef_bidx) = NEFMat%Main_matrix(nef_bidx)%maxAbs()
               !end if
             end if
           end do
         end do
 !
-      end subroutine mqc_nef_matrix_initialize
+      end subroutine mqc_nef_matrix_init_core
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Get_Space
+!
+!>    \brief <b> MQC_NEF_Matrix_Get_Space returns one axis of a MQC_NEF_Matrix </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFMat
+!>    \verbatim
+!>        NEFMat is Class(MQC_NEF_Matrix)
+!>        The MQC NEF Matrix.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Integer
+!>        1 = rows, 2 = columns.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_matrix_get_space(NEFMat,axis) result(axisSpace)
+!
+        implicit none
+        class(mqc_nef_matrix),intent(in)::NEFMat
+        integer,intent(in)::axis
+        type(mqc_nef_space)::axisSpace
+!
+        select case(axis)
+        case(1)
+          axisSpace = NEFMat%SpaceRow
+        case(2)
+          axisSpace = NEFMat%SpaceCol
+        case default
+          call mqc_error_i('mqc_nef_matrix_get_space: axis must be 1 or 2',6,'axis',axis)
+        end select
+!
+      end function mqc_nef_matrix_get_space
 !
 !
 !     PROCEDURE MQC_NEF_Matrix_Test_Map_Symmetry
@@ -1295,14 +2263,18 @@
         logical::same
         integer::i
 !
-        same = (NEFMat%NumSpace_col.eq.NEFMat%NumSpace_row)
-        if(same) then
-          do i = 1, NEFMat%NumSpace_col 
-            if(NEFMat%Map_Matrix_Col(i).ne.NEFMat%Map_Matrix_Row(i)) then
-              same = .false.
-              exit
-            end if
-          end do
+        if(NEFMat%SpaceRow%isTrailHead().and.NEFMat%SpaceCol%isTrailHead()) then
+          same = (NEFMat%SpaceCol%numSpace().eq.NEFMat%SpaceRow%numSpace())
+          if(same) then
+            do i = 1, NEFMat%SpaceCol%numSpace()
+              if(NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(i).ne.NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(i)) then
+                same = .false.
+                exit
+              end if
+            end do
+          end if
+        else
+          same = NEFMat%SpaceRow%isEqual(NEFMat%SpaceCol)
         end if
 !
       end function mqc_NEF_Matrix_Test_Map_Symmetry    
@@ -1403,13 +2375,15 @@
               'integral%getSymm()',integral%getSymm())
         end if
 !
-        do row = 1, NEFMat%NumSpace_row
-          row_alpha = NEFMat%Map_Matrix_Row(row)%getBlock('alpha')
-          row_beta = NEFMat%Map_Matrix_Row(row)%getBlock('beta')
+        if(.not.(NEFMat%SpaceRow%isTrailHead().and.NEFMat%SpaceCol%isTrailHead())) call mqc_error(&
+          'mqc_nef_matrix_import_integral: needs orbital (trailHead) axes',6)
+        do row = 1, NEFMat%SpaceRow%numSpace()
+          row_alpha = NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(row)%getBlock('alpha')
+          row_beta = NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(row)%getBlock('beta')
           rowSize = size(row_alpha)+size(row_beta)
-          do col = 1, NEFMat%NumSpace_col
-            col_alpha = NEFMat%Map_Matrix_Col(col)%getBlock('alpha')
-            col_beta = NEFMat%Map_Matrix_Col(col)%getBlock('beta')
+          do col = 1, NEFMat%SpaceCol%numSpace()
+            col_alpha = NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(col)%getBlock('alpha')
+            col_beta = NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(col)%getBlock('beta')
             colSize = size(col_alpha)+size(col_beta)
             if(row.lt.col.and.NEFMat%Mirrored) cycle
             nef_bidx = NEFMat%blockIndex([1,row],[2,col])
@@ -1503,17 +2477,17 @@
       integer(kind=int64)::nef_bidx
       logical::zeroBlock
 !
-      if(integral%blockSize('alpha',1).ne.NEFMat%Size_vector_alpha_row(row).or.&
-         integral%blockSize('beta',1).ne.NEFMat%Size_vector_beta_row(row).or.&
-         integral%blockSize('alpha',2).ne.NEFMat%Size_vector_alpha_col(col).or.&
-         integral%blockSize('beta',2).ne.NEFMat%Size_vector_beta_col(col)) &
+      if(integral%blockSize('alpha',1).ne.NEFMat%SpaceRow%Map%sizeAlpha(row).or.&
+         integral%blockSize('beta',1).ne.NEFMat%SpaceRow%Map%sizeBeta(row).or.&
+         integral%blockSize('alpha',2).ne.NEFMat%SpaceCol%Map%sizeAlpha(col).or.&
+         integral%blockSize('beta',2).ne.NEFMat%SpaceCol%Map%sizeBeta(col)) &
         call mqc_error_i('mqc_nef_matrix_integral_put: integral dimensions do not '//&
           'match the target block dimensions at (row,col)',6,&
           'row',row,'col',col,&
           'integral_alphaRow',integral%blockSize('alpha',1),&
-          'block_alphaRow',NEFMat%Size_vector_alpha_row(row),&
+          'block_alphaRow',NEFMat%SpaceRow%Map%sizeAlpha(row),&
           'integral_betaRow',integral%blockSize('beta',1),&
-          'block_betaRow',NEFMat%Size_vector_beta_row(row))
+          'block_betaRow',NEFMat%SpaceRow%Map%sizeBeta(row))
 !
 !     A zero off-diagonal block is flagged zero; a diagonal block is always stored.
       zeroBlock = (row.ne.col.and.integral%getSymm().eq.'fullsymmetric')
@@ -1600,10 +2574,10 @@
 !       The returned block is always the (row,col) block, also above the block
 !       diagonal (row<col): rows from space row, columns from space col.
         call integralOut%init(&
-               Size(NEFMat%Map_Matrix_Row(row),'alpha'),&
-               Size(NEFMat%Map_Matrix_Row(row),'beta'),&
-               nAlpha2=Size(NEFMat%Map_Matrix_Col(col),'alpha'),&
-               nBeta2=Size(NEFMat%Map_Matrix_Col(col),'beta'))
+               Size(mqc_nef_axis_block_map(NEFMat%SpaceRow,row),'alpha'),&
+               Size(mqc_nef_axis_block_map(NEFMat%SpaceRow,row),'beta'),&
+               nAlpha2=Size(mqc_nef_axis_block_map(NEFMat%SpaceCol,col),'alpha'),&
+               nBeta2=Size(mqc_nef_axis_block_map(NEFMat%SpaceCol,col),'beta'))
       else if(.not.NEFMat%Mirrored.or.row.ge.col) then
         integralOut = NEFMat%Main_Matrix(nef_bidx)
       else if(NEFMat%Symmetry.eq.'hermitian') then
@@ -1711,46 +2685,48 @@
         type(mqc_vector)::tmp_alpha,tmp_beta
         integer::ia,ja,ib,jb,row,col,maxColAlpha,maxColBeta,maxRowAlpha,maxRowBeta
 !
+        if(.not.(NEFMat%SpaceRow%isTrailHead().and.NEFMat%SpaceCol%isTrailHead())) call mqc_error(&
+          'mqc_nef_matrix_export_integral: needs orbital (trailHead) axes',6)
         maxColAlpha = 0
         maxColBeta  = 0
         maxRowAlpha = 0
         maxRowBeta  = 0
-        do row = 1, NEFMat%NumSpace_row
-          maxRowAlpha = maxRowAlpha + NEFMat%Size_vector_alpha_row(row)
-          maxRowBeta = maxRowBeta + NEFMat%Size_vector_beta_row(row)
+        do row = 1, NEFMat%SpaceRow%numSpace()
+          maxRowAlpha = maxRowAlpha + NEFMat%SpaceRow%Map%sizeAlpha(row)
+          maxRowBeta = maxRowBeta + NEFMat%SpaceRow%Map%sizeBeta(row)
         end do
-        do col = 1, NEFMat%NumSpace_col
-          maxColAlpha = maxColAlpha + NEFMat%Size_vector_alpha_col(col)
-          maxColBeta = maxColBeta + NEFMat%Size_vector_beta_col(col)
+        do col = 1, NEFMat%SpaceCol%numSpace()
+          maxColAlpha = maxColAlpha + NEFMat%SpaceCol%Map%sizeAlpha(col)
+          maxColBeta = maxColBeta + NEFMat%SpaceCol%Map%sizeBeta(col)
         end do
 !
         call integral%init(maxRowAlpha,maxRowBeta,nAlpha2=maxColAlpha,nBeta2=maxColBeta)
-        do row = 1, NEFMat%NumSpace_row
-          do col = 1, NEFMat%NumSpace_col
+        do row = 1, NEFMat%SpaceRow%numSpace()
+          do col = 1, NEFMat%SpaceCol%numSpace()
             if(NEFMat%isBlockZero(row,col)) cycle
             tmp_integral = NEFMat%iat(row,col)
-            do ia = 1, NEFMat%Size_vector_alpha_row(row)
-              do ja = 1, NEFMat%Size_vector_alpha_col(col)
+            do ia = 1, NEFMat%SpaceRow%Map%sizeAlpha(row)
+              do ja = 1, NEFMat%SpaceCol%Map%sizeAlpha(col)
                    call integral%put(tmp_integral%at(ia,ja,'alpha'),&
-                              NEFMat%Map_Matrix_Row(row)%at(ia,'alpha'),&
-                              NEFMat%Map_Matrix_Col(col)%at(ja,'alpha'),'alpha')
+                              NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(row)%at(ia,'alpha'),&
+                              NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(col)%at(ja,'alpha'),'alpha')
               end do
-              do ja = 1, NEFMat%Size_vector_beta_col(col)
+              do ja = 1, NEFMat%SpaceCol%Map%sizeBeta(col)
                 call integral%put(tmp_integral%at(ia,ja,'betaalpha'),&
-                           NEFMat%Map_Matrix_Row(row)%at(ia,'alpha'),&
-                           NEFMat%Map_Matrix_Col(col)%at(ja,'beta'),'betaalpha')
+                           NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(row)%at(ia,'alpha'),&
+                           NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(col)%at(ja,'beta'),'betaalpha')
               end do
             end do
-            do ia = 1, NEFMat%Size_vector_beta_row(row)
-              do ja = 1, NEFMat%Size_vector_alpha_col(col)
+            do ia = 1, NEFMat%SpaceRow%Map%sizeBeta(row)
+              do ja = 1, NEFMat%SpaceCol%Map%sizeAlpha(col)
                 call integral%put(tmp_integral%at(ia,ja,'alphabeta'),&
-                           NEFMat%Map_Matrix_Row(row)%at(ia,'beta'),&
-                           NEFMat%Map_Matrix_Col(col)%at(ja,'alpha'),'alphabeta')
+                           NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(row)%at(ia,'beta'),&
+                           NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(col)%at(ja,'alpha'),'alphabeta')
               end do
-              do ja = 1, NEFMat%Size_vector_beta_col(col)
+              do ja = 1, NEFMat%SpaceCol%Map%sizeBeta(col)
                 call integral%put(tmp_integral%at(ia,ja,'beta'),&
-                           NEFMat%Map_Matrix_Row(row)%at(ia,'beta'),&
-                           NEFMat%Map_Matrix_Col(col)%at(ja,'beta'),'beta')
+                           NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(row)%at(ia,'beta'),&
+                           NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(col)%at(ja,'beta'),'beta')
               end do
             end do
           end do
@@ -1805,9 +2781,11 @@
         type(mqc_scalar)::zero
 !
         zero = 0.0
-        do row = 1, NEFVec%NumSpace
-          tmp_alpha = NEFVec%Map_Matrix(row)%getBlock('alpha')
-          tmp_beta = NEFVec%Map_Matrix(row)%getBlock('beta')
+        if(.not.NEFVec%Space%isTrailHead()) call mqc_error('mqc_nef_vector_import_vector: '//&
+          'only orbital (trailHead) axes',6)
+        do row = 1, NEFVec%Space%numSpace()
+          tmp_alpha = NEFVec%Space%Map%trailHead(1)%orbitalMap(row)%getBlock('alpha')
+          tmp_beta = NEFVec%Space%Map%trailHead(1)%orbitalMap(row)%getBlock('beta')
           call NEFVec%Main_Vector(row)%init(size(tmp_alpha),zero,size(tmp_beta))
           do el = 1, size(tmp_alpha)
              call NEFVec%Main_Vector(row)%put(vector%at(tmp_alpha%at(el)),el,'alpha')
@@ -1862,33 +2840,33 @@
       type(mqc_scf_integral)::blockOut
       logical::started
 !
-      if(NEFMatrixA%NumSpace_col.ne.NEFMatrixB%NumSpace_row) &
+      if(NEFMatrixA%SpaceCol%numSpace().ne.NEFMatrixB%SpaceRow%numSpace()) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nefmatrix_nefmatrix_multiply',6,&
-        'NEFMatA%NumSpace_col',NEFMatrixA%NumSpace_col,&
-        'NEFMatB%NumSpace_row',NEFMatrixB%NumSpace_row)
+        'NEFMatA%NumSpace_col',NEFMatrixA%SpaceCol%numSpace(),&
+        'NEFMatB%NumSpace_row',NEFMatrixB%SpaceRow%numSpace())
 
-      do colA = 1, NEFMatrixA%NumSpace_col
-        if(NEFMatrixA%Size_vector_alpha_col(colA)&
-           .ne.NEFMatrixB%Size_vector_alpha_row(colA).or. &
-           NEFMatrixA%Size_vector_beta_col(colA)&
-           .ne.NEFMatrixB%Size_vector_beta_row(colA)) &
+      do colA = 1, NEFMatrixA%SpaceCol%numSpace()
+        if(NEFMatrixA%SpaceCol%Map%sizeAlpha(colA)&
+           .ne.NEFMatrixB%SpaceRow%Map%sizeAlpha(colA).or. &
+           NEFMatrixA%SpaceCol%Map%sizeBeta(colA)&
+           .ne.NEFMatrixB%SpaceRow%Map%sizeBeta(colA)) &
           call mqc_error_i('NEF subspace dimensions are &
           &not conformable in mqc_nefmatrix_nefmatrix_multiply',6,&
           'Sub-space index (colA)', colA,&
-          'NEFMatA%Size_vector_alpha_col(colA)',NEFMatrixA%Size_vector_alpha_col(colA),&
-          'NEFMatB%Size_vector_alpha_row(colA)',NEFMatrixB%Size_vector_alpha_row(colA),&
-          'NEFMatA%Size_vector_beta_col(colA)',NEFMatrixA%Size_vector_beta_col(colA),&
-          'NEFMatB%Size_vector_beta_row(colA)',NEFMatrixB%Size_vector_beta_row(colA))
+          'NEFMatA%Size_vector_alpha_col(colA)',NEFMatrixA%SpaceCol%Map%sizeAlpha(colA),&
+          'NEFMatB%Size_vector_alpha_row(colA)',NEFMatrixB%SpaceRow%Map%sizeAlpha(colA),&
+          'NEFMatA%Size_vector_beta_col(colA)',NEFMatrixA%SpaceCol%Map%sizeBeta(colA),&
+          'NEFMatB%Size_vector_beta_row(colA)',NEFMatrixB%SpaceRow%Map%sizeBeta(colA))
       end do
 
-      call NEFMatrixOut%init(NEFMatrixA%Map_Matrix_Row,&
-          initial_map_matrix_col=NEFMatrixB%Map_Matrix_Col,&
+      call NEFMatrixOut%init(mqc_nef_out_axis(NEFMatrixA%SpaceRow,.false.),&
+          colSpace=mqc_nef_out_axis(NEFMatrixB%SpaceCol,.false.),&
            sameBraKet=(NEFMatrixA%sameBraKet.and.NEFMatrixB%sameBraKet))
-      do rowA = 1, NEFMatrixA%NumSpace_row
-        do colB = 1, NEFMatrixB%NumSpace_col
+      do rowA = 1, NEFMatrixA%SpaceRow%numSpace()
+        do colB = 1, NEFMatrixB%SpaceCol%numSpace()
           started = .false.
-          do colA = 1, NEFMatrixA%NumSpace_col
+          do colA = 1, NEFMatrixA%SpaceCol%numSpace()
             if (NEFMatrixA%isBlockZero(rowA,colA).or.NEFMatrixB%isBlockZero(colA,colB)) cycle
             if (.not.started) then
               blockOut = matmul(NEFMatrixA%iat(rowA,colA),NEFMatrixB%iat(colA,colB))
@@ -1950,31 +2928,31 @@
       integer(kind=int64)::nRowAlpha,nRowBeta
       logical::started
 !
-      if(NEFMatrixA%NumSpace_col.ne.NEFVectorB%NumSpace) &
+      if(NEFMatrixA%SpaceCol%numSpace().ne.NEFVectorB%Space%numSpace()) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nefmatrix_nefvector_multiply',6,&
-        'NEFMatA%NumSpace_col',NEFMatrixA%NumSpace_col,&
-        'NEFVecB%NumSpace',NEFVectorB%NumSpace)
+        'NEFMatA%NumSpace_col',NEFMatrixA%SpaceCol%numSpace(),&
+        'NEFVecB%NumSpace',NEFVectorB%Space%numSpace())
 
-      do colA = 1, NEFMatrixA%NumSpace_col
-        if(NEFMatrixA%Size_vector_alpha_col(colA)&
-           .ne.NEFVectorB%Size_vector_alpha(colA).or. &
-           NEFMatrixA%Size_vector_beta_col(colA)&
-           .ne.NEFVectorB%Size_vector_beta(colA)) &
+      do colA = 1, NEFMatrixA%SpaceCol%numSpace()
+        if(NEFMatrixA%SpaceCol%Map%sizeAlpha(colA)&
+           .ne.NEFVectorB%Space%spaceSize(colA,'a').or. &
+           NEFMatrixA%SpaceCol%Map%sizeBeta(colA)&
+           .ne.NEFVectorB%Space%spaceSize(colA,'b')) &
           call mqc_error_i('NEF subspace dimensions are &
           &not conformable in mqc_nefmatrix_nefvector_multiply',6,&
           'Sub-space index (colA)', colA,&
-          'NEFMatA%Size_vector_alpha_col(colA)',NEFMatrixA%Size_vector_alpha_col(colA),&
-          'NEFVecB%Size_vector_alpha(colA)',NEFVectorB%Size_vector_alpha(colA),&
-          'NEFMatA%Size_vector_beta_col(colA)',NEFMatrixA%Size_vector_beta_col(colA),&
-          'NEFVecB%Size_vector_beta(colA)',NEFVectorB%Size_vector_beta(colA))
+          'NEFMatA%Size_vector_alpha_col(colA)',NEFMatrixA%SpaceCol%Map%sizeAlpha(colA),&
+          'NEFVecB%Size_vector_alpha(colA)',NEFVectorB%Space%spaceSize(colA,'a'),&
+          'NEFMatA%Size_vector_beta_col(colA)',NEFMatrixA%SpaceCol%Map%sizeBeta(colA),&
+          'NEFVecB%Size_vector_beta(colA)',NEFVectorB%Space%spaceSize(colA,'b'))
       end do
 
-      call NEFVectorOut%init(NEFMatrixA%Map_Matrix_Row,&
+      call NEFVectorOut%init(mqc_nef_out_axis(NEFMatrixA%SpaceRow),&
            sameBraKet=(NEFMatrixA%sameBraKet.and.NEFVectorB%sameBraKet))
-      do rowA = 1, NEFMatrixA%NumSpace_row
+      do rowA = 1, NEFMatrixA%SpaceRow%numSpace()
         started = .false.
-        do colA = 1, NEFMatrixA%NumSpace_col
+        do colA = 1, NEFMatrixA%SpaceCol%numSpace()
           if (NEFMatrixA%isBlockZero(rowA,colA).or.NEFVectorB%isBlockZero(colA)) cycle
           blockA = NEFMatrixA%iat(rowA,colA)
           if (.not.started) then
@@ -1986,8 +2964,8 @@
         end do
         if (started) then
 !         a spin part missing from every term is zero: give it the row-space size
-          nRowAlpha = NEFMatrixA%Size_vector_alpha_row(rowA)
-          nRowBeta = NEFMatrixA%Size_vector_beta_row(rowA)
+          nRowAlpha = NEFMatrixA%SpaceRow%Map%sizeAlpha(rowA)
+          nRowBeta = NEFMatrixA%SpaceRow%Map%sizeBeta(rowA)
           if (size(acc,'alpha').ne.nRowAlpha.or.size(acc,'beta').ne.nRowBeta) then
             if (size(acc,'alpha').eq.nRowAlpha) then
               padAlpha = acc%getBlock('alpha')
@@ -2050,20 +3028,20 @@
       type(mqc_scf_eigenvalues),dimension(:),allocatable::IntegralMap
       integer(kind=int64)::row,i
 !
-      if(NEFMatA%NumSpace_col.ne.1) &
+      if(NEFMatA%SpaceCol%numSpace().ne.1) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nefmatrix_integral_multiply',6,&
-        'NEFMatA%NumSpace_col',NEFMatA%NumSpace_col)
+        'NEFMatA%NumSpace_col',NEFMatA%SpaceCol%numSpace())
      
-      if(NEFMatA%Size_vector_alpha_col(1)&
+      if(NEFMatA%SpaceCol%Map%sizeAlpha(1)&
          .ne.size(IntegralB,'alpha',1).or. &
-         NEFMatA%Size_vector_beta_col(1)&
+         NEFMatA%SpaceCol%Map%sizeBeta(1)&
          .ne.size(IntegralB,'beta',1)) &
         call mqc_error_i('NEF subspace dimensions are &
         &not conformable in mqc_nefmatrix_integral_multiply',6,&
-        'NEFMatA%Size_vector_alpha_col',NEFMatA%Size_vector_alpha_col(1),&
+        'NEFMatA%Size_vector_alpha_col',NEFMatA%SpaceCol%Map%sizeAlpha(1),&
         'size(IntegralB,alpha,1)',size(IntegralB,'alpha',1),&
-        'NEFMatA%Size_vector_beta_col',NEFMatA%Size_vector_beta_col(1),&
+        'NEFMatA%Size_vector_beta_col',NEFMatA%SpaceCol%Map%sizeBeta(1),&
         'size(IntegralB,beta,1)',size(IntegralB,'beta',1))
 
       allocate(IntegralMap(1))
@@ -2077,9 +3055,9 @@
       end do
 
 
-      call NEFMatOut%init(NEFMatA%Map_Matrix_Row,&
-          initial_map_matrix_col=IntegralMap)
-      do row = 1, NEFMatA%NumSpace_row
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMatA%SpaceRow,.false.),&
+          colSpace=mqc_nef_map_axis(IntegralMap))
+      do row = 1, NEFMatA%SpaceRow%numSpace()
         if (.not.NEFMatA%isBlockZero(row,1)) &
           call NEFMatOut%iput(matmul(NEFMatA%iat(row,1),IntegralB),row,1)
       end do
@@ -2129,20 +3107,20 @@
       type(mqc_scf_eigenvalues),dimension(:),allocatable::IntegralMap
       integer(kind=int64)::col,i
 !
-      if(NEFMatB%NumSpace_row.ne.1) &
+      if(NEFMatB%SpaceRow%numSpace().ne.1) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_integral_nefmatrix_multiply',6,&
-        'NEFMatA%NumSpace_row',NEFMatB%NumSpace_row)
+        'NEFMatA%NumSpace_row',NEFMatB%SpaceRow%numSpace())
  
-      if(NEFMatB%Size_vector_alpha_row(1)&
+      if(NEFMatB%SpaceRow%Map%sizeAlpha(1)&
          .ne.size(IntegralA,'alpha',2).or. & 
-         NEFMatB%Size_vector_beta_row(1)&
+         NEFMatB%SpaceRow%Map%sizeBeta(1)&
          .ne.size(IntegralA,'beta',2)) &
         call mqc_error_i('NEF subspace dimensions are &
         &not conformable in mqc_integral_nefmatrix_multiply',6,&
-        'NEFMatB%Size_vector_alpha_row',NEFMatB%Size_vector_alpha_row(1),&
+        'NEFMatB%Size_vector_alpha_row',NEFMatB%SpaceRow%Map%sizeAlpha(1),&
         'size(IntegralA,alpha,2)',size(IntegralA,'alpha',2),&
-        'NEFMatB%Size_vector_beta_row',NEFMatB%Size_vector_beta_row(1),&
+        'NEFMatB%Size_vector_beta_row',NEFMatB%SpaceRow%Map%sizeBeta(1),&
         'size(IntegralA,beta,2)',size(IntegralA,'beta',2))
 
       allocate(IntegralMap(1))
@@ -2155,9 +3133,9 @@
         call IntegralMap(1)%push(i,'beta')
       end do
 
-      call NEFMatOut%init(IntegralMap,&
-          initial_map_matrix_col=NEFMatB%Map_Matrix_Col)
-      do col = 1, NEFMatB%NumSpace_col
+      call NEFMatOut%init(mqc_nef_map_axis(IntegralMap),&
+          colSpace=mqc_nef_out_axis(NEFMatB%SpaceCol,.false.))
+      do col = 1, NEFMatB%SpaceCol%numSpace()
         if (.not.NEFMatB%isBlockZero(1,col)) &
           call NEFMatOut%iput(matmul(IntegralA,NEFMatB%iat(1,col)),1,col)
       end do
@@ -2205,30 +3183,30 @@
       type(mqc_nef_vector)::NEFVecOut
       integer::col
 !
-      if(NEFVecA%NumSpace.ne.NEFVecB%NumSpace) &
+      if(NEFVecA%Space%numSpace().ne.NEFVecB%Space%numSpace()) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nef_vector_sum',6,&
-        'NEFVecA%NumSpace',NEFVecA%NumSpace,&
-        'NEFVecB%NumSpace',NEFVecB%NumSpace)
+        'NEFVecA%NumSpace',NEFVecA%Space%numSpace(),&
+        'NEFVecB%NumSpace',NEFVecB%Space%numSpace())
 !
-      do col = 1, NEFVecA%NumSpace
-        if (NEFVecA%Size_vector_alpha(col).ne.NEFVecB%Size_vector_alpha(col) .or. &
-                NEFVecA%Size_vector_beta(col) .ne.NEFVecB%Size_vector_beta(col)) &
+      do col = 1, NEFVecA%Space%numSpace()
+        if (NEFVecA%Space%spaceSize(col,'a').ne.NEFVecB%Space%spaceSize(col,'a') .or. &
+                NEFVecA%Space%spaceSize(col,'b') .ne.NEFVecB%Space%spaceSize(col,'b')) &
           call mqc_error_i('NEF subspace dimensions are &
            &not conformable in mqc_nef_vector_sum',6,&
           'Sub-space index (col)', col,&
-          'NEFVecA%Size_vector_alpha(col)',NEFVecA%Size_vector_alpha(col),&
-          'NEFVecB%Size_vector_alpha(col)',NEFVecB%Size_vector_alpha(col),&
-          'NEFVecA%Size_vector_beta(col)',NEFVecA%Size_vector_beta(col),&
-          'NEFVecB%Size_vector_beta(col)',NEFVecB%Size_vector_beta(col))
+          'NEFVecA%Size_vector_alpha(col)',NEFVecA%Space%spaceSize(col,'a'),&
+          'NEFVecB%Size_vector_alpha(col)',NEFVecB%Space%spaceSize(col,'a'),&
+          'NEFVecA%Size_vector_beta(col)',NEFVecA%Space%spaceSize(col,'b'),&
+          'NEFVecB%Size_vector_beta(col)',NEFVecB%Space%spaceSize(col,'b'))
       end do
 !
 !     Operator label: equal labels are kept, mixed labels give 'asymmetric'.
       outSymm = NEFVecA%Symmetry
       if(NEFVecB%Symmetry.ne.outSymm) outSymm = 'asymmetric'
-      call NEFVecOut%init(NEFVecA%Map_Matrix,&
+      call NEFVecOut%init(NEFVecA%Space,&
            symmetry=outSymm,sameBraKet=(NEFVecA%sameBraKet.and.NEFVecB%sameBraKet))
-      do col = 1, NEFVecB%NumSpace
+      do col = 1, NEFVecB%Space%numSpace()
         if (NEFVecA%isBlockZero(col).and.NEFVecB%isBlockZero(col)) then
           continue
         else if (NEFVecA%isBlockZero(col)) then
@@ -2284,40 +3262,40 @@
         integer::col,row
         type(mqc_scf_eigenvalues),dimension(:),allocatable::Map1,Map2
 !
-        if(NEFMatA%NumSpace_col.ne.NEFMatB%NumSpace_col.or.&
-           NEFMatA%NumSpace_row.ne.NEFMatB%NumSpace_row) &
+        if(NEFMatA%SpaceCol%numSpace().ne.NEFMatB%SpaceCol%numSpace().or.&
+           NEFMatA%SpaceRow%numSpace().ne.NEFMatB%SpaceRow%numSpace()) &
           call mqc_error_i('NEF number of subspaces are &
           &not conformable in mqc_nefmatrix_sum',6,&
-          'NEFMatA%NumSpace_col',NEFMatA%NumSpace_col,&
-          'NEFMatB%NumSpace_col',NEFMatB%NumSpace_col,&
-          'NEFMatA%NumSpace_row',NEFMatA%NumSpace_row,&
-          'NEFMatB%NumSpace_row',NEFMatB%NumSpace_row)
+          'NEFMatA%NumSpace_col',NEFMatA%SpaceCol%numSpace(),&
+          'NEFMatB%NumSpace_col',NEFMatB%SpaceCol%numSpace(),&
+          'NEFMatA%NumSpace_row',NEFMatA%SpaceRow%numSpace(),&
+          'NEFMatB%NumSpace_row',NEFMatB%SpaceRow%numSpace())
        
-        do col = 1, NEFMatA%NumSpace_col
-          if(NEFMatA%Size_vector_alpha_col(col)&
-             .ne.NEFMatB%Size_vector_alpha_col(col).or. &
-                 NEFMatA%Size_vector_beta_col(col)  &
-             .ne.NEFMatB%Size_vector_beta_col(col)) &
+        do col = 1, NEFMatA%SpaceCol%numSpace()
+          if(NEFMatA%SpaceCol%Map%sizeAlpha(col)&
+             .ne.NEFMatB%SpaceCol%Map%sizeAlpha(col).or. &
+                 NEFMatA%SpaceCol%Map%sizeBeta(col)  &
+             .ne.NEFMatB%SpaceCol%Map%sizeBeta(col)) &
             call mqc_error_i('NEF subspace dimensions are &
              &not conformable in mqc_nefmatrix_sum',6,&
             'Sub-space index (col)', col,&
-            'NEFMatA%Size_vector_alpha_col(col)',NEFMatA%Size_vector_alpha_col(col),&
-            'NEFMatB%Size_vector_alpha_col(col)',NEFMatB%Size_vector_alpha_col(col),&
-            'NEFMatA%Size_vector_beta_col(col)',NEFMatA%Size_vector_beta_col(col),&
-            'NEFMatB%Size_vector_beta_col(col)',NEFMatB%Size_vector_beta_col(col))
+            'NEFMatA%Size_vector_alpha_col(col)',NEFMatA%SpaceCol%Map%sizeAlpha(col),&
+            'NEFMatB%Size_vector_alpha_col(col)',NEFMatB%SpaceCol%Map%sizeAlpha(col),&
+            'NEFMatA%Size_vector_beta_col(col)',NEFMatA%SpaceCol%Map%sizeBeta(col),&
+            'NEFMatB%Size_vector_beta_col(col)',NEFMatB%SpaceCol%Map%sizeBeta(col))
         end do
-        do row = 1, NEFMatA%NumSpace_row
-          if(NEFMatA%Size_vector_alpha_row(row)&
-             .ne.NEFMatB%Size_vector_alpha_row(row).or. &
-                 NEFMatA%Size_vector_beta_row(row)  &
-             .ne.NEFMatB%Size_vector_beta_row(row)) &
+        do row = 1, NEFMatA%SpaceRow%numSpace()
+          if(NEFMatA%SpaceRow%Map%sizeAlpha(row)&
+             .ne.NEFMatB%SpaceRow%Map%sizeAlpha(row).or. &
+                 NEFMatA%SpaceRow%Map%sizeBeta(row)  &
+             .ne.NEFMatB%SpaceRow%Map%sizeBeta(row)) &
             call mqc_error_i('NEF subspace dimensions are &
              &not conformable in mqc_nefmatrix_sum',6,&
             'Sub-space index (row)', row,&
-            'NEFMatA%Size_vector_alpha_row(row)',NEFMatA%Size_vector_alpha_row(row),&
-            'NEFMatB%Size_vector_alpha_row(row)',NEFMatB%Size_vector_alpha_row(row),&
-            'NEFMatA%Size_vector_beta_row(row)',NEFMatA%Size_vector_beta_row(row),&
-            'NEFMatB%Size_vector_beta_row(row)',NEFMatB%Size_vector_beta_row(row))
+            'NEFMatA%Size_vector_alpha_row(row)',NEFMatA%SpaceRow%Map%sizeAlpha(row),&
+            'NEFMatB%Size_vector_alpha_row(row)',NEFMatB%SpaceRow%Map%sizeAlpha(row),&
+            'NEFMatA%Size_vector_beta_row(row)',NEFMatA%SpaceRow%Map%sizeBeta(row),&
+            'NEFMatB%Size_vector_beta_row(row)',NEFMatB%SpaceRow%Map%sizeBeta(row))
         end do
 !      
 !       Operator label: equal labels are kept, mixed labels give 'asymmetric'.
@@ -2327,8 +3305,8 @@
         Map2 = NEFMatA%getMap(2)
         call NEFMatOut%init(Map1,initial_map_matrix_col=Map2,symmetry=outSymm,&
           sameBraKet=(NEFMatA%sameBraKet.and.NEFMatB%sameBraKet))
-        do row = 1, NEFMatA%NumSpace_row
-          do col = 1, NEFMatA%NumSpace_col
+        do row = 1, NEFMatA%SpaceRow%numSpace()
+          do col = 1, NEFMatA%SpaceCol%numSpace()
             if(NEFMatOut%Mirrored.and.col.gt.row) cycle
             if( .not.NEFMatA%isBlockZero(row,col).and..not.NEFMatB%isBlockZero(row,col)) then
               call NEFMatOut%iput(NEFMatA%iat(row,col)+NEFMatB%iat(row,col),row,col)
@@ -2388,86 +3366,14 @@
       class(mqc_nef_r4),pointer::ref_NEFR4A
       type(mqc_nef_r4),target::full_NEFR4B
       class(mqc_nef_r4),pointer::ref_NEFR4B
-      if(NEFR4A%NumSpace_1.ne.NEFR4B%NumSpace_1)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_sum',6,&
-        'NEFR4A%NumSpace_1',NEFR4A%NumSpace_1,&
-        'NEFR4B%NumSpace_1',NEFR4B%NumSpace_1)
-      if(NEFR4A%NumSpace_2.ne.NEFR4B%NumSpace_2)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_sum',6,&
-        'NEFR4A%NumSpace_2',NEFR4A%NumSpace_2,&
-        'NEFR4B%NumSpace_2',NEFR4B%NumSpace_2)
-      if(NEFR4A%NumSpace_3.ne.NEFR4B%NumSpace_3)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_sum',6,&
-        'NEFR4A%NumSpace_3',NEFR4A%NumSpace_3,&
-        'NEFR4B%NumSpace_3',NEFR4B%NumSpace_3)
-      if(NEFR4A%NumSpace_4.ne.NEFR4B%NumSpace_4)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_sum',6,&
-        'NEFR4A%NumSpace_4',NEFR4A%NumSpace_4,&
-        'NEFR4B%NumSpace_4',NEFR4B%NumSpace_4)
-     
-      do id1 = 1, NEFR4A%NumSpace_1
-        if(NEFR4A%Size_vector_alpha_1(id1)&
-           .ne.NEFR4B%Size_vector_alpha_1(id1).or.&
-           NEFR4A%Size_vector_beta_1(id1)&
-           .ne.NEFR4B%Size_vector_beta_1(id1))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_sum',6,&
-          'Sub-space index (id1)', id1,&
-          'NEFR4A%Size_vector_alpha_1(id1)',NEFR4A%Size_vector_alpha_1(id1),&
-          'NEFR4B%Size_vector_alpha_1(id1)',NEFR4B%Size_vector_alpha_1(id1),&
-          'NEFR4A%Size_vector_beta_1(id1)',NEFR4A%Size_vector_beta_1(id1),&
-          'NEFR4B%Size_vector_beta_1(id1)',NEFR4B%Size_vector_beta_1(id1))
-      end do
-      do id2 = 1, NEFR4A%NumSpace_2
-        if(NEFR4A%Size_vector_alpha_2(id2)&
-           .ne.NEFR4B%Size_vector_alpha_2(id2).or.&
-           NEFR4A%Size_vector_beta_2(id2)&
-           .ne.NEFR4B%Size_vector_beta_2(id2))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_sum',6,&
-          'Sub-space index (id2)', id2,&
-          'NEFR4A%Size_vector_alpha_2(id2)',NEFR4A%Size_vector_alpha_2(id2),&
-          'NEFR4B%Size_vector_alpha_2(id2)',NEFR4B%Size_vector_alpha_2(id2),&
-           'NEFR4A%Size_vector_beta_2(id2)', NEFR4A%Size_vector_beta_2(id2),&
-           'NEFR4B%Size_vector_beta_2(id2)', NEFR4B%Size_vector_beta_2(id2))
-      end do
-      do id3 = 1, NEFR4A%NumSpace_3
-        if(NEFR4A%Size_vector_alpha_3(id3)&
-           .ne.NEFR4B%Size_vector_alpha_3(id3).or.&
-           NEFR4A%Size_vector_beta_3(id3)&
-           .ne.NEFR4B%Size_vector_beta_3(id3))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_sum',6,&
-          'Sub-space index (id3)', id3,&
-          'NEFR4A%Size_vector_alpha_3(id3)',NEFR4A%Size_vector_alpha_3(id3),&
-          'NEFR4B%Size_vector_alpha_3(id3)',NEFR4B%Size_vector_alpha_3(id3),&
-           'NEFR4A%Size_vector_beta_3(id3)', NEFR4A%Size_vector_beta_3(id3),&
-           'NEFR4B%Size_vector_beta_3(id3)', NEFR4B%Size_vector_beta_3(id3))
-      end do
-      do id4 = 1, NEFR4A%NumSpace_4
-        if(NEFR4A%Size_vector_alpha_4(id4)&
-           .ne.NEFR4B%Size_vector_alpha_4(id4).or.&
-           NEFR4A%Size_vector_beta_4(id4)&
-           .ne.NEFR4B%Size_vector_beta_4(id4))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_sum',6,&
-          'Sub-space index (id4)', id4,&
-          'NEFR4A%Size_vector_alpha_4(id4)',NEFR4A%Size_vector_alpha_4(id4),&
-          'NEFR4B%Size_vector_alpha_4(id4)',NEFR4B%Size_vector_alpha_4(id4),&
-           'NEFR4A%Size_vector_beta_4(id4)', NEFR4A%Size_vector_beta_4(id4),&
-           'NEFR4B%Size_vector_beta_4(id4)', NEFR4B%Size_vector_beta_4(id4))
-      end do
+      call mqc_nef_r4_check_conform(NEFR4A,NEFR4B,'mqc_nef_r4_sum')
 
 
 !     Operator label: equal labels are kept, mixed labels give 'asymmetric'.
       outSymm = NEFR4A%Symmetry
       if(NEFR4B%Symmetry.ne.outSymm) outSymm = 'asymmetric'
-      call NEFR4Out%init(NEFR4A%Map_Matrix_1,NEFR4A%Map_Matrix_2,&
-           NEFR4A%Map_Matrix_3,NEFR4A%Map_Matrix_4,&
+      call NEFR4Out%init(mqc_nef_out_axis(NEFR4A%Space(1),.false.),mqc_nef_out_axis(NEFR4A%Space(2),.false.),&
+           mqc_nef_out_axis(NEFR4A%Space(3),.false.),mqc_nef_out_axis(NEFR4A%Space(4),.false.),&
            symmetry=outSymm,sameBraKet=(NEFR4A%sameBraKet.and.NEFR4B%sameBraKet))
 !     P2: inputs share the maps of a mirrored output, so its stored slots are read
 !     in place; a mirrored input feeding a full-storage output is read from a
@@ -2482,10 +3388,10 @@
         full_NEFR4B = mqc_nef_r4_full_storage(NEFR4B)
         ref_NEFR4B => full_NEFR4B
       end if
-      do id1 = 1, NEFR4Out%NumSpace_1
-        do id2 = 1, NEFR4Out%NumSpace_2
-          do id3 = 1, NEFR4Out%NumSpace_3
-            do id4 = 1, NEFR4Out%NumSpace_4
+      do id1 = 1, NEFR4Out%Space(1)%numSpace()
+        do id2 = 1, NEFR4Out%Space(2)%numSpace()
+          do id3 = 1, NEFR4Out%Space(3)%numSpace()
+            do id4 = 1, NEFR4Out%Space(4)%numSpace()
               if(NEFR4Out%isMirrorSlot(id1,id2,id3,id4)) cycle
               if (NEFR4A%isBlockZero(id1,id2,id3,id4).and.NEFR4B%isBlockZero(id1,id2,id3,id4)) then
                 continue
@@ -2540,11 +3446,11 @@
       integer(kind=int64)::row,col
 !
 !     Operator label and bra-ket flag are unchanged.
-      call NEFMatOut%init(NEFMat%Map_Matrix_row,&
-           initial_map_matrix_col=NEFMat%Map_Matrix_col,&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
+           colSpace=mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
-      do row = 1, NEFMatOut%NumSpace_row
-        do col = 1, NEFMatOut%NumSpace_col
+      do row = 1, NEFMatOut%SpaceRow%numSpace()
+        do col = 1, NEFMatOut%SpaceCol%numSpace()
           if(NEFMatOut%Mirrored.and.col.gt.row) cycle
           if (.not.NEFMat%isBlockZero(row,col)) &
             call NEFMatOut%iput(conjg(NEFMat%iat(row,col)),row,col)
@@ -2579,9 +3485,9 @@
       type(mqc_nef_vector)::NEFVecOut
       integer::id
 !
-      call NEFVecOut%init(NEFVec%Map_Matrix,symmetry=NEFVec%Symmetry,&
+      call NEFVecOut%init(NEFVec%Space,symmetry=NEFVec%Symmetry,&
            sameBraKet=NEFVec%sameBraKet)
-      do id = 1, NEFVec%NumSpace
+      do id = 1, NEFVec%Space%numSpace()
         if (.not.NEFVec%isBlockZero(id)) then
           call NEFVecOut%iput(conjg(NEFVec%iref(id)),id)
         end if
@@ -2625,11 +3531,11 @@
       integer(kind=int64)::row,col
 !
 !     Operator label and bra-ket flag are unchanged.
-      call NEFMatOut%init(NEFMat%Map_Matrix_col,&
-           initial_map_matrix_col=NEFMat%Map_Matrix_row,&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
+           colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
-      do row = 1, NEFMatOut%NumSpace_row
-        do col = 1, NEFMatOut%NumSpace_col
+      do row = 1, NEFMatOut%SpaceRow%numSpace()
+        do col = 1, NEFMatOut%SpaceCol%numSpace()
           if(NEFMatOut%Mirrored.and.col.gt.row) cycle
           if (.not.NEFMat%isBlockZero(col,row)) &
             call NEFMatOut%iput(dagger(NEFMat%iat(col,row)),row,col)
@@ -2691,14 +3597,14 @@
           full_NEFR4 = mqc_nef_r4_full_storage(NEFR4)
           ref_NEFR4 => full_NEFR4
         end if
-        call NEFR4Out%init(NEFR4%Map_Matrix_4,NEFR4%Map_Matrix_3,&
-             NEFR4%Map_Matrix_2,NEFR4%Map_Matrix_1,&
+        call NEFR4Out%init(mqc_nef_out_axis(NEFR4%Space(4),.false.),mqc_nef_out_axis(NEFR4%Space(3),.false.),&
+             mqc_nef_out_axis(NEFR4%Space(2),.false.),mqc_nef_out_axis(NEFR4%Space(1),.false.),&
              symmetry=NEFR4%Symmetry,sameBraKet=NEFR4%sameBraKet)
 
-        do id1 = 1, NEFR4Out%NumSpace_1
-          do id2 = 1, NEFR4Out%NumSpace_2
-            do id3 = 1, NEFR4Out%NumSpace_3
-              do id4 = 1, NEFR4Out%NumSpace_4
+        do id1 = 1, NEFR4Out%Space(1)%numSpace()
+          do id2 = 1, NEFR4Out%Space(2)%numSpace()
+            do id3 = 1, NEFR4Out%Space(3)%numSpace()
+              do id4 = 1, NEFR4Out%Space(4)%numSpace()
                 if (.not.NEFR4%isBlockZero(id4,id3,id2,id1)) &
                   call NEFR4Out%iput(dagger(ref_NEFR4%iref(id4,id3,id2,id1)),id1,id2,id3,id4)
               end do
@@ -2746,11 +3652,11 @@
       integer(kind=int64)::row,col
 !
 !     Operator label and bra-ket flag are unchanged.
-      call NEFMatOut%init(NEFMat%Map_Matrix_col,&
-           initial_map_matrix_col=NEFMat%Map_Matrix_row,&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
+           colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
-      do row = 1, NEFMatOut%NumSpace_row
-        do col = 1, NEFMatOut%NumSpace_col
+      do row = 1, NEFMatOut%SpaceRow%numSpace()
+        do col = 1, NEFMatOut%SpaceCol%numSpace()
           if(NEFMatOut%Mirrored.and.col.gt.row) cycle
           if (.not.NEFMat%isBlockZero(col,row)) &
             call NEFMatOut%iput(transpose(NEFMat%iat(col,row)),row,col)
@@ -2817,10 +3723,10 @@
       end select
 !
 !     Operator label: real c keeps it, imaginary c swaps herm/antiherm.
-      call NEFVecOut%init(NEFVecB%Map_Matrix,&
+      call NEFVecOut%init(NEFVecB%Space,&
            symmetry=mqc_nef_scalar_symmetry(NEFVecB%Symmetry,scalar),sameBraKet=NEFVecB%sameBraKet)
       if (abs(scalar).ne.0.0) then
-        do row = 1, NEFVecB%NumSpace
+        do row = 1, NEFVecB%Space%numSpace()
           if (.not.NEFVecB%isBlockZero(row)) &
             call NEFVecOut%iput(NEFVecB%iref(row)*scalar,row)
         end do
@@ -2886,10 +3792,10 @@
       end select
 !
 !     Operator label: real c keeps it, imaginary c swaps herm/antiherm.
-      call NEFVecOut%init(NEFVecA%Map_Matrix,&
+      call NEFVecOut%init(NEFVecA%Space,&
            symmetry=mqc_nef_scalar_symmetry(NEFVecA%Symmetry,scalar),sameBraKet=NEFVecA%sameBraKet)
       if (abs(scalar).ne.0.0) then
-        do row = 1, NEFVecA%NumSpace
+        do row = 1, NEFVecA%Space%numSpace()
           if (.not.NEFVecA%isBlockZero(row)) &
             call NEFVecOut%iput(scalar*NEFVecA%iref(row),row)
         end do
@@ -2975,8 +3881,8 @@
           sameBraKet=NEFMat%sameBraKet)
         absScalar = abs(scalar%cval())
         if(absScalar.gt.0.0) then
-          do row = 1, NEFMat%NumSpace_row
-            do col = 1, NEFMat%NumSpace_col
+          do row = 1, NEFMat%SpaceRow%numSpace()
+            do col = 1, NEFMat%SpaceCol%numSpace()
               if(NEFMatOut%Mirrored.and.col.gt.row) cycle
               if(NEFMat%isBlockZero(row,col)) cycle
 !             Gate on the product block, not on the scalar alone: a tiny scalar times a
@@ -3111,8 +4017,8 @@
       end select
 !
 !     Operator label: real c keeps it, imaginary c swaps herm/antiherm.
-      call NEFR4Out%init(NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_2,&
-           NEFR4%Map_Matrix_3,NEFR4%Map_Matrix_4,&
+      call NEFR4Out%init(mqc_nef_out_axis(NEFR4%Space(1),.false.),mqc_nef_out_axis(NEFR4%Space(2),.false.),&
+           mqc_nef_out_axis(NEFR4%Space(3),.false.),mqc_nef_out_axis(NEFR4%Space(4),.false.),&
            symmetry=mqc_nef_scalar_symmetry(NEFR4%Symmetry,scalar),&
            sameBraKet=NEFR4%sameBraKet)
 !     P2: inputs share the maps of a mirrored output, so its stored slots are read
@@ -3124,10 +4030,10 @@
         ref_NEFR4 => full_NEFR4
       end if
       if (abs(scalar).ne.0.0) then
-        do id1 = 1, NEFR4%NumSpace_1
-          do id2 = 1, NEFR4%NumSpace_2
-            do id3 = 1, NEFR4%NumSpace_3
-              do id4 = 1, NEFR4%NumSpace_4
+        do id1 = 1, NEFR4%Space(1)%numSpace()
+          do id2 = 1, NEFR4%Space(2)%numSpace()
+            do id3 = 1, NEFR4%Space(3)%numSpace()
+              do id4 = 1, NEFR4%Space(4)%numSpace()
                 if(NEFR4Out%isMirrorSlot(id1,id2,id3,id4)) cycle
                 if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) &
                   call NEFR4Out%iput(scalar*ref_NEFR4%iref(id1,id2,id3,id4),id1,id2,id3,id4)
@@ -3163,8 +4069,8 @@
       end select
 !
 !     Operator label: real c keeps it, imaginary c swaps herm/antiherm.
-      call NEFR4Out%init(NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_2,&
-           NEFR4%Map_Matrix_3,NEFR4%Map_Matrix_4,&
+      call NEFR4Out%init(mqc_nef_out_axis(NEFR4%Space(1),.false.),mqc_nef_out_axis(NEFR4%Space(2),.false.),&
+           mqc_nef_out_axis(NEFR4%Space(3),.false.),mqc_nef_out_axis(NEFR4%Space(4),.false.),&
            symmetry=mqc_nef_scalar_symmetry(NEFR4%Symmetry,scalar),&
            sameBraKet=NEFR4%sameBraKet)
 !     P2: inputs share the maps of a mirrored output, so its stored slots are read
@@ -3176,10 +4082,10 @@
         ref_NEFR4 => full_NEFR4
       end if
       if (abs(scalar).ne.0.0) then
-        do id1 = 1, NEFR4%NumSpace_1
-          do id2 = 1, NEFR4%NumSpace_2
-            do id3 = 1, NEFR4%NumSpace_3
-              do id4 = 1, NEFR4%NumSpace_4
+        do id1 = 1, NEFR4%Space(1)%numSpace()
+          do id2 = 1, NEFR4%Space(2)%numSpace()
+            do id3 = 1, NEFR4%Space(3)%numSpace()
+              do id4 = 1, NEFR4%Space(4)%numSpace()
                 if(NEFR4Out%isMirrorSlot(id1,id2,id3,id4)) cycle
                 if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) &
                   call NEFR4Out%iput(ref_NEFR4%iref(id1,id2,id3,id4)*scalar,id1,id2,id3,id4)
@@ -3234,30 +4140,30 @@
       type(mqc_nef_vector)::tmpVectorAlpha,tmpVectorBeta
       integer::col
 !
-      if(NEFVecA%NumSpace.ne.NEFVecB%NumSpace) &
+      if(NEFVecA%Space%numSpace().ne.NEFVecB%Space%numSpace()) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nef_vector_difference',6,&
-        'NEFVecA%NumSpace',NEFVecA%NumSpace,&
-        'NEFVecB%NumSpace',NEFVecB%NumSpace)
+        'NEFVecA%NumSpace',NEFVecA%Space%numSpace(),&
+        'NEFVecB%NumSpace',NEFVecB%Space%numSpace())
 !
-        do col = 1, NEFVecA%NumSpace
-          if (NEFVecA%Size_vector_alpha(col).ne.NEFVecB%Size_vector_alpha(col) .or. &
-              NEFVecA%Size_vector_beta(col) .ne.NEFVecB%Size_vector_beta(col)) &
+        do col = 1, NEFVecA%Space%numSpace()
+          if (NEFVecA%Space%spaceSize(col,'a').ne.NEFVecB%Space%spaceSize(col,'a') .or. &
+              NEFVecA%Space%spaceSize(col,'b') .ne.NEFVecB%Space%spaceSize(col,'b')) &
                 call mqc_error_i('NEF subspace dimensions are not conformable &
                         &in mqc_nef_vector_difference',6,&
                         'Sub-space index (col)', col,&
-                        'NEFVecA%Size_vector_alpha(col)',NEFVecA%Size_vector_alpha(col),&
-                        'NEFVecB%Size_vector_alpha(col)',NEFVecB%Size_vector_alpha(col),&
-                        'NEFVecA%Size_vector_beta(col)',NEFVecA%Size_vector_beta(col),&
-                        'NEFVecB%Size_vector_beta(col)',NEFVecB%Size_vector_beta(col))      
+                        'NEFVecA%Size_vector_alpha(col)',NEFVecA%Space%spaceSize(col,'a'),&
+                        'NEFVecB%Size_vector_alpha(col)',NEFVecB%Space%spaceSize(col,'a'),&
+                        'NEFVecA%Size_vector_beta(col)',NEFVecA%Space%spaceSize(col,'b'),&
+                        'NEFVecB%Size_vector_beta(col)',NEFVecB%Space%spaceSize(col,'b'))      
         end do
 !
 !     Operator label: equal labels are kept, mixed labels give 'asymmetric'.
       outSymm = NEFVecA%Symmetry
       if(NEFVecB%Symmetry.ne.outSymm) outSymm = 'asymmetric'
-      call NEFVecOut%init(NEFVecA%Map_Matrix,&
+      call NEFVecOut%init(NEFVecA%Space,&
            symmetry=outSymm,sameBraKet=(NEFVecA%sameBraKet.and.NEFVecB%sameBraKet))
-      do col = 1, NEFVecB%NumSpace
+      do col = 1, NEFVecB%Space%numSpace()
         if (NEFVecA%isBlockZero(col).and.NEFVecB%isBlockZero(col)) then
           continue
         else if (NEFVecA%isBlockZero(col)) then
@@ -3315,40 +4221,40 @@
         character(len=16)::outSymm
         type(mqc_scf_eigenvalues),dimension(:),allocatable::Map1,Map2
 !      
-        if(NEFMatA%NumSpace_col.ne.NEFMatB%NumSpace_col.or.&
-           NEFMatA%NumSpace_row.ne.NEFMatB%NumSpace_row) &
+        if(NEFMatA%SpaceCol%numSpace().ne.NEFMatB%SpaceCol%numSpace().or.&
+           NEFMatA%SpaceRow%numSpace().ne.NEFMatB%SpaceRow%numSpace()) &
           call mqc_error_i('NEF number of subspaces are &
           &not conformable in mqc_nefmatrix_difference',6,&
-          'NEFMatA%NumSpace_col',NEFMatA%NumSpace_col,&
-          'NEFMatB%NumSpace_col',NEFMatB%NumSpace_col,&
-          'NEFMatA%NumSpace_row',NEFMatA%NumSpace_row,&
-          'NEFMatB%NumSpace_row',NEFMatB%NumSpace_row)
+          'NEFMatA%NumSpace_col',NEFMatA%SpaceCol%numSpace(),&
+          'NEFMatB%NumSpace_col',NEFMatB%SpaceCol%numSpace(),&
+          'NEFMatA%NumSpace_row',NEFMatA%SpaceRow%numSpace(),&
+          'NEFMatB%NumSpace_row',NEFMatB%SpaceRow%numSpace())
        
-        do col = 1, NEFMatA%NumSpace_col
-          if(NEFMatA%Size_vector_alpha_col(col)&
-             .ne.NEFMatB%Size_vector_alpha_col(col).or. &
-                 NEFMatA%Size_vector_beta_col(col)  &
-             .ne.NEFMatB%Size_vector_beta_col(col)) &
+        do col = 1, NEFMatA%SpaceCol%numSpace()
+          if(NEFMatA%SpaceCol%Map%sizeAlpha(col)&
+             .ne.NEFMatB%SpaceCol%Map%sizeAlpha(col).or. &
+                 NEFMatA%SpaceCol%Map%sizeBeta(col)  &
+             .ne.NEFMatB%SpaceCol%Map%sizeBeta(col)) &
             call mqc_error_i('NEF subspace dimensions are &
              &not conformable in mqc_nefmatrix_difference',6,&
             'Sub-space index (col)', col,&
-            'NEFMatA%Size_vector_alpha_col(col)',NEFMatA%Size_vector_alpha_col(col),&
-            'NEFMatB%Size_vector_alpha_col(col)',NEFMatB%Size_vector_alpha_col(col),&
-            'NEFMatA%Size_vector_beta_col(col)',NEFMatA%Size_vector_beta_col(col),&
-            'NEFMatB%Size_vector_beta_col(col)',NEFMatB%Size_vector_beta_col(col))
+            'NEFMatA%Size_vector_alpha_col(col)',NEFMatA%SpaceCol%Map%sizeAlpha(col),&
+            'NEFMatB%Size_vector_alpha_col(col)',NEFMatB%SpaceCol%Map%sizeAlpha(col),&
+            'NEFMatA%Size_vector_beta_col(col)',NEFMatA%SpaceCol%Map%sizeBeta(col),&
+            'NEFMatB%Size_vector_beta_col(col)',NEFMatB%SpaceCol%Map%sizeBeta(col))
         end do
-        do row = 1, NEFMatA%NumSpace_row
-          if(NEFMatA%Size_vector_alpha_row(row)&
-             .ne.NEFMatB%Size_vector_alpha_row(row).or. &
-                 NEFMatA%Size_vector_beta_row(row)  &
-             .ne.NEFMatB%Size_vector_beta_row(row)) &
+        do row = 1, NEFMatA%SpaceRow%numSpace()
+          if(NEFMatA%SpaceRow%Map%sizeAlpha(row)&
+             .ne.NEFMatB%SpaceRow%Map%sizeAlpha(row).or. &
+                 NEFMatA%SpaceRow%Map%sizeBeta(row)  &
+             .ne.NEFMatB%SpaceRow%Map%sizeBeta(row)) &
             call mqc_error_i('NEF subspace dimensions are &
              &not conformable in mqc_nefmatrix_difference',6,&
             'Sub-space index (row)', row,&
-            'NEFMatA%Size_vector_alpha_row(row)',NEFMatA%Size_vector_alpha_row(row),&
-            'NEFMatB%Size_vector_alpha_row(row)',NEFMatB%Size_vector_alpha_row(row),&
-            'NEFMatA%Size_vector_beta_row(row)',NEFMatA%Size_vector_beta_row(row),&
-            'NEFMatB%Size_vector_beta_row(row)',NEFMatB%Size_vector_beta_row(row))
+            'NEFMatA%Size_vector_alpha_row(row)',NEFMatA%SpaceRow%Map%sizeAlpha(row),&
+            'NEFMatB%Size_vector_alpha_row(row)',NEFMatB%SpaceRow%Map%sizeAlpha(row),&
+            'NEFMatA%Size_vector_beta_row(row)',NEFMatA%SpaceRow%Map%sizeBeta(row),&
+            'NEFMatB%Size_vector_beta_row(row)',NEFMatB%SpaceRow%Map%sizeBeta(row))
         end do
 !       Operator label: equal labels are kept, mixed labels give 'asymmetric'.
         outSymm = NEFMatA%Symmetry
@@ -3357,8 +4263,8 @@
         Map2 = NEFMatA%getMap(2)
         call NEFMatOut%init(Map1,initial_map_matrix_col=Map2,symmetry=outSymm,&
           sameBraKet=(NEFMatA%sameBraKet.and.NEFMatB%sameBraKet))
-        do row = 1, NEFMatA%NumSpace_row
-          do col = 1, NEFMatA%NumSpace_col
+        do row = 1, NEFMatA%SpaceRow%numSpace()
+          do col = 1, NEFMatA%SpaceCol%numSpace()
             if(NEFMatOut%Mirrored.and.col.gt.row) cycle
             if( .not.NEFMatA%isBlockZero(row,col).and..not.NEFMatB%isBlockZero(row,col)) then
               call NEFMatOut%iput(NEFMatA%iat(row,col)-NEFMatB%iat(row,col),row,col)
@@ -3417,86 +4323,14 @@
       class(mqc_nef_r4),pointer::ref_NEFR4A
       type(mqc_nef_r4),target::full_NEFR4B
       class(mqc_nef_r4),pointer::ref_NEFR4B
-      if(NEFR4A%NumSpace_1.ne.NEFR4B%NumSpace_1)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_difference',6,&
-        'NEFR4A%NumSpace_1',NEFR4A%NumSpace_1,&
-        'NEFR4B%NumSpace_1',NEFR4B%NumSpace_1)
-      if(NEFR4A%NumSpace_2.ne.NEFR4B%NumSpace_2)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_difference',6,&
-        'NEFR4A%NumSpace_2',NEFR4A%NumSpace_2,&
-        'NEFR4B%NumSpace_2',NEFR4B%NumSpace_2)
-      if(NEFR4A%NumSpace_3.ne.NEFR4B%NumSpace_3)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_difference',6,&
-        'NEFR4A%NumSpace_3',NEFR4A%NumSpace_3,&
-        'NEFR4B%NumSpace_3',NEFR4B%NumSpace_3)
-      if(NEFR4A%NumSpace_4.ne.NEFR4B%NumSpace_4)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_difference',6,&
-        'NEFR4A%NumSpace_4',NEFR4A%NumSpace_4,&
-        'NEFR4B%NumSpace_4',NEFR4B%NumSpace_4)
-     
-      do id1 = 1, NEFR4A%NumSpace_1
-        if(NEFR4A%Size_vector_alpha_1(id1)&
-           .ne.NEFR4B%Size_vector_alpha_1(id1).or.&
-           NEFR4A%Size_vector_beta_1(id1)&
-           .ne.NEFR4B%Size_vector_beta_1(id1))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_difference',6,&
-          'Sub-space index (id1)', id1,&
-          'NEFR4A%Size_vector_alpha_1(id1)',NEFR4A%Size_vector_alpha_1(id1),&
-          'NEFR4B%Size_vector_alpha_1(id1)',NEFR4B%Size_vector_alpha_1(id1),&
-          'NEFR4A%Size_vector_beta_1(id1)',NEFR4A%Size_vector_beta_1(id1),&
-          'NEFR4B%Size_vector_beta_1(id1)',NEFR4B%Size_vector_beta_1(id1))
-      end do
-      do id2 = 1, NEFR4A%NumSpace_2
-        if(NEFR4A%Size_vector_alpha_2(id2)&
-           .ne.NEFR4B%Size_vector_alpha_2(id2).or.&
-           NEFR4A%Size_vector_beta_2(id2)&
-           .ne.NEFR4B%Size_vector_beta_2(id2))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_difference',6,&
-          'Sub-space index (id2)', id2,&
-          'NEFR4A%Size_vector_alpha_2(id2)',NEFR4A%Size_vector_alpha_2(id2),&
-          'NEFR4B%Size_vector_alpha_2(id2)',NEFR4B%Size_vector_alpha_2(id2),&
-           'NEFR4A%Size_vector_beta_2(id2)', NEFR4A%Size_vector_beta_2(id2),&
-           'NEFR4B%Size_vector_beta_2(id2)', NEFR4B%Size_vector_beta_2(id2))
-      end do
-      do id3 = 1, NEFR4A%NumSpace_3
-        if(NEFR4A%Size_vector_alpha_3(id3)&
-           .ne.NEFR4B%Size_vector_alpha_3(id3).or.&
-           NEFR4A%Size_vector_beta_3(id3)&
-           .ne.NEFR4B%Size_vector_beta_3(id3))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_difference',6,&
-          'Sub-space index (id3)', id3,&
-          'NEFR4A%Size_vector_alpha_3(id3)',NEFR4A%Size_vector_alpha_3(id3),&
-          'NEFR4B%Size_vector_alpha_3(id3)',NEFR4B%Size_vector_alpha_3(id3),&
-           'NEFR4A%Size_vector_beta_3(id3)', NEFR4A%Size_vector_beta_3(id3),&
-           'NEFR4B%Size_vector_beta_3(id3)', NEFR4B%Size_vector_beta_3(id3))
-      end do
-      do id4 = 1, NEFR4A%NumSpace_4
-        if(NEFR4A%Size_vector_alpha_4(id4)&
-           .ne.NEFR4B%Size_vector_alpha_4(id4).or.&
-           NEFR4A%Size_vector_beta_4(id4)&
-           .ne.NEFR4B%Size_vector_beta_4(id4))&
-          call mqc_error_i('NEF subspace dimensions are &
-           &not conformable in mqc_nef_r4_difference',6,&
-          'Sub-space index (id4)', id4,&
-          'NEFR4A%Size_vector_alpha_4(id4)',NEFR4A%Size_vector_alpha_4(id4),&
-          'NEFR4B%Size_vector_alpha_4(id4)',NEFR4B%Size_vector_alpha_4(id4),&
-           'NEFR4A%Size_vector_beta_4(id4)', NEFR4A%Size_vector_beta_4(id4),&
-           'NEFR4B%Size_vector_beta_4(id4)', NEFR4B%Size_vector_beta_4(id4))
-      end do
+      call mqc_nef_r4_check_conform(NEFR4A,NEFR4B,'mqc_nef_r4_difference')
 
 
 !     Operator label: equal labels are kept, mixed labels give 'asymmetric'.
       outSymm = NEFR4A%Symmetry
       if(NEFR4B%Symmetry.ne.outSymm) outSymm = 'asymmetric'
-      call NEFR4Out%init(NEFR4A%Map_Matrix_1,NEFR4A%Map_Matrix_2,&
-           NEFR4A%Map_Matrix_3,NEFR4A%Map_Matrix_4,&
+      call NEFR4Out%init(mqc_nef_out_axis(NEFR4A%Space(1),.false.),mqc_nef_out_axis(NEFR4A%Space(2),.false.),&
+           mqc_nef_out_axis(NEFR4A%Space(3),.false.),mqc_nef_out_axis(NEFR4A%Space(4),.false.),&
            symmetry=outSymm,sameBraKet=(NEFR4A%sameBraKet.and.NEFR4B%sameBraKet))
 !     P2: inputs share the maps of a mirrored output, so its stored slots are read
 !     in place; a mirrored input feeding a full-storage output is read from a
@@ -3511,10 +4345,10 @@
         full_NEFR4B = mqc_nef_r4_full_storage(NEFR4B)
         ref_NEFR4B => full_NEFR4B
       end if
-      do id1 = 1, NEFR4Out%NumSpace_1
-        do id2 = 1, NEFR4Out%NumSpace_2
-          do id3 = 1, NEFR4Out%NumSpace_3
-            do id4 = 1, NEFR4Out%NumSpace_4
+      do id1 = 1, NEFR4Out%Space(1)%numSpace()
+        do id2 = 1, NEFR4Out%Space(2)%numSpace()
+          do id3 = 1, NEFR4Out%Space(3)%numSpace()
+            do id4 = 1, NEFR4Out%Space(4)%numSpace()
               if(NEFR4Out%isMirrorSlot(id1,id2,id3,id4)) cycle
               if (NEFR4A%isBlockZero(id1,id2,id3,id4).and.NEFR4B%isBlockZero(id1,id2,id3,id4)) then
                 continue
@@ -3639,10 +4473,10 @@
       EndIf
 
       write(iout,1000) trim(header)
-      do id1 = 1, NEFR4%NumSpace_1
-        do id2 = 1, NEFR4%NumSpace_2
-          do id3 = 1, NEFR4%NumSpace_3
-            do id4 = 1, NEFR4%NumSpace_4
+      do id1 = 1, NEFR4%Space(1)%numSpace()
+        do id2 = 1, NEFR4%Space(2)%numSpace()
+          do id3 = 1, NEFR4%Space(3)%numSpace()
+            do id4 = 1, NEFR4%Space(4)%numSpace()
               if (NEFR4%isBlockZero(id1,id2,id3,id4)) then
                 write(iOut,1000) &
    'Sub-Space ('//trim(num2char(id1))//trim(num2char(id2))//'|'//trim(num2char(id3))//trim(num2char(id4))//') '&
@@ -3707,20 +4541,20 @@
       integer::id,id1,id2,id3,id4,N1,N12,N123,N1234
       type(mqc_scf_integral)::blockA,blockB
 
-      call NEFR4Out%init(NEFMatA%Map_Matrix_Row,NEFMatA%Map_Matrix_Col,&
-           NEFMatB%Map_Matrix_Row,NEFMatB%Map_Matrix_Col,&
+      call NEFR4Out%init(mqc_nef_out_axis(NEFMatA%SpaceRow,.false.),mqc_nef_out_axis(NEFMatA%SpaceCol,.false.),&
+           mqc_nef_out_axis(NEFMatB%SpaceRow,.false.),mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
            symmetry='asymmetric',sameBraKet=(NEFMatA%sameBraKet.and.NEFMatB%sameBraKet))
-      N1 = NEFR4Out%NumSpace_4
-      N12 = N1*NEFR4Out%NumSpace_3
-      N123 = N12*NEFR4Out%NumSpace_2
-      N1234 = N123*NEFR4Out%NumSpace_1
+      N1 = NEFR4Out%Space(4)%numSpace()
+      N12 = N1*NEFR4Out%Space(3)%numSpace()
+      N123 = N12*NEFR4Out%Space(2)%numSpace()
+      N1234 = N123*NEFR4Out%Space(1)%numSpace()
 
-      do id1 = 1, NEFR4Out%NumSpace_1
-        do id2 = 1, NEFR4Out%NumSpace_2
+      do id1 = 1, NEFR4Out%Space(1)%numSpace()
+        do id2 = 1, NEFR4Out%Space(2)%numSpace()
           if (NEFMatA%isBlockZero(id1,id2)) cycle
           blockA = NEFMatA%iat(id1,id2)
-          do id3 = 1, NEFR4Out%NumSpace_3
-            do id4 = 1, NEFR4Out%NumSpace_4
+          do id3 = 1, NEFR4Out%Space(3)%numSpace()
+            do id4 = 1, NEFR4Out%Space(4)%numSpace()
               if (.not.NEFMatB%isBlockZero(id3,id4)) then
                 blockB = NEFMatB%iat(id3,id4)
                 call NEFR4Out%iput(blockA%outer2ERI(blockB),id1,id2,id3,id4)
@@ -3779,21 +4613,15 @@
       integer(kind=int64)::id1,id2
       type(mqc_scf_eigenvalues),pointer::blkA
 !
-      NEFMatOut%NumSpace_row = NEFVecA%NumSpace
-      NEFMatOut%NumSpace_col = NEFVecB%NumSpace
+      NEFMatOut%SpaceRow = mqc_nef_space_spin_resolved(NEFVecA%Space)
+      NEFMatOut%SpaceCol = mqc_nef_space_spin_resolved(NEFVecB%Space)
       call mqc_nef_matrix_allocate_blocks(NEFMatOut)
 !     Built here without init (no zero blocks allocated): the builder sets the
 !     flags at construction; an operator product is 'asymmetric' (default label).
       NEFMatOut%sameBraKet = (NEFVecA%sameBraKet.and.NEFVecB%sameBraKet)
-      NEFMatOut%Map_Matrix_Row = NEFVecA%Map_Matrix
-      NEFMatOut%Map_Matrix_Col = NEFVecB%Map_Matrix
-      NEFMatOut%Size_vector_alpha_row = NEFVecA%Size_vector_alpha
-      NEFMatOut%Size_vector_beta_row = NEFVecA%Size_vector_beta
-      NEFMatOut%Size_vector_alpha_col = NEFVecB%Size_vector_alpha
-      NEFMatOut%Size_vector_beta_col = NEFVecB%Size_vector_beta
 !
-      do id1 = 1, NEFMatOut%NumSpace_row
-        do id2 = 1, NEFMatOut%NumSpace_col
+      do id1 = 1, NEFMatOut%SpaceRow%numSpace()
+        do id2 = 1, NEFMatOut%SpaceCol%numSpace()
           if (.not.(NEFVecA%isBlockZero(id1).or.NEFVecB%isBlockZero(id2))) then
             blkA => NEFVecA%iref(id1)
             call NEFMatOut%iput(blkA%outer(NEFVecB%iref(id2)),id1,id2)
@@ -3849,20 +4677,20 @@
       integer::id,id1,id2,id3,id4,N1,N12,N123,N1234
       type(mqc_scf_integral)::blockA,blockB
 
-      call NEFR4Out%init(NEFMatA%Map_Matrix_Row,NEFMatB%Map_Matrix_Col,&
-           NEFMatB%Map_Matrix_Row,NEFMatA%Map_Matrix_Col,&
+      call NEFR4Out%init(mqc_nef_out_axis(NEFMatA%SpaceRow,.false.),mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
+           mqc_nef_out_axis(NEFMatB%SpaceRow,.false.),mqc_nef_out_axis(NEFMatA%SpaceCol,.false.),&
            symmetry='asymmetric',sameBraKet=(NEFMatA%sameBraKet.and.NEFMatB%sameBraKet))
-      N1 = NEFR4Out%NumSpace_4
-      N12 = N1*NEFR4Out%NumSpace_3
-      N123 = N12*NEFR4Out%NumSpace_2
-      N1234 = N123*NEFR4Out%NumSpace_1
+      N1 = NEFR4Out%Space(4)%numSpace()
+      N12 = N1*NEFR4Out%Space(3)%numSpace()
+      N123 = N12*NEFR4Out%Space(2)%numSpace()
+      N1234 = N123*NEFR4Out%Space(1)%numSpace()
 
-      do id1 = 1, NEFR4Out%NumSpace_1
-        do id4 = 1, NEFR4Out%NumSpace_4
+      do id1 = 1, NEFR4Out%Space(1)%numSpace()
+        do id4 = 1, NEFR4Out%Space(4)%numSpace()
           if (NEFMatA%isBlockZero(id1,id4)) cycle
           blockA = NEFMatA%iat(id1,id4)
-          do id3 = 1, NEFR4Out%NumSpace_3
-            do id2 = 1, NEFR4Out%NumSpace_2
+          do id3 = 1, NEFR4Out%Space(3)%numSpace()
+            do id2 = 1, NEFR4Out%Space(2)%numSpace()
               if (.not.NEFMatB%isBlockZero(id3,id2)) then
                 blockB = NEFMatB%iat(id3,id2)
                 call NEFR4Out%iput(blockA%crossouter2ERI(blockB),id1,id2,id3,id4)
@@ -3921,26 +4749,26 @@
       integer::id
       type(mqc_scf_eigenvalues),pointer::blkA,blkB
 !
-      if(NEFVecA%NumSpace.ne.NEFVecB%NumSpace) &
+      if(NEFVecA%Space%numSpace().ne.NEFVecB%Space%numSpace()) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nefvector_nefvector_contraction',6,&
-        'NEFVecA%NumSpace',NEFVecA%NumSpace,&
-        'NEFVecB%NumSpace',NEFVecB%NumSpace)
+        'NEFVecA%NumSpace',NEFVecA%Space%numSpace(),&
+        'NEFVecB%NumSpace',NEFVecB%Space%numSpace())
 !
-      do id = 1, NEFVecA%NumSpace
-        if(NEFVecA%Size_vector_alpha(id).ne.NEFVecB%Size_vector_alpha(id).or. &
-           NEFVecA%Size_vector_beta(id).ne.NEFVecB%Size_vector_beta(id)) &
+      do id = 1, NEFVecA%Space%numSpace()
+        if(NEFVecA%Space%spaceSize(id,'a').ne.NEFVecB%Space%spaceSize(id,'a').or. &
+           NEFVecA%Space%spaceSize(id,'b').ne.NEFVecB%Space%spaceSize(id,'b')) &
           call mqc_error_i('NEF subspace dimensions are &
            &not conformable in mqc_nefvector_nefvector_contraction',6,&
           'Sub-space index', id,&
-          'NEFVecA%Size_vector_alpha(id)',NEFVecA%Size_vector_alpha(id),&
-          'NEFVecB%Size_vector_alpha(id)',NEFVecB%Size_vector_alpha(id),&
-          'NEFVecA%Size_vector_beta(id)',NEFVecA%Size_vector_beta(id),&
-          'NEFVecB%Size_vector_beta(id)',NEFVecB%Size_vector_beta(id))
+          'NEFVecA%Size_vector_alpha(id)',NEFVecA%Space%spaceSize(id,'a'),&
+          'NEFVecB%Size_vector_alpha(id)',NEFVecB%Space%spaceSize(id,'a'),&
+          'NEFVecA%Size_vector_beta(id)',NEFVecA%Space%spaceSize(id,'b'),&
+          'NEFVecB%Size_vector_beta(id)',NEFVecB%Space%spaceSize(id,'b'))
       end do
 !
       output = 0.0
-      do id = 1, NEFVecA%NumSpace
+      do id = 1, NEFVecA%Space%numSpace()
         if(NEFVecA%isBlockZero(id).or.NEFVecB%isBlockZero(id)) cycle
         blkA => NEFVecA%iref(id)
         blkB => NEFVecB%iref(id)
@@ -3992,44 +4820,44 @@
       type(mqc_scalar)::output
       integer::row,col,id
 !
-      if(NEFMatA%NumSpace_col.ne.NEFMatB%NumSpace_col.or.&
-         NEFMatA%NumSpace_row.ne.NEFMatB%NumSpace_row) &
+      if(NEFMatA%SpaceCol%numSpace().ne.NEFMatB%SpaceCol%numSpace().or.&
+         NEFMatA%SpaceRow%numSpace().ne.NEFMatB%SpaceRow%numSpace()) &
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nefmatrix_sum',6,&
-        'NEFMatA%NumSpace_col',NEFMatA%NumSpace_col,&
-        'NEFMatB%NumSpace_col',NEFMatB%NumSpace_col,&
-        'NEFMatA%NumSpace_row',NEFMatA%NumSpace_row,&
-        'NEFMatB%NumSpace_row',NEFMatB%NumSpace_row)
+        'NEFMatA%NumSpace_col',NEFMatA%SpaceCol%numSpace(),&
+        'NEFMatB%NumSpace_col',NEFMatB%SpaceCol%numSpace(),&
+        'NEFMatA%NumSpace_row',NEFMatA%SpaceRow%numSpace(),&
+        'NEFMatB%NumSpace_row',NEFMatB%SpaceRow%numSpace())
 
-      do col = 1, NEFMatA%NumSpace_col
-        if(NEFMatA%Size_vector_alpha_col(col)&
-           .ne.NEFMatB%Size_vector_alpha_col(col).or. &
-               NEFMatA%Size_vector_beta_col(col)  &
-           .ne.NEFMatB%Size_vector_beta_col(col)) &
+      do col = 1, NEFMatA%SpaceCol%numSpace()
+        if(NEFMatA%SpaceCol%Map%sizeAlpha(col)&
+           .ne.NEFMatB%SpaceCol%Map%sizeAlpha(col).or. &
+               NEFMatA%SpaceCol%Map%sizeBeta(col)  &
+           .ne.NEFMatB%SpaceCol%Map%sizeBeta(col)) &
           call mqc_error_i('NEF subspace dimensions are &
            &not conformable in mqc_nefmatrix_sum',6,&
           'Sub-space index (col)', col,&
-          'NEFMatA%Size_vector_alpha_col(col)',NEFMatA%Size_vector_alpha_col(col),&
-          'NEFMatB%Size_vector_alpha_col(col)',NEFMatB%Size_vector_alpha_col(col),&
-          'NEFMatA%Size_vector_beta_col(col)',NEFMatA%Size_vector_beta_col(col),&
-          'NEFMatB%Size_vector_beta_col(col)',NEFMatB%Size_vector_beta_col(col))
+          'NEFMatA%Size_vector_alpha_col(col)',NEFMatA%SpaceCol%Map%sizeAlpha(col),&
+          'NEFMatB%Size_vector_alpha_col(col)',NEFMatB%SpaceCol%Map%sizeAlpha(col),&
+          'NEFMatA%Size_vector_beta_col(col)',NEFMatA%SpaceCol%Map%sizeBeta(col),&
+          'NEFMatB%Size_vector_beta_col(col)',NEFMatB%SpaceCol%Map%sizeBeta(col))
       end do
-      do row = 1, NEFMatA%NumSpace_row
-        if(NEFMatA%Size_vector_alpha_row(row)&
-           .ne.NEFMatB%Size_vector_alpha_row(row).or. &
-               NEFMatA%Size_vector_beta_row(row)  &
-           .ne.NEFMatB%Size_vector_beta_row(row)) &
+      do row = 1, NEFMatA%SpaceRow%numSpace()
+        if(NEFMatA%SpaceRow%Map%sizeAlpha(row)&
+           .ne.NEFMatB%SpaceRow%Map%sizeAlpha(row).or. &
+               NEFMatA%SpaceRow%Map%sizeBeta(row)  &
+           .ne.NEFMatB%SpaceRow%Map%sizeBeta(row)) &
           call mqc_error_i('NEF subspace dimensions are &
            &not conformable in mqc_nefmatrix_sum',6,&
           'Sub-space index (row)', row,&
-          'NEFMatA%Size_vector_alpha_row(row)',NEFMatA%Size_vector_alpha_row(row),&
-          'NEFMatB%Size_vector_alpha_row(row)',NEFMatB%Size_vector_alpha_row(row),&
-          'NEFMatA%Size_vector_beta_row(row)',NEFMatA%Size_vector_beta_row(row),&
-          'NEFMatB%Size_vector_beta_row(row)',NEFMatB%Size_vector_beta_row(row))
+          'NEFMatA%Size_vector_alpha_row(row)',NEFMatA%SpaceRow%Map%sizeAlpha(row),&
+          'NEFMatB%Size_vector_alpha_row(row)',NEFMatB%SpaceRow%Map%sizeAlpha(row),&
+          'NEFMatA%Size_vector_beta_row(row)',NEFMatA%SpaceRow%Map%sizeBeta(row),&
+          'NEFMatB%Size_vector_beta_row(row)',NEFMatB%SpaceRow%Map%sizeBeta(row))
       end do
       output = 0.0
-      do row = 1, NEFMatA%NumSpace_row
-        do col = 1, NEFMatA%NumSpace_col
+      do row = 1, NEFMatA%SpaceRow%numSpace()
+        do col = 1, NEFMatA%SpaceCol%numSpace()
           if (NEFMatA%isBlockZero(row,col).or.NEFMatB%isBlockZero(row,col)) cycle
           output = output + Contraction(NEFMatA%iat(row,col),NEFMatB%iat(row,col))
         end do
@@ -4109,92 +4937,20 @@
                         &in mqc_nef_r4_nef_r4_contraction.',&
                           6,'myLabel',myLabel)
 !
-      if(NEFR4A%NumSpace_1.ne.NEFR4B%NumSpace_1)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-        'NEFR4A%NumSpace_1',NEFR4A%NumSpace_1,&
-        'NEFR4B%NumSpace_1',NEFR4B%NumSpace_1)
-      if(NEFR4A%NumSpace_2.ne.NEFR4B%NumSpace_2)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-        'NEFR4A%NumSpace_2',NEFR4A%NumSpace_2,&
-        'NEFR4B%NumSpace_2',NEFR4B%NumSpace_2)
-      if(NEFR4A%NumSpace_3.ne.NEFR4B%NumSpace_3)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-        'NEFR4A%NumSpace_3',NEFR4A%NumSpace_3,&
-        'NEFR4B%NumSpace_3',NEFR4B%NumSpace_3)
-      if(NEFR4A%NumSpace_4.ne.NEFR4B%NumSpace_4)&
-        call mqc_error_i('NEF number of subspaces are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-        'NEFR4A%NumSpace_4',NEFR4A%NumSpace_4,&
-        'NEFR4B%NumSpace_4',NEFR4B%NumSpace_4)
-     
-      do id1 = 1, NEFR4A%NumSpace_1
-        if(NEFR4A%Size_vector_alpha_1(id1)&
-           .ne.NEFR4B%Size_vector_alpha_1(id1).or.&
-           NEFR4A%Size_vector_beta_1(id1)&
-           .ne.NEFR4B%Size_vector_beta_1(id1))&
-          call mqc_error_i('NEF subspace dimensions are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-          'Sub-space index (id1)', id1,&
-          'NEFR4A%Size_vector_alpha_1(id1)',NEFR4A%Size_vector_alpha_1(id1),&
-          'NEFR4B%Size_vector_alpha_1(id1)',NEFR4B%Size_vector_alpha_1(id1),&
-          'NEFR4A%Size_vector_beta_1(id1)',NEFR4A%Size_vector_beta_1(id1),&
-          'NEFR4B%Size_vector_beta_1(id1)',NEFR4B%Size_vector_beta_1(id1))
-      end do
-      do id2 = 1, NEFR4A%NumSpace_2
-        if(NEFR4A%Size_vector_alpha_2(id2)&
-           .ne.NEFR4B%Size_vector_alpha_2(id2).or.&
-           NEFR4A%Size_vector_beta_2(id2)&
-           .ne.NEFR4B%Size_vector_beta_2(id2))&
-          call mqc_error_i('NEF subspace dimensions are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-          'Sub-space index (id2)', id2,&
-          'NEFR4A%Size_vector_alpha_2(id2)',NEFR4A%Size_vector_alpha_2(id2),&
-          'NEFR4B%Size_vector_alpha_2(id2)',NEFR4B%Size_vector_alpha_2(id2),&
-           'NEFR4A%Size_vector_beta_2(id2)', NEFR4A%Size_vector_beta_2(id2),&
-           'NEFR4B%Size_vector_beta_2(id2)', NEFR4B%Size_vector_beta_2(id2))
-      end do
-      do id3 = 1, NEFR4A%NumSpace_3
-        if(NEFR4A%Size_vector_alpha_3(id3)&
-           .ne.NEFR4B%Size_vector_alpha_3(id3).or.&
-           NEFR4A%Size_vector_beta_3(id3)&
-           .ne.NEFR4B%Size_vector_beta_3(id3))&
-          call mqc_error_i('NEF subspace dimensions are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-          'Sub-space index (id3)', id3,&
-          'NEFR4A%Size_vector_alpha_3(id3)',NEFR4A%Size_vector_alpha_3(id3),&
-          'NEFR4B%Size_vector_alpha_3(id3)',NEFR4B%Size_vector_alpha_3(id3),&
-           'NEFR4A%Size_vector_beta_3(id3)', NEFR4A%Size_vector_beta_3(id3),&
-           'NEFR4B%Size_vector_beta_3(id3)', NEFR4B%Size_vector_beta_3(id3))
-      end do
-      do id4 = 1, NEFR4A%NumSpace_4
-        if(NEFR4A%Size_vector_alpha_4(id4)&
-           .ne.NEFR4B%Size_vector_alpha_4(id4).or.&
-           NEFR4A%Size_vector_beta_4(id4)&
-           .ne.NEFR4B%Size_vector_beta_4(id4))&
-          call mqc_error_i('NEF subspace dimensions are &
-        &not conformable in mqc_nef_r4_nef_r4_contraction',6,&
-          'Sub-space index (id4)', id4,&
-          'NEFR4A%Size_vector_alpha_4(id4)',NEFR4A%Size_vector_alpha_4(id4),&
-          'NEFR4B%Size_vector_alpha_4(id4)',NEFR4B%Size_vector_alpha_4(id4),&
-           'NEFR4A%Size_vector_beta_4(id4)', NEFR4A%Size_vector_beta_4(id4),&
-           'NEFR4B%Size_vector_beta_4(id4)', NEFR4B%Size_vector_beta_4(id4))
-      end do
+      call mqc_nef_r4_check_conform(NEFR4A,NEFR4B,'mqc_nef_r4_nef_r4_contraction')
 !
 !     C2 applies when both inputs are mirrored with the same pairing (equal maps, so the
 !     same stored slots); sAB = +/-1 from the two labels.
       pairTrick = (NEFR4A%Mirrored.and.NEFR4B%Mirrored)
-      if(pairTrick) pairTrick = mqc_nef_maps_equal(NEFR4A%Map_Matrix_1,NEFR4B%Map_Matrix_1).and.&
-                                mqc_nef_maps_equal(NEFR4A%Map_Matrix_2,NEFR4B%Map_Matrix_2)
+      if(pairTrick) pairTrick = mqc_nef_axes_equal(NEFR4A%Space(1),NEFR4B%Space(1)).and.&
+        mqc_nef_axes_equal(NEFR4A%Space(2),NEFR4B%Space(2))
       sAB = 1.0
       if(NEFR4A%Symmetry.ne.NEFR4B%Symmetry) sAB = -1.0
       output = 0.0
-      do id1 = 1, NEFR4A%NumSpace_1
-        do id2 = 1, NEFR4A%NumSpace_2
-          do id3 = 1, NEFR4A%NumSpace_3
-            do id4 = 1, NEFR4A%NumSpace_4
+      do id1 = 1, NEFR4A%Space(1)%numSpace()
+        do id2 = 1, NEFR4A%Space(2)%numSpace()
+          do id3 = 1, NEFR4A%Space(3)%numSpace()
+            do id4 = 1, NEFR4A%Space(4)%numSpace()
               if (myLabel.eq.'doublebar'.or.myLabel.eq.'coulomb') then
                 if (pairTrick) then
 !                 C2: both mirrored with the same pairing: a dagger pair (Q, Q*) gives
@@ -4344,68 +5100,68 @@
         my_indexA = [1,2,3,4]
       endif
 !
-      if(NEFR4A%blockSize(ia).ne.NEFMatB%NumSpace_row)&
+      if(NEFR4A%blockSize(ia).ne.NEFMatB%SpaceRow%numSpace())&
         call mqc_error_i('NEF number of subspaces are &
         &not conformable in mqc_nef_r4_nef_Matrix_contraction',6,&
         'NEFR4A%blockSize(ia)',NEFR4A%blockSize(ia),&
-        'NEFMatB%NumSpace_row',NEFMatB%NumSpace_row)
+        'NEFMatB%NumSpace_row',NEFMatB%SpaceRow%numSpace())
       if (myLabel.eq.'doublebar'.or.myLabel.eq.'coulomb') then
-        if(NEFR4A%blockSize(ja).ne.NEFMatB%NumSpace_col)&
+        if(NEFR4A%blockSize(ja).ne.NEFMatB%SpaceCol%numSpace())&
           call mqc_error_i('NEF number of subspaces are &
           &not conformable in mqc_nef_r4_nef_Matrix_contraction',6,&
           'NEFR4A%blockSize(ja)',NEFR4A%blockSize(ja),&
-          'NEFMatB%NumSpace_col',NEFMatB%NumSpace_col)
+          'NEFMatB%NumSpace_col',NEFMatB%SpaceCol%numSpace())
       end if
       if (myLabel.eq.'doublebar'.or.myLabel.eq.'exchange') then
-        if(NEFR4A%blockSize(la).ne.NEFMatB%NumSpace_col)&
+        if(NEFR4A%blockSize(la).ne.NEFMatB%SpaceCol%numSpace())&
           call mqc_error_i('NEF number of subspaces are &
           &not conformable for exchange in mqc_nef_r4_nef_Matrix_contraction',6,&
           'NEFR4A%blockSize(la)',NEFR4A%blockSize(la),&
-          'NEFMatB%NumSpace_col',NEFMatB%NumSpace_col)
+          'NEFMatB%NumSpace_col',NEFMatB%SpaceCol%numSpace())
       end if
      
       do id1 = 1, NEFR4A%blockSize(ia)
         if(NEFR4A%blockSize(ia,id1,'alpha')&
-           .ne.NEFMatB%Size_vector_alpha_row(id1).or.&
+           .ne.NEFMatB%SpaceRow%Map%sizeAlpha(id1).or.&
            NEFR4A%blockSize(ia,id1,'beta')&
-           .ne.NEFMatB%Size_vector_beta_row(id1))&
+           .ne.NEFMatB%SpaceRow%Map%sizeBeta(id1))&
           call mqc_error_i('NEF subspace dimensions are &
         &not conformable in mqc_nef_r4_nef_Matrix_contraction',6,&
           'Sub-space index (id1)', id1,&
           'NEFR4A%blockSize(ia,id1,alpha)',NEFR4A%blockSize(ia,id1,'alpha'),&
-          'NEFMatB%Size_vector_alpha_row(id1)',NEFMatB%Size_vector_alpha_row(id1),&
+          'NEFMatB%Size_vector_alpha_row(id1)',NEFMatB%SpaceRow%Map%sizeAlpha(id1),&
           'NEFR4A%blockSize(ia,id1,beta)',NEFR4A%blockSize(ia,id1,'beta'),&
-          'NEFMatB%Size_vector_beta_row(id1)',NEFMatB%Size_vector_beta_row(id1))
+          'NEFMatB%Size_vector_beta_row(id1)',NEFMatB%SpaceRow%Map%sizeBeta(id1))
       end do
 
       if (myLabel.eq.'doublebar'.or.myLabel.eq.'coulomb') then
         do id1 = 1, NEFR4A%blockSize(ja)
           if(NEFR4A%blockSize(ja,id1,'alpha')&
-             .ne.NEFMatB%Size_vector_alpha_col(id1).or.&
+             .ne.NEFMatB%SpaceCol%Map%sizeAlpha(id1).or.&
              NEFR4A%blockSize(ja,id1,'beta')&
-             .ne.NEFMatB%Size_vector_beta_col(id1))&
+             .ne.NEFMatB%SpaceCol%Map%sizeBeta(id1))&
             call mqc_error_i('NEF subspace dimensions are &
           &not conformable in mqc_nef_r4_nef_Matrix_contraction',6,&
             'Sub-space index (id1)', id1,&
             'NEFR4A%blockSize(ja,id1,alpha)',NEFR4A%blockSize(ja,id1,'alpha'),&
-            'NEFMatB%Size_vector_alpha_col(id1)',NEFMatB%Size_vector_alpha_col(id1),&
+            'NEFMatB%Size_vector_alpha_col(id1)',NEFMatB%SpaceCol%Map%sizeAlpha(id1),&
             'NEFR4A%blockSize(ja,id1,beta)',NEFR4A%blockSize(ja,id1,'beta'),&
-            'NEFMatB%Size_vector_beta_col(id1)',NEFMatB%Size_vector_beta_col(id1))
+            'NEFMatB%Size_vector_beta_col(id1)',NEFMatB%SpaceCol%Map%sizeBeta(id1))
         end do
       end if
       if (myLabel.eq.'doublebar'.or.myLabel.eq.'exchange') then
         do id1 = 1, NEFR4A%blockSize(la)
           if(NEFR4A%blockSize(la,id1,'alpha')&
-             .ne.NEFMatB%Size_vector_alpha_col(id1).or.&
+             .ne.NEFMatB%SpaceCol%Map%sizeAlpha(id1).or.&
              NEFR4A%blockSize(la,id1,'beta')&
-             .ne.NEFMatB%Size_vector_beta_col(id1))&
+             .ne.NEFMatB%SpaceCol%Map%sizeBeta(id1))&
             call mqc_error_i('NEF subspace dimensions are &
           &not conformable for exchange in mqc_nef_r4_nef_Matrix_contraction',6,&
             'Sub-space index (id1)', id1,&
             'NEFR4A%blockSize(la,id1,alpha)',NEFR4A%blockSize(la,id1,'alpha'),&
-            'NEFMatB%Size_vector_alpha_col(id1)',NEFMatB%Size_vector_alpha_col(id1),&
+            'NEFMatB%Size_vector_alpha_col(id1)',NEFMatB%SpaceCol%Map%sizeAlpha(id1),&
             'NEFR4A%blockSize(la,id1,beta)',NEFR4A%blockSize(la,id1,'beta'),&
-            'NEFMatB%Size_vector_beta_col(id1)',NEFMatB%Size_vector_beta_col(id1))
+            'NEFMatB%Size_vector_beta_col(id1)',NEFMatB%SpaceCol%Map%sizeBeta(id1))
         end do
       end if
 !
@@ -4551,26 +5307,26 @@
       endIf
 !
       if(full_col) then
-        New_Map_Col = NEFMat%Map_Matrix_Col
+        New_Map_Col = mqc_nef_axis_maps(NEFMat%SpaceCol)
       else
         allocate(New_Map_Col(size(my_col)))
         do id = 1, size(my_col)
-          if(my_col(id).gt.NEFMat%NumSpace_col.or.my_col(id).le.0) &
+          if(my_col(id).gt.NEFMat%SpaceCol%numSpace().or.my_col(id).le.0) &
         call mqc_error_i('Column index out-of-bound in mqc_nef_matrix_dimention_slice',6,&
-             'my_col(id)',my_col(id),'NEFMat%NumSpace_col',NEFMat%NumSpace_col)
-          New_Map_Col(id) = NEFMat%Map_Matrix_Col(my_col(id))
+             'my_col(id)',my_col(id),'NEFMat%NumSpace_col',NEFMat%SpaceCol%numSpace())
+          New_Map_Col(id) = mqc_nef_axis_block_map(NEFMat%SpaceCol,my_col(id))
         end do
       end if
 !
       if(full_row) then
-        New_Map_Row = NEFMat%Map_Matrix_Row
+        New_Map_Row = mqc_nef_axis_maps(NEFMat%SpaceRow)
       else
         allocate(New_Map_Row(size(my_row)))
         do id = 1, size(my_row)
-          if(my_row(id).gt.NEFMat%NumSpace_row.or.my_row(id).le.0) &
+          if(my_row(id).gt.NEFMat%SpaceRow%numSpace().or.my_row(id).le.0) &
         call mqc_error_i('Row index out-of-bound in mqc_nef_matrix_dimention_slice',6,&
-             'my_row(id)',my_row(id),'NEFMat%NumSpace_row',NEFMat%NumSpace_row)
-          New_Map_Row(id) = NEFMat%Map_Matrix_Row(my_row(id))
+             'my_row(id)',my_row(id),'NEFMat%NumSpace_row',NEFMat%SpaceRow%numSpace())
+          New_Map_Row(id) = mqc_nef_axis_block_map(NEFMat%SpaceRow,my_row(id))
         end do
       end if
 !
@@ -4679,21 +5435,21 @@
       if (do_sub) then
         select case(my_spin)
         case('alpha','a')
-            if (my_sub_axis.gt.VecIn%NumSpace) &
+            if (my_sub_axis.gt.VecIn%Space%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_Vector_Dimension',6,&
-                'VecIn%NumSpace',VecIn%NumSpace,'my_sub_axis',my_sub_axis)
-            dimBlock = VecIn%Size_vector_alpha(my_sub_axis)
+                'VecIn%NumSpace',VecIn%Space%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = VecIn%Space%spaceSize(my_sub_axis,'a')
         case('beta','b')
-            if (my_sub_axis.gt.VecIn%NumSpace) &
+            if (my_sub_axis.gt.VecIn%Space%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_Vector_Dimension',6,&
-                'VecIn%NumSpace_col',VecIn%NumSpace,'my_sub_axis',my_sub_axis)
-            dimBlock = VecIn%Size_vector_beta(my_sub_axis)
+                'VecIn%NumSpace_col',VecIn%Space%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = VecIn%Space%spaceSize(my_sub_axis,'b')
         case default
           call mqc_error_A('Spin label not valid in mqc_nef_vector_dimension', 6, &
                'my_spin', my_spin )
         end select
       else
-          dimBlock = VecIn%NumSpace
+          dimBlock = VecIn%Space%numSpace()
       end if
       end function mqc_nef_vector_dimension
 !
@@ -4794,27 +5550,27 @@
         select case(my_spin)
         case('alpha','a')
           if(my_axis.eq.1) then
-            if (my_sub_axis.gt.MatIn%NumSpace_col) &
+            if (my_sub_axis.gt.MatIn%SpaceCol%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_Matrix_Dimension',6,&
-                'MatIn%NumSpace_col',MatIn%NumSpace_col,'my_sub_axis',my_sub_axis)
-            dimBlock = MatIn%Size_vector_alpha_col(my_sub_axis)
+                'MatIn%NumSpace_col',MatIn%SpaceCol%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = MatIn%SpaceCol%Map%sizeAlpha(my_sub_axis)
           else if(my_axis.eq.2) then
-            if (my_sub_axis.gt.MatIn%NumSpace_row) &
+            if (my_sub_axis.gt.MatIn%SpaceRow%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_Matrix_Dimension',6,&
-                'MatIn%NumSpace_row',MatIn%NumSpace_row,'my_sub_axis',my_sub_axis)
-            dimBlock = MatIn%Size_vector_alpha_row(my_sub_axis)
+                'MatIn%NumSpace_row',MatIn%SpaceRow%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = MatIn%SpaceRow%Map%sizeAlpha(my_sub_axis)
           end if
         case('beta','b')
           if(my_axis.eq.1) then
-            if (my_sub_axis.gt.MatIn%NumSpace_col) &
+            if (my_sub_axis.gt.MatIn%SpaceCol%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_Matrix_Dimension',6,&
-                'MatIn%NumSpace_col',MatIn%NumSpace_col,'my_sub_axis',my_sub_axis)
-            dimBlock = MatIn%Size_vector_beta_col(my_sub_axis)
+                'MatIn%NumSpace_col',MatIn%SpaceCol%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = MatIn%SpaceCol%Map%sizeBeta(my_sub_axis)
           else if(my_axis.eq.2) then
-            if (my_sub_axis.gt.MatIn%NumSpace_row) &
+            if (my_sub_axis.gt.MatIn%SpaceRow%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_Matrix_Dimension',6,&
-                'MatIn%NumSpace_row',MatIn%NumSpace_row,'my_sub_axis',my_sub_axis)
-            dimBlock = MatIn%Size_vector_beta_row(my_sub_axis)
+                'MatIn%NumSpace_row',MatIn%SpaceRow%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = MatIn%SpaceRow%Map%sizeBeta(my_sub_axis)
           end if
         case default
           call mqc_error_A('Spin label not valid in mqc_nef_matrix_dimension', 6, &
@@ -4822,9 +5578,9 @@
         end select
       else
         if(my_axis.eq.1) then
-          dimBlock = MatIn%NumSpace_col
+          dimBlock = MatIn%SpaceCol%numSpace()
         else if(my_axis.eq.2) then
-          dimBlock = MatIn%NumSpace_row
+          dimBlock = MatIn%SpaceRow%numSpace()
         end if
       end if
     end function mqc_nef_matrix_dimension
@@ -4984,7 +5740,7 @@
       outMap4 = NEFR4B%blockMap(lb)
       call NEFR4Out%init(outMap1,outMap2,outMap3,outMap4,&
            symmetry='asymmetric',sameBraKet=(NEFR4A%sameBraKet.and.NEFR4B%sameBraKet))
-      N1234 = NEFR4Out%NumSpace_1*NEFR4Out%NumSpace_2*NEFR4Out%NumSpace_3*NEFR4Out%NumSpace_4
+      N1234 = NEFR4Out%Space(1)%numSpace()*NEFR4Out%Space(2)%numSpace()*NEFR4Out%Space(3)%numSpace()*NEFR4Out%Space(4)%numSpace()
 
       do id1 = 1, nefr4Out%blockSize(1)
         do id2 = 1, nefr4Out%blockSize(2)
@@ -5176,54 +5932,11 @@
         'NEFR4A%blockSize(ja,1,beta)',NEFR4A%blockSize(ja,1,'beta'),&
         'size(ERIB,beta,jb)',size(ERIB,'beta',jb))
 
-      NEFR4Out%NumSpace_1 = NEFR4A%blockSize(ka)
-      NEFR4Out%NumSpace_2 = NEFR4A%blockSize(la)
-      NEFR4Out%NumSpace_3 = 1 
-      NEFR4Out%NumSpace_4 = 1
-      N1234 = NEFR4Out%NumSpace_1*NEFR4Out%NumSpace_2
-
+      call mqc_nef_r4_set_axes(NEFR4Out,[NEFR4A%Space(ka),NEFR4A%Space(la),&
+        mqc_nef_r4_identity_axis(int(size(ERIB,'alpha',kb)),int(size(ERIB,'beta',kb))),&
+        mqc_nef_r4_identity_axis(int(size(ERIB,'alpha',lb)),int(size(ERIB,'beta',lb)))])
+      N1234 = NEFR4Out%Space(1)%numSpace()*NEFR4Out%Space(2)%numSpace()
       call mqc_nef_r4_allocate_slots(NEFR4Out)
-      NEFR4Out%Map_Matrix_1 = NEFR4A%blockMap(ka)
-      NEFR4Out%Map_Matrix_2 = NEFR4A%blockMap(la)
-      if(allocated(NEFR4Out%Map_Matrix_3)) deallocate(NEFR4Out%Map_Matrix_3)
-      allocate(NEFR4Out%Map_Matrix_3(1))
-      if(allocated(NEFR4Out%Map_Matrix_4)) deallocate(NEFR4Out%Map_Matrix_4)
-      allocate(NEFR4Out%Map_Matrix_4(1))
-      call NEFR4Out%Map_Matrix_3(1)%init(size(ERIB,'alpha',kb),scalar=1,lengthBeta=size(ERIB,'beta',kb))
-      call NEFR4Out%Map_Matrix_4(1)%init(size(ERIB,'alpha',lb),scalar=1,lengthBeta=size(ERIB,'beta',lb))
-      do id1 = 1, size(ERIB,'alpha',kb)
-        val = id1
-        call  NEFR4Out%Map_Matrix_3(1)%put(val,id1,'alpha')
-      end do
-      do id1 = 1, size(ERIB,'beta',kb)
-        val = id1
-        call  NEFR4Out%Map_Matrix_3(1)%put(val,id1,'beta')
-      end do
-      do id1 = 1, size(ERIB,'alpha',lb)
-        val = id1
-        call  NEFR4Out%Map_Matrix_4(1)%put(val,id1,'alpha')
-      end do
-      do id1 = 1, size(ERIB,'beta',lb)
-        val = id1
-        call  NEFR4Out%Map_Matrix_4(1)%put(val,id1,'beta')
-      end do
-    
-      NEFR4Out%Size_vector_alpha_1 = NEFR4A%blockSizeVec(ka,'alpha') 
-      NEFR4Out%Size_vector_alpha_2 = NEFR4A%blockSizeVec(la,'alpha') 
-      NEFR4Out%Size_vector_beta_1 = NEFR4A%blockSizeVec(ka,'beta')  
-      NEFR4Out%Size_vector_beta_2 = NEFR4A%blockSizeVec(la,'beta')  
-      if(allocated(NEFR4Out%Size_vector_alpha_3)) deallocate(NEFR4Out%Size_vector_alpha_3)
-      allocate(NEFR4Out%Size_vector_alpha_3(1))
-      if(allocated(NEFR4Out%Size_vector_alpha_4)) deallocate(NEFR4Out%Size_vector_alpha_4)
-      allocate(NEFR4Out%Size_vector_alpha_4(1))
-      if(allocated(NEFR4Out%Size_vector_beta_3)) deallocate(NEFR4Out%Size_vector_beta_3)
-      allocate(NEFR4Out%Size_vector_beta_3(1))
-      if(allocated(NEFR4Out%Size_vector_beta_4)) deallocate(NEFR4Out%Size_vector_beta_4)
-      allocate(NEFR4Out%Size_vector_beta_4(1))
-      NEFR4Out%Size_vector_alpha_3(1) = size(ERIB,'alpha',kb)
-      NEFR4Out%Size_vector_alpha_4(1) = size(ERIB,'alpha',lb)
-      NEFR4Out%Size_vector_beta_3(1) = size(ERIB,'beta',kb)
-      NEFR4Out%Size_vector_beta_4(1) = size(ERIB,'beta',lb)
 
       do id1 = 1, nefr4Out%blockSize(1)
         do id2 = 1, nefr4Out%blockSize(2)
@@ -5397,54 +6110,12 @@
         'NEFR4B%blockSize(jb,1,beta)',NEFR4B%blockSize(jb,1,'beta'),&
         'size(ERIA,beta,ja)',size(ERIA,'beta',ja))
 
-      NEFR4Out%NumSpace_1 = 1
-      NEFR4Out%NumSpace_2 = 1
-      NEFR4Out%NumSpace_3 = NEFR4B%blockSize(kb) 
-      NEFR4Out%NumSpace_4 = NEFR4B%blockSize(lb)
-      N1234 = NEFR4Out%NumSpace_3*NEFR4Out%NumSpace_4
-
+      call mqc_nef_r4_set_axes(NEFR4Out,[&
+        mqc_nef_r4_identity_axis(int(size(ERIA,'alpha',ka)),int(size(ERIA,'beta',ka))),&
+        mqc_nef_r4_identity_axis(int(size(ERIA,'alpha',la)),int(size(ERIA,'beta',la))),&
+        NEFR4B%Space(kb),NEFR4B%Space(lb)])
+      N1234 = NEFR4Out%Space(3)%numSpace()*NEFR4Out%Space(4)%numSpace()
       call mqc_nef_r4_allocate_slots(NEFR4Out)
-      NEFR4Out%Map_Matrix_3 = NEFR4B%blockMap(kb)
-      NEFR4Out%Map_Matrix_4 = NEFR4B%blockMap(lb)
-      if(allocated(NEFR4Out%Map_Matrix_1)) deallocate(NEFR4Out%Map_Matrix_1)
-      allocate(NEFR4Out%Map_Matrix_1(1))
-      if(allocated(NEFR4Out%Map_Matrix_2)) deallocate(NEFR4Out%Map_Matrix_2)
-      allocate(NEFR4Out%Map_Matrix_2(1))
-      call NEFR4Out%Map_Matrix_1(1)%init(size(ERIA,'alpha',ka),scalar=1,lengthBeta=size(ERIA,'beta',ka))
-      call NEFR4Out%Map_Matrix_2(1)%init(size(ERIA,'alpha',la),scalar=1,lengthBeta=size(ERIA,'beta',la))
-      do id1 = 1, size(ERIA,'alpha',ka)
-        val = id1
-        call  NEFR4Out%Map_Matrix_1(1)%put(val,id1,'alpha')
-      end do
-      do id1 = 1, size(ERIA,'beta',ka)
-        val = id1
-        call  NEFR4Out%Map_Matrix_1(1)%put(val,id1,'beta')
-      end do
-      do id1 = 1, size(ERIA,'alpha',la)
-        val = id1
-        call  NEFR4Out%Map_Matrix_2(1)%put(val,id1,'alpha')
-      end do
-      do id1 = 1, size(ERIA,'beta',la)
-        val = id1
-        call  NEFR4Out%Map_Matrix_2(1)%put(val,id1,'beta')
-      end do
-    
-      NEFR4Out%Size_vector_alpha_3 = NEFR4B%blockSizeVec(kb,'alpha') 
-      NEFR4Out%Size_vector_alpha_4 = NEFR4B%blockSizeVec(lb,'alpha') 
-      NEFR4Out%Size_vector_beta_3 = NEFR4B%blockSizeVec(kb,'beta')  
-      NEFR4Out%Size_vector_beta_4 = NEFR4B%blockSizeVec(lb,'beta')  
-      if(allocated(NEFR4Out%Size_vector_alpha_1)) deallocate(NEFR4Out%Size_vector_alpha_1)
-      allocate(NEFR4Out%Size_vector_alpha_1(1))
-      if(allocated(NEFR4Out%Size_vector_alpha_2)) deallocate(NEFR4Out%Size_vector_alpha_2)
-      allocate(NEFR4Out%Size_vector_alpha_2(1))
-      if(allocated(NEFR4Out%Size_vector_beta_1)) deallocate(NEFR4Out%Size_vector_beta_1)
-      allocate(NEFR4Out%Size_vector_beta_1(1))
-      if(allocated(NEFR4Out%Size_vector_beta_2)) deallocate(NEFR4Out%Size_vector_beta_2)
-      allocate(NEFR4Out%Size_vector_beta_2(1))
-      NEFR4Out%Size_vector_alpha_1(1) = size(ERIA,'alpha',ka)
-      NEFR4Out%Size_vector_alpha_2(1) = size(ERIA,'alpha',la)
-      NEFR4Out%Size_vector_beta_1(1) = size(ERIA,'beta',ka)
-      NEFR4Out%Size_vector_beta_2(1) = size(ERIA,'beta',la)
 
       do id1 = 1, nefr4Out%blockSize(3)
         do id2 = 1, nefr4Out%blockSize(4)
@@ -5739,47 +6410,47 @@
         select case(my_spin)
         case('alpha','a')
           if(my_axis.eq.1) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_1) &
+            if (my_sub_axis.gt.NEFR4%Space(1)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_1',NEFR4%NumSpace_1,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_alpha_1(my_sub_axis)
+                'NEFR4%NumSpace_1',NEFR4%Space(1)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(1)%Map%sizeAlpha(my_sub_axis)
           else if(my_axis.eq.2) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_2) &
+            if (my_sub_axis.gt.NEFR4%Space(2)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_2',NEFR4%NumSpace_2,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_alpha_2(my_sub_axis)
+                'NEFR4%NumSpace_2',NEFR4%Space(2)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(2)%Map%sizeAlpha(my_sub_axis)
           else if(my_axis.eq.3) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_3) &
+            if (my_sub_axis.gt.NEFR4%Space(3)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_3',NEFR4%NumSpace_3,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_alpha_3(my_sub_axis)
+                'NEFR4%NumSpace_3',NEFR4%Space(3)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(3)%Map%sizeAlpha(my_sub_axis)
           else if(my_axis.eq.4) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_4) &
+            if (my_sub_axis.gt.NEFR4%Space(4)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_4',NEFR4%NumSpace_4,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_alpha_4(my_sub_axis)
+                'NEFR4%NumSpace_4',NEFR4%Space(4)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(4)%Map%sizeAlpha(my_sub_axis)
           end if
         case('beta','b')
           if(my_axis.eq.1) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_1) &
+            if (my_sub_axis.gt.NEFR4%Space(1)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_1',NEFR4%NumSpace_1,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_beta_1(my_sub_axis)
+                'NEFR4%NumSpace_1',NEFR4%Space(1)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(1)%Map%sizeBeta(my_sub_axis)
           else if(my_axis.eq.2) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_2) &
+            if (my_sub_axis.gt.NEFR4%Space(2)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_2',NEFR4%NumSpace_2,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_beta_2(my_sub_axis)
+                'NEFR4%NumSpace_2',NEFR4%Space(2)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(2)%Map%sizeBeta(my_sub_axis)
           else if(my_axis.eq.3) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_3) &
+            if (my_sub_axis.gt.NEFR4%Space(3)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_3',NEFR4%NumSpace_3,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_beta_3(my_sub_axis)
+                'NEFR4%NumSpace_3',NEFR4%Space(3)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(3)%Map%sizeBeta(my_sub_axis)
           else if(my_axis.eq.4) then
-            if (my_sub_axis.gt.NEFR4%NumSpace_4) &
+            if (my_sub_axis.gt.NEFR4%Space(4)%numSpace()) &
                call mqc_error_I('Subaxis out of bounds in MQC_NEF_R4_Dimension',6,&
-                'NEFR4%NumSpace_4',NEFR4%NumSpace_4,'my_sub_axis',my_sub_axis)
-            dimBlock = NEFR4%Size_vector_beta_4(my_sub_axis)
+                'NEFR4%NumSpace_4',NEFR4%Space(4)%numSpace(),'my_sub_axis',my_sub_axis)
+            dimBlock = NEFR4%Space(4)%Map%sizeBeta(my_sub_axis)
           end if
         case default
           call mqc_error_A('Spin label not valid in mqc_nef_r4_dimension', 6, &
@@ -5787,13 +6458,13 @@
         end select
       else
         if(my_axis.eq.1) then
-          dimBlock = NEFR4%NumSpace_1
+          dimBlock = NEFR4%Space(1)%numSpace()
         else if(my_axis.eq.2) then
-          dimBlock = NEFR4%NumSpace_2
+          dimBlock = NEFR4%Space(2)%numSpace()
         else if(my_axis.eq.3) then
-          dimBlock = NEFR4%NumSpace_3
+          dimBlock = NEFR4%Space(3)%numSpace()
         else if(my_axis.eq.4) then
-          dimBlock = NEFR4%NumSpace_4
+          dimBlock = NEFR4%Space(4)%numSpace()
         end if
       end if
 !
@@ -5879,15 +6550,15 @@
 
       select case(my_spin)
       case('alpha')
-        if(my_axis.eq.1) dimVec = NEFR4%Size_vector_alpha_1
-        if(my_axis.eq.2) dimVec = NEFR4%Size_vector_alpha_2
-        if(my_axis.eq.3) dimVec = NEFR4%Size_vector_alpha_3
-        if(my_axis.eq.4) dimVec = NEFR4%Size_vector_alpha_4
+        if(my_axis.eq.1) dimVec = NEFR4%Space(1)%Map%sizeAlpha
+        if(my_axis.eq.2) dimVec = NEFR4%Space(2)%Map%sizeAlpha
+        if(my_axis.eq.3) dimVec = NEFR4%Space(3)%Map%sizeAlpha
+        if(my_axis.eq.4) dimVec = NEFR4%Space(4)%Map%sizeAlpha
       case('beta')
-        if(my_axis.eq.1) dimVec = NEFR4%Size_vector_beta_1
-        if(my_axis.eq.2) dimVec = NEFR4%Size_vector_beta_2
-        if(my_axis.eq.3) dimVec = NEFR4%Size_vector_beta_3
-        if(my_axis.eq.4) dimVec = NEFR4%Size_vector_beta_4
+        if(my_axis.eq.1) dimVec = NEFR4%Space(1)%Map%sizeBeta
+        if(my_axis.eq.2) dimVec = NEFR4%Space(2)%Map%sizeBeta
+        if(my_axis.eq.3) dimVec = NEFR4%Space(3)%Map%sizeBeta
+        if(my_axis.eq.4) dimVec = NEFR4%Space(4)%Map%sizeBeta
       case default
         call mqc_error_A('Unknown spin specified in MQC_NEF_R4_Dimension',6,'my_spin',my_spin)
       end select
@@ -5950,15 +6621,7 @@
       if(my_axis.le.0.or.my_axis.gt.4) &
         call mqc_error_I('Unknown axis specified in MQC_NEF_R4_Dimension',6,'my_axis',my_axis)
 
-      if(my_axis.eq.1) then
-        MapOut = NEFR4%Map_Matrix_1
-      else if(my_axis.eq.2) then
-        MapOut = NEFR4%Map_Matrix_2
-      else if(my_axis.eq.3) then
-        MapOut = NEFR4%Map_Matrix_3
-      else if(my_axis.eq.4) then
-        MapOut = NEFR4%Map_Matrix_4
-      end if
+      MapOut = mqc_nef_axis_maps(NEFR4%Space(my_axis))
 !
       end function mqc_nef_r4_map
 !
@@ -6111,10 +6774,10 @@
           'Axis 4 index defined more than once in mqc_nef_r4_index',6)
         id4 = set4(2)
       endIf
-      N1 = NEFR4%NumSpace_4
-      N12 = N1*NEFR4%NumSpace_3
-      N123 = N12*NEFR4%NumSpace_2
-      N1234 = N123*NEFR4%NumSpace_1
+      N1 = NEFR4%Space(4)%numSpace()
+      N12 = N1*NEFR4%Space(3)%numSpace()
+      N123 = N12*NEFR4%Space(2)%numSpace()
+      N1234 = N123*NEFR4%Space(1)%numSpace()
       indexOut = (id1-1)*N123+(id2-1)*N12+(id3-1)*N1+id4
       !write(*,*) 'Sets = ', set1,set2,set3,set4
       !write(*,*) 'indexIn = ', id1,id2,id3,id4
@@ -6232,10 +6895,10 @@
         blk(set2(1)) = set2(2)
         blk(set3(1)) = set3(2)
         blk(set4(1)) = set4(2)
-        call ERIsOut%init(NEFR4%Size_vector_alpha_1(blk(1)),NEFR4%Size_vector_beta_1(blk(1)),&
-             nAlpha2=NEFR4%Size_vector_alpha_2(blk(2)),nBeta2=NEFR4%Size_vector_beta_2(blk(2)),&
-             nAlpha3=NEFR4%Size_vector_alpha_3(blk(3)),nBeta3=NEFR4%Size_vector_beta_3(blk(3)),&
-             nAlpha4=NEFR4%Size_vector_alpha_4(blk(4)),nBeta4=NEFR4%Size_vector_beta_4(blk(4)))
+        call ERIsOut%init(NEFR4%Space(1)%Map%sizeAlpha(blk(1)),NEFR4%Space(1)%Map%sizeBeta(blk(1)),&
+             nAlpha2=NEFR4%Space(2)%Map%sizeAlpha(blk(2)),nBeta2=NEFR4%Space(2)%Map%sizeBeta(blk(2)),&
+             nAlpha3=NEFR4%Space(3)%Map%sizeAlpha(blk(3)),nBeta3=NEFR4%Space(3)%Map%sizeBeta(blk(3)),&
+             nAlpha4=NEFR4%Space(4)%Map%sizeAlpha(blk(4)),nBeta4=NEFR4%Space(4)%Map%sizeBeta(blk(4)))
       else if(.not.isMirror) then
         ERIsOut = NEFR4%Main_R4(nef_bidx)%R4Slot
       else if(NEFR4%Symmetry.eq.'hermitian') then
@@ -6629,8 +7292,8 @@
       type(mqc_nef_matrix),intent(in)::NEFMatA,NEFMatB
       logical::same
 !
-      same = mqc_nef_maps_equal(NEFMatA%Map_Matrix_Row,NEFMatB%Map_Matrix_Row).and.&
-             mqc_nef_maps_equal(NEFMatA%Map_Matrix_Col,NEFMatB%Map_Matrix_Col)
+      same = mqc_nef_axes_equal(NEFMatA%SpaceRow,NEFMatB%SpaceRow).and.&
+             mqc_nef_axes_equal(NEFMatA%SpaceCol,NEFMatB%SpaceCol)
       if(same) same = (mqc_nef_matrix_frobenius(NEFMatA-NEFMatB).le.&
                        1.0e-12*(1.0+mqc_nef_matrix_frobenius(NEFMatA)))
 !
@@ -6755,6 +7418,10 @@
       outSymm = mqc_nef_plain_matrix_label(MatA)
       halfGrid = (outSymm.ne.'asymmetric')
       call NEFSetOut%init(nOut,nOut,sameBraKetSpace=.true.,symmetry=outSymm)
+!     B^dagger A B: rows and columns are the columns of B (their vacuum ids)
+      NEFSetOut%Grid%rowId = NEFSetB%Grid%colId
+      NEFSetOut%Grid%colId = NEFSetB%Grid%colId
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       allocate(TZero(nDet,nOut))
       TZero = .true.
       select case(trim(NEFSetB%Type()))
@@ -6907,6 +7574,11 @@
       if(NEFSetA%GridMirrored) outSymm = NEFSetA%Symmetry
       halfGrid = (outSymm.ne.'asymmetric')
       call NEFSetOut%init(M,M,sameBraKetSpace=.true.,symmetry=outSymm)
+!     C^+ S C contracts the determinants on both sides: contracted-state ids (as matmul)
+      call NEFSetOut%Grid%init(M,M,mqc_nef_grid_state_ids(n=M,caller=&
+        'mqc_nefset_matrix_herm_sandwich'),mqc_nef_grid_state_ids(n=M,&
+        caller='mqc_nefset_matrix_herm_sandwich'))
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       kindS = NEFSetA%Type()
       allocate(TZero(N,M))
       TZero = .true.
@@ -7066,6 +7738,9 @@
       if(NEFSetA%GridMirrored) outSymm = NEFSetA%Symmetry
       halfGrid = (outSymm.eq.'hermitian'.or.outSymm.eq.'antihermitian')
       call NEFSetOut%init(1,1,sameBraKetSpace=.true.,symmetry=outSymm)
+!     c^+ S c contracts the determinants on both sides: contracted-state ids (as matmul)
+      call NEFSetOut%Grid%init(1,1,[-1],[-1])
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       kindS = NEFSetA%Type()
       select case(trim(kindS))
       case('vector','matrix','r4')
@@ -7243,14 +7918,15 @@
       logical::first
 !
       T = MatMul(NEFMatA,NEFMatB)
-      outMap = NEFMatB%Map_Matrix_Col
-      call NEFMatOut%init(outMap,initial_map_matrix_col=outMap,&
+      outMap = mqc_nef_axis_maps(NEFMatB%SpaceCol)
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
+        colSpace=mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
            symmetry=NEFMatA%Symmetry,sameBraKet=NEFMatA%sameBraKet)
-      do r = 1, NEFMatOut%NumSpace_row
-        do c = 1, NEFMatOut%NumSpace_col
+      do r = 1, NEFMatOut%SpaceRow%numSpace()
+        do c = 1, NEFMatOut%SpaceCol%numSpace()
           if(NEFMatOut%Mirrored.and.c.gt.r) cycle
           first = .true.
-          do p = 1, NEFMatB%NumSpace_row
+          do p = 1, NEFMatB%SpaceRow%numSpace()
             if(NEFMatB%isBlockZero(p,r).or.T%isBlockZero(p,c)) cycle
             if(first) then
               blk = matmul(dagger(NEFMatB%iat(p,r)),T%iat(p,c))
@@ -7324,9 +8000,9 @@
       integer::r,c
       logical::haveT
 !
-      if(NEFMatB%NumSpace_row.ne.1) &
+      if(NEFMatB%SpaceRow%numSpace().ne.1) &
         call mqc_error_i('HermMatMul(integral,NEF_Matrix): B must have one row space',6,&
-        'NEFMatB%NumSpace_row',NEFMatB%NumSpace_row)
+        'NEFMatB%NumSpace_row',NEFMatB%SpaceRow%numSpace())
       if(size(IntegralA,'alpha',1).ne.size(IntegralA,'alpha',2).or.&
          size(IntegralA,'beta',1).ne.size(IntegralA,'beta',2)) &
         call mqc_error_i('HermMatMul(integral,NEF_Matrix): A must be square',6,&
@@ -7334,12 +8010,12 @@
         'size(IntegralA,alpha,2)',size(IntegralA,'alpha',2),&
         'size(IntegralA,beta,1)',size(IntegralA,'beta',1),&
         'size(IntegralA,beta,2)',size(IntegralA,'beta',2))
-      if(NEFMatB%Size_vector_alpha_row(1).ne.size(IntegralA,'alpha',2).or.&
-         NEFMatB%Size_vector_beta_row(1).ne.size(IntegralA,'beta',2)) &
+      if(NEFMatB%SpaceRow%Map%sizeAlpha(1).ne.size(IntegralA,'alpha',2).or.&
+         NEFMatB%SpaceRow%Map%sizeBeta(1).ne.size(IntegralA,'beta',2)) &
         call mqc_error_i('HermMatMul(integral,NEF_Matrix): B rows not conformable with A',6,&
-        'NEFMatB%Size_vector_alpha_row',NEFMatB%Size_vector_alpha_row(1),&
+        'NEFMatB%Size_vector_alpha_row',NEFMatB%SpaceRow%Map%sizeAlpha(1),&
         'size(IntegralA,alpha,2)',size(IntegralA,'alpha',2),&
-        'NEFMatB%Size_vector_beta_row',NEFMatB%Size_vector_beta_row(1),&
+        'NEFMatB%Size_vector_beta_row',NEFMatB%SpaceRow%Map%sizeBeta(1),&
         'size(IntegralA,beta,2)',size(IntegralA,'beta',2))
 !
       select case(trim(IntegralA%getSymm()))
@@ -7351,13 +8027,14 @@
         outSymm = 'asymmetric'
       end select
 !
-      outMap = NEFMatB%Map_Matrix_Col
-      call NEFMatOut%init(outMap,initial_map_matrix_col=outMap,&
+      outMap = mqc_nef_axis_maps(NEFMatB%SpaceCol)
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
+        colSpace=mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
            symmetry=outSymm,sameBraKet=.true.)
-      do c = 1, NEFMatOut%NumSpace_col
+      do c = 1, NEFMatOut%SpaceCol%numSpace()
         if(NEFMatB%isBlockZero(1,c)) cycle
         haveT = .false.
-        do r = 1, NEFMatOut%NumSpace_row
+        do r = 1, NEFMatOut%SpaceRow%numSpace()
           if(NEFMatOut%Mirrored.and.c.gt.r) cycle
           if(NEFMatB%isBlockZero(1,r)) cycle
           if(r.eq.c) then
@@ -7600,7 +8277,8 @@
 !
       if(allocated(NEFR4%Main_R4)) deallocate(NEFR4%Main_R4)
       if(allocated(NEFR4%Zero_Flag)) deallocate(NEFR4%Zero_Flag)
-      allocate(NEFR4%Main_R4(NEFR4%NumSpace_1*NEFR4%NumSpace_2*NEFR4%NumSpace_3*NEFR4%NumSpace_4))
+      allocate(NEFR4%Main_R4(NEFR4%Space(1)%numSpace()*NEFR4%Space(2)%numSpace()*NEFR4%Space(3)%numSpace()*&
+          NEFR4%Space(4)%numSpace()))
       allocate(NEFR4%Zero_Flag(size(NEFR4%Main_R4)))
       NEFR4%Zero_Flag = .true.
 !
@@ -7690,34 +8368,415 @@
         map_matrix_2,map_matrix_3,map_matrix_4
       character(len=*),intent(in),optional::symmetry
       logical,intent(in),optional::sameBraKet
-      integer::i
+      type(mqc_nef_space),dimension(4)::axes
 !
-      NEFR4%NumSpace_1 = size(map_matrix_1)
-      NEFR4%NumSpace_2 = size(map_matrix_2)
-      NEFR4%NumSpace_3 = size(map_matrix_3)
-      NEFR4%NumSpace_4 = size(map_matrix_4)
-      NEFR4%Map_Matrix_1 = map_matrix_1
-      NEFR4%Map_Matrix_2 = map_matrix_2
-      NEFR4%Map_Matrix_3 = map_matrix_3
-      NEFR4%Map_Matrix_4 = map_matrix_4
-      NEFR4%Size_vector_alpha_1 = [(Size(map_matrix_1(i),'alpha'), i = 1, NEFR4%NumSpace_1)]
-      NEFR4%Size_vector_beta_1  = [(Size(map_matrix_1(i),'beta'),  i = 1, NEFR4%NumSpace_1)]
-      NEFR4%Size_vector_alpha_2 = [(Size(map_matrix_2(i),'alpha'), i = 1, NEFR4%NumSpace_2)]
-      NEFR4%Size_vector_beta_2  = [(Size(map_matrix_2(i),'beta'),  i = 1, NEFR4%NumSpace_2)]
-      NEFR4%Size_vector_alpha_3 = [(Size(map_matrix_3(i),'alpha'), i = 1, NEFR4%NumSpace_3)]
-      NEFR4%Size_vector_beta_3  = [(Size(map_matrix_3(i),'beta'),  i = 1, NEFR4%NumSpace_3)]
-      NEFR4%Size_vector_alpha_4 = [(Size(map_matrix_4(i),'alpha'), i = 1, NEFR4%NumSpace_4)]
-      NEFR4%Size_vector_beta_4  = [(Size(map_matrix_4(i),'beta'),  i = 1, NEFR4%NumSpace_4)]
-      call mqc_nef_r4_allocate_slots(NEFR4)
+!     S1c: the maps become orbital MQC_NEF_Space axes, spin-resolved (legacy sizes)
+      call axes(1)%init(map_matrix_1,spinFree=.false.)
+      call axes(2)%init(map_matrix_2,spinFree=.false.)
+      call axes(3)%init(map_matrix_3,spinFree=.false.)
+      call axes(4)%init(map_matrix_4,spinFree=.false.)
+      call mqc_nef_r4_init_core(NEFR4,axes,symmetry,sameBraKet)
+!
+      end subroutine mqc_nef_r4_initialize
+!
+!
+!     PROCEDURE MQC_NEF_R4_Init_Map
+!
+!>    \brief <b> MQC_NEF_R4_Init_Map initializes a MQC_NEF_R4 over the four spaces made from
+!>    four Maps, as MQC_NEF_Space init(Map,msChange,opDirection) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFR4
+!>    \verbatim
+!>        NEFR4 is Class(MQC_NEF_R4)
+!>        The MQC NEF R4 to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] map1
+!>    \verbatim
+!>        map1 is Type(MQC_NEF_Map)
+!>        Layout of axis 1.
+!>    \endverbatim
+!>
+!>    \param[in] map2
+!>    \verbatim
+!>        map2 is Type(MQC_NEF_Map)
+!>        Layout of axis 2.
+!>    \endverbatim
+!>
+!>    \param[in] map3
+!>    \verbatim
+!>        map3 is Type(MQC_NEF_Map)
+!>        Layout of axis 3.
+!>    \endverbatim
+!>
+!>    \param[in] map4
+!>    \verbatim
+!>        map4 is Type(MQC_NEF_Map)
+!>        Layout of axis 4.
+!>    \endverbatim
+!>
+!>    \param[in] msChange1
+!>    \verbatim
+!>        msChange1 is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs of axis 1 (msChange2..4 likewise).
+!>    \endverbatim
+!>
+!>    \param[in] direction1
+!>    \verbatim
+!>        direction1 is Character(Len=*),Optional
+!>        'ket' (default) or 'bra' for axis 1 (direction2..4 likewise).
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label: 'hermitian', 'antihermitian' or 'asymmetric' (default).
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false..
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_init_map(NEFR4,map1,map2,map3,map4,msChange1,msChange2,msChange3,&
+           msChange4,direction1,direction2,direction3,direction4,symmetry,sameBraKet)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inOut)::NEFR4
+      type(mqc_nef_map),intent(in)::map1,map2,map3,map4
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      character(len=*),intent(in),optional::direction1,direction2,direction3,direction4
+      character(len=*),intent(in),optional::symmetry
+      logical,intent(in),optional::sameBraKet
+      type(mqc_nef_space),dimension(4)::axes
+!
+      call axes(1)%init(map1,msChange1,direction1)
+      call axes(2)%init(map2,msChange2,direction2)
+      call axes(3)%init(map3,msChange3,direction3)
+      call axes(4)%init(map4,msChange4,direction4)
+      call mqc_nef_r4_init_core(NEFR4,axes,symmetry,sameBraKet)
+!
+      end subroutine mqc_nef_r4_init_map
+!
+!
+!     PROCEDURE MQC_NEF_R4_Init_Space
+!
+!>    \brief <b> MQC_NEF_R4_Init_Space initializes a MQC_NEF_R4 over four given
+!>    MQC_NEF_Space axes </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFR4
+!>    \verbatim
+!>        NEFR4 is Class(MQC_NEF_R4)
+!>        The MQC NEF R4 to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] space1
+!>    \verbatim
+!>        space1 is Type(MQC_NEF_Space)
+!>        Axis 1.
+!>    \endverbatim
+!>
+!>    \param[in] space2
+!>    \verbatim
+!>        space2 is Type(MQC_NEF_Space)
+!>        Axis 2.
+!>    \endverbatim
+!>
+!>    \param[in] space3
+!>    \verbatim
+!>        space3 is Type(MQC_NEF_Space)
+!>        Axis 3.
+!>    \endverbatim
+!>
+!>    \param[in] space4
+!>    \verbatim
+!>        space4 is Type(MQC_NEF_Space)
+!>        Axis 4.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label: 'hermitian', 'antihermitian' or 'asymmetric' (default).
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false..
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_init_space(NEFR4,space1,space2,space3,space4,symmetry,sameBraKet)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inOut)::NEFR4
+      type(mqc_nef_space),intent(in)::space1,space2,space3,space4
+      character(len=*),intent(in),optional::symmetry
+      logical,intent(in),optional::sameBraKet
+!
+      call mqc_nef_r4_init_core(NEFR4,[space1,space2,space3,space4],symmetry,sameBraKet)
+!
+      end subroutine mqc_nef_r4_init_space
+!
+!
+!     PROCEDURE MQC_NEF_R4_Init_Core
+!
+!>    \brief <b> MQC_NEF_R4_Init_Core (private) sets the axes, labels and slots of a
+!>    MQC_NEF_R4 </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Legacy MQC_NEF_R4_Initialize body. Mirrored (one block per dagger pair) needs axis 1 =
+!>    axis 4 and axis 2 = axis 3: orbital maps compared as before for orbital axes, the
+!>    Spaces otherwise. S1c: spin-free axes are not supported (restricted R4 storage is S2).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFR4
+!>    \verbatim
+!>        NEFR4 is Class(MQC_NEF_R4)
+!>        The MQC NEF R4 to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] axes
+!>    \verbatim
+!>        axes is Type(MQC_NEF_Space),Dimension(4)
+!>        The four axes.
+!>    \endverbatim
+!>
+!>    \param[in] symmetry
+!>    \verbatim
+!>        symmetry is Character(len=*), Optional
+!>        Operator label: 'hermitian', 'antihermitian' or 'asymmetric' (default).
+!>    \endverbatim
+!>
+!>    \param[in] sameBraKet
+!>    \verbatim
+!>        sameBraKet is Logical, Optional
+!>        .true. iff the object is <I|O|I>. Default .false..
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_init_core(NEFR4,axes,symmetry,sameBraKet)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inOut)::NEFR4
+      type(mqc_nef_space),dimension(4),intent(in)::axes
+      character(len=*),intent(in),optional::symmetry
+      logical,intent(in),optional::sameBraKet
+      integer::k
+!
+      do k = 1, 4
+        if(axes(k)%isSpinFree()) call mqc_error_i('mqc_nef_r4_init: spin-free R4 axes are '//&
+          'not supported yet (S1c)',6,'axis',k)
+      end do
+      select type(NEFR4)
+      type is(mqc_nef_r4)
+        call mqc_nef_r4_set_axes(NEFR4,axes)
+        call mqc_nef_r4_allocate_slots(NEFR4)
+      class default
+        call mqc_error('mqc_nef_r4_init: extended types not supported',6)
+      end select
       NEFR4%Symmetry = mqc_nef_symmetry_label(symmetry,'mqc_nef_r4_initialize')
       NEFR4%sameBraKet = .false.
       if(present(sameBraKet)) NEFR4%sameBraKet = sameBraKet
 !     Object symmetry: the dagger (P,Q,R,S) -> (S,R,Q,P) exchanges axes 1<->4 and 2<->3.
       NEFR4%Mirrored = (NEFR4%sameBraKet.and.NEFR4%Symmetry.ne.'asymmetric')
-      if(NEFR4%Mirrored) NEFR4%Mirrored = mqc_nef_maps_equal(map_matrix_1,map_matrix_4).and.&
-                                          mqc_nef_maps_equal(map_matrix_2,map_matrix_3)
+      if(NEFR4%Mirrored) NEFR4%Mirrored = mqc_nef_r4_axes_equal(NEFR4,1,4).and.&
+                                          mqc_nef_r4_axes_equal(NEFR4,2,3)
 !
-      end subroutine mqc_nef_r4_initialize
+      end subroutine mqc_nef_r4_init_core
+!
+!
+!     PROCEDURE MQC_NEF_R4_Set_Axes
+!
+!>    \brief <b> MQC_NEF_R4_Set_Axes (private) sets the four axes of a MQC_NEF_R4 (no slots,
+!>    no labels); for builders that fill an R4 without init </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFR4
+!>    \verbatim
+!>        NEFR4 is Type(MQC_NEF_R4)
+!>        The MQC NEF R4.
+!>    \endverbatim
+!>
+!>    \param[in] axes
+!>    \verbatim
+!>        axes is Type(MQC_NEF_Space),Dimension(4)
+!>        The four axes.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_set_axes(NEFR4,axes)
+!
+      implicit none
+      type(mqc_nef_r4),intent(inOut)::NEFR4
+      type(mqc_nef_space),dimension(4),intent(in)::axes
+!
+      NEFR4%Space = axes
+!
+      end subroutine mqc_nef_r4_set_axes
+!
+!
+!     PROCEDURE MQC_NEF_R4_Axes_Equal
+!
+!>    \brief <b> MQC_NEF_R4_Axes_Equal (private) returns .true. if two axes of a MQC_NEF_R4
+!>    describe the same space (orbital axes: equal maps, as legacy; otherwise isEqual) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFR4
+!>    \verbatim
+!>        NEFR4 is Class(MQC_NEF_R4)
+!>        The MQC NEF R4.
+!>    \endverbatim
+!>
+!>    \param[in] a
+!>    \verbatim
+!>        a is Integer
+!>        First axis.
+!>    \endverbatim
+!>
+!>    \param[in] b
+!>    \verbatim
+!>        b is Integer
+!>        Second axis.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_r4_axes_equal(NEFR4,a,b) result(same)
+!
+      implicit none
+      class(mqc_nef_r4),intent(in)::NEFR4
+      integer,intent(in)::a,b
+      logical::same
+!
+      if(NEFR4%Space(a)%isTrailHead().and.NEFR4%Space(b)%isTrailHead()) then
+        same = mqc_nef_maps_equal(NEFR4%Space(a)%Map%trailHead(1)%orbitalMap,&
+          NEFR4%Space(b)%Map%trailHead(1)%orbitalMap)
+      else
+        same = NEFR4%Space(a)%isEqual(NEFR4%Space(b))
+      end if
+!
+      end function mqc_nef_r4_axes_equal
+!
+!
+!     PROCEDURE MQC_NEF_R4_Get_Space
+!
+!>    \brief <b> MQC_NEF_R4_Get_Space returns one axis of a MQC_NEF_R4 </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFR4
+!>    \verbatim
+!>        NEFR4 is Class(MQC_NEF_R4)
+!>        The MQC NEF R4.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Integer
+!>        Axis, 1..4.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_r4_get_space(NEFR4,axis) result(axisSpace)
+!
+      implicit none
+      class(mqc_nef_r4),intent(in)::NEFR4
+      integer,intent(in)::axis
+      type(mqc_nef_space)::axisSpace
+!
+      if(axis.lt.1.or.axis.gt.4) call mqc_error_i('mqc_nef_r4_get_space: axis must be 1..4',&
+        6,'axis',axis)
+      axisSpace = NEFR4%Space(axis)
+!
+      end function mqc_nef_r4_get_space
+!
+!
+!     PROCEDURE MQC_NEF_R4_Identity_Axis
+!
+!>    \brief <b> MQC_NEF_R4_Identity_Axis (private) returns a one-space orbital axis with the
+!>    identity orbital lists 1..nAlpha and 1..nBeta (the axis of an ERI index in R4 x ERI
+!>    partial contractions) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] nAlpha
+!>    \verbatim
+!>        nAlpha is Integer
+!>        Alpha length.
+!>    \endverbatim
+!>
+!>    \param[in] nBeta
+!>    \verbatim
+!>        nBeta is Integer
+!>        Beta length.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_r4_identity_axis(nAlpha,nBeta) result(axis)
+!
+      implicit none
+      integer,intent(in)::nAlpha,nBeta
+      type(mqc_nef_space)::axis
+      type(mqc_scf_eigenvalues),dimension(1)::maps
+      type(mqc_scalar)::val
+      integer::i
+!
+      call maps(1)%init(nAlpha,scalar=1,lengthBeta=nBeta)
+      do i = 1, nAlpha
+        val = i
+        call maps(1)%put(val,i,'alpha')
+      end do
+      do i = 1, nBeta
+        val = i
+        call maps(1)%put(val,i,'beta')
+      end do
+      call axis%init(maps,spinFree=.false.)
+!
+      end function mqc_nef_r4_identity_axis
 !
 !
 !     PROCEDURE MQC_NEF_R4_Full_Storage
@@ -7760,14 +8819,15 @@
       type(mqc_nef_r4)::R4Out
       integer::id1,id2,id3,id4
 !
-      call R4Out%init(NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_2,NEFR4%Map_Matrix_3,&
-           NEFR4%Map_Matrix_4,symmetry=NEFR4%Symmetry,sameBraKet=NEFR4%sameBraKet)
+      call R4Out%init(mqc_nef_out_axis(NEFR4%Space(1),.false.),mqc_nef_out_axis(NEFR4%Space(2),.false.),&
+          mqc_nef_out_axis(NEFR4%Space(3),.false.),&
+           mqc_nef_out_axis(NEFR4%Space(4),.false.),symmetry=NEFR4%Symmetry,sameBraKet=NEFR4%sameBraKet)
 !     storage layout only: every slot is its own block
       R4Out%Mirrored = .false.
-      do id1 = 1, NEFR4%NumSpace_1
-        do id2 = 1, NEFR4%NumSpace_2
-          do id3 = 1, NEFR4%NumSpace_3
-            do id4 = 1, NEFR4%NumSpace_4
+      do id1 = 1, NEFR4%Space(1)%numSpace()
+        do id2 = 1, NEFR4%Space(2)%numSpace()
+          do id3 = 1, NEFR4%Space(3)%numSpace()
+            do id4 = 1, NEFR4%Space(4)%numSpace()
               if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) &
                 call R4Out%iput(NEFR4%iat(id1,id2,id3,id4),id1,id2,id3,id4)
             end do
@@ -7948,10 +9008,10 @@
            'mqc_nef_vector_eigen_at: NEF_Vector is open (never initialized)',6)
       zero = 0
       if(NEFVec%Zero_Flag(P)) then
-        if(NEFVec%Map_Matrix(P)%type().eq.'space') then
-          call eigenOut%init(NEFVec%Size_vector_alpha(P),zero)
+        if(mqc_nef_vector_block_type(NEFVec,P).eq.'space') then
+          call eigenOut%init(NEFVec%Space%storedSize(P,'a'),zero)
         else
-          call eigenOut%init(NEFVec%Size_vector_alpha(P),zero,NEFVec%Size_vector_beta(P))
+          call eigenOut%init(NEFVec%Space%storedSize(P,'a'),zero,NEFVec%Space%storedSize(P,'b'))
         end if
       else
         eigenOut = NEFVec%Main_Vector(P)
@@ -8027,7 +9087,7 @@
 !
       if(allocated(NEFMat%Main_Matrix)) deallocate(NEFMat%Main_Matrix)
       if(allocated(NEFMat%Zero_Flag)) deallocate(NEFMat%Zero_Flag)
-      allocate(NEFMat%Main_Matrix(NEFMat%NumSpace_row*NEFMat%NumSpace_col))
+      allocate(NEFMat%Main_Matrix(NEFMat%SpaceRow%numSpace()*NEFMat%SpaceCol%numSpace()))
       allocate(NEFMat%Zero_Flag(size(NEFMat%Main_Matrix)))
       NEFMat%Zero_Flag = .true.
       if(allocated(NEFMat%Block_MaxAbs)) deallocate(NEFMat%Block_MaxAbs)
@@ -8133,23 +9193,23 @@
       endIf
       if(.not.NEFMat%Mirrored) then
         if (id1.ge.id2) then
-          if(NEFMat%NumSpace_row.eq.NEFMat%NumSpace_col.or.&
-             id1.lt.NEFMat%NumSpace_col) then
+          if(NEFMat%SpaceRow%numSpace().eq.NEFMat%SpaceCol%numSpace().or.&
+             id1.lt.NEFMat%SpaceCol%numSpace()) then
             indexOut = id1*(id1-1)/2+id2
-          else if(id1.ge.NEFMat%NumSpace_col) then
-            indexOut =  NEFMat%NumSpace_col*(NEFMat%NumSpace_col-1)/2+&
-                        (id1-NEFMat%NumSpace_col)*NEFMat%NumSpace_col+id2
+          else if(id1.ge.NEFMat%SpaceCol%numSpace()) then
+            indexOut =  NEFMat%SpaceCol%numSpace()*(NEFMat%SpaceCol%numSpace()-1)/2+&
+                        (id1-NEFMat%SpaceCol%numSpace())*NEFMat%SpaceCol%numSpace()+id2
           end if
         else
-          if(NEFMat%NumSpace_row.eq.NEFMat%NumSpace_col.or.&
-             id2.le.NEFMat%NumSpace_row) then
-            indexOut = Min(NEFMat%NumSpace_row,NEFMat%NumSpace_col)*&
-                      (Min(NEFMat%NumSpace_row,NEFMat%NumSpace_col)+1)/2+&
-                       Max(0,NEFMat%NumSpace_row-NEFMat%NumSpace_col)*NEFMat%NumSpace_col
+          if(NEFMat%SpaceRow%numSpace().eq.NEFMat%SpaceCol%numSpace().or.&
+             id2.le.NEFMat%SpaceRow%numSpace()) then
+            indexOut = Min(NEFMat%SpaceRow%numSpace(),NEFMat%SpaceCol%numSpace())*&
+                      (Min(NEFMat%SpaceRow%numSpace(),NEFMat%SpaceCol%numSpace())+1)/2+&
+                       Max(0,NEFMat%SpaceRow%numSpace()-NEFMat%SpaceCol%numSpace())*NEFMat%SpaceCol%numSpace()
             indexOut = indexOut + (id2-2)*(id2-1)/2+id1
-          else if(id2.gt.NEFMat%NumSpace_row) then
-            indexOut =  Min(NEFMat%NumSpace_row,NEFMat%NumSpace_col)**2+&
-                        (id2-NEFMat%NumSpace_row-1)*NEFMat%NumSpace_row+id1
+          else if(id2.gt.NEFMat%SpaceRow%numSpace()) then
+            indexOut =  Min(NEFMat%SpaceRow%numSpace(),NEFMat%SpaceCol%numSpace())**2+&
+                        (id2-NEFMat%SpaceRow%numSpace()-1)*NEFMat%SpaceRow%numSpace()+id1
           end if
         end if
       else
@@ -8280,13 +9340,13 @@
         call mqc_error('index type not defined in MQC_NEF_Matrix_at')
       end select
 !
-      if(myp.gt.nefM%NumSpace_row) &
+      if(myp.gt.nefM%SpaceRow%numSpace()) &
         call mqc_error('Requested p dimension out of bounds in mqc_NEF_Matrix_at')
-      if(myq.gt.nefM%NumSpace_col) &
+      if(myq.gt.nefM%SpaceCol%numSpace()) &
         call mqc_error('Requested q dimension out of bounds in mqc_NEF_Matrix_at')
-      if(myI.gt.(nefM%Size_vector_alpha_row(myp)+nefM%Size_vector_beta_row(myp))) &
+      if(myI.gt.(nefM%SpaceRow%Map%sizeAlpha(myp)+nefM%SpaceRow%Map%sizeBeta(myp))) &
         call mqc_error('Requested I dimension out of bounds in mqc_NEF_Matrix_at')
-      if(myJ.gt.(nefM%Size_vector_alpha_col(myq)+nefM%Size_vector_beta_col(myq))) &
+      if(myJ.gt.(nefM%SpaceCol%Map%sizeAlpha(myq)+nefM%SpaceCol%Map%sizeBeta(myq))) &
         call mqc_error('Requested J dimension out of bounds in mqc_NEF_Matrix_at')
 !  
       if(present(spinBlockIn)) then
@@ -8773,10 +9833,10 @@
 !       the stored block of a mirror slot is (S,R,Q,P)
         if(isMirror) blk = blk(4:1:-1)
         call newBlock%init(&
-             nefR4%Size_vector_alpha_1(blk(1)),nefR4%Size_vector_beta_1(blk(1)),&
-             nAlpha2=nefR4%Size_vector_alpha_2(blk(2)),nBeta2=nefR4%Size_vector_beta_2(blk(2)),&
-             nAlpha3=nefR4%Size_vector_alpha_3(blk(3)),nBeta3=nefR4%Size_vector_beta_3(blk(3)),&
-             nAlpha4=nefR4%Size_vector_alpha_4(blk(4)),nBeta4=nefR4%Size_vector_beta_4(blk(4)))
+             nefR4%Space(1)%Map%sizeAlpha(blk(1)),nefR4%Space(1)%Map%sizeBeta(blk(1)),&
+             nAlpha2=nefR4%Space(2)%Map%sizeAlpha(blk(2)),nBeta2=nefR4%Space(2)%Map%sizeBeta(blk(2)),&
+             nAlpha3=nefR4%Space(3)%Map%sizeAlpha(blk(3)),nBeta3=nefR4%Space(3)%Map%sizeBeta(blk(3)),&
+             nAlpha4=nefR4%Space(4)%Map%sizeAlpha(blk(4)),nBeta4=nefR4%Space(4)%Map%sizeBeta(blk(4)))
         nefR4%Main_R4(nef_bidx)%R4Slot = newBlock
       end if
       if(.not.isMirror) then
@@ -8849,159 +9909,100 @@
       function mqc_nef_vector_dimention_expand(&
          NEFV,map_matrix_row,map_matrix_col,spinType,swapOrder) result(NEFMatOut)
 !
+!     S2: the inverse of the Matrix collapse. The orbital axes come from the single Space's
+!     trailHeads (swapOrder .true.: rows = creation; .false.: rows = annihilation); a given
+!     spinType must fit the Space. Given maps (legacy template) set the axes instead, and the
+!     layout is then the single Space of the maps (spinType, default all), whose sizes must be
+!     those of the vector axis.
+!
       implicit none
       class(mqc_nef_vector),intent(in),target::NEFV
-      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,intent(in)::map_matrix_row,map_matrix_col
+      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,intent(in),optional::map_matrix_row,&
+        map_matrix_col
       character(len=*),intent(in),optional::spinType
       logical,intent(in),optional::swapOrder
-      character(len=64)::mySpinType
-      logical::mySwapOrder
       type(mqc_nef_matrix)::NEFMatOut
-      integer(kind=int64),dimension(:),Allocatable::my_row,my_col
-      integer(kind=int64)::row,col,i,j,vecId
+      logical::mySwapOrder
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::cre,ann
+      type(mqc_nef_map_trailhead)::rowHead,colHead
+      type(mqc_nef_space)::rowSpace,colSpace,check,layout
+      integer,dimension(:,:,:),allocatable::locRow,locCol
+      integer,dimension(:,:),allocatable::origin,idx
       type(mqc_scf_eigenvalues),pointer::blkV
       type(mqc_scf_integral)::blkM,blkMEmpty
+      integer::k,row,col,iSlot,pos,q,p
+      character(len=5)::slot
 !
-      if(present(spinType)) then
-        mySpinType = spinType
+      mySwapOrder = .false.
+      if(present(swapOrder)) mySwapOrder = swapOrder
+      if(present(map_matrix_row).and.present(map_matrix_col)) then
+!       legacy template: the layout is the single Space of the maps (default spinType all)
+        call NEFMatOut%init(map_matrix_row,initial_map_matrix_col=map_matrix_col,&
+          sameBraKet=NEFV%sameBraKet)
+        rowSpace = NEFMatOut%SpaceRow
+        colSpace = NEFMatOut%SpaceCol
+        rowHead = mqc_nef_axis_head(rowSpace,'mqc_nef_vector_dimention_expand')
+        colHead = mqc_nef_axis_head(colSpace,'mqc_nef_vector_dimention_expand')
+        if(present(spinType)) then
+          layout = mqc_nef_single_space(rowHead,colHead,spinType,mySwapOrder)
+        else
+          layout = mqc_nef_single_space(rowHead,colHead,'all',mySwapOrder)
+        end if
+        if(.not.mqc_nef_same_sizes(layout,NEFV%Space)) call mqc_error(&
+          'mqc_nef_vector_dimention_expand: given maps do not fit the vector axis',6)
+      else if(allocated(NEFV%Space%copyOf).and..not.NEFV%Space%copyMerged) then
+!       stacked copies of an axis: the inverse of a collapse with a free axis
+        NEFMatOut = mqc_nef_free_expand(NEFV,mySwapOrder)
       else
-        mySpinType = 'all'
+        if(allocated(NEFV%Space%copyOf).or.NEFV%Space%getKCre().ne.1.or.&
+          NEFV%Space%getKAnn().ne.1) call mqc_error(&
+          'mqc_nef_vector_dimention_expand: the vector axis is not a single (give the maps)',6)
+        layout = NEFV%Space
+        cre = layout%getTrailHeads('cre')
+        ann = layout%getTrailHeads('ann')
+        if(size(ann).eq.0) ann = cre
+        if(mySwapOrder) then
+          rowHead = cre(1)
+          colHead = ann(1)
+        else
+          rowHead = ann(1)
+          colHead = cre(1)
+        end if
+        if(present(spinType)) then
+          check = mqc_nef_single_space(rowHead,colHead,spinType,mySwapOrder)
+          if(.not.mqc_nef_same_sizes(check,layout).or.any(shape(check%getMsChange()).ne.&
+            shape(layout%getMsChange()))) call mqc_error_a('mqc_nef_vector_dimention_expand: '//&
+            'spinType does not match the vector axis',6,'spinType',spinType)
+        end if
+        call mqc_nef_head_space(rowHead,rowSpace)
+        call mqc_nef_head_space(colHead,colSpace)
+        call NEFMatOut%init(rowSpace,colSpace=colSpace,sameBraKet=NEFV%sameBraKet)
       end if
+      if(.not.(allocated(NEFV%Space%copyOf).and..not.NEFV%Space%copyMerged).or.&
+        (present(map_matrix_row).and.present(map_matrix_col))) then
+      call mqc_nef_head_lookup(rowHead,locRow)
+      call mqc_nef_head_lookup(colHead,locCol)
+      origin = layout%getBlockOrigin()
+      do k = 1, layout%numSpace()
+        if(NEFV%isBlockZero(k)) cycle
+        call mqc_nef_single_row_col(origin(:,k),mySwapOrder,row,col)
+        blkV => NEFV%iref(k)
+        blkM = blkMEmpty
+        call blkM%init(rowSpace%spaceSize(row,'alpha'),rowSpace%spaceSize(row,'beta'),&
+          nAlpha2=colSpace%spaceSize(col,'alpha'),nBeta2=colSpace%spaceSize(col,'beta'))
+        do iSlot = 1, 2
+          slot = merge('alpha','beta ',iSlot.eq.1)
+          idx = layout%getMap(k,trim(slot))
+          do pos = 1, size(idx,2)
+            call mqc_nef_single_row_col(idx(:,pos),mySwapOrder,q,p)
+            call blkM%put(blkV%at(pos,trim(slot)),locRow(abs(q),row,mqc_nef_spin_slot(q)),&
+              locCol(abs(p),col,mqc_nef_spin_slot(p)),mqc_nef_spin_block(q,p))
+          end do
+        end do
+        if(blkM%getSymm().ne.'fullsymmetric') call NEFMatOut%iput(blkM,row,col)
+      end do
 !
-      if(present(swapOrder)) then
-        mySwapOrder = swapOrder
-      else
-        mySwapOrder = .false.
       end if
-!
-      call NEFMatOut%init(map_matrix_row,initial_map_matrix_col=map_matrix_col,&
-           sameBraKet=NEFV%sameBraKet)
-      select case(mySpinType)
-      case ('singlet')
-        do row = 1, NEFMatOut%NumSpace_row
-          do col = 1, NEFMatOut%NumSpace_col
-            if (mySwapOrder) then
-              vecId = (col-1)*NEFMatOut%NumSpace_row + row
-            else
-              vecId = (row-1)*NEFMatOut%NumSpace_col + col
-            end if
-            if (NEFV%isBlockZero(vecId)) cycle
-            blkV => NEFV%iref(vecId)
-            blkM = blkMEmpty
-            call blkM%init(&
-                   NEFMatOut%Size_vector_alpha_row(row),&
-                   NEFMatOut%Size_vector_beta_row(row),&
-                   nAlpha2=NEFMatOut%Size_vector_alpha_col(col),&
-                   nBeta2=NEFMatOut%Size_vector_beta_col(col))
-            do i = 1, NEFMatOut%Size_vector_alpha_row(row)
-              do j = 1, NEFMatOut%Size_vector_alpha_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'a','a',row,col,'singlet',swapOrder=mySwapOrder)),'alpha'),&
-                    i,j,'alpha')
-              end do
-            end do
-            do i = 1, nefMatOut%Size_vector_beta_row(row)
-              do j = 1, nefMatOut%Size_vector_beta_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'b','b',row,col,'singlet',swapOrder=mySwapOrder)),'beta'),&
-                    i,j,'beta')
-              end do
-            end do
-!           An all-zero block ('fullsymmetric') stays a zero block.
-            if (blkM%getSymm().ne.'fullsymmetric') call NEFMatOut%iput(blkM,row,col)
-          end do
-        end do
-      case ('triplet')
-        do row = 1, NEFMatOut%NumSpace_row
-          do col = 1, NEFMatOut%NumSpace_col
-            if (mySwapOrder) then
-              vecId = (col-1)*NEFMatOut%NumSpace_row + row
-            else
-              vecId = (row-1)*NEFMatOut%NumSpace_col + col
-            end if
-            if (NEFV%isBlockZero(vecId)) cycle
-            blkV => NEFV%iref(vecId)
-            blkM = blkMEmpty
-            call blkM%init(&
-                   NEFMatOut%Size_vector_alpha_row(row),&
-                   NEFMatOut%Size_vector_beta_row(row),&
-                   nAlpha2=NEFMatOut%Size_vector_alpha_col(col),&
-                   nBeta2=NEFMatOut%Size_vector_beta_col(col))
-            do i = 1, nefMatOut%Size_vector_alpha_row(row)
-              do j = 1, nefMatOut%Size_vector_beta_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'a','b',row,col,'triplet',swapOrder=mySwapOrder)),'alpha'),&
-                    i,j,'alphabeta')
-              end do
-            end do
-            do i = 1, nefMatOut%Size_vector_beta_row(row)
-              do j = 1, nefMatOut%Size_vector_alpha_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'b','a',row,col,'triplet',swapOrder=mySwapOrder)),'beta'),&
-                    i,j,'betaalpha')
-              end do
-            end do
-!           An all-zero block ('fullsymmetric') stays a zero block.
-            if (blkM%getSymm().ne.'fullsymmetric') call NEFMatOut%iput(blkM,row,col)
-          end do
-        end do
-      case ('all','full')
-        do row = 1, NEFMatOut%NumSpace_row
-          do col = 1, NEFMatOut%NumSpace_col
-            if (mySwapOrder) then
-              vecId = (col-1)*NEFMatOut%NumSpace_row + row
-            else
-              vecId = (row-1)*NEFMatOut%NumSpace_col + col
-            end if
-            if (NEFV%isBlockZero(vecId)) cycle
-            blkV => NEFV%iref(vecId)
-            blkM = blkMEmpty
-            call blkM%init(&
-                   NEFMatOut%Size_vector_alpha_row(row),&
-                   NEFMatOut%Size_vector_beta_row(row),&
-                   nAlpha2=NEFMatOut%Size_vector_alpha_col(col),&
-                   nBeta2=NEFMatOut%Size_vector_beta_col(col))
-            do i = 1, nefMatOut%Size_vector_alpha_row(row)
-              do j = 1, nefMatOut%Size_vector_alpha_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'a','a',row,col,'full',swapOrder=mySwapOrder)),'alpha'),&
-                    i,j,'alpha')
-              end do
-              do j = 1, nefMatOut%Size_vector_beta_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'a','b',row,col,'full',swapOrder=mySwapOrder)),'alpha'),&
-                    i,j,'alphabeta')
-              end do
-            end do
-            do i = 1, nefMatOut%Size_vector_beta_row(row)
-              do j = 1, nefMatOut%Size_vector_beta_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'b','b',row,col,'full',swapOrder=mySwapOrder)),'beta'),&
-                    i,j,'beta')
-              end do
-              do j = 1, nefMatOut%Size_vector_alpha_col(col)
-                call blkM%put(&
-                  blkV%at(&
-                    int(NEFMatOut%collapseIndex(i,j,'b','a',row,col,'full',swapOrder=mySwapOrder)),'beta'),&
-                    i,j,'betaalpha')
-              end do
-            end do
-!           An all-zero block ('fullsymmetric') stays a zero block.
-            if (blkM%getSymm().ne.'fullsymmetric') call NEFMatOut%iput(blkM,row,col)
-          end do
-        end do
-      case default
-        call mqc_error_a('mqc_nef_vector_dimention_expanded: Unrecognized excitation type',6,&
-          'spinType',spinType)
-      end select  
-!
       end function mqc_nef_vector_dimention_expand
 !      
 !     PROCEDURE MQC_NEF_Vector_Insert
@@ -9060,12 +10061,12 @@
       integer::zero
       type(mqc_scf_eigenvalues),Optional::ExtMap,ExtVec
       type(mqc_scf_eigenvalues)::EmptyBlock
-      type(mqc_scf_eigenvalues),dimension(:),allocatable::tempMain,tempMap
+      type(mqc_scf_eigenvalues),dimension(:),allocatable::tempMain,tempMap,oldMap
       logical,dimension(:),allocatable::tempZeroFlag
       logical::extIsZero
       zero=0
-      allocate(tempMain(VecIn%Numspace+1),tempMap(VecIn%Numspace+1))
-      allocate(tempZeroFlag(VecIn%Numspace+1))
+      allocate(tempMain(VecIn%Space%numSpace()+1),tempMap(VecIn%Space%numSpace()+1))
+      allocate(tempZeroFlag(VecIn%Space%numSpace()+1))
       if(present(ExtMap)) then
         EmptyBlock=ExtMap
         if(present(ExtVec)) then
@@ -9103,17 +10104,18 @@
           call mqc_error("No input given to mqc_nef_vector_insert",6)
         end if
       end if
+      oldMap = mqc_nef_vector_maps(VecIn)
       do i=1,idI-1
         tempMain(i)=VecIn%Main_vector(i)
-        tempMap(i)=VecIn%Map_matrix(i)
+        tempMap(i)=oldMap(i)
         tempZeroFlag(i)=VecIn%Zero_Flag(i)
       end do
       tempMain(idI)=ExtI
       tempMap(idI)=EmptyBlock
       tempZeroFlag(idI)=extIsZero
-      do i=idI+1,(VecIn%Numspace)+1
+      do i=idI+1,(VecIn%Space%numSpace())+1
         tempMain(i)=VecIn%Main_vector(i-1)
-        tempMap(i)=VecIn%Map_matrix(i-1)
+        tempMap(i)=oldMap(i-1)
         tempZeroFlag(i)=VecIn%Zero_Flag(i-1)
       end do
 !
@@ -9272,18 +10274,18 @@
       if (extendRow .eq. 1) then
         if (idIRow>1) then
           do i = 1,idIRow-1
-            tempMapRow(i) = MatIn%Map_Matrix_Row(i)
+            tempMapRow(i) = mqc_nef_axis_block_map(MatIn%SpaceRow,i)
           end do
         else
-            tempMapRow(1) = MatIn%Map_Matrix_Row(idIRow)  
+            tempMapRow(1) = mqc_nef_axis_block_map(MatIn%SpaceRow,idIRow)  
         end if
         tempMapRow(idIRow) = EmptyBlockRow
         do i = idIRow+1,newNrow
-          tempMapRow(i) = MatIn%Map_Matrix_Row(i-1)
+          tempMapRow(i) = mqc_nef_axis_block_map(MatIn%SpaceRow,i-1)
         end do
         if (extendCol .eq. 0) then
           do j = 1,newNcol
-            tempMapCol(j) = MatIn%Map_Matrix_Col(j)
+            tempMapCol(j) = mqc_nef_axis_block_map(MatIn%SpaceCol,j)
           end do
         end if
       end if
@@ -9292,18 +10294,18 @@
       if (extendCol .eq. 1) then
        if (idICol>1) then      
          do j = 1,idICol-1
-           tempMapCol(j) = MatIn%Map_Matrix_Col(j)
+           tempMapCol(j) = mqc_nef_axis_block_map(MatIn%SpaceCol,j)
          end do
        else
-         tempMapCol(1)=MatIn%Map_Matrix_Col(idICol)
+         tempMapCol(1)=mqc_nef_axis_block_map(MatIn%SpaceCol,idICol)
        end if  
          tempMapCol(idICol) = EmptyBlockCol
          do j = idICol+1,newNcol
-           tempMapCol(j) = MatIn%Map_Matrix_Col(j-1)
+           tempMapCol(j) = mqc_nef_axis_block_map(MatIn%SpaceCol,j-1)
          end do
         if (extendRow .eq. 0) then 
            do i = 1,newNRow
-             tempMapRow(i) = MatIn%Map_Matrix_Row(i)
+             tempMapRow(i) = mqc_nef_axis_block_map(MatIn%SpaceRow,i)
            end do
         end if   
       end if
@@ -9438,143 +10440,58 @@
 !
       function mqc_nef_matrix_dimention_collapse(NEFM,spinType,swapOrder) result(NEFVecOut)
 !
+!     S2: the collapsed axis is the single Space of the two orbital axes (mqc_nef_single_space);
+!     every slot position is filled from its getMap entry (rows and columns from the lookups).
+!
       implicit none
       class(mqc_nef_matrix),intent(in)::NEFM
       character(len=*),intent(in),optional::spinType
       logical,intent(in),optional::swapOrder
-      character(len=64)::mySpinType
       type(mqc_nef_vector)::NEFVecOut
-      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable::New_Map
-      integer(kind=int64),dimension(:),Allocatable::my_row,my_col
-      integer(kind=int64)::row,col,i,j,outId
-      type(mqc_scf_eigenvalues)::blkE,blkEEmpty
+      character(len=64)::mySpinType
       logical::mySwapOrder
+      type(mqc_nef_space)::single
+      type(mqc_nef_map_trailhead)::rowHead,colHead
+      integer,dimension(:,:,:),allocatable::locRow,locCol
+      integer,dimension(:,:),allocatable::origin,idx
+      type(mqc_scf_integral)::blkM
+      type(mqc_scf_eigenvalues)::blkE,blkEEmpty
+      integer::k,row,col,iSlot,pos,q,p
+      character(len=5)::slot
 !
-      if(present(spinType)) then
-        mySpinType = spinType 
+      mySpinType = 'all'
+      if(present(spinType)) mySpinType = spinType
+      mySwapOrder = .false.
+      if(present(swapOrder)) mySwapOrder = swapOrder
+!     a free (spinless) axis: n entries collapsed with the other axis = n copies of it
+      if(NEFM%SpaceRow%isFree().or.NEFM%SpaceCol%isFree()) then
+        NEFVecOut = mqc_nef_free_collapse(NEFM)
       else
-        mySpinType = 'all' 
+      rowHead = mqc_nef_axis_head(NEFM%SpaceRow,'mqc_nef_matrix_dimention_collapse')
+      colHead = mqc_nef_axis_head(NEFM%SpaceCol,'mqc_nef_matrix_dimention_collapse')
+      single = mqc_nef_single_space(rowHead,colHead,mySpinType,mySwapOrder)
+      call NEFVecOut%init(single,sameBraKet=NEFM%sameBraKet)
+      call mqc_nef_head_lookup(rowHead,locRow)
+      call mqc_nef_head_lookup(colHead,locCol)
+      origin = single%getBlockOrigin()
+      do k = 1, single%numSpace()
+        call mqc_nef_single_row_col(origin(:,k),mySwapOrder,row,col)
+        if(NEFM%isBlockZero(row,col)) cycle
+        blkM = NEFM%iat(row,col)
+        blkE = blkEEmpty
+        call blkE%init(single%spaceSize(k,'alpha'),lengthBeta=single%spaceSize(k,'beta'))
+        do iSlot = 1, 2
+          slot = merge('alpha','beta ',iSlot.eq.1)
+          idx = single%getMap(k,trim(slot))
+          do pos = 1, size(idx,2)
+            call mqc_nef_single_row_col(idx(:,pos),mySwapOrder,q,p)
+            call blkE%put(blkM%at(locRow(abs(q),row,mqc_nef_spin_slot(q)),&
+              locCol(abs(p),col,mqc_nef_spin_slot(p)),mqc_nef_spin_block(q,p)),pos,trim(slot))
+          end do
+        end do
+        call NEFVecOut%iput(blkE,k)
+      end do
       end if
-!
-      if(present(swapOrder)) then
-        mySwapOrder = swapOrder 
-      else
-        mySwapOrder = .false.
-      end if
-!
-!     The vector index (row,col) is reversed by the dagger: the label is 'asymmetric'.
-      call NEFVecOut%init(NEFM%collapseMap(mySpinType,swapOrder=mySwapOrder),&
-           sameBraKet=NEFM%sameBraKet)
-      select case(mySpinType)
-      case ('singlet')
-        do row = 1, NEFM%NumSpace_row
-          do col = 1, NEFM%NumSpace_col
-            if (NEFM%isBlockZero(row,col)) cycle
-            if (mySwapOrder) then
-              outId = (col-1)*NEFM%NumSpace_row + row
-            else
-              outId = (row-1)*NEFM%NumSpace_col + col
-            end if
-            blkE = blkEEmpty
-            call blkE%init(NEFVecOut%Size_vector_alpha(outId),&
-                   lengthBeta=NEFVecOut%Size_vector_beta(outId))
-            do i = 1, nefM%Size_vector_alpha_row(row)
-              do j = 1, nefM%Size_vector_alpha_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'alpha'),&
-                  int(NEFM%collapseIndex(i,j,'a','a',row,col,'singlet',swapOrder=mySwapOrder)),&
-                  'alpha')
-              end do
-            end do
-            do i = 1, nefM%Size_vector_beta_row(row)
-              do j = 1, nefM%Size_vector_beta_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'beta'),&
-                  int(NEFM%collapseIndex(i,j,'b','b',row,col,'singlet',swapOrder=mySwapOrder)),&
-                  'beta')
-              end do
-            end do
-            call NEFVecOut%iput(blkE,outId)
-          end do
-        end do
-      case ('triplet')
-        do row = 1, NEFM%NumSpace_row
-          do col = 1, NEFM%NumSpace_col
-            if (NEFM%isBlockZero(row,col)) cycle
-            if (mySwapOrder) then
-              outId = (col-1)*NEFM%NumSpace_row + row
-            else
-              outId = (row-1)*NEFM%NumSpace_col + col
-            end if
-            blkE = blkEEmpty
-            call blkE%init(NEFVecOut%Size_vector_alpha(outId),&
-                   lengthBeta=NEFVecOut%Size_vector_beta(outId))
-            do i = 1, nefM%Size_vector_alpha_row(row)
-              do j = 1, nefM%Size_vector_beta_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'alphabeta'),&
-                  int(NEFM%collapseIndex(i,j,'a','b',row,col,'triplet',swapOrder=mySwapOrder)),&
-                  'alpha')
-              end do
-            end do
-            do i = 1, nefM%Size_vector_beta_row(row)
-              do j = 1, nefM%Size_vector_alpha_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'betaalpha'),&
-                  int(NEFM%collapseIndex(i,j,'b','a',row,col,'triplet',swapOrder=mySwapOrder)),&
-                  'beta')
-              end do
-            end do
-            call NEFVecOut%iput(blkE,outId)
-          end do
-        end do
-      case ('all')
-        do row = 1, NEFM%NumSpace_row
-          do col = 1, NEFM%NumSpace_col
-            if (NEFM%isBlockZero(row,col)) cycle
-            if (mySwapOrder) then
-              outId = (col-1)*NEFM%NumSpace_row + row
-            else
-              outId = (row-1)*NEFM%NumSpace_col + col
-            end if
-            blkE = blkEEmpty
-            call blkE%init(NEFVecOut%Size_vector_alpha(outId),&
-                   lengthBeta=NEFVecOut%Size_vector_beta(outId))
-            do i = 1, nefM%Size_vector_alpha_row(row)
-              do j = 1, nefM%Size_vector_alpha_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'alpha'),&
-                  int(NEFM%collapseIndex(i,j,'a','a',row,col,'all',swapOrder=mySwapOrder)),&
-                  'alpha')
-              end do
-              do j = 1, nefM%Size_vector_beta_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'alphabeta'),&
-                  int(NEFM%collapseIndex(i,j,'a','b',row,col,'all',swapOrder=mySwapOrder)),&
-                  'alpha')
-              end do
-            end do
-            do i = 1, nefM%Size_vector_beta_row(row)
-              do j = 1, nefM%Size_vector_beta_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'beta'),&
-                  int(NEFM%collapseIndex(i,j,'b','b',row,col,'all',swapOrder=mySwapOrder)),&
-                  'beta')
-              end do
-              do j = 1, nefM%Size_vector_alpha_col(col)
-                call blkE%put(&
-                  NEFM%at(i,j,row,col,'betaalpha'),&
-                  int(NEFM%collapseIndex(i,j,'b','a',row,col,'all',swapOrder=mySwapOrder)),&
-                  'beta')
-              end do
-            end do
-            call NEFVecOut%iput(blkE,outId)
-          end do
-        end do
-      case default
-        call mqc_error_a('mqc_nef_matrix_dimention_collapse: Unrecognized excitation type',6,&
-          'spinType',spinType)
-      end select  
 !
       end function mqc_nef_matrix_dimention_collapse
 !
@@ -9703,8 +10620,13 @@
 !     the dagger (axis x -> 5-x) maps them onto each other: ka=5-ia, la=5-ja (e.g. Order
 !     [2,1,3,4]; user, 2026-11-09), with the same spin type on bra and ket. Checked for the
 !     singlet, triplet and all collapses (triplet/all column pair fixed 2026-11-09).
-      call NEFMatOut%init(NEFr4%collapseMap(mySpinType,[ia,ja]),&
-         initial_map_matrix_col=NEFr4%collapseMap(mySpinTypeKet,[ka,la]),&
+!     a free (spinless) axis in a pair: element-wise path, (free n, X) -> n copies of X
+      if(any([NEFr4%Space(1)%isFree(),NEFr4%Space(2)%isFree(),NEFr4%Space(3)%isFree(),&
+        NEFr4%Space(4)%isFree()])) then
+        NEFMatOut = mqc_nef_r4_free_collapse(NEFr4,ia,ja,ka,la,mySpinType,mySpinTypeKet)
+      else
+      call NEFMatOut%init(mqc_nef_r4_pair_space(NEFr4,ia,ja,mySpinType),&
+         colSpace=mqc_nef_r4_pair_space(NEFr4,ka,la,mySpinTypeKet),&
            symmetry=merge(NEFr4%Symmetry,'asymmetric      ',ka.eq.5-ia.and.la.eq.5-ja.and.&
            mySpinType.eq.mySpinTypeKet),sameBraKet=NEFr4%sameBraKet)
 !     Unknown types stop here (collapseMap above already checked the ket type).
@@ -9745,6 +10667,7 @@
        end do
       end do
 !$OMP END PARALLEL DO
+      end if
 !
       end function mqc_nef_r4_dimention_collapse
 !
@@ -9830,10 +10753,10 @@
               merge('general','spin   ',MQC_Matrix_isAllocated(MatAlphaBeta).or.&
                                         MQC_Matrix_isAllocated(MatBetaAlpha)),&
               alpha=MatAlpha,beta=MatBeta,alphaBeta=MatAlphaBeta,betaAlpha=MatBetaAlpha,&
-              nDimA1=int(NEFMatOut%Size_vector_alpha_row(idij),kind=int64),&
-              nDimB1=int(NEFMatOut%Size_vector_beta_row(idij),kind=int64),&
-              nDimA2=int(NEFMatOut%Size_vector_alpha_col(idlk),kind=int64),&
-              nDimB2=int(NEFMatOut%Size_vector_beta_col(idlk),kind=int64))
+              nDimA1=int(NEFMatOut%SpaceRow%Map%sizeAlpha(idij),kind=int64),&
+              nDimB1=int(NEFMatOut%SpaceRow%Map%sizeBeta(idij),kind=int64),&
+              nDimA2=int(NEFMatOut%SpaceCol%Map%sizeAlpha(idlk),kind=int64),&
+              nDimB2=int(NEFMatOut%SpaceCol%Map%sizeBeta(idlk),kind=int64))
             call NEFMatOut%iput(blkM,idij,idlk)
           end if
       end if
@@ -9871,8 +10794,8 @@
       integer(kind=int64),dimension(2)::jOff,lOff,jLen,lLen
       integer::njs,nls,js,ls
       integer(kind=int64)::jExt,lExt,NRow,NCol,r,c
-      real(kind=real64),dimension(:,:,:,:),allocatable::DR,QR
-      complex(kind=real64),dimension(:,:,:,:),allocatable::DC,QC
+      real(kind=real64),dimension(:,:,:,:),allocatable::DR
+      complex(kind=real64),dimension(:,:,:,:),allocatable::DC
       real(kind=real64),dimension(:,:),allocatable::MR,AbsM
       complex(kind=real64),dimension(:,:),allocatable::MC
       logical::IsCmplx,QIsCmplx,HasData
@@ -9880,8 +10803,12 @@
       call mqc_nef_r4_pair_spins(RowType,RowSpin,nJ,jSpins,jOff,jLen,njs,jExt)
       call mqc_nef_r4_pair_spins(ColType,ColSpin,nL,lSpins,lOff,lLen,nls,lExt)
       if (nI*jExt*nK*lExt.gt.0) then
-        allocate(QR(jExt,nI,lExt,nK))
-        QR = 0.0
+!       S2 (Space layout): each (j spin, l spin) channel is one contiguous sub-block,
+!       rows jOff*nI + (i-1)*jLen + j, columns lOff*nK + (k-1)*lLen + l
+        NRow = jExt*nI
+        NCol = lExt*nK
+        allocate(MR(NRow,NCol))
+        MR = 0.0
         QIsCmplx = .false.
         do js = 1, njs
           do ls = 1, nls
@@ -9897,30 +10824,27 @@
                   'channel (i,j,k,l)',RowSpin//jSpins(js)//ColSpin//lSpins(ls))
             end if
             if (IsCmplx.and..not.QIsCmplx) then
-              QC = cmplx(QR,kind=real64)
-              deallocate(QR)
+              MC = cmplx(MR,kind=real64)
+              deallocate(MR)
               QIsCmplx = .true.
             end if
             if (QIsCmplx) then
               if (IsCmplx) then
-                QC(jOff(js)+1:jOff(js)+jLen(js),:,lOff(ls)+1:lOff(ls)+lLen(ls),:) = DC
+                MC(jOff(js)*nI+1:(jOff(js)+jLen(js))*nI,lOff(ls)*nK+1:(lOff(ls)+lLen(ls))*nK) = &
+                  reshape(DC,[jLen(js)*nI,lLen(ls)*nK])
               else
-                QC(jOff(js)+1:jOff(js)+jLen(js),:,lOff(ls)+1:lOff(ls)+lLen(ls),:) = &
-                  cmplx(DR,kind=real64)
+                MC(jOff(js)*nI+1:(jOff(js)+jLen(js))*nI,lOff(ls)*nK+1:(lOff(ls)+lLen(ls))*nK) = &
+                  cmplx(reshape(DR,[jLen(js)*nI,lLen(ls)*nK]),kind=real64)
               end if
             else
-              QR(jOff(js)+1:jOff(js)+jLen(js),:,lOff(ls)+1:lOff(ls)+lLen(ls),:) = DR
+              MR(jOff(js)*nI+1:(jOff(js)+jLen(js))*nI,lOff(ls)*nK+1:(lOff(ls)+lLen(ls))*nK) = &
+                reshape(DR,[jLen(js)*nI,lLen(ls)*nK])
             end if
           end do
         end do
-!       (jj,i,ll,k) flattened column-major: row (i-1)*jExt+jj, column (k-1)*lExt+ll
-        NRow = jExt*nI
-        NCol = lExt*nK
         if (QIsCmplx) then
-          MC = reshape(QC,[NRow,NCol])
           AbsM = abs(MC)
         else
-          MR = reshape(QR,[NRow,NCol])
           AbsM = abs(MR)
         end if
         HasData = .false.
@@ -9978,7 +10902,7 @@
         Spins(1) = merge('b','a',FirstSpin.eq.'a')
       case('all','full')
         nSpins = 2
-        Spins = ['b','a']
+        Spins = ['a','b']
       case default
         call mqc_error_a('mqc_nef_r4_pair_spins: Unrecognized excitation type',6,&
           'ExcType',ExcType)
@@ -10299,9 +11223,9 @@
       CollapsedMat = NEFSet%collapse(spinType=spinType,Order=Order)
       call system_clock(tc1)
 !
-      if(CollapsedMat%NumSpace(1).ne.CollapsedMat%NumSpace(2)) &
+      if(mqc_nef_set_num_space(CollapsedMat,1).ne.mqc_nef_set_num_space(CollapsedMat,2)) &
         call mqc_error_i('mqc_nef_set_block_diagonal_pinv: collapsed set is not square',6,&
-          'NumSpace(1)',CollapsedMat%NumSpace(1),'NumSpace(2)',CollapsedMat%NumSpace(2))
+          'NumSpace(1)',mqc_nef_set_num_space(CollapsedMat,1),'NumSpace(2)',mqc_nef_set_num_space(CollapsedMat,2))
 !
       CollapsedMat = CollapsedMat%mergeSpace()
       call system_clock(tc2)
@@ -10309,13 +11233,18 @@
 !     its row and column spaces are the same: the pseudo-inverse is told the structure
       knownSymm = ''
       if ((CollapsedMat%getSymm().eq.'hermitian'.or.CollapsedMat%getSymm().eq.'antihermitian').and.&
-          mqc_nef_maps_equal(CollapsedMat%Map_Matrix_1,CollapsedMat%Map_Matrix_2)) &
+          mqc_nef_maps_equal(mqc_nef_axis_maps(CollapsedMat%Space(1)),&
+          mqc_nef_axis_maps(CollapsedMat%Space(2)))) &
         knownSymm = CollapsedMat%getSymm()
 !     the pseudo-inverse keeps the label and bra-ket flag of the merged cell
       call NEFMatOut%init(1,1,sameBraKetSpace=CollapsedMat%isSameBraKetSpace(),&
            symmetry=CollapsedMat%getSymm())
-      call TmpMat%init(CollapsedMat%Map_Matrix_1,&
-                       initial_map_matrix_col=CollapsedMat%Map_Matrix_2,&
+!     the pseudo-inverse maps the ket space back to the bra space: grid ids (and the folded
+!     grid of the merged input) swap rows and columns
+      NEFMatOut%Grid = mqc_nef_grid_swapped(CollapsedMat%Grid)
+      NEFMatOut%foldedGrid = mqc_nef_grid_swapped(CollapsedMat%foldedGrid)
+      call TmpMat%init(mqc_nef_out_axis(CollapsedMat%Space(1),.false.),&
+                       colSpace=mqc_nef_out_axis(CollapsedMat%Space(2),.false.),&
                        symmetry=CollapsedMat%getSymm(),&
                        sameBraKet=CollapsedMat%isSameBraKetSpace())
       call system_clock(tc2b)
@@ -10335,7 +11264,7 @@
 !     a zero set: every space block has rank 0
       if(present(blockRankOut)) then
         if(.not.allocated(blockRankOut)) then
-          allocate(blockRankOut(size(CollapsedMat%Map_Matrix_1)))
+          allocate(blockRankOut(CollapsedMat%Space(1)%numSpace()))
           blockRankOut = 0
         end if
       end if
@@ -10343,8 +11272,7 @@
       if (mySpaceDim.ne.0) then
         call NEFMatOut%putMatrix(TmpMat,1,1)
       else
-        call mqc_nef_set_allocate(NEFMatOut,'matrix',Map_Matrix_1=CollapsedMat%Map_Matrix_1,&
-                                                     Map_Matrix_2=CollapsedMat%Map_Matrix_2)
+        call mqc_nef_set_allocate_axes(NEFMatOut,'matrix',CollapsedMat%Space(1:2))
       end if
       if (present(spaceDim)) spaceDim = mySpaceDim
       call system_clock(tc3)
@@ -10432,19 +11360,19 @@
       integer(kind=int64)::r,c,i,j,nT,mT,nRow,nCol
 !
       call system_clock(dc0,dcRate)
-      allocate(naR(NEFMat%NumSpace_row),nbR(NEFMat%NumSpace_row),offR(NEFMat%NumSpace_row))
-      allocate(naC(NEFMat%NumSpace_col),nbC(NEFMat%NumSpace_col),offC(NEFMat%NumSpace_col))
+      allocate(naR(NEFMat%SpaceRow%numSpace()),nbR(NEFMat%SpaceRow%numSpace()),offR(NEFMat%SpaceRow%numSpace()))
+      allocate(naC(NEFMat%SpaceCol%numSpace()),nbC(NEFMat%SpaceCol%numSpace()),offC(NEFMat%SpaceCol%numSpace()))
       nT = 0
-      do r = 1, NEFMat%NumSpace_row
-        naR(r) = NEFMat%Size_vector_alpha_row(r)
-        nbR(r) = NEFMat%Size_vector_beta_row(r)
+      do r = 1, NEFMat%SpaceRow%numSpace()
+        naR(r) = NEFMat%SpaceRow%Map%sizeAlpha(r)
+        nbR(r) = NEFMat%SpaceRow%Map%sizeBeta(r)
         offR(r) = nT
         nT = nT + naR(r) + nbR(r)
       end do
       mT = 0
-      do c = 1, NEFMat%NumSpace_col
-        naC(c) = NEFMat%Size_vector_alpha_col(c)
-        nbC(c) = NEFMat%Size_vector_beta_col(c)
+      do c = 1, NEFMat%SpaceCol%numSpace()
+        naC(c) = NEFMat%SpaceCol%Map%sizeAlpha(c)
+        nbC(c) = NEFMat%SpaceCol%Map%sizeBeta(c)
         offC(c) = mT
         mT = mT + naC(c) + nbC(c)
       end do
@@ -10471,8 +11399,8 @@
       lowerOnly = NEFMat%Mirrored.and.knownSymm.ne.''.and.nT.eq.mT
       allocate(wArr(nT,mT))
       wArr = (0.0,0.0)
-      do r = 1, NEFMat%NumSpace_row
-        do c = 1, NEFMat%NumSpace_col
+      do r = 1, NEFMat%SpaceRow%numSpace()
+        do c = 1, NEFMat%SpaceCol%numSpace()
           if (lowerOnly.and.c.gt.r) cycle
           if (naR(r)+nbR(r).eq.0.or.naC(c)+nbC(c).eq.0) cycle
           if (NEFMat%isBlockZero(r,c)) cycle
@@ -10489,8 +11417,8 @@
         end do
       end do
       if (lowerOnly) then
-        do r = 1, NEFMat%NumSpace_row
-          do c = r+1, NEFMat%NumSpace_col
+        do r = 1, NEFMat%SpaceRow%numSpace()
+          do c = r+1, NEFMat%SpaceCol%numSpace()
             if (naR(r)+nbR(r).eq.0.or.naC(c)+nbC(c).eq.0) cycle
             wArr(offR(r)+1:offR(r)+naR(r)+nbR(r),offC(c)+1:offC(c)+naC(c)+nbC(c)) = &
               conjg(transpose(wArr(offR(c)+1:offR(c)+naR(c)+nbR(c),offC(r)+1:offC(r)+naC(r)+nbC(r))))
@@ -10522,10 +11450,11 @@
         call MQC_Array_To_Matrix(wholeFull,bR,Classify=.false.)
       end if
 !     split back: output space (r,c) = rows of input column space r, columns of input row space c
-      call NEFMatOut%init(NEFMat%Map_Matrix_Col,initial_map_matrix_col=NEFMat%Map_Matrix_Row,&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
+          colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
-      do r = 1, NEFMat%NumSpace_col
-        do c = 1, NEFMat%NumSpace_row
+      do r = 1, NEFMat%SpaceCol%numSpace()
+        do c = 1, NEFMat%SpaceRow%numSpace()
           if (NEFMatOut%Mirrored.and.c.gt.r) cycle
           nRow = naC(r) + nbC(r)
           nCol = naR(c) + nbR(c)
@@ -10653,124 +11582,74 @@
       function mqc_nef_matrix_collapse_index(NEFM,i,j,i_spin,j_spin,i_space,j_space,excType,&
           swapOrder) result(idOut)
 !
+!     S2: position in the slot of the single Space (slot = annihilation spin; creation fastest,
+!     then annihilation; in 'all' the creation-beta type follows the creation-alpha one).
+!     0 when one of the two orbital lists is empty.
+!
       implicit none
-      integer(kind=int64)::jg
       class(mqc_nef_matrix),intent(in)::NEFM
-      integer::idOut
       integer(kind=int64)::i,j,i_space,j_space
       character(len=1)::i_spin,j_spin
       character(len=*),intent(in),optional::excType
       logical,intent(in),optional::swapOrder
+      integer::idOut
       character(len=64)::selectedExcType
       logical::mySwapOrder
+      integer::nRow,nCol,nCre,creLocal,annLocal,offset
+      character(len=1)::creSpin,annSpin
 !
-    if(present(swapOrder)) then
-      mySwapOrder = swapOrder
-    else
       mySwapOrder = .false.
-    end if
-!
-    if(i_spin.ne.'a'.and.i_spin.ne.'b') &
-      call mqc_Error_a('mqc_nef_matrix_collapse_index: Unrecognized spin',&
-           6,'i_spin',i_spin)
-    if(j_spin.ne.'a'.and.j_spin.ne.'b') &
-      call mqc_Error_a('mqc_nef_matrix_collapse_index: Unrecognized spin',&
-            6,'j_spin',j_spin)
-    if(i_space.gt.nefM%NumSpace_row.or.i_space.lt.1) &
-      call mqc_Error_i('mqc_nef_matrix_collapse_index: Space index out-of-bound',&
-            6,'i_space',i_space)
-    if(j_space.gt.nefM%NumSpace_col.or.j_space.lt.1)&
-      call mqc_Error_i('mqc_nef_matrix_collapse_index: Space index out-of-bound',&
-            6,'j_space',j_space)
-!
-    idOut = 0
-    if ((i_spin.eq.'b'.and.nefM%Size_vector_beta_row(i_space).eq.0).or.&
-        (i_spin.eq.'a'.and.nefM%Size_vector_alpha_row(i_space).eq.0).or.&
-        (j_spin.eq.'b'.and.nefM%Size_vector_beta_col(j_space).eq.0).or.& 
-        (j_spin.eq.'a'.and.nefM%Size_vector_alpha_col(j_space).eq.0)) return
-!
-    if (i_spin.eq.'b'.and.i.gt.nefM%Size_vector_beta_row(i_space).or.i.lt.0) &
-      call mqc_Error_i('mqc_nef_matrix_collapse_index: i beta index out-of-bound',&
-            6,'i',i,'nefM%Size_vector_beta_row(i_space)',nefM%Size_vector_beta_row(i_space))
-    if (i_spin.eq.'a'.and.i.gt.nefM%Size_vector_alpha_row(i_space).or.i.lt.0) &
-      call mqc_Error_i('mqc_nef_matrix_collapse_index: i alpha index out-of-bound',&
-            6,'i',i,'nefM%Size_vector_alpha_row(i_space)',nefM%Size_vector_alpha_row(i_space))
-!
-    if (j_spin.eq.'b'.and.j.gt.nefM%Size_vector_beta_col(j_space).or.j.lt.0) &
-      call mqc_Error_i('mqc_nef_matrix_collapse_index: j beta index out-of-bound',&
-            6,'j',j,'nefM%Size_vector_beta_col(j_space)',nefM%Size_vector_beta_col(j_space))
-    if (j_spin.eq.'a'.and.j.gt.nefM%Size_vector_alpha_col(j_space).or.j.lt.0) &
-      call mqc_Error_i('mqc_nef_matrix_collapse_index: j alpha index out-of-bound',&
-            6,'j',j,'nefM%Size_vector_alpha_col(j_space)',nefM%Size_vector_alpha_col(j_space))
-!
-    if(present(excType)) then
-      selectedExcType = trim(excType) !singlet, triplet, all
-    else
+      if(present(swapOrder)) mySwapOrder = swapOrder
       selectedExcType = 'singlet'
-    end if
-    if (selectedExcType.eq.'singlet'.and.i_spin.ne.j_spin) &
-      call mqc_Error('mqc_nef_matrix_collapse_index: wrong spin for triplet',6)
-    if (selectedExcType.eq.'triplet'.and.i_spin.eq.j_spin) &
-      call mqc_Error('mqc_nef_matrix_collapse_index: wrong spin for triplet',6)
-!
-    idOut = 0
-    select case(selectedExcType)
-    case ('singlet')
-      if (mySwapOrder) then
-        if (i_spin.eq.'b') then
-          idOut = (j-1)*nefM%Size_vector_beta_row(i_space) + i
-        else
-          idOut = (j-1)*nefM%Size_vector_alpha_row(i_space) + i
-        end if
+      if(present(excType)) selectedExcType = trim(excType)
+      if(i_spin.ne.'a'.and.i_spin.ne.'b') call mqc_error_a(&
+        'mqc_nef_matrix_collapse_index: Unrecognized spin',6,'i_spin',i_spin)
+      if(j_spin.ne.'a'.and.j_spin.ne.'b') call mqc_error_a(&
+        'mqc_nef_matrix_collapse_index: Unrecognized spin',6,'j_spin',j_spin)
+      if(i_space.gt.NEFM%SpaceRow%numSpace().or.i_space.lt.1) call mqc_error_i(&
+        'mqc_nef_matrix_collapse_index: Space index out-of-bound',6,'i_space',i_space)
+      if(j_space.gt.NEFM%SpaceCol%numSpace().or.j_space.lt.1) call mqc_error_i(&
+        'mqc_nef_matrix_collapse_index: Space index out-of-bound',6,'j_space',j_space)
+      select case(selectedExcType)
+      case('singlet')
+        if(i_spin.ne.j_spin) call mqc_error('mqc_nef_matrix_collapse_index: wrong spin for singlet',6)
+      case('triplet')
+        if(i_spin.eq.j_spin) call mqc_error('mqc_nef_matrix_collapse_index: wrong spin for triplet',6)
+      case('all','full')
+      case default
+        call mqc_error_a('mqc_nef_matrix_collapse_index: Unrecognized',6,'selectedExcType',&
+          selectedExcType)
+      end select
+      nRow = mqc_nef_axis_list_size(NEFM%SpaceRow,int(i_space),i_spin)
+      nCol = mqc_nef_axis_list_size(NEFM%SpaceCol,int(j_space),j_spin)
+      if(i.lt.1.or.i.gt.nRow) call mqc_error_i('mqc_nef_matrix_collapse_index: i out-of-bound',&
+        6,'i',i,'list size',nRow)
+      if(j.lt.1.or.j.gt.nCol) call mqc_error_i('mqc_nef_matrix_collapse_index: j out-of-bound',&
+        6,'j',j,'list size',nCol)
+      if(mySwapOrder) then
+        creLocal = i
+        creSpin = i_spin
+        nCre = nRow
+        annLocal = j
+        annSpin = j_spin
       else
-        if (j_spin.eq.'b') then
-          idOut = (i-1)*nefM%Size_vector_beta_col(j_space) + j
+        creLocal = j
+        creSpin = j_spin
+        nCre = nCol
+        annLocal = i
+        annSpin = i_spin
+      end if
+      offset = 0
+      if(creSpin.eq.'b'.and.(selectedExcType.eq.'all'.or.selectedExcType.eq.'full')) then
+        if(mySwapOrder) then
+          offset = mqc_nef_axis_list_size(NEFM%SpaceRow,int(i_space),'a')*&
+            mqc_nef_axis_list_size(NEFM%SpaceCol,int(j_space),annSpin)
         else
-          idOut = (i-1)*nefM%Size_vector_alpha_col(j_space) + j
+          offset = mqc_nef_axis_list_size(NEFM%SpaceCol,int(j_space),'a')*&
+            mqc_nef_axis_list_size(NEFM%SpaceRow,int(i_space),annSpin)
         end if
       end if
-    case ('triplet')
-      if (mySwapOrder) then
-        if (i_spin.eq.'b') then
-          idOut = (j-1)*nefM%Size_vector_alpha_row(i_space) + i
-        else
-          idOut = (j-1)*nefM%Size_vector_beta_row(i_space) + i
-        end if
-      else
-        if (j_spin.eq.'b') then
-          idOut = (i-1)*nefM%Size_vector_alpha_col(j_space) + j
-        else
-          idOut = (i-1)*nefM%Size_vector_beta_col(j_space) + j
-        end if
-      end if
-    case ('all','full')
-      if (mySwapOrder) then
-!       swapOrder: j outer (betas first, then alphas), i inner within the vector spin
-!       block of i (was: i_spin switch with a row stride, which overlapped entries)
-        if (j_spin.eq.'b') then
-          jg = j
-        else
-          jg = j + nefM%Size_vector_beta_col(j_space)
-        end if
-        if (i_spin.eq.'b') then
-          idOut = (jg-1)*nefM%Size_vector_beta_row(i_space) + i
-        else
-          idOut = (jg-1)*nefM%Size_vector_alpha_row(i_space) + i
-        end if
-      else
-!       no swap: each i owns nb+na entries (betas first); the beta stride is nb+na too
-!       (was nb, which overlapped the alpha entries for i >= 2)
-        if (j_spin.eq.'b') then
-          idOut = (i-1)*(nefM%Size_vector_beta_col(j_space)+nefM%Size_vector_alpha_col(j_space)) + j
-        else
-          idOut = (i-1)*(nefM%Size_vector_beta_col(j_space)+nefM%Size_vector_alpha_col(j_space)) + &
-                j + nefM%Size_vector_beta_col(j_space)
-        end if
-      end if
-    case default
-      call mqc_error_a('mqc_nef_matrix_collapse_index: Unrecognized',6,'selectedExcType',&
-        selectedExcType)
-    end select
+      idOut = offset + (annLocal-1)*nCre + creLocal
 !
       end function mqc_nef_matrix_collapse_index
 !
@@ -10953,14 +11832,14 @@
     case ('all','full')
 !     each i owns nb+na entries (betas first): the beta stride is nb+na too (was nb,
 !     which overlapped the alpha entries for i >= 2)
+!     S2 (Space order): creation-alpha type first, then creation-beta, creation fastest
       if (j_spin.eq.'b') then
-        idOut = (i-1)*(nefM%blockSize(dimj,j_space,'beta') + &
-                       nefM%blockSize(dimj,j_space,'alpha')) + j
+        idOut = nefM%blockSize(dimj,j_space,'alpha')*&
+                  merge(nefM%blockSize(dimi,i_space,'alpha'),nefM%blockSize(dimi,i_space,'beta'),&
+                  i_spin.eq.'a') + (i-1)*nefM%blockSize(dimj,j_space,'beta') + j
       else
-        idOut = (i-1)*(nefM%blockSize(dimj,j_space,'beta') + &
-                       nefM%blockSize(dimj,j_space,'alpha')) + &
-                   j + nefM%blockSize(dimj,j_space,'beta')
-      end if 
+        idOut = (i-1)*nefM%blockSize(dimj,j_space,'alpha') + j
+      end if
     case default
       call mqc_error_a('mqc_nef_r4_collapse_index: Unrecognized',6,'selectedExcType',&
         selectedExcType)
@@ -11021,82 +11900,29 @@
 !
       function mqc_nef_matrix_collapse_map(NEFM,excType,swapOrder) result(MapOut)
 !
+!     S2: slot sizes of the single Space, in its block order (creation space fastest).
+!
       implicit none
       class(mqc_nef_matrix),intent(in)::NEFM
       character(len=*),intent(in),optional::excType
       logical,intent(in),optional::swapOrder
-      character(len=64)::selectedExcType
       Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable::MapOut
-      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable::New_Map_Col,New_Map_Row
-      integer(kind=int64),dimension(:),Allocatable::my_row,my_col
-      integer(kind=int64)::row,col,id,outId,idOld,r0
-      logical::full_row,full_col
+      character(len=64)::selectedExcType
       logical::mySwapOrder
+      type(mqc_nef_space)::single
+      integer::k
 !
-      if(present(excType)) then
-        selectedExcType = trim(excType) !singlet, triplet, all
-      else
-        selectedExcType = 'singlet'
-      end if
-!
-      if(present(swapOrder)) then
-        mySwapOrder = swapOrder
-      else
-        mySwapOrder = .false.
-      end if
-!
-      if(allocated(MapOut)) deallocate(MapOut)
-      allocate(MapOut(NEFM%NumSpace_row*NEFM%NumSpace_col))
-!
-      select case(selectedExcType)
-      case ('singlet')
-        do row = 1, NEFM%NumSpace_row
-          do col = 1, NEFM%NumSpace_col
-            id = nefM%blockIndex([1,row],[2,col])
-            if (mySwapOrder) then
-              outId = (col-1)*NEFM%NumSpace_row + row
-            else
-              outId = (row-1)*NEFM%NumSpace_col + col
-            end if
-            call MapOut(outId)%init(&
-               nefM%Size_vector_alpha_col(col)*nefM%Size_vector_alpha_row(row),0,&
-               nefM%Size_vector_beta_col(col)*nefM%Size_vector_beta_row(row))
-          end do
-        end do
-      case ('triplet')
-        do row = 1, NEFM%NumSpace_row
-          do col = 1, NEFM%NumSpace_col
-            id = nefM%blockIndex([1,row],[2,col])
-            if (mySwapOrder) then
-              outId = (col-1)*NEFM%NumSpace_row + row
-            else
-              outId = (row-1)*NEFM%NumSpace_col + col
-            end if
-            call MapOut(outId)%init(&
-               nefM%Size_vector_alpha_col(col)*nefM%Size_vector_beta_row(row),0,&
-               nefM%Size_vector_beta_col(col)*nefM%Size_vector_alpha_row(row))
-          end do
-        end do
-      case ('all','full')
-        do row = 1, NEFM%NumSpace_row
-          do col = 1, NEFM%NumSpace_col
-            id = nefM%blockIndex([1,row],[2,col])
-            if (mySwapOrder) then
-              outId = (col-1)*NEFM%NumSpace_row + row
-            else
-              outId = (row-1)*NEFM%NumSpace_col + col
-            end if
-            call MapOut(outId)%init(&
-               nefM%Size_vector_alpha_col(col)*nefM%Size_vector_alpha_row(row)+&
-               nefM%Size_vector_alpha_col(col)*nefM%Size_vector_beta_row(row),0,&
-               nefM%Size_vector_beta_col(col)*nefM%Size_vector_beta_row(row)+&
-               nefM%Size_vector_beta_col(col)*nefM%Size_vector_alpha_row(row))
-          end do
-        end do
-      case default
-        call mqc_error_a('mqc_nef_matrix_collapse_map: Unrecognized excitation type',6,&
-          'selectedExcType',selectedExcType)
-      end select  
+      selectedExcType = 'singlet'
+      if(present(excType)) selectedExcType = trim(excType)
+      mySwapOrder = .false.
+      if(present(swapOrder)) mySwapOrder = swapOrder
+      single = mqc_nef_single_space(&
+        mqc_nef_axis_head(NEFM%SpaceRow,'mqc_nef_matrix_collapse_map'),&
+        mqc_nef_axis_head(NEFM%SpaceCol,'mqc_nef_matrix_collapse_map'),selectedExcType,mySwapOrder)
+      allocate(MapOut(single%numSpace()))
+      do k = 1, single%numSpace()
+        call MapOut(k)%init(single%spaceSize(k,'alpha'),0,single%spaceSize(k,'beta'))
+      end do
 !
       end function mqc_nef_matrix_collapse_map
 !
@@ -11149,76 +11975,54 @@
 !
       function mqc_nef_r4_collapse_map(NEFr4,excType,Order) result(MapOut)
 !
+!     S2: slot sizes of the single Space of the axis pair (annihilation Order(1), creation
+!     Order(2); creation space fastest).
+!
       implicit none
       class(mqc_nef_r4),intent(in)::NEFr4
       character(len=*),intent(in),optional::excType
-      character(len=64)::selectedExcType
       integer(kind=int64),dimension(2),intent(in),optional::Order
-      integer(kind=int64),dimension(2)::my_order
       Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable::MapOut
-      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable::New_Map_Col,New_Map_Row
-      integer(kind=int64),dimension(:),Allocatable::my_row,my_col
-      integer(kind=int64)::ia,ja,ka,la,row,col,id
-      logical::full_row,full_col
+      character(len=64)::selectedExcType
+      integer(kind=int64)::ia,ja
+      type(mqc_nef_space)::single
+      integer::k
 !
-      if(present(excType)) then
-        selectedExcType = trim(excType) !singlet, triplet, all
-      else
-        selectedExcType = 'singlet'
-      end if
-!
+      selectedExcType = 'singlet'
+      if(present(excType)) selectedExcType = trim(excType)
+      ia = 1
+      ja = 2
       if(present(Order)) then
-        ia=Order(1)
-        ja=Order(2)
-        if (ia.eq.ja) Call MQC_Error_I(&
-               'Duplicated index in MQC_nef_matrix_dimention_collapse',&
-                                        6,'ia', ia,'ja',ja)
-        my_order = Order
-      else
-        ia=1
-        ja=2
-        my_order = [1,2]
-      endif
-!
-      if(allocated(MapOut)) deallocate(MapOut)
-      allocate(MapOut(int(NEFr4%blockSize(ia)*NEFr4%blockSize(ja))))
-!
-      select case(selectedExcType)
-      case ('singlet')
-        do row = 1, NEFr4%blockSize(ia)
-          do col = 1, NEFr4%blockSize(ja)
-            id = NEFr4%blockSize(ja)*(row-1) + col
-            call MapOut(id)%init(&
-               nefR4%blockSize(ia,row,'alpha')*nefR4%blockSize(ja,col,'alpha'),0,&
-               nefR4%blockSize(ia,row,'beta')*nefR4%blockSize(ja,col,'beta'))
-          end do
-        end do
-      case ('triplet')
-        do row = 1, NEFr4%blockSize(ia)
-          do col = 1, NEFr4%blockSize(ja)
-            id = NEFr4%blockSize(ja)*(row-1) + col
-            call MapOut(id)%init(&
-               nefR4%blockSize(ia,row,'alpha')*nefR4%blockSize(ja,col,'beta'),0,&
-               nefR4%blockSize(ia,row,'beta')*nefR4%blockSize(ja,col,'alpha'))
-          end do
-        end do
-      case ('all','full')
-        do row = 1, NEFr4%blockSize(ia)
-          do col = 1, NEFr4%blockSize(ja)
-            id = NEFr4%blockSize(ja)*(row-1) + col
-            call MapOut(id)%init(&
-               nefR4%blockSize(ia,row,'alpha')*(nefR4%blockSize(ja,col,'beta')+&
-                                                nefR4%blockSize(ja,col,'alpha')),0,&
-               nefR4%blockSize(ia,row,'beta')*(nefR4%blockSize(ja,col,'alpha')+&
-                                               nefR4%blockSize(ja,col,'beta')))
-          end do
-        end do
-      case default
-        call mqc_error_a('mqc_nef_r4_collapse_map: Unrecognized excitation type',6,&
-          'selectedExcType',selectedExcType)
-      end select  
+        ia = Order(1)
+        ja = Order(2)
+      end if
+      if(ia.eq.ja) call mqc_error_i('mqc_nef_r4_collapse_map: duplicated index',6,'ia',ia,'ja',ja)
+      single = mqc_nef_r4_pair_space(NEFr4,ia,ja,selectedExcType)
+      allocate(MapOut(single%numSpace()))
+      do k = 1, single%numSpace()
+        call MapOut(k)%init(single%spaceSize(k,'alpha'),0,single%spaceSize(k,'beta'))
+      end do
 !
       end function mqc_nef_r4_collapse_map
+!
+!
+!     PROCEDURE MQC_NEF_R4_Pair_Space
+!
+!>    \brief <b> MQC_NEF_R4_Pair_Space (private) returns the single Space of an R4 axis pair
+!>    (annihilation = axis ia, creation = axis ja): the collapsed axis of the pair </b>
+!
+      function mqc_nef_r4_pair_space(NEFr4,ia,ja,spinType) result(single)
+!
+      implicit none
+      class(mqc_nef_r4),intent(in)::NEFr4
+      integer(kind=int64),intent(in)::ia,ja
+      character(len=*),intent(in)::spinType
+      type(mqc_nef_space)::single
+!
+      single = mqc_nef_single_space(mqc_nef_axis_head(NEFr4%Space(ia),'mqc_nef_r4_pair_space'),&
+        mqc_nef_axis_head(NEFr4%Space(ja),'mqc_nef_r4_pair_space'),spinType,.false.)
+!
+      end function mqc_nef_r4_pair_space
 !
 !
 !     PROCEDURE mqc_nef_vector_output_block_vector
@@ -11311,67 +12115,67 @@
 !
       fsize = 0
       if (full) then
-        do i = 1, nefV%NumSpace
+        do i = 1, nefV%Space%numSpace()
           if(myBlockName.eq.'alpha'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefV%Size_vector_alpha(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'a')
           if(myBlockName.eq.'beta'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefV%Size_vector_beta(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'b')
         end do
       else
         do i = 1, size(myid)
           if(myBlockName.eq.'alpha'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefV%Size_vector_alpha(myid(i))
+            fsize = fsize + nefV%Space%spaceSize(myid(i),'a')
           if(myBlockName.eq.'beta'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefV%Size_vector_beta(myid(i))
+            fsize = fsize + nefV%Space%spaceSize(myid(i),'b')
         end do
       end if
       call vectorOut%init(fsize)
       fsize = 1
       if (full) then
-        do i = 1, nefV%NumSpace
+        do i = 1, nefV%Space%numSpace()
           if(myBlockOrder.eq.'alpha'.and.myBlockName.eq.'full') then
-            if (.not.nefV%Zero_Flag(i).and.(nefV%Size_vector_alpha(i)+nefV%Size_vector_beta(i)).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.(nefV%Space%spaceSize(i,'a')+nefV%Space%spaceSize(i,'b')).gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('full'),fsize)
-            fsize = fsize + (nefV%Size_vector_alpha(i)+nefV%Size_vector_beta(i))
+            fsize = fsize + (nefV%Space%spaceSize(i,'a')+nefV%Space%spaceSize(i,'b'))
           else if (myBlockName.eq.'full') then
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_beta(i).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'b').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('beta'),fsize)
-            fsize = fsize + nefV%Size_vector_beta(i)
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_alpha(i).gt.0) &
+            fsize = fsize + nefV%Space%spaceSize(i,'b')
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'a').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('alpha'),fsize)
-            fsize = fsize + nefV%Size_vector_alpha(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'a')
           else if (myBlockName.eq.'alpha') then
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_alpha(i).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'a').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('alpha'),fsize)
-            fsize = fsize + nefV%Size_vector_alpha(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'a')
           else
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_beta(i).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'b').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('beta'),fsize)
-            fsize = fsize + nefV%Size_vector_beta(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'b')
           end if
         end do
       else
         do j = 1, size(myid)
           i = myid(j)
           if(myBlockOrder.eq.'alpha'.and.myBlockName.eq.'full') then
-            if (.not.nefV%Zero_Flag(i).and.(nefV%Size_vector_alpha(i)+nefV%Size_vector_beta(i)).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.(nefV%Space%spaceSize(i,'a')+nefV%Space%spaceSize(i,'b')).gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('full'),fsize)
-            fsize = fsize + (nefV%Size_vector_alpha(i)+nefV%Size_vector_beta(i))
+            fsize = fsize + (nefV%Space%spaceSize(i,'a')+nefV%Space%spaceSize(i,'b'))
           else if (myBlockName.eq.'full') then
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_beta(i).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'b').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('beta'),fsize)
-            fsize = fsize + nefV%Size_vector_beta(i)
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_alpha(i).gt.0) &
+            fsize = fsize + nefV%Space%spaceSize(i,'b')
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'a').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('alpha'),fsize)
-            fsize = fsize + nefV%Size_vector_alpha(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'a')
           else if (myBlockName.eq.'alpha') then
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_alpha(i).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'a').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('alpha'),fsize)
-            fsize = fsize + nefV%Size_vector_alpha(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'a')
           else
-            if (.not.nefV%Zero_Flag(i).and.nefV%Size_vector_beta(i).gt.0) &
+            if (.not.nefV%Zero_Flag(i).and.nefV%Space%spaceSize(i,'b').gt.0) &
               call vectorOut%vput(nefV%Main_vector(i)%getBlock('beta'),fsize)
-            fsize = fsize + nefV%Size_vector_beta(i)
+            fsize = fsize + nefV%Space%spaceSize(i,'b')
           end if
         end do
       end if
@@ -11485,48 +12289,48 @@
 !
       fsizeKet = 0
       if (full) then
-        do i = 1, nefMat%NumSpace_col
+        do i = 1, nefMat%SpaceCol%numSpace()
           if(myBlockName.eq.'alpha'.or.myBlockName.eq.'full') &
-            fsizeKet = fsizeKet + nefMat%Size_vector_alpha_col(i)
+            fsizeKet = fsizeKet + nefMat%SpaceCol%Map%sizeAlpha(i)
           if(myBlockName.eq.'beta'.or.myBlockName.eq.'full') &
-            fsizeKet = fsizeKet + nefMat%Size_vector_beta_col(i)
+            fsizeKet = fsizeKet + nefMat%SpaceCol%Map%sizeBeta(i)
         end do
       else
         do i = 1, size(myidKet)
           if(myBlockName.eq.'alpha'.or.myBlockName.eq.'full') &
-            fsizeKet = fsizeKet + nefMat%Size_vector_alpha_col(myidKet(i))
+            fsizeKet = fsizeKet + nefMat%SpaceCol%Map%sizeAlpha(myidKet(i))
           if(myBlockName.eq.'beta'.or.myBlockName.eq.'full') &
-            fsizeKet = fsizeKet + nefMat%Size_vector_beta_col(myidKet(i))
+            fsizeKet = fsizeKet + nefMat%SpaceCol%Map%sizeBeta(myidKet(i))
         end do
       end if
       fsize = 0
       if (fullKet) then
-        do i = 1, nefMat%NumSpace_row
+        do i = 1, nefMat%SpaceRow%numSpace()
           if(myBlockName.eq.'alpha'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefMat%Size_vector_alpha_row(i)
+            fsize = fsize + nefMat%SpaceRow%Map%sizeAlpha(i)
           if(myBlockName.eq.'beta'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefMat%Size_vector_beta_row(i)
+            fsize = fsize + nefMat%SpaceRow%Map%sizeBeta(i)
         end do
       else
         do i = 1, size(myid)
           if(myBlockName.eq.'alpha'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefMat%Size_vector_alpha_row(myid(i))
+            fsize = fsize + nefMat%SpaceRow%Map%sizeAlpha(myid(i))
           if(myBlockName.eq.'beta'.or.myBlockName.eq.'full') &
-            fsize = fsize + nefMat%Size_vector_beta_row(myid(i))
+            fsize = fsize + nefMat%SpaceRow%Map%sizeBeta(myid(i))
         end do
       end if
       call matrixOut%init(fsize,fsizeKet)
       if (full) then
         fsize = 1
-        do i = 1, nefMat%NumSpace_row
+        do i = 1, nefMat%SpaceRow%numSpace()
           if (fullKet) then
             fsizeKet = 1
-            do j = 1, nefMat%NumSpace_col
+            do j = 1, nefMat%SpaceCol%numSpace()
               blockZero = nefMat%isBlockZero(i,j)
               if (.not.blockZero) tmpBlock = nefMat%iat(i,j)
               if(myBlockOrder.eq.'alpha'.and.myBlockName.eq.'full') then
-                size1 = nefMat%Size_vector_alpha_row(i)+nefMat%Size_vector_beta_row(i)
-                size2 = nefMat%Size_vector_alpha_col(j)+nefMat%Size_vector_beta_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeAlpha(i)+nefMat%SpaceRow%Map%sizeBeta(i)
+                size2 = nefMat%SpaceCol%Map%sizeAlpha(j)+nefMat%SpaceCol%Map%sizeBeta(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11539,10 +12343,10 @@
                 end if
                 fsizeKet = fsizeKet + size2
               else if (myBlockName.eq.'full') then
-                size1 = nefMat%Size_vector_beta_row(i)
-                size2 = nefMat%Size_vector_beta_col(j)
-                size3 = nefMat%Size_vector_alpha_row(i)
-                size4 = nefMat%Size_vector_alpha_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeBeta(i)
+                size2 = nefMat%SpaceCol%Map%sizeBeta(j)
+                size3 = nefMat%SpaceRow%Map%sizeAlpha(i)
+                size4 = nefMat%SpaceCol%Map%sizeAlpha(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11586,8 +12390,8 @@
                 fsizeKet = fsizeKet + size2 + size4
                 size1 = size1 + size3
               else if (myBlockName.eq.'alpha') then
-                size1 = nefMat%Size_vector_alpha_row(i)
-                size2 = nefMat%Size_vector_alpha_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeAlpha(i)
+                size2 = nefMat%SpaceCol%Map%sizeAlpha(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11600,8 +12404,8 @@
                 end if
                 fsizeKet = fsizeKet + size2
               else if (myBlockName.eq.'beta') then
-                size1 = nefMat%Size_vector_beta_row(i)
-                size2 = nefMat%Size_vector_beta_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeBeta(i)
+                size2 = nefMat%SpaceCol%Map%sizeBeta(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11614,8 +12418,8 @@
                 end if
                 fsizeKet = fsizeKet + size2
               else if (myBlockName.eq.'alphabeta') then
-                size1 = nefMat%Size_vector_alpha_row(i)
-                size2 = nefMat%Size_vector_beta_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeAlpha(i)
+                size2 = nefMat%SpaceCol%Map%sizeBeta(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11628,8 +12432,8 @@
                 end if
                 fsizeKet = fsizeKet + size2
               else if (myBlockName.eq.'betaalpha') then
-                size1 = nefMat%Size_vector_beta_row(i)
-                size2 = nefMat%Size_vector_alpha_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeBeta(i)
+                size2 = nefMat%SpaceCol%Map%sizeAlpha(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11646,10 +12450,10 @@
                 end if
                 fsizeKet = fsizeKet + size2
               else if (myBlockName.eq.'full') then
-                size1 = nefMat%Size_vector_beta_row(i)
-                size2 = nefMat%Size_vector_beta_col(j)
-                size3 = nefMat%Size_vector_alpha_row(i)
-                size4 = nefMat%Size_vector_alpha_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeBeta(i)
+                size2 = nefMat%SpaceCol%Map%sizeBeta(j)
+                size3 = nefMat%SpaceRow%Map%sizeAlpha(i)
+                size4 = nefMat%SpaceCol%Map%sizeAlpha(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11693,8 +12497,8 @@
                 fsizeKet = fsizeKet + size2 + size4
                 size1 = size1 + size3
               else if (myBlockName.eq.'alpha') then
-                size1 = nefMat%Size_vector_alpha_row(i)
-                size2 = nefMat%Size_vector_alpha_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeAlpha(i)
+                size2 = nefMat%SpaceCol%Map%sizeAlpha(j)
                 if (size1.gt.0.and.size2.gt.0) then
                   if (blockZero) then
                     call zeroBlock%init(size1,size2,0.0)
@@ -11709,8 +12513,8 @@
               else if (myBlockName.eq.'beta') then
                 fsizeKet = fsizeKet + size2
               else if (myBlockName.eq.'betaalpha') then
-                size1 = nefMat%Size_vector_beta_row(i)
-                size2 = nefMat%Size_vector_alpha_col(j)
+                size1 = nefMat%SpaceRow%Map%sizeBeta(i)
+                size2 = nefMat%SpaceCol%Map%sizeAlpha(j)
                 if (blockZero) then
                   call zeroBlock%init(size1,size2,0.0)
                   call MatrixOut%mput(zeroBlock,&
@@ -11796,9 +12600,9 @@
 !
       select case(my_axis)
       case(1)
-        mapOut = NEFMat%Map_Matrix_row
+        mapOut = mqc_nef_axis_maps(NEFMat%SpaceRow)
       case(2)
-        mapOut = NEFMat%Map_Matrix_col
+        mapOut = mqc_nef_axis_maps(NEFMat%SpaceCol)
       case default
         call mqc_error_I('mqc_nef_matrix_get_map: whichIn must be 1 (row) or 2 (col)',&
              6,'my_axis',my_axis)
@@ -11926,8 +12730,8 @@
       end if
 !
 !     The pseudo-inverse of a (anti)hermitian operator keeps its label.
-      call NEFMatOut%init(NEFMat%Map_Matrix_Row,&
-           initial_map_matrix_col=NEFMat%Map_Matrix_Col,&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
+           colSpace=mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
 !
 !     a diagonal space block of a Mirrored (anti)hermitian matrix (label .and. sameBraKet), or the
@@ -11946,11 +12750,11 @@
       mySpaceDim = 0
       dT = 0.0
       if(present(blockRankOut)) then
-        allocate(blockRankOut(NEFMat%NumSpace_row))
+        allocate(blockRankOut(NEFMat%SpaceRow%numSpace()))
         blockRankOut = 0
       end if
       call system_clock(dc0,dcRate)
-      do N = 1, NEFMat%NumSpace_row
+      do N = 1, NEFMat%SpaceRow%numSpace()
         if (.not.NEFMat%isBlockZero(N,N)) then
           tmpBlock = NEFMat%iat(N,N)
           call system_clock(dc1)
@@ -12075,17 +12879,17 @@
 !     RotOut starts as the identity NEF_Matrix matching ThetaMat's own
 !     structure.
 !
-      call RotOut%init(ThetaMat%Map_Matrix_Row,&
-           initial_map_matrix_col=ThetaMat%Map_Matrix_Col)
-      do row = 1, RotOut%NumSpace_row
+      call RotOut%init(mqc_nef_out_axis(ThetaMat%SpaceRow,.false.),&
+           colSpace=mqc_nef_out_axis(ThetaMat%SpaceCol,.false.))
+      do row = 1, RotOut%SpaceRow%numSpace()
         call RotOut%iput(mqc_integral_identity_func(&
-             RotOut%Size_vector_alpha_row(row),RotOut%Size_vector_beta_row(row),&
-             nAlpha2=RotOut%Size_vector_alpha_col(row),&
-             nBeta2=RotOut%Size_vector_beta_col(row)),row,row)
+             RotOut%SpaceRow%Map%sizeAlpha(row),RotOut%SpaceRow%Map%sizeBeta(row),&
+             nAlpha2=RotOut%SpaceCol%Map%sizeAlpha(row),&
+             nBeta2=RotOut%SpaceCol%Map%sizeBeta(row)),row,row)
       end do
 !
-      do si = 1, ThetaMat%NumSpace_row
-        do sj = si, ThetaMat%NumSpace_row
+      do si = 1, ThetaMat%SpaceRow%numSpace()
+        do sj = si, ThetaMat%SpaceRow%numSpace()
           call applyPair(si,sj)
         end do
       end do
@@ -12106,13 +12910,13 @@
 !       Rk starts as the identity, stored in full layout ('unknown' label) so
 !       the (si,sj) and (sj,si) blocks written by putPlane are independent.
 !
-        call Rk%init(ThetaMat%Map_Matrix_Row,&
-             initial_map_matrix_col=ThetaMat%Map_Matrix_Col)
-        do rowSeed = 1, Rk%NumSpace_row
+        call Rk%init(mqc_nef_out_axis(ThetaMat%SpaceRow,.false.),&
+             colSpace=mqc_nef_out_axis(ThetaMat%SpaceCol,.false.))
+        do rowSeed = 1, Rk%SpaceRow%numSpace()
           call Rk%iput(mqc_integral_identity_func(&
-               Rk%Size_vector_alpha_row(rowSeed),Rk%Size_vector_beta_row(rowSeed),&
-               nAlpha2=Rk%Size_vector_alpha_col(rowSeed),&
-               nBeta2=Rk%Size_vector_beta_col(rowSeed)),rowSeed,rowSeed)
+               Rk%SpaceRow%Map%sizeAlpha(rowSeed),Rk%SpaceRow%Map%sizeBeta(rowSeed),&
+               nAlpha2=Rk%SpaceCol%Map%sizeAlpha(rowSeed),&
+               nBeta2=Rk%SpaceCol%Map%sizeBeta(rowSeed)),rowSeed,rowSeed)
         end do
 !
         if(spinFlip) then
@@ -12167,8 +12971,8 @@
         type(mqc_scalar)::sElement
         complex(kind=real64),dimension(8)::V
 !
-        sizeI = ThetaMat%Size_vector_alpha_row(si)
-        sizeJ = ThetaMat%Size_vector_alpha_row(sj)
+        sizeI = ThetaMat%SpaceRow%Map%sizeAlpha(si)
+        sizeJ = ThetaMat%SpaceRow%Map%sizeAlpha(sj)
         do p = 1, sizeI
           if(si.eq.sj) then
             qStart = p+1
@@ -12595,15 +13399,15 @@
       call ThetaMat%init(templateMap)
 !
       if(genIdx.le.4.or.genIdx.eq.9) then
-        nRowIn = InputNEF%Size_vector_alpha_row(InputPair(1))
-        nColIn = InputNEF%Size_vector_alpha_col(InputPair(2))
+        nRowIn = InputNEF%SpaceRow%Map%sizeAlpha(InputPair(1))
+        nColIn = InputNEF%SpaceCol%Map%sizeAlpha(InputPair(2))
       else
-        nRowIn = InputNEF%Size_vector_beta_row(InputPair(1))
-        nColIn = InputNEF%Size_vector_alpha_col(InputPair(2))
+        nRowIn = InputNEF%SpaceRow%Map%sizeBeta(InputPair(1))
+        nColIn = InputNEF%SpaceCol%Map%sizeAlpha(InputPair(2))
       end if
 !
-      nRowTemplate = ThetaMat%Size_vector_alpha_row(TemplatePair(1))
-      nColTemplate = ThetaMat%Size_vector_alpha_col(TemplatePair(2))
+      nRowTemplate = ThetaMat%SpaceRow%Map%sizeAlpha(TemplatePair(1))
+      nColTemplate = ThetaMat%SpaceCol%Map%sizeAlpha(TemplatePair(2))
       if(nRowIn.ne.nRowTemplate.or.nColIn.ne.nColTemplate) call mqc_error_i(&
         'mqc_nef_matrix_get_block_rotation: input block dimensions do not '//&
         'match the template dimensions at templatePair',6,&
@@ -12714,12 +13518,12 @@
         myThresh = 1.0e-16
       end if
 !
-      if(NEFMat%NumSpace_row.ne.NEFMat%NumSpace_col) call mqc_error_i(&
+      if(NEFMat%SpaceRow%numSpace().ne.NEFMat%SpaceCol%numSpace()) call mqc_error_i(&
         'mqc_nef_matrix_exp: NEF Matrix is not square',6,&
-        'NumSpace_row',NEFMat%NumSpace_row,'NumSpace_col',NEFMat%NumSpace_col)
-      do row = 1, NEFMat%NumSpace_row
-        if(NEFMat%Size_vector_alpha_row(row).ne.NEFMat%Size_vector_alpha_col(row).or.&
-           NEFMat%Size_vector_beta_row(row).ne.NEFMat%Size_vector_beta_col(row)) &
+        'NumSpace_row',NEFMat%SpaceRow%numSpace(),'NumSpace_col',NEFMat%SpaceCol%numSpace())
+      do row = 1, NEFMat%SpaceRow%numSpace()
+        if(NEFMat%SpaceRow%Map%sizeAlpha(row).ne.NEFMat%SpaceCol%Map%sizeAlpha(row).or.&
+           NEFMat%SpaceRow%Map%sizeBeta(row).ne.NEFMat%SpaceCol%Map%sizeBeta(row)) &
           call mqc_error_i('mqc_nef_matrix_exp: NEF Matrix is not square',6,'space',row)
       end do
 !
@@ -12768,14 +13572,14 @@
 !     the template. A caller building another operator from it (exp) passes its label.
       mySymm = 'hermitian'
       if(present(symmetry)) mySymm = symmetry
-      call IdentOut%init(Template%Map_Matrix_Row,&
-           initial_map_matrix_col=Template%Map_Matrix_Col,&
+      call IdentOut%init(mqc_nef_out_axis(Template%SpaceRow,.false.),&
+           colSpace=mqc_nef_out_axis(Template%SpaceCol,.false.),&
            symmetry=mySymm,sameBraKet=Template%sameBraKet)
-      do row = 1, IdentOut%NumSpace_row
+      do row = 1, IdentOut%SpaceRow%numSpace()
         call IdentOut%iput(mqc_integral_identity_func(&
-             IdentOut%Size_vector_alpha_row(row),IdentOut%Size_vector_beta_row(row),&
-             nAlpha2=IdentOut%Size_vector_alpha_col(row),&
-             nBeta2=IdentOut%Size_vector_beta_col(row)),row,row)
+             IdentOut%SpaceRow%Map%sizeAlpha(row),IdentOut%SpaceRow%Map%sizeBeta(row),&
+             nAlpha2=IdentOut%SpaceCol%Map%sizeAlpha(row),&
+             nBeta2=IdentOut%SpaceCol%Map%sizeBeta(row)),row,row)
       end do
 !
       end function mqc_nef_matrix_identity
@@ -12799,8 +13603,8 @@
       integer::row,col
       type(mqc_scf_integral)::tmpBlock
       normOut = 0.0
-      do row = 1, NEFMat%NumSpace_row
-        do col = 1, NEFMat%NumSpace_col
+      do row = 1, NEFMat%SpaceRow%numSpace()
+        do col = 1, NEFMat%SpaceCol%numSpace()
           if(NEFMat%isBlockZero(row,col)) cycle
           tmpBlock = NEFMat%iat(row,col)
           blockNorm = tmpBlock%norm('F')
@@ -12858,145 +13662,49 @@
       integer(kind=int64),intent(in)::dim1,dim2
       type(mqc_nef_r4)::outR4
       integer(kind=int64)::mydim1,mydim2,id1,id2,id3,id4
+      integer(kind=int64),dimension(4)::perm,src,dst
       type(mqc_twoeris),pointer::blk
-!
       type(mqc_nef_r4),target::full_NEFR4
       class(mqc_nef_r4),pointer::ref_NEFR4
-!     Mirror slots of a symmetric input are read from a full-storage copy (iref
-!     holds no mirror block); full-storage inputs are read in place.
-      ref_NEFR4 => NEFR4
-      if(NEFR4%Mirrored) then
-        full_NEFR4 = mqc_nef_r4_full_storage(NEFR4)
-        ref_NEFR4 => full_NEFR4
-      end if
+!
       if (dim1.le.0.or.dim1.gt.4) call mqc_error_I( &
           'First dimension out of bounds in mqc_nef_r4_dimension_swap',6,&
           'dim1',dim1)
       if (dim2.le.0.or.dim2.gt.4) call mqc_error_I( &
           'Second dimension out of bounds in mqc_nef_r4_dimension_swap',6,&
           'dim2',dim2)
-!
-      if (dim1.eq.dim2) then 
+      if (dim1.eq.dim2) then
         outR4 = NEFR4
-        return
-      else if (dim1.gt.dim2) then
-        mydim1 = dim2
-        mydim2 = dim1
       else
-        mydim1 = dim1
-        mydim2 = dim2
-      end if
-!
-      select case (mydim1)
-      case (1)
-        select case (mydim2)
-        case (2)
-          call outR4%init(NEFR4%Map_Matrix_2,NEFR4%Map_Matrix_1,&
-               NEFR4%Map_Matrix_3,NEFR4%Map_Matrix_4,&
-               symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
-
-          do id1 = 1, NEFR4%NumSpace_1
-            do id2 = 1, NEFR4%NumSpace_2
-              do id3 = 1, NEFR4%NumSpace_3
-                do id4 = 1, NEFR4%NumSpace_4
-                  if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) then
-                    blk => ref_NEFR4%iref(id1,id2,id3,id4)
-                    call outR4%iput(blk%swap(mydim1,mydim2),id2,id1,id3,id4)
-                  end if
-                end do
-              end do
-            end do
-          end do
-        case (3)
-          call outR4%init(NEFR4%Map_Matrix_3,NEFR4%Map_Matrix_2,&
-               NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_4,&
-               symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
-
-          do id1 = 1, NEFR4%NumSpace_1
-            do id2 = 1, NEFR4%NumSpace_2
-              do id3 = 1, NEFR4%NumSpace_3
-                do id4 = 1, NEFR4%NumSpace_4
-                  if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) then
-                    blk => ref_NEFR4%iref(id1,id2,id3,id4)
-                    call outR4%iput(blk%swap(mydim1,mydim2),id3,id2,id1,id4)
-                  end if
-                end do
-              end do
-            end do
-          end do
-        case (4)
-          call outR4%init(NEFR4%Map_Matrix_4,NEFR4%Map_Matrix_2,&
-               NEFR4%Map_Matrix_3,NEFR4%Map_Matrix_1,&
-               symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
-
-          do id1 = 1, NEFR4%NumSpace_1
-            do id2 = 1, NEFR4%NumSpace_2
-              do id3 = 1, NEFR4%NumSpace_3
-                do id4 = 1, NEFR4%NumSpace_4
-                  if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) then
-                    blk => ref_NEFR4%iref(id1,id2,id3,id4)
-                    call outR4%iput(blk%swap(mydim1,mydim2),id4,id2,id3,id1)
-                  end if
-                end do
-              end do
-            end do
-          end do
-        end select
-      case (2)
-        select case (mydim2)
-        case (3)
-          call outR4%init(NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_3,&
-               NEFR4%Map_Matrix_2,NEFR4%Map_Matrix_4,&
-               symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
-
-          do id1 = 1, NEFR4%NumSpace_1
-            do id2 = 1, NEFR4%NumSpace_2
-              do id3 = 1, NEFR4%NumSpace_3
-                do id4 = 1, NEFR4%NumSpace_4
-                  if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) then
-                    blk => ref_NEFR4%iref(id1,id2,id3,id4)
-                    call outR4%iput(blk%swap(mydim1,mydim2),id1,id3,id2,id4)
-                  end if
-                end do
-              end do
-            end do
-          end do
-        case (4)
-          call outR4%init(NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_4,&
-               NEFR4%Map_Matrix_3,NEFR4%Map_Matrix_2,&
-               symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
-
-          do id1 = 1, NEFR4%NumSpace_1
-            do id2 = 1, NEFR4%NumSpace_2
-              do id3 = 1, NEFR4%NumSpace_3
-                do id4 = 1, NEFR4%NumSpace_4
-                  if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) then
-                    blk => ref_NEFR4%iref(id1,id2,id3,id4)
-                    call outR4%iput(blk%swap(mydim1,mydim2),id1,id4,id3,id2)
-                  end if
-                end do
-              end do
-            end do
-          end do
-        end select
-      case (3)
-        call outR4%init(NEFR4%Map_Matrix_1,NEFR4%Map_Matrix_2,&
-             NEFR4%Map_Matrix_4,NEFR4%Map_Matrix_3,&
-             symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
-
-        do id1 = 1, NEFR4%NumSpace_1
-          do id2 = 1, NEFR4%NumSpace_2
-            do id3 = 1, NEFR4%NumSpace_3
-              do id4 = 1, NEFR4%NumSpace_4
+        mydim1 = min(dim1,dim2)
+        mydim2 = max(dim1,dim2)
+        ref_NEFR4 => NEFR4
+        if(NEFR4%Mirrored) then
+          full_NEFR4 = mqc_nef_r4_full_storage(NEFR4)
+          ref_NEFR4 => full_NEFR4
+        end if
+!       output axis k is input axis perm(k)
+        perm = [1,2,3,4]
+        perm(mydim1) = mydim2
+        perm(mydim2) = mydim1
+        call outR4%init(mqc_nef_out_axis(NEFR4%Space(perm(1)),.false.),&
+          mqc_nef_out_axis(NEFR4%Space(perm(2)),.false.),mqc_nef_out_axis(NEFR4%Space(perm(3)),.false.),&
+          mqc_nef_out_axis(NEFR4%Space(perm(4)),.false.),symmetry='asymmetric',sameBraKet=NEFR4%sameBraKet)
+        do id1 = 1, NEFR4%Space(1)%numSpace()
+          do id2 = 1, NEFR4%Space(2)%numSpace()
+            do id3 = 1, NEFR4%Space(3)%numSpace()
+              do id4 = 1, NEFR4%Space(4)%numSpace()
                 if (.not.NEFR4%isBlockZero(id1,id2,id3,id4)) then
+                  src = [id1,id2,id3,id4]
+                  dst = src(perm)
                   blk => ref_NEFR4%iref(id1,id2,id3,id4)
-                  call outR4%iput(blk%swap(mydim1,mydim2),id1,id2,id4,id3)
+                  call outR4%iput(blk%swap(mydim1,mydim2),dst(1),dst(2),dst(3),dst(4))
                 end if
               end do
             end do
           end do
         end do
-      end select
+      end if
 !
       end function mqc_nef_r4_dimension_swap
 !
@@ -13174,17 +13882,17 @@
            sameBraKet=NEFR4A%sameBraKet)
 
 !
-      do P = 1, NEFR4Out%NumSpace_1
-        do Q = 1, NEFR4Out%NumSpace_2
-          do R = 1, NEFR4Out%NumSpace_3
-            do S = 1, NEFR4Out%NumSpace_4
+      do P = 1, NEFR4Out%Space(1)%numSpace()
+        do Q = 1, NEFR4Out%Space(2)%numSpace()
+          do R = 1, NEFR4Out%Space(3)%numSpace()
+            do S = 1, NEFR4Out%Space(4)%numSpace()
 !             P2: a mirrored output stores one block per dagger pair
               if(NEFR4Out%isMirrorSlot(int(P),int(Q),int(R),int(S))) cycle
               blkOut = blkEmpty
-              nA1 = NEFCoeff_1%Size_vector_alpha_col(P); nB1 = NEFCoeff_1%Size_vector_beta_col(P)
-              nA2 = myCoeff_2%Size_vector_alpha_col(Q);  nB2 = myCoeff_2%Size_vector_beta_col(Q)
-              nA3 = myCoeff_3%Size_vector_alpha_col(R);  nB3 = myCoeff_3%Size_vector_beta_col(R)
-              nA4 = myCoeff_4%Size_vector_alpha_col(S);  nB4 = myCoeff_4%Size_vector_beta_col(S)
+              nA1 = NEFCoeff_1%SpaceCol%Map%sizeAlpha(P); nB1 = NEFCoeff_1%SpaceCol%Map%sizeBeta(P)
+              nA2 = myCoeff_2%SpaceCol%Map%sizeAlpha(Q);  nB2 = myCoeff_2%SpaceCol%Map%sizeBeta(Q)
+              nA3 = myCoeff_3%SpaceCol%Map%sizeAlpha(R);  nB3 = myCoeff_3%SpaceCol%Map%sizeBeta(R)
+              nA4 = myCoeff_4%SpaceCol%Map%sizeAlpha(S);  nB4 = myCoeff_4%SpaceCol%Map%sizeBeta(S)
               call fetchFull(finalFull,P,Q,R,S,nA1+nB1,nA2+nB2,nA3+nB3,nA4+nB4,fullTensor)
               tAlpha = sliceCorner(fullTensor,'a','a','a','a',nA1,nB1,nA2,nB2,nA3,nB3,nA4,nB4)
               select case(storageType)
@@ -13313,8 +14021,8 @@
         type(mqc_scf_integral)::blkCoeff
         hasSpinOut = .false.
         hasGeneralOut = .false.
-        do i1=1,CoeffIn%NumSpace_row
-          do i2=1,CoeffIn%NumSpace_col
+        do i1=1,CoeffIn%SpaceRow%numSpace()
+          do i2=1,CoeffIn%SpaceCol%numSpace()
             if(CoeffIn%isBlockZero(i1,i2)) cycle
             blkCoeff = CoeffIn%iat(i1,i2)
             if(blkCoeff%type().eq.'general') hasGeneralOut = .true.
@@ -13336,6 +14044,7 @@
         type(mqc_scf_integral)::coeffBlockRow,coeffBlockCol
         type(mqc_r4tensor)::rawSrc,contribution,acc
         type(mqc_matrix)::denseRow,denseCol
+        type(mqc_nef_space),dimension(4)::outAxes
         logical::first
 !
         if(axisRow.eq.3.and.axisCol.eq.4) then
@@ -13347,24 +14056,17 @@
                'axisRow',' ')
         end if
 !
-        nRowOut = CoeffRow%NumSpace_col
-        nColOut = CoeffCol%NumSpace_col
+        nRowOut = CoeffRow%SpaceCol%numSpace()
+        nColOut = CoeffCol%SpaceCol%numSpace()
         nO1 = srcR4%blockSize(axisO1)
         nO2 = srcR4%blockSize(axisO2)
 !
-        call setAxisCount(outR4,axisRow,nRowOut)
-        call setAxisCount(outR4,axisCol,nColOut)
-        call setAxisCount(outR4,axisO1,nO1)
-        call setAxisCount(outR4,axisO2,nO2)
+        outAxes(axisRow) = CoeffRow%SpaceCol
+        outAxes(axisCol) = CoeffCol%SpaceCol
+        outAxes(axisO1) = srcR4%Space(axisO1)
+        outAxes(axisO2) = srcR4%Space(axisO2)
+        call mqc_nef_r4_set_axes(outR4,outAxes)
         call mqc_nef_r4_allocate_slots(outR4)
-        call setAxisMap(outR4,axisRow,CoeffRow%getMap(2),&
-             CoeffRow%Size_vector_alpha_col,CoeffRow%Size_vector_beta_col)
-        call setAxisMap(outR4,axisCol,CoeffCol%getMap(2),&
-             CoeffCol%Size_vector_alpha_col,CoeffCol%Size_vector_beta_col)
-        call setAxisMap(outR4,axisO1,srcR4%blockMap(axisO1),&
-             srcR4%blockSizeVec(axisO1,'alpha'),srcR4%blockSizeVec(axisO1,'beta'))
-        call setAxisMap(outR4,axisO2,srcR4%blockMap(axisO2),&
-             srcR4%blockSizeVec(axisO2,'alpha'),srcR4%blockSizeVec(axisO2,'beta'))
 !
         do idO1 = 1, nO1
           do idO2 = 1, nO2
@@ -13405,45 +14107,6 @@
         end do
         end function buildStage
 !
-        subroutine setAxisCount(r4Obj,axisNum,nVal)
-        implicit none
-        type(mqc_nef_r4),intent(inout)::r4Obj
-        integer(kind=int64),intent(in)::axisNum,nVal
-        if(axisNum.eq.1) then
-          r4Obj%NumSpace_1 = nVal
-        else if(axisNum.eq.2) then
-          r4Obj%NumSpace_2 = nVal
-        else if(axisNum.eq.3) then
-          r4Obj%NumSpace_3 = nVal
-        else
-          r4Obj%NumSpace_4 = nVal
-        end if
-        end subroutine setAxisCount
-!
-        subroutine setAxisMap(r4Obj,axisNum,mapIn,sizeAlphaIn,sizeBetaIn)
-        implicit none
-        type(mqc_nef_r4),intent(inout)::r4Obj
-        integer(kind=int64),intent(in)::axisNum
-        type(mqc_scf_eigenvalues),dimension(:),intent(in)::mapIn
-        integer,dimension(:),intent(in)::sizeAlphaIn,sizeBetaIn
-        if(axisNum.eq.1) then
-          r4Obj%Map_Matrix_1 = mapIn
-          r4Obj%Size_vector_alpha_1 = sizeAlphaIn
-          r4Obj%Size_vector_beta_1 = sizeBetaIn
-        else if(axisNum.eq.2) then
-          r4Obj%Map_Matrix_2 = mapIn
-          r4Obj%Size_vector_alpha_2 = sizeAlphaIn
-          r4Obj%Size_vector_beta_2 = sizeBetaIn
-        else if(axisNum.eq.3) then
-          r4Obj%Map_Matrix_3 = mapIn
-          r4Obj%Size_vector_alpha_3 = sizeAlphaIn
-          r4Obj%Size_vector_beta_3 = sizeBetaIn
-        else
-          r4Obj%Map_Matrix_4 = mapIn
-          r4Obj%Size_vector_alpha_4 = sizeAlphaIn
-          r4Obj%Size_vector_beta_4 = sizeBetaIn
-        end if
-        end subroutine setAxisMap
 !
         function rawAxisTransform(rawIn,axisRow,axisCol,coeffRowDense,coeffColDense) result(rawOut)
 !       Transforms the axes (axisRow,axisCol) = (3,4), otherwise (1,2), of rawIn:
@@ -13566,16 +14229,16 @@
       outMap4 = myCoeff_4%getMap(2)
       call NEFR4Out%init(outMap1,outMap2,outMap3,outMap4,symmetry=outSymm,sameBraKet=outSBK)
 !
-      do p = 1, NEFR4Out%NumSpace_1
+      do p = 1, NEFR4Out%Space(1)%numSpace()
         if(NEFCoeff_1%isBlockZero(1,p)) cycle
         block_1 = NEFCoeff_1%iat(1,p)
-        do q = 1, NEFR4Out%NumSpace_2
+        do q = 1, NEFR4Out%Space(2)%numSpace()
           if(myCoeff_2%isBlockZero(1,q)) cycle
           block_2 = myCoeff_2%iat(1,q)
-          do r = 1, NEFR4Out%NumSpace_3
+          do r = 1, NEFR4Out%Space(3)%numSpace()
             if(myCoeff_3%isBlockZero(1,r)) cycle
             block_3 = myCoeff_3%iat(1,r)
-            do s = 1, NEFR4Out%NumSpace_4
+            do s = 1, NEFR4Out%Space(4)%numSpace()
               if(NEFR4Out%isMirrorSlot(int(p),int(q),int(r),int(s))) cycle
               if(myCoeff_4%isBlockZero(1,s)) cycle
               block_4 = myCoeff_4%iat(1,s)
@@ -13737,8 +14400,8 @@
 !
       select case(trim(NEFSet%Type()))
       case('vector')
-        dimStr = 'dims: alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_1))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_1))
+        dimStr = 'dims: alpha='//trim(axisDimsStr(NEFSet%Space(1)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(1)%Map%sizeBeta))
        do myI = loI, hiI
           do myJ = loJ, hiJ
             cellHeader = '(I,J) = ('//trim(num2char(myI))//','//trim(num2char(myJ))//')'
@@ -13750,10 +14413,10 @@
           end do
         end do
       case('matrix')
-        dimStr = 'dims: row alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_1))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_1))//&
-                 ' col alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_2))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_2))
+        dimStr = 'dims: row alpha='//trim(axisDimsStr(NEFSet%Space(1)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(1)%Map%sizeBeta))//&
+                 ' col alpha='//trim(axisDimsStr(NEFSet%Space(2)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(2)%Map%sizeBeta))
         do myI = loI, hiI
           do myJ = loJ, hiJ
             cellHeader = '(I,J) = ('//trim(num2char(myI))//','//trim(num2char(myJ))//')'
@@ -13766,14 +14429,14 @@
           end do
         end do
       case('r4')
-        dimStr = 'dims: axis1 alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_1))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_1))//&
-                 ' axis2 alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_2))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_2))//&
-                 ' axis3 alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_3))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_3))//&
-                 ' axis4 alpha='//trim(axisDimsStr(NEFSet%Size_vector_alpha_4))//&
-                 ' beta='//trim(axisDimsStr(NEFSet%Size_vector_beta_4))
+        dimStr = 'dims: axis1 alpha='//trim(axisDimsStr(NEFSet%Space(1)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(1)%Map%sizeBeta))//&
+                 ' axis2 alpha='//trim(axisDimsStr(NEFSet%Space(2)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(2)%Map%sizeBeta))//&
+                 ' axis3 alpha='//trim(axisDimsStr(NEFSet%Space(3)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(3)%Map%sizeBeta))//&
+                 ' axis4 alpha='//trim(axisDimsStr(NEFSet%Space(4)%Map%sizeAlpha))//&
+                 ' beta='//trim(axisDimsStr(NEFSet%Space(4)%Map%sizeBeta))
         do myI = loI, hiI
           do myJ = loJ, hiJ
             cellHeader = '(I,J) = ('//trim(num2char(myI))//','//trim(num2char(myJ))//')'
@@ -13869,19 +14532,32 @@
 !>        for Matrix/R4 cells); only the I >= J cells are then stored.
 !>    \endverbatim
 !
+!>
+!>    \param[in] rowIds
+!>    \verbatim
+!>        rowIds is Integer,Dimension(:),Optional
+!>        Vacuum id of every grid row (bra), nonzero and distinct. Default: 1..nI.
+!>    \endverbatim
+!>
+!>    \param[in] colIds
+!>    \verbatim
+!>        colIds is Integer,Dimension(:),Optional
+!>        Vacuum id of every grid column (ket), nonzero and distinct. Default: 1..nJ.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      subroutine mqc_nef_set_initialize(NEFSet,nI,nJ,sameBraKetSpace,symmetry)
+      subroutine mqc_nef_set_initialize(NEFSet,nI,nJ,sameBraKetSpace,symmetry,rowIds,colIds)
 !
       implicit none
       class(mqc_nef_set),intent(inOut)::NEFSet
       integer,intent(in)::nI,nJ
       logical,intent(in),optional::sameBraKetSpace
       character(len=*),intent(in),optional::symmetry
+      integer,dimension(:),intent(in),optional::rowIds,colIds
 !
       NEFSet%NumI = nI
       NEFSet%NumJ = nJ
@@ -13895,6 +14571,12 @@
       NEFSet%Symmetry = mqc_nef_symmetry_label(symmetry,'mqc_nef_set_initialize')
 !     the grid symmetry also needs the cell maps: decided when they are established
       NEFSet%GridMirrored = .false.
+      call NEFSet%Grid%init(nI,nJ,rowIds,colIds)
+      call NEFSet%foldedGrid%init(0,0)
+      if(NEFSet%sameBraKetSpace) then
+        if(any(NEFSet%Grid%rowId.ne.NEFSet%Grid%colId)) call mqc_error_i('mqc_nef_set_'//&
+          'initialize: sameBraKetSpace requires equal row and column vacuum ids',6,'nI',nI)
+      end if
 !
       end subroutine mqc_nef_set_initialize
 !
@@ -14148,10 +14830,10 @@
       type(mqc_nef_matrix)::cellOut
       integer::row,col
 !
-      call cellOut%init(cell%Map_Matrix_Row,initial_map_matrix_col=cell%Map_Matrix_Col,&
+      call cellOut%init(mqc_nef_out_axis(cell%SpaceRow,.false.),colSpace=mqc_nef_out_axis(cell%SpaceCol,.false.),&
            symmetry=symmetry,sameBraKet=sameBraKet)
-      do row = 1, cell%NumSpace_row
-        do col = 1, cell%NumSpace_col
+      do row = 1, cell%SpaceRow%numSpace()
+        do col = 1, cell%SpaceCol%numSpace()
           if(cellOut%Mirrored.and.col.gt.row) cycle
           if(cell%isBlockZero(row,col)) cycle
           call cellOut%iput(cell%iat(row,col),row,col)
@@ -14222,8 +14904,8 @@
       if(cell%getSymm().eq.NEFSet%Symmetry.and.(cell%isSameBraKet().eqv.myFlag)) then
         call NEFSet%put(cell,I,J)
       else
-        call cellOut%init(cell%Map_Matrix,symmetry=NEFSet%Symmetry,sameBraKet=myFlag)
-        do id1 = 1, cell%NumSpace
+        call cellOut%init(cell%Space,symmetry=NEFSet%Symmetry,sameBraKet=myFlag)
+        do id1 = 1, cell%Space%numSpace()
           if(.not.cell%isBlockZero(id1)) call cellOut%iput(cell%iat(id1),id1)
         end do
         call NEFSet%put(cellOut,I,J)
@@ -14362,12 +15044,13 @@
       if(cell%getSymm().eq.NEFSet%Symmetry.and.(cell%isSameBraKet().eqv.myFlag)) then
         call NEFSet%put(cell,I,J)
       else
-        call cellOut%init(cell%Map_Matrix_1,cell%Map_Matrix_2,cell%Map_Matrix_3,&
-             cell%Map_Matrix_4,symmetry=NEFSet%Symmetry,sameBraKet=myFlag)
-        do id1 = 1, cell%NumSpace_1
-          do id2 = 1, cell%NumSpace_2
-            do id3 = 1, cell%NumSpace_3
-              do id4 = 1, cell%NumSpace_4
+        call cellOut%init(mqc_nef_out_axis(cell%Space(1),.false.),mqc_nef_out_axis(cell%Space(2),.false.),&
+            mqc_nef_out_axis(cell%Space(3),.false.),&
+             mqc_nef_out_axis(cell%Space(4),.false.),symmetry=NEFSet%Symmetry,sameBraKet=myFlag)
+        do id1 = 1, cell%Space(1)%numSpace()
+          do id2 = 1, cell%Space(2)%numSpace()
+            do id3 = 1, cell%Space(3)%numSpace()
+              do id4 = 1, cell%Space(4)%numSpace()
                 if(cell%isBlockZero(id1,id2,id3,id4)) cycle
                 if(cellOut%isMirrorSlot(id1,id2,id3,id4)) cycle
                 call cellOut%iput(cell%iat(id1,id2,id3,id4),id1,id2,id3,id4)
@@ -14739,19 +15422,14 @@
       
 !
       character(len=64)::myType
-      integer::i
+      type(mqc_nef_space)::unsetAxis
 !
       if(allocated(NEFSet%Set_Vector)) deallocate(NEFSet%Set_Vector)
       if(allocated(NEFSet%Set_Matrix)) deallocate(NEFSet%Set_Matrix)
       if(allocated(NEFSet%Set_R4)) deallocate(NEFSet%Set_R4)
-      if(allocated(NEFSet%Size_vector_alpha_1)) deallocate(NEFSet%Size_vector_alpha_1)
-      if(allocated(NEFSet%Size_vector_alpha_2)) deallocate(NEFSet%Size_vector_alpha_2)
-      if(allocated(NEFSet%Size_vector_alpha_3)) deallocate(NEFSet%Size_vector_alpha_3)
-      if(allocated(NEFSet%Size_vector_alpha_4)) deallocate(NEFSet%Size_vector_alpha_4)
-      if(allocated(NEFSet%Size_vector_beta_1)) deallocate(NEFSet%Size_vector_beta_1)
-      if(allocated(NEFSet%Size_vector_beta_2)) deallocate(NEFSet%Size_vector_beta_2)
-      if(allocated(NEFSet%Size_vector_beta_3)) deallocate(NEFSet%Size_vector_beta_3)
-      if(allocated(NEFSet%Size_vector_beta_4)) deallocate(NEFSet%Size_vector_beta_4)
+!     S1d: every cell axis is an orbital spin-resolved MQC_NEF_Space built from its maps
+!     (legacy sizes); axes the kind does not use are reset to never set (-1 spaces)
+      NEFSet%Space = unsetAxis
 !
       call string_change_case(NEFType,'l',myType)
 !
@@ -14763,14 +15441,7 @@
         if(present(Map_Matrix_2).or.present(Map_Matrix_3).or.present(Map_Matrix_4)) &
           call mqc_error('mqc_nef_set_allocate: vector only accepts axis-1 Map',6)
         allocate(NEFSet%Set_Vector(NEFSet%NumI,NEFSet%NumJ))
-        NEFSet%NumSpace(1) = size(Map_Matrix_1)
-        NEFSet%Map_Matrix_1 = Map_Matrix_1
-        allocate(NEFSet%Size_vector_alpha_1(NEFSet%NumSpace(1)),&
-                 NEFSet%Size_vector_beta_1(NEFSet%NumSpace(1)))
-        do i = 1, NEFSet%NumSpace(1)
-          NEFSet%Size_vector_alpha_1(i) = Size(Map_Matrix_1(i),'alpha')
-          NEFSet%Size_vector_beta_1(i)  = Size(Map_Matrix_1(i),'beta')
-        end do
+        call NEFSet%Space(1)%init(Map_Matrix_1,spinFree=.false.)
       case('matrix')
         if(.not.(present(Map_Matrix_1).and.present(Map_Matrix_2))) &
           call mqc_error('mqc_nef_set_allocate: matrix requires '//&
@@ -14779,59 +15450,17 @@
           call mqc_error('mqc_nef_set_allocate: matrix only accepts '//&
                'axis-1 and axis-2 Map',6)
         allocate(NEFSet%Set_Matrix(NEFSet%NumI,NEFSet%NumJ))
-        NEFSet%NumSpace(1) = size(Map_Matrix_1)
-        NEFSet%NumSpace(2) = size(Map_Matrix_2)
-        NEFSet%Map_Matrix_1 = Map_Matrix_1
-        NEFSet%Map_Matrix_2 = Map_Matrix_2
-        allocate(NEFSet%Size_vector_alpha_1(NEFSet%NumSpace(1)),&
-                 NEFSet%Size_vector_beta_1(NEFSet%NumSpace(1)))
-        allocate(NEFSet%Size_vector_alpha_2(NEFSet%NumSpace(2)),&
-                 NEFSet%Size_vector_beta_2(NEFSet%NumSpace(2)))
-        do i = 1, NEFSet%NumSpace(1)
-          NEFSet%Size_vector_alpha_1(i) = Size(Map_Matrix_1(i),'alpha')
-          NEFSet%Size_vector_beta_1(i)  = Size(Map_Matrix_1(i),'beta')
-        end do
-        do i = 1, NEFSet%NumSpace(2)
-          NEFSet%Size_vector_alpha_2(i) = Size(Map_Matrix_2(i),'alpha')
-          NEFSet%Size_vector_beta_2(i)  = Size(Map_Matrix_2(i),'beta')
-        end do
+        call NEFSet%Space(1)%init(Map_Matrix_1,spinFree=.false.)
+        call NEFSet%Space(2)%init(Map_Matrix_2,spinFree=.false.)
       case('r4')
         if(.not.(present(Map_Matrix_1).and.present(Map_Matrix_2).and.&
                  present(Map_Matrix_3).and.present(Map_Matrix_4))) &
           call mqc_error('mqc_nef_set_allocate: r4 requires all four Map arguments',6)
         allocate(NEFSet%Set_R4(NEFSet%NumI,NEFSet%NumJ))
-        NEFSet%NumSpace(1) = size(Map_Matrix_1)
-        NEFSet%NumSpace(2) = size(Map_Matrix_2)
-        NEFSet%NumSpace(3) = size(Map_Matrix_3)
-        NEFSet%NumSpace(4) = size(Map_Matrix_4)
-        NEFSet%Map_Matrix_1 = Map_Matrix_1
-        NEFSet%Map_Matrix_2 = Map_Matrix_2
-        NEFSet%Map_Matrix_3 = Map_Matrix_3
-        NEFSet%Map_Matrix_4 = Map_Matrix_4
-        allocate(NEFSet%Size_vector_alpha_1(NEFSet%NumSpace(1)),&
-                 NEFSet%Size_vector_beta_1(NEFSet%NumSpace(1)))
-        allocate(NEFSet%Size_vector_alpha_2(NEFSet%NumSpace(2)),&
-                 NEFSet%Size_vector_beta_2(NEFSet%NumSpace(2)))
-        allocate(NEFSet%Size_vector_alpha_3(NEFSet%NumSpace(3)),&
-                 NEFSet%Size_vector_beta_3(NEFSet%NumSpace(3)))
-        allocate(NEFSet%Size_vector_alpha_4(NEFSet%NumSpace(4)),&
-                 NEFSet%Size_vector_beta_4(NEFSet%NumSpace(4)))
-        do i = 1, NEFSet%NumSpace(1)
-          NEFSet%Size_vector_alpha_1(i) = Size(Map_Matrix_1(i),'alpha')
-          NEFSet%Size_vector_beta_1(i)  = Size(Map_Matrix_1(i),'beta')
-        end do
-        do i = 1, NEFSet%NumSpace(2)
-          NEFSet%Size_vector_alpha_2(i) = Size(Map_Matrix_2(i),'alpha')
-          NEFSet%Size_vector_beta_2(i)  = Size(Map_Matrix_2(i),'beta')
-        end do
-        do i = 1, NEFSet%NumSpace(3)
-          NEFSet%Size_vector_alpha_3(i) = Size(Map_Matrix_3(i),'alpha')
-          NEFSet%Size_vector_beta_3(i)  = Size(Map_Matrix_3(i),'beta')
-        end do
-        do i = 1, NEFSet%NumSpace(4)
-          NEFSet%Size_vector_alpha_4(i) = Size(Map_Matrix_4(i),'alpha')
-          NEFSet%Size_vector_beta_4(i)  = Size(Map_Matrix_4(i),'beta')
-        end do
+        call NEFSet%Space(1)%init(Map_Matrix_1,spinFree=.false.)
+        call NEFSet%Space(2)%init(Map_Matrix_2,spinFree=.false.)
+        call NEFSet%Space(3)%init(Map_Matrix_3,spinFree=.false.)
+        call NEFSet%Space(4)%init(Map_Matrix_4,spinFree=.false.)
       case default
         call mqc_error_A('mqc_nef_set_allocate: unknown kind',6,'NEFType',trim(NEFType))
       end select
@@ -14845,14 +15474,1719 @@
       if(NEFSet%GridMirrored) then
         select case(trim(myType))
         case('matrix')
-          NEFSet%GridMirrored = mqc_nef_maps_equal(NEFSet%Map_Matrix_1,NEFSet%Map_Matrix_2)
+          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),&
+              NEFSet%Space(2))
         case('r4')
-          NEFSet%GridMirrored = mqc_nef_maps_equal(NEFSet%Map_Matrix_1,NEFSet%Map_Matrix_4).and.&
-                                mqc_nef_maps_equal(NEFSet%Map_Matrix_2,NEFSet%Map_Matrix_3)
+          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),&
+              NEFSet%Space(4)).and.&
+                                mqc_nef_axes_equal(NEFSet%Space(2),&
+                                    NEFSet%Space(3))
         end select
       end if
 !
       end subroutine mqc_nef_set_allocate
+!
+!
+!     PROCEDURE MQC_NEF_Set_Allocate_Axes
+!
+!>    \brief <b> MQC_NEF_Set_Allocate_Axes (private) opens a NEF_Set on the axes of its first
+!>    element (orbital or compound Spaces) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSet
+!>    \verbatim
+!>        NEFSet is Class(MQC_NEF_Set)
+!>        The NEF_Set (open).
+!>    \endverbatim
+!>
+!>    \param[in] NEFType
+!>    \verbatim
+!>        NEFType is Character(Len=*)
+!>        vector, matrix or r4.
+!>    \endverbatim
+!>
+!>    \param[in] axes
+!>    \verbatim
+!>        axes is Type(MQC_NEF_Space),Dimension(:)
+!>        The cell axes (1, 2 or 4).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_set_allocate_axes(NEFSet,NEFType,axes)
+!
+      implicit none
+      class(mqc_nef_set),intent(inOut)::NEFSet
+      character(len=*),intent(in)::NEFType
+      type(mqc_nef_space),dimension(:),intent(in)::axes
+      type(mqc_nef_space)::unsetAxis
+      integer::k
+!
+      if(allocated(NEFSet%Set_Vector)) deallocate(NEFSet%Set_Vector)
+      if(allocated(NEFSet%Set_Matrix)) deallocate(NEFSet%Set_Matrix)
+      if(allocated(NEFSet%Set_R4)) deallocate(NEFSet%Set_R4)
+      NEFSet%Space = unsetAxis
+      select case(trim(NEFType))
+      case('vector')
+        allocate(NEFSet%Set_Vector(NEFSet%NumI,NEFSet%NumJ))
+      case('matrix')
+        allocate(NEFSet%Set_Matrix(NEFSet%NumI,NEFSet%NumJ))
+      case('r4')
+        allocate(NEFSet%Set_R4(NEFSet%NumI,NEFSet%NumJ))
+      case default
+        call mqc_error_A('mqc_nef_set_allocate_axes: unknown kind',6,'NEFType',trim(NEFType))
+      end select
+!     orbital axes: rebuilt from their maps, spin-resolved (legacy Set axes); compound and
+!     copied axes: kept as they are
+      do k = 1, size(axes)
+        if(axes(k)%isTrailHead()) then
+          call NEFSet%Space(k)%init(axes(k)%Map%trailHead(1)%orbitalMap,spinFree=.false.)
+        else
+          NEFSet%Space(k) = axes(k)
+        end if
+      end do
+      if(allocated(NEFSet%Zero_Flag)) deallocate(NEFSet%Zero_Flag)
+      allocate(NEFSet%Zero_Flag(NEFSet%NumI,NEFSet%NumJ))
+      NEFSet%Zero_Flag = .true.
+      NEFSet%Array_Type = trim(NEFType)
+      NEFSet%GridMirrored = (NEFSet%sameBraKetSpace.and.NEFSet%Symmetry.ne.'asymmetric')
+      if(NEFSet%GridMirrored) then
+        select case(trim(NEFType))
+        case('matrix')
+          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),NEFSet%Space(2))
+        case('r4')
+          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),NEFSet%Space(4)).and.&
+            mqc_nef_axes_equal(NEFSet%Space(2),NEFSet%Space(3))
+        end select
+      end if
+!
+      end subroutine mqc_nef_set_allocate_axes
+!
+!
+!     PROCEDURE MQC_NEF_Axes_Equal
+!
+!>    \brief <b> MQC_NEF_Axes_Equal (private) compares two cell axes: orbital lists for two
+!>    orbital (trailHead) axes, as legacy maps; Space equality otherwise </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] A
+!>    \verbatim
+!>        A is Type(MQC_NEF_Space)
+!>        First axis.
+!>    \endverbatim
+!>
+!>    \param[in] B
+!>    \verbatim
+!>        B is Type(MQC_NEF_Space)
+!>        Second axis.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_axes_equal(A,B) result(same)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::A,B
+      logical::same
+!
+      if(A%numSpace().eq.0.and.B%numSpace().eq.0) then
+        same = .true.
+      else if(A%isTrailHead().and.B%isTrailHead()) then
+        same = mqc_nef_maps_equal(A%Map%trailHead(1)%orbitalMap,B%Map%trailHead(1)%orbitalMap)
+      else
+        same = A%isEqual(B)
+      end if
+!
+      end function mqc_nef_axes_equal
+!
+!
+!     PROCEDURE MQC_NEF_Fold_Axis
+!
+!>    \brief <b> MQC_NEF_Fold_Axis (private) returns the copied axis of a grid collapse: the
+!>    cell axis repeated once per grid row ('row'), column ('col') or cell ('full') </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Type(MQC_NEF_Grid)
+!>        The grid of the Set being collapsed.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The cell axis (no copies).
+!>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*)
+!>        'row', 'col' or 'full'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_fold_axis(Grid,axis,side,merged) result(folded)
+!
+      implicit none
+      type(mqc_nef_grid),intent(in)::Grid
+      type(mqc_nef_space),intent(in)::axis
+      character(len=*),intent(in)::side
+      logical,intent(in),optional::merged
+      type(mqc_nef_space)::folded
+      integer,dimension(:),allocatable::ms
+!
+      if(allocated(axis%copyOf)) call mqc_error('mqc_nef_fold_axis: the cell axis already has '//&
+        'copies (nested grid folding is not supported)',6)
+      ms = axis%getMsChange()
+      if(size(ms).gt.0) then
+        folded = Grid%copySpace([axis%Map],side,ms,axis%getOpDirection(),merged)
+      else
+        folded = Grid%copySpace([axis%Map],side,opDirection=axis%getOpDirection(),&
+          merged=merged)
+      end if
+!
+      end function mqc_nef_fold_axis
+!
+!
+!     PROCEDURE MQC_NEF_Unfold_Axis
+!
+!>    \brief <b> MQC_NEF_Unfold_Axis (private) returns the cell axis of a grid expand: copy k
+!>    of a folded (copied) axis, the axis itself when it was not folded (origNum blocks), or
+!>    the template's axis; a folded axis without copies and without template is an error </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_unfold_axis(axis,k,origNum,haveTemplate,templateAxis) result(cellAxis)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis,templateAxis
+      integer,intent(in)::k,origNum
+      logical,intent(in)::haveTemplate
+      type(mqc_nef_space)::cellAxis
+!
+      if(allocated(axis%copyOf)) then
+        cellAxis = axis%getCopy(k)
+      else if(axis%numSpace().eq.origNum) then
+        cellAxis = axis
+      else if(haveTemplate) then
+        cellAxis = mqc_nef_out_axis(templateAxis,.false.)
+      else
+        call mqc_error('mqc_nef_set_outer_expand: a folded axis carries no copies (not made by '//&
+          'outerCollapse/fullCollapse); give templateSet',6)
+      end if
+!
+      end function mqc_nef_unfold_axis
+!
+!
+!     PROCEDURE MQC_NEF_Pair_Kept
+!
+!>    \brief <b> MQC_NEF_Pair_Kept (private) is true when a collapse of this spin type keeps
+!>    the orbital pair with spins (s1,s2) (1 alpha, 2 beta) </b>
+!
+      function mqc_nef_pair_kept(spinType,s1,s2) result(kept)
+!
+      implicit none
+      character(len=*),intent(in)::spinType
+      integer(kind=int64),intent(in)::s1,s2
+      logical::kept
+!
+      select case(trim(spinType))
+      case('singlet')
+        kept = (s1.eq.s2)
+      case('triplet')
+        kept = (s1.ne.s2)
+      case default
+        kept = .true.
+      end select
+!
+      end function mqc_nef_pair_kept
+!
+!
+!     PROCEDURE MQC_NEF_Valid_Pair_Type
+!
+!>    \brief <b> MQC_NEF_Valid_Pair_Type (private) is true for singlet, triplet, all and full
+!>    </b>
+!
+      function mqc_nef_valid_pair_type(spinType) result(valid)
+!
+      implicit none
+      character(len=*),intent(in)::spinType
+      logical::valid
+!
+      valid = any(trim(spinType).eq.['singlet','triplet','all    ','full   '])
+!
+      end function mqc_nef_valid_pair_type
+!
+!
+!     PROCEDURE MQC_NEF_Axis_Block_Map
+!
+!>    \brief <b> MQC_NEF_Axis_Block_Map (private) returns the legacy map of block b of an axis:
+!>    the trailHead orbital list of an orbital axis, a size-only map otherwise </b>
+!
+      function mqc_nef_axis_block_map(axis,b) result(blockMap)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer,intent(in)::b
+      type(mqc_scf_eigenvalues)::blockMap
+!
+      if(axis%isTrailHead()) then
+        blockMap = axis%Map%trailHead(1)%orbitalMap(b)
+      else
+        call blockMap%init(axis%storedSize(b,'a'),0,lengthBeta=axis%storedSize(b,'b'))
+      end if
+!
+      end function mqc_nef_axis_block_map
+!
+!
+!     PROCEDURE MQC_NEF_Axis_Orbital
+!
+!>    \brief <b> MQC_NEF_Axis_Orbital (private) returns orbital i of block b (alpha or beta)
+!>    of an orbital axis, 0 for other axes (labels only) </b>
+!
+      function mqc_nef_axis_orbital(axis,b,i,spin) result(orb)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer,intent(in)::b,i
+      character(len=*),intent(in)::spin
+      type(mqc_scalar)::orb
+!
+      if(axis%isTrailHead()) then
+        orb = axis%Map%trailHead(1)%orbitalMap(b)%at(i,spin)
+      else
+        orb = 0
+      end if
+!
+      end function mqc_nef_axis_orbital
+!
+!
+!     PROCEDURE MQC_NEF_Out_Axis
+!
+!>    \brief <b> MQC_NEF_Out_Axis (private) returns the axis an output object is built on:
+!>    an orbital (trailHead) axis rebuilt from its orbital lists as the legacy map
+!>    initializers do, any other axis (compound, copies, merged copies) unchanged </b>
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The input axis.
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        Spin-free flag of the rebuilt orbital axis. Absent: the NEF_Vector map rule (spin
+!>        free when every map is a 'space' map). Matrix and R4 initializers use .false..
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_out_axis(axis,spinFree) result(outAxis)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      logical,intent(in),optional::spinFree
+      type(mqc_nef_space)::outAxis
+      logical::mySpinFree
+      integer::i
+!
+      if(axis%isTrailHead()) then
+        if(present(spinFree)) then
+          mySpinFree = spinFree
+        else
+          mySpinFree = size(axis%Map%trailHead(1)%orbitalMap).gt.0
+          do i = 1, size(axis%Map%trailHead(1)%orbitalMap)
+            if(axis%Map%trailHead(1)%orbitalMap(i)%type().ne.'space') mySpinFree = .false.
+          end do
+        end if
+        call outAxis%init(axis%Map%trailHead(1)%orbitalMap,spinFree=mySpinFree)
+      else
+        outAxis = axis
+      end if
+!
+      end function mqc_nef_out_axis
+!
+!
+!     PROCEDURE MQC_NEF_Map_Axis
+!
+!>    \brief <b> MQC_NEF_Map_Axis (private) returns the orbital axis of a list of legacy
+!>    maps, as the NEF_Matrix map initializer builds it (not spin free) </b>
+!
+      function mqc_nef_map_axis(maps) result(axis)
+!
+      implicit none
+      type(mqc_scf_eigenvalues),dimension(:),intent(in)::maps
+      type(mqc_nef_space)::axis
+!
+      call axis%init(maps,spinFree=.false.)
+!
+      end function mqc_nef_map_axis
+!
+!
+!     PROCEDURE MQC_NEF_Axis_Maps
+!
+!>    \brief <b> MQC_NEF_Axis_Maps (private) returns the legacy maps of an axis: the orbital
+!>    lists of an orbital axis, size-only maps (stored alpha/beta sizes per block) otherwise
+!>    </b>
+!
+      function mqc_nef_axis_maps(axis) result(maps)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      type(mqc_scf_eigenvalues),dimension(:),allocatable::maps
+      integer::b
+!
+      if(axis%isTrailHead()) then
+        maps = axis%Map%trailHead(1)%orbitalMap
+      else
+        allocate(maps(axis%numSpace()))
+        do b = 1, axis%numSpace()
+          call maps(b)%init(axis%storedSize(b,'a'),0,lengthBeta=axis%storedSize(b,'b'))
+        end do
+      end if
+!
+      end function mqc_nef_axis_maps
+!
+!
+!     PROCEDURE MQC_NEF_Unmerge_Cell_Axis
+!
+!>    \brief <b> MQC_NEF_Unmerge_Cell_Axis (private) returns the cell axis of copy k of a
+!>    mergeSpace output axis: the template's axis when given, the axis itself when it was not
+!>    folded, copy k of a merged-copies axis otherwise </b>
+!
+      function mqc_nef_unmerge_cell_axis(mergedAxis,k,isFolded,haveTemplate,templateAxis) &
+        result(cellAxis)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::mergedAxis,templateAxis
+      integer,intent(in)::k
+      logical,intent(in)::isFolded,haveTemplate
+      type(mqc_nef_space)::cellAxis
+!
+      if(haveTemplate) then
+        cellAxis = mqc_nef_out_axis(templateAxis,.false.)
+      else if(.not.isFolded) then
+        cellAxis = mergedAxis
+      else if(mergedAxis%copyMerged) then
+        cellAxis = mergedAxis%getCopy(k)
+      else
+        call mqc_error('mqc_nef_set_outer_unmerge_space: the merged axis has no merged copies; '//&
+          'give template',6)
+      end if
+!
+      end function mqc_nef_unmerge_cell_axis
+!
+!
+!     PROCEDURE MQC_NEF_Unmerge_Offset
+!
+!>    \brief <b> MQC_NEF_Unmerge_Offset (private) returns the slot position before copy k in
+!>    block b of a mergeSpace output axis (iSlot 1 alpha, 2 beta) </b>
+!
+      function mqc_nef_unmerge_offset(mergedAxis,k,b,iSlot,isFolded,haveTemplate,cellSize) &
+        result(offset)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::mergedAxis
+      integer,intent(in)::k,b,iSlot,cellSize
+      logical,intent(in)::isFolded,haveTemplate
+      integer::offset
+!
+      if(.not.isFolded) then
+        offset = 0
+      else if(haveTemplate.or..not.mergedAxis%copyMerged) then
+        offset = (k-1)*cellSize
+      else
+        offset = mergedAxis%copyPos0(k,b,iSlot)
+      end if
+!
+      end function mqc_nef_unmerge_offset
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Fold
+!
+!>    \brief <b> MQC_NEF_Vector_Fold folds a NEF_Vector whose operator string has factors that
+!>    are not normal ordered into the normal-ordered layout, checking the dropped entries </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The result's Space is the Vector's Space with the chosen factors (default: all) flagged
+!>    normal ordered, the other factors keeping their flags (same trailHeads, operator kinds,
+!>    msChange and opDirection; MQC_NEF_Space_Reflag). Each stored
+!>    entry of the result is read from the input at the same orbital string. Check: the
+!>    result is written back in the input's layout and compared with the input entry by
+!>    entry: a swapped partner must hold -value and a forced zero (repeated orbital) 0, within
+!>    threshold (absolute); otherwise mqc_error, naming the entry and both values. The
+!>    unfolded copy is held next to the input during the check (no streaming).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFV
+!>    \verbatim
+!>        NEFV is Class(MQC_NEF_Vector)
+!>        The Vector to fold (one operator Map: no copies, not a free axis).
+!>    \endverbatim
+!>
+!>    \param[in] factors
+!>    \verbatim
+!>        factors is Integer,Dimension(:),Optional
+!>        Factors of the operator string to fold, numbered in string order as in
+!>        Map%getNormalOrdered() (a factor = a run of creations then annihilations in one
+!>        basis). Default: all.
+!>    \endverbatim
+!>
+!>    \param[in] threshold
+!>    \verbatim
+!>        threshold is Real(kind=real64),Optional
+!>        Largest allowed absolute deviation. Default: MQC_very_small when positive, else
+!>        1e-10 (the convention of MQC_Matrix_Check_Zeros).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_fold(NEFV,factors,threshold) result(NEFVOut)
+!
+      implicit none
+      class(mqc_nef_vector),intent(in)::NEFV
+      integer,dimension(:),intent(in),optional::factors
+      real(kind=real64),intent(in),optional::threshold
+      type(mqc_nef_vector)::NEFVOut,back
+      type(mqc_nef_space)::target
+      type(mqc_scf_eigenvalues)::blkIn,blkBack
+      type(mqc_scalar)::u,v
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      integer,dimension(:),allocatable::idx
+      real(kind=real64)::thresh
+      integer::b,k,q
+!
+      if(present(threshold)) then
+        thresh = threshold
+      else if(MQC_very_small.gt.0.0) then
+        thresh = MQC_very_small
+      else
+        thresh = 1e-10
+      end if
+      target = mqc_nef_space_reflag(NEFV%Space,.true.,factors)
+      NEFVOut = mqc_nef_vector_relayout(NEFV,target)
+      back = mqc_nef_vector_relayout(NEFVOut,NEFV%Space)
+      do b = 1, NEFV%Space%numSpace()
+        if(NEFV%isBlockZero(b).and.back%isBlockZero(b)) cycle
+        blkIn = NEFV%iat(b)
+        blkBack = back%iat(b)
+        do k = 1, 2
+          do q = 1, NEFV%Space%storedSize(b,sl(k))
+            u = blkIn%at(q,trim(spinName(k)))
+            v = blkBack%at(q,trim(spinName(k)))
+            if(abs(u-v).gt.thresh) then
+              idx = NEFV%Space%getBlaze(b,q,sl(k))
+              call mqc_error_i('mqc_nef_vector_fold: the input is not antisymmetric inside its '//&
+                'factors (entry differs from its folded partner); block, slot, position, then '//&
+                'the orbitals (+alpha/-beta) follow',6,'block',b,'slot (1 alpha, 2 beta)',k,&
+                'position',q,'orbital 1',idx(1),'orbital 2',idx(min(2,size(idx))),&
+                'orbital 3',idx(min(3,size(idx))))
+            end if
+          end do
+        end do
+      end do
+!
+      end function mqc_nef_vector_fold
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Unfold
+!
+!>    \brief <b> MQC_NEF_Vector_Unfold writes a NEF_Vector in the layout with every factor not
+!>    normal ordered (every orientation and repeated orbital its own entry): the reverse of
+!>    MQC_NEF_Vector_Fold </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The chosen factors (default: all) are flagged not normal ordered, the other factors
+!>    keep their flags. Each entry = phase x the stored entry of the same orbital string
+!>    (phase -1 for a swapped pair inside a factor, 0 for a forced zero). Exact (no check).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFV
+!>    \verbatim
+!>        NEFV is Class(MQC_NEF_Vector)
+!>        The Vector to unfold (one operator Map: no copies, not a free axis).
+!>    \endverbatim
+!>
+!>    \param[in] factors
+!>    \verbatim
+!>        factors is Integer,Dimension(:),Optional
+!>        Factors of the operator string to unfold, numbered as in Map%getNormalOrdered().
+!>        Default: all.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_unfold(NEFV,factors) result(NEFVOut)
+!
+      implicit none
+      class(mqc_nef_vector),intent(in)::NEFV
+      integer,dimension(:),intent(in),optional::factors
+      type(mqc_nef_vector)::NEFVOut
+!
+      NEFVOut = mqc_nef_vector_relayout(NEFV,mqc_nef_space_reflag(NEFV%Space,.false.,factors))
+!
+      end function mqc_nef_vector_unfold
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Relayout
+!
+!>    \brief <b> MQC_NEF_Vector_Relayout (private) writes a NEF_Vector in another layout of
+!>    the same operator string (same trailHeads; normal-order flags may differ) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    For every stored entry of the target: its orbitals (getBlaze), placed in the input's
+!>    getBlaze order (MQC_NEF_Space_Blaze_Order), located in their trailHeads
+!>    (MQC_NEF_Head_Locate) and looked up with the input's getPath; value = phase x input
+!>    entry (0 when not stored). Zero blocks of the result are not written.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_vector_relayout(NEFV,target) result(NEFVOut)
+!
+      implicit none
+      type(mqc_nef_vector),intent(in)::NEFV
+      type(mqc_nef_space),intent(in)::target
+      type(mqc_nef_vector)::NEFVOut
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      type(mqc_scf_eigenvalues)::blkOut,blkSrc
+      type(mqc_scalar)::val
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      integer,dimension(:),allocatable::ordIn,ordOut,idx,str,idxIn,sp,ps
+      integer,dimension(3)::path
+      integer::b,k,q,i,n,nOp
+      logical::any
+!
+      call NEFVOut%init(target,symmetry=NEFV%getSymm(),sameBraKet=NEFV%isSameBraKet())
+      call mqc_nef_space_blaze_order(NEFV%Space,heads,ordIn)
+      call mqc_nef_space_blaze_order(target,heads,ordOut)
+      nOp = size(ordIn)
+      allocate(str(nOp),sp(nOp),ps(nOp))
+      do b = 1, target%numSpace()
+        blkOut = NEFVOut%iat(b)
+        any = .false.
+        do k = 1, 2
+          do q = 1, target%storedSize(b,sl(k))
+            idx = target%getBlaze(b,q,sl(k))
+            str(ordOut) = idx
+            idxIn = str(ordIn)
+            do i = 1, nOp
+              call mqc_nef_head_locate(heads(ordIn(i)),idxIn(i),sp(i),ps(i))
+            end do
+            path = NEFV%Space%getPath(sp,ps)
+            if(path(3).eq.0) cycle
+            n = abs(path(2))
+            if(NEFV%isBlockZero(path(1))) cycle
+            blkSrc = NEFV%iat(path(1))
+            if(path(2).gt.0) then
+              val = blkSrc%at(n,'alpha')
+            else
+              val = blkSrc%at(n,'beta')
+            end if
+            if(path(3).lt.0) val = (-1.0)*val
+            if(abs(val).ne.0.0) then
+              call blkOut%put(val,q,trim(spinName(k)))
+              any = .true.
+            end if
+          end do
+        end do
+        if(any) call NEFVOut%iput(blkOut,b)
+      end do
+!
+      end function mqc_nef_vector_relayout
+!
+!
+!     PROCEDURE MQC_NEF_Space_Reflag
+!
+!>    \brief <b> MQC_NEF_Space_Reflag (private) returns the Space of the same operator string
+!>    (trailHeads, kinds, msChange, opDirection, spin-free flag and parity) with the
+!>    normal-order flag of the chosen factors (default: all) set to flag; the other factors
+!>    keep their flags </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_reflag(NEFSpace,flag,factors) result(outSpace)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::NEFSpace
+      logical,intent(in)::flag
+      integer,dimension(:),intent(in),optional::factors
+      type(mqc_nef_space)::outSpace
+      type(mqc_nef_map)::newMap
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      integer,dimension(:),allocatable::ord,ms
+      logical,dimension(:),allocatable::flags
+      integer::nFactor,i,f
+      character(len=:),allocatable::kinds
+!
+      if(allocated(NEFSpace%copyOf).or.NEFSpace%Map%nFree.gt.0) call mqc_error(&
+        'mqc_nef_space_reflag: fold/unfold need one operator Map (no copies, no free axis)',6)
+      heads = mqc_nef_space_string_heads(NEFSpace%Map)
+      kinds = NEFSpace%Map%getKinds()
+!     number of string factors: runs of creations then annihilations, cut by a basis change
+      nFactor = 1
+      do i = 2, len(kinds)
+        if((kinds(i:i).eq.'c'.and.kinds(i-1:i-1).eq.'a').or.&
+          heads(i)%basisRep.ne.heads(i-1)%basisRep) nFactor = nFactor + 1
+      end do
+      allocate(flags(nFactor))
+      if(allocated(NEFSpace%Map%factor)) then
+        flags = NEFSpace%Map%getNormalOrdered()
+      else
+        flags = .true.
+      end if
+      if(present(factors)) then
+        do i = 1, size(factors)
+          if(factors(i).lt.1.or.factors(i).gt.nFactor) call mqc_error_i('mqc_nef_space_reflag: '//&
+            'factor out of range (fold/unfold factors are numbered in string order)',6,&
+            'factor',factors(i),'nFactor',nFactor)
+          flags(factors(i)) = flag
+        end do
+      else
+        flags = flag
+      end if
+      if(NEFSpace%Map%spinFree) then
+        call newMap%init(heads,kinds,spinFree=.true.,flipParity=NEFSpace%Map%flipParity,&
+          normalOrdered=flags)
+      else
+        call newMap%init(heads,kinds,normalOrdered=flags)
+      end if
+      ms = NEFSpace%getMsChange()
+      if(size(ms).gt.0) then
+        call outSpace%init(newMap,ms,NEFSpace%getOpDirection())
+      else
+        call outSpace%init(newMap,opDirection=NEFSpace%getOpDirection())
+      end if
+!
+      end function mqc_nef_space_reflag
+!
+!
+!     PROCEDURE MQC_NEF_Space_String_Heads
+!
+!>    \brief <b> MQC_NEF_Space_String_Heads (private) returns the trailHead of every operator
+!>    of a Map in string order (per factor: creations, then annihilations reversed) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_string_heads(Map) result(heads)
+!
+      implicit none
+      type(mqc_nef_map),intent(in)::Map
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads,annHeads
+      integer::f
+!
+      if(allocated(Map%factor)) then
+        allocate(heads(0))
+        do f = 1, size(Map%factor)
+          annHeads = mqc_nef_map_heads(Map%factor(f),.false.)
+          heads = [heads,mqc_nef_map_heads(Map%factor(f),.true.),annHeads(size(annHeads):1:-1)]
+        end do
+      else
+        annHeads = mqc_nef_map_heads(Map,.false.)
+        heads = [mqc_nef_map_heads(Map,.true.),annHeads(size(annHeads):1:-1)]
+      end if
+!
+      end function mqc_nef_space_string_heads
+!
+!
+!     PROCEDURE MQC_NEF_Space_Blaze_Order
+!
+!>    \brief <b> MQC_NEF_Space_Blaze_Order (private) returns the trailHeads in string order and
+!>    the string position of every getBlaze entry: getBlaze(i) is the orbital of operator
+!>    ord(i) of the string </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    getBlaze lists, per factor, the creations then the annihilations reversed (= string
+!>    order), except a single annihilation-only Map (legacy order: the annihilations not
+!>    reversed); then the Space's opDirection order is applied (bra: reversed).
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_blaze_order(NEFSpace,heads,ord)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::NEFSpace
+      type(mqc_nef_map_trailhead),dimension(:),allocatable,intent(out)::heads
+      integer,dimension(:),allocatable,intent(out)::ord
+      integer,dimension(:),allocatable::base
+      integer::i,n
+!
+      heads = mqc_nef_space_string_heads(NEFSpace%Map)
+      n = size(heads)
+      if(.not.allocated(NEFSpace%Map%factor).and.NEFSpace%Map%kCre.eq.0) then
+        base = [(n-i+1, i = 1, n)]
+      else
+        base = [(i, i = 1, n)]
+      end if
+      ord = base(mqc_nef_space_direction_order(NEFSpace))
+!
+      end subroutine mqc_nef_space_blaze_order
+!
+!
+!     PROCEDURE MQC_NEF_Head_Locate
+!
+!>    \brief <b> MQC_NEF_Head_Locate (private) finds an orbital in a trailHead: the space
+!>    (entry of its orbital maps) and the signed position (+alpha, -beta) for getPath </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_head_locate(head,orb,space,pos)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::head
+      integer,intent(in)::orb
+      integer,intent(out)::space,pos
+      character(len=5)::spin
+      integer::k,i,o
+!
+      spin = 'alpha'
+      if(orb.lt.0) spin = 'beta'
+      space = 0
+      pos = 0
+      do k = 1, size(head%orbitalMap)
+        do i = 1, head%orbitalMap(k)%blockSize(trim(spin))
+          o = head%orbitalMap(k)%at(i,trim(spin))
+          if(o.eq.abs(orb)) then
+            space = k
+            pos = i
+            exit
+          end if
+        end do
+        if(space.gt.0) exit
+      end do
+      if(space.eq.0) call mqc_error_i('mqc_nef_head_locate: orbital not in the trailHead',6,&
+        'orbital (+alpha/-beta)',orb)
+      if(orb.lt.0) pos = -pos
+!
+      end subroutine mqc_nef_head_locate
+!
+!
+!     PROCEDURE MQC_NEF_R4_Copy_Index
+!
+!>    \brief <b> MQC_NEF_R4_Copy_Index (private) returns, per R4 axis, the copy that grid cell
+!>    (I,J) occupies on a folded axis (I on IAxisR4, J on JAxisR4, or (I-1)*numJ+J on
+!>    jointAxis), 0 on an axis that is not folded </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_r4_copy_index(jointIJ,jointAxis,IAxisR4,JAxisR4,I,J,numJ) result(q)
+!
+      implicit none
+      logical,intent(in)::jointIJ
+      integer,intent(in)::jointAxis,IAxisR4,JAxisR4,I,J,numJ
+      integer,dimension(4)::q
+!
+      q = 0
+      if(jointIJ) then
+        q(jointAxis) = (I-1)*numJ + J
+      else
+        q(IAxisR4) = I
+        q(JAxisR4) = J
+      end if
+!
+      end function mqc_nef_r4_copy_index
+!
+!
+!     PROCEDURE MQC_NEF_R4_Merge_Move
+!
+!>    \brief <b> MQC_NEF_R4_Merge_Move (private) moves the elements of one grid cell between
+!>    its own R4 (cellR4) and the merged R4 of MQC_NEF_Set%mergeSpace (mergedR4) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    On a folded axis k the cell position p of block b, spin slot s sits at
+!>    MQC_NEF_Unmerge_Offset(mergedR4 axis k, q(k), b, s) + p of the same block; other axes
+!>    keep the cell position. toMerged: cellR4 -> mergedR4 (cell blocks that are zero are
+!>    skipped); else mergedR4 -> cellR4 (merged blocks that are zero are skipped). Zero
+!>    elements are not written, so blocks without data stay zero. Element by element (the
+!>    block path is future work).
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_merge_move(cellR4,mergedR4,folded,q,haveTemplate,toMerged)
+!
+      implicit none
+      type(mqc_nef_r4),intent(inout)::cellR4,mergedR4
+      logical,dimension(4),intent(in)::folded
+      integer,dimension(4),intent(in)::q
+      logical,intent(in)::haveTemplate,toMerged
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      type(mqc_nef_space),dimension(4)::cax
+      type(mqc_scalar)::val
+      integer(kind=int64),dimension(4,4)::cSet,mSet
+      integer,dimension(4)::b,sp,n,off
+      integer::k,sc,p1,p2,p3,p4,b1,b2,b3,b4
+!
+      do k = 1, 4
+        cax(k) = cellR4%Space(k)
+      end do
+      do b1 = 1, cax(1)%numSpace()
+       do b2 = 1, cax(2)%numSpace()
+        do b3 = 1, cax(3)%numSpace()
+         do b4 = 1, cax(4)%numSpace()
+          b = [b1,b2,b3,b4]
+          if(toMerged) then
+            if(cellR4%isBlockZero(b(1),b(2),b(3),b(4))) cycle
+          else
+            if(mergedR4%isBlockZero(b(1),b(2),b(3),b(4))) cycle
+          end if
+          do sc = 0, 15
+            do k = 1, 4
+              sp(k) = 1 + mod(sc/2**(4-k),2)
+              n(k) = cax(k)%storedSize(b(k),sl(sp(k)))
+              off(k) = mqc_nef_unmerge_offset(mergedR4%Space(k),q(k),b(k),sp(k),folded(k),&
+                haveTemplate,n(k))
+            end do
+            if(any(n.eq.0)) cycle
+            do k = 1, 4
+              cSet(:,k) = [k,b(k),0,3-2*sp(k)]
+              mSet(:,k) = [k,b(k),0,3-2*sp(k)]
+            end do
+            do p1 = 1, n(1)
+             do p2 = 1, n(2)
+              do p3 = 1, n(3)
+               do p4 = 1, n(4)
+                cSet(3,:) = [p1,p2,p3,p4]
+                mSet(3,:) = [p1+off(1),p2+off(2),p3+off(3),p4+off(4)]
+                if(toMerged) then
+                  val = cellR4%at(cSet(:,1),cSet(:,2),cSet(:,3),cSet(:,4))
+                  if(abs(val).ne.0.0) call mergedR4%put(mSet(:,1),mSet(:,2),mSet(:,3),mSet(:,4),val)
+                else
+                  val = mergedR4%at(mSet(:,1),mSet(:,2),mSet(:,3),mSet(:,4))
+                  if(abs(val).ne.0.0) call cellR4%put(cSet(:,1),cSet(:,2),cSet(:,3),cSet(:,4),val)
+                end if
+               end do
+              end do
+             end do
+            end do
+          end do
+         end do
+        end do
+       end do
+      end do
+!
+      end subroutine mqc_nef_r4_merge_move
+!
+!
+!     PROCEDURE MQC_NEF_Free_Collapse
+!
+!>    \brief <b> MQC_NEF_Free_Collapse (private) collapses a NEF_Matrix with a free (spinless)
+!>    axis: n free entries x the other axis = n stacked copies of the other axis </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Copy k (free entry k, copy slowest) holds every block and both spin slots of the other
+!>    axis (the free axis pairs with either spin; spinType and swapOrder do not apply). With
+!>    a free column axis the rows are copied; with a free row axis (and orbital columns) the
+!>    columns are copied. Both axes free: the rows are copied, one copy per column.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_free_collapse(NEFM) result(NEFVecOut)
+!
+      implicit none
+      type(mqc_nef_matrix),intent(in)::NEFM
+      type(mqc_nef_vector)::NEFVecOut
+      type(mqc_nef_space)::other,copies
+      type(mqc_nef_map),dimension(:),allocatable::maps
+      type(mqc_scf_integral)::blkM
+      type(mqc_scf_eigenvalues)::blkE,blkEEmpty
+      logical::freeCol
+      integer::n,nB,k,b,p
+!
+      freeCol = NEFM%SpaceCol%isFree()
+      if(freeCol) then
+        other = NEFM%SpaceRow
+        n = NEFM%SpaceCol%storedSize(1,'a')
+      else
+        other = NEFM%SpaceCol
+        n = NEFM%SpaceRow%storedSize(1,'a')
+      end if
+      allocate(maps(n))
+      do k = 1, n
+        maps(k) = other%Map
+      end do
+      if(allocated(other%msChange)) then
+        call copies%init(maps,other%msChange,other%opDirection)
+      else
+        call copies%init(maps,opDirection=other%opDirection)
+      end if
+      call NEFVecOut%init(copies,sameBraKet=NEFM%sameBraKet)
+      nB = other%numSpace()
+      do b = 1, nB
+        if(freeCol) then
+          if(NEFM%isBlockZero(b,1)) cycle
+          blkM = NEFM%iat(b,1)
+        else
+          if(NEFM%isBlockZero(1,b)) cycle
+          blkM = NEFM%iat(1,b)
+        end if
+        do k = 1, n
+          blkE = blkEEmpty
+          call blkE%init(other%storedSize(b,'a'),lengthBeta=other%storedSize(b,'b'))
+          do p = 1, other%storedSize(b,'a')
+            if(freeCol) then
+              call blkE%put(blkM%at(p,k,'alpha'),p,'alpha')
+            else
+              call blkE%put(blkM%at(k,p,'alpha'),p,'alpha')
+            end if
+          end do
+          do p = 1, other%storedSize(b,'b')
+            if(freeCol) then
+              call blkE%put(blkM%at(p,k,mqc_nef_spin_block(-1,1)),p,'beta')
+            else
+              call blkE%put(blkM%at(k,p,mqc_nef_spin_block(1,-1)),p,'beta')
+            end if
+          end do
+          call NEFVecOut%iput(blkE,(k-1)*nB+b)
+        end do
+      end do
+!
+      end function mqc_nef_free_collapse
+!
+!
+!     PROCEDURE MQC_NEF_Free_Expand
+!
+!>    \brief <b> MQC_NEF_Free_Expand (private) expands a NEF_Vector on n stacked copies of an
+!>    axis into a NEF_Matrix (copy axis x free(n)); freeRows = .true. gives (free(n) x copy
+!>    axis). All copies must be equal. </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_free_expand(NEFV,freeRows) result(NEFMatOut)
+!
+      implicit none
+      type(mqc_nef_vector),intent(in),target::NEFV
+      logical,intent(in)::freeRows
+      type(mqc_nef_matrix)::NEFMatOut
+      type(mqc_nef_space)::cellAxis,freeAxis
+      type(mqc_scf_eigenvalues),pointer::blkV
+      type(mqc_scf_integral)::blkM,blkMEmpty
+      integer::n,nB,k,b,p
+!
+      if(size(NEFV%Space%copyMap).gt.1) call mqc_error_i('mqc_nef_vector_dimention_expand: the '//&
+        'copies of the vector axis differ',6,'distinct copies',size(NEFV%Space%copyMap))
+      n = NEFV%Space%numCopies()
+      cellAxis = NEFV%Space%getCopy(1)
+      call freeAxis%initFree(n)
+      if(freeRows) then
+        call NEFMatOut%init(freeAxis,colSpace=cellAxis,sameBraKet=NEFV%sameBraKet)
+      else
+        call NEFMatOut%init(cellAxis,colSpace=freeAxis,sameBraKet=NEFV%sameBraKet)
+      end if
+      nB = cellAxis%numSpace()
+      do b = 1, nB
+        blkM = blkMEmpty
+        if(freeRows) then
+          call blkM%init(n,0,nAlpha2=cellAxis%storedSize(b,'a'),nBeta2=cellAxis%storedSize(b,'b'))
+        else
+          call blkM%init(cellAxis%storedSize(b,'a'),cellAxis%storedSize(b,'b'),nAlpha2=n,nBeta2=0)
+        end if
+        do k = 1, n
+          if(NEFV%isBlockZero((k-1)*nB+b)) cycle
+          blkV => NEFV%iref((k-1)*nB+b)
+          do p = 1, cellAxis%storedSize(b,'a')
+            if(freeRows) then
+              call blkM%put(blkV%at(p,'alpha'),k,p,'alpha')
+            else
+              call blkM%put(blkV%at(p,'alpha'),p,k,'alpha')
+            end if
+          end do
+          do p = 1, cellAxis%storedSize(b,'b')
+            if(freeRows) then
+              call blkM%put(blkV%at(p,'beta'),k,p,mqc_nef_spin_block(1,-1))
+            else
+              call blkM%put(blkV%at(p,'beta'),p,k,mqc_nef_spin_block(-1,1))
+            end if
+          end do
+        end do
+        if(blkM%getSymm().eq.'fullsymmetric') cycle
+        if(freeRows) then
+          call NEFMatOut%iput(blkM,1,b)
+        else
+          call NEFMatOut%iput(blkM,b,1)
+        end if
+      end do
+!
+      end function mqc_nef_free_expand
+!
+!
+!     PROCEDURE MQC_NEF_R4_Pair_Entries
+!
+!>    \brief <b> MQC_NEF_R4_Pair_Entries (private) returns the collapsed Space of the R4 axis
+!>    pair (a1,a2) and, per block and slot, the R4 index sets of every position </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Pair with a free (spinless) axis of n entries: n stacked copies of the other axis (copy
+!>    = free entry, copy slowest; every spin of the other axis; spinType does not apply);
+!>    a2 free -> copies of a1, else a1 free -> copies of a2. Orbital pair: the pair Space of
+!>    MQC_NEF_R4_Pair_Space (annihilation = a1, creation = a2) with spinType.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_pair_entries(NEFr4,a1,a2,spinType,pairSpace,ent)
+!
+      implicit none
+      type(mqc_nef_r4),intent(in)::NEFr4
+      integer(kind=int64),intent(in)::a1,a2
+      character(len=*),intent(in)::spinType
+      type(mqc_nef_space),intent(out)::pairSpace
+      type(mqc_nef_pair_entries),dimension(:,:),allocatable,intent(out)::ent
+      type(mqc_nef_space)::other
+      type(mqc_nef_map_trailhead)::rowHead,colHead
+      integer,dimension(:,:,:),allocatable::locRow,locCol
+      integer,dimension(:,:),allocatable::origin,idx
+      integer(kind=int64)::aX,aF
+      integer::n,nB,k,b,iSlot,pos,np,row,col,q,p
+      integer(kind=int64),dimension(4)::setX,setF
+      character(len=5)::slot
+!
+      if(NEFr4%Space(a1)%isFree().or.NEFr4%Space(a2)%isFree()) then
+        if(NEFr4%Space(a2)%isFree()) then
+          aX = a1
+          aF = a2
+        else
+          aX = a2
+          aF = a1
+        end if
+        other = NEFr4%Space(aX)
+        n = NEFr4%Space(aF)%storedSize(1,'a')
+        pairSpace = mqc_nef_r4_pair_layout(NEFr4,a1,a2,spinType)
+        nB = other%numSpace()
+        allocate(ent(n*nB,2))
+        do k = 1, n
+          do b = 1, nB
+            do iSlot = 1, 2
+              np = other%storedSize(b,merge('a','b',iSlot.eq.1))
+              allocate(ent((k-1)*nB+b,iSlot)%setA(4,np),ent((k-1)*nB+b,iSlot)%setB(4,np))
+              do pos = 1, np
+!               [axis, block, position, spin]: the free entry is alpha
+                setX(1) = aX
+                setX(2) = b
+                setX(3) = pos
+                setX(4) = 3-2*iSlot
+                setF(1) = aF
+                setF(2) = 1
+                setF(3) = k
+                setF(4) = 1
+                if(aX.eq.a1) then
+                  ent((k-1)*nB+b,iSlot)%setA(:,pos) = setX
+                  ent((k-1)*nB+b,iSlot)%setB(:,pos) = setF
+                else
+                  ent((k-1)*nB+b,iSlot)%setA(:,pos) = setF
+                  ent((k-1)*nB+b,iSlot)%setB(:,pos) = setX
+                end if
+              end do
+            end do
+          end do
+        end do
+      else
+        pairSpace = mqc_nef_r4_pair_layout(NEFr4,a1,a2,spinType)
+        rowHead = mqc_nef_axis_head(NEFr4%Space(a1),'mqc_nef_r4_pair_entries')
+        colHead = mqc_nef_axis_head(NEFr4%Space(a2),'mqc_nef_r4_pair_entries')
+        call mqc_nef_head_lookup(rowHead,locRow)
+        call mqc_nef_head_lookup(colHead,locCol)
+        origin = pairSpace%getBlockOrigin()
+        allocate(ent(pairSpace%numSpace(),2))
+        do k = 1, pairSpace%numSpace()
+          call mqc_nef_single_row_col(origin(:,k),.false.,row,col)
+          do iSlot = 1, 2
+            slot = merge('alpha','beta ',iSlot.eq.1)
+            idx = pairSpace%getMap(k,trim(slot))
+            np = size(idx,2)
+            allocate(ent(k,iSlot)%setA(4,np),ent(k,iSlot)%setB(4,np))
+            do pos = 1, np
+              call mqc_nef_single_row_col(idx(:,pos),.false.,q,p)
+              setX(1) = a1
+              setX(2) = row
+              setX(3) = locRow(abs(q),row,mqc_nef_spin_slot(q))
+              setX(4) = merge(1,-1,q.gt.0)
+              setF(1) = a2
+              setF(2) = col
+              setF(3) = locCol(abs(p),col,mqc_nef_spin_slot(p))
+              setF(4) = merge(1,-1,p.gt.0)
+              ent(k,iSlot)%setA(:,pos) = setX
+              ent(k,iSlot)%setB(:,pos) = setF
+            end do
+          end do
+        end do
+      end if
+!
+      end subroutine mqc_nef_r4_pair_entries
+!
+!
+!     PROCEDURE MQC_NEF_R4_Pair_Layout
+!
+!>    \brief <b> MQC_NEF_R4_Pair_Layout (private) returns the collapsed Space of the R4 axis
+!>    pair (a1,a2): with a free (spinless) axis of n entries, n stacked copies of the other
+!>    axis (a2 free -> copies of a1, else copies of a2; spinType does not apply); else the
+!>    orbital pair Space of MQC_NEF_R4_Pair_Space </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_r4_pair_layout(NEFr4,a1,a2,spinType) result(pairSpace)
+!
+      implicit none
+      type(mqc_nef_r4),intent(in)::NEFr4
+      integer(kind=int64),intent(in)::a1,a2
+      character(len=*),intent(in)::spinType
+      type(mqc_nef_space)::pairSpace
+      type(mqc_nef_space)::other
+      type(mqc_nef_map),dimension(:),allocatable::maps
+      integer::n,k
+!
+      if(NEFr4%Space(a1)%isFree().or.NEFr4%Space(a2)%isFree()) then
+        if(NEFr4%Space(a2)%isFree()) then
+          other = NEFr4%Space(a1)
+          n = NEFr4%Space(a2)%storedSize(1,'a')
+        else
+          other = NEFr4%Space(a2)
+          n = NEFr4%Space(a1)%storedSize(1,'a')
+        end if
+        allocate(maps(n))
+        do k = 1, n
+          maps(k) = other%Map
+        end do
+        if(allocated(other%msChange)) then
+          call pairSpace%init(maps,other%msChange,other%opDirection)
+        else
+          call pairSpace%init(maps,opDirection=other%opDirection)
+        end if
+      else
+        pairSpace = mqc_nef_r4_pair_space(NEFr4,a1,a2,spinType)
+      end if
+!
+      end function mqc_nef_r4_pair_layout
+!
+!
+!     PROCEDURE MQC_NEF_R4_Side_Targets
+!
+!>    \brief <b> MQC_NEF_R4_Side_Targets (private) maps one spin channel of one R4 block pair
+!>    (a1 block d1 spin s1, a2 block d2 spin s2) onto the collapsed side: output block and
+!>    position inside the slot of every (a2 entry, a1 entry), indexed (j,i) as the channel
+!>    arrays of MQC_NEF_R4_Collapse_Channel </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Orbital pair: block = nB(a2)*(d1-1)+d2, slot = s1, position = jOff*n1 + j + (i-1)*n2
+!>    (jOff = spins of a2 kept before s2 by spinType; the layout of MQC_NEF_R4_Collapse_Part).
+!>    a2 free: block = (k-1)*nB(a1)+d1 for free entry k, slot = s1, position = i (only the
+!>    alpha channel of the free axis exists). a1 free: block = (k-1)*nB(a2)+d2, slot = s2,
+!>    position = j. kept = .false. when the channel is empty or dropped by spinType.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_side_targets(NEFr4,a1,a2,d1,d2,s1,s2,spinType,kept,slot,tBlock,tPos)
+!
+      implicit none
+      type(mqc_nef_r4),intent(in)::NEFr4
+      integer(kind=int64),intent(in)::a1,a2,d1,d2
+      integer,intent(in)::s1,s2
+      character(len=*),intent(in)::spinType
+      logical,intent(out)::kept
+      integer,intent(out)::slot
+      integer,dimension(:,:),allocatable,intent(out)::tBlock,tPos
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      character(len=1),dimension(2),parameter::spinChar = ['a','b']
+      character(len=1),dimension(2)::spins
+      integer(kind=int64),dimension(2)::off,len,nSecond
+      integer(kind=int64)::ext
+      integer::n1,n2,i,j,m,nSp,jOff,nB
+!
+      n1 = NEFr4%blockSize(a1,d1,spinName(s1))
+      n2 = NEFr4%blockSize(a2,d2,spinName(s2))
+      allocate(tBlock(n2,n1),tPos(n2,n1))
+      kept = n1*n2.gt.0
+      slot = s1
+      if(NEFr4%Space(a2)%isFree()) then
+        kept = kept.and.s2.eq.1
+        nB = NEFr4%blockSize(a1)
+        do i = 1, n1
+          do j = 1, n2
+            tBlock(j,i) = (j-1)*nB + d1
+            tPos(j,i) = i
+          end do
+        end do
+      else if(NEFr4%Space(a1)%isFree()) then
+        kept = kept.and.s1.eq.1
+        slot = s2
+        nB = NEFr4%blockSize(a2)
+        do i = 1, n1
+          do j = 1, n2
+            tBlock(j,i) = (i-1)*nB + d2
+            tPos(j,i) = j
+          end do
+        end do
+      else
+        kept = kept.and.mqc_nef_pair_kept(spinType,int(s1,int64),int(s2,int64))
+        jOff = 0
+        if(kept) then
+          nSecond(1) = NEFr4%blockSize(a2,d2,'alpha')
+          nSecond(2) = NEFr4%blockSize(a2,d2,'beta')
+          call mqc_nef_r4_pair_spins(spinType,spinChar(s1),nSecond,spins,off,len,nSp,ext)
+          do m = 1, nSp
+            if(spins(m).eq.spinChar(s2)) jOff = off(m)
+          end do
+        end if
+        nB = NEFr4%blockSize(a2)*(d1-1) + d2
+        do i = 1, n1
+          do j = 1, n2
+            tBlock(j,i) = nB
+            tPos(j,i) = jOff*n1 + j + (i-1)*n2
+          end do
+        end do
+      end if
+!
+      end subroutine mqc_nef_r4_side_targets
+!
+!
+!     PROCEDURE MQC_NEF_R4_Free_Collapse
+!
+!>    \brief <b> MQC_NEF_R4_Free_Collapse (private) collapses an R4 with a free (spinless)
+!>    axis into a NEF_Matrix: rows = pair (ia,ja), columns = pair (ka,la) (layouts of
+!>    MQC_NEF_R4_Pair_Layout); label 'asymmetric' </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Block path: every stored R4 block is read once per spin channel as a whole array
+!>    (MQC_NEF_R4_Collapse_Channel), scattered into a dense accumulator of each output block it
+!>    reaches (MQC_NEF_R4_Side_Targets on both sides), and each output block is built once.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_r4_free_collapse(NEFr4,ia,ja,ka,la,spinType,spinTypeKet) &
+        result(NEFMatOut)
+!
+      implicit none
+      type(mqc_nef_r4),intent(in),target::NEFr4
+      integer(kind=int64),intent(in)::ia,ja,ka,la
+      character(len=*),intent(in)::spinType,spinTypeKet
+      type(mqc_nef_matrix)::NEFMatOut
+      type(mqc_nef_space)::rowSpace,colSpace
+      type(mqc_nef_merge_acc),dimension(:,:),allocatable::acc
+      type(mqc_twoeris),pointer::ERIsP
+      type(mqc_twoeris),target::ERIsMirror
+      type(mqc_scf_integral)::blkM,blkMEmpty
+      type(mqc_matrix)::fullM
+      real(kind=real64),dimension(:,:,:,:),allocatable::DR
+      complex(kind=real64),dimension(:,:,:,:),allocatable::DC
+      integer,dimension(:,:),allocatable::tBR,tPR,tBC,tPC
+      integer(kind=int64),dimension(4)::blk,ax
+      integer(kind=int64)::d1,d2,d3,d4
+      character(len=1),dimension(2),parameter::spinChar = ['a','b']
+      logical::keptR,keptC,isCmplx
+      integer::s1,s2,s3,s4,slotR,slotC,i,j,k,l,rb,cb,row,col
+!
+      rowSpace = mqc_nef_r4_pair_layout(NEFr4,ia,ja,spinType)
+      colSpace = mqc_nef_r4_pair_layout(NEFr4,ka,la,spinTypeKet)
+      call NEFMatOut%init(rowSpace,colSpace=colSpace,symmetry='asymmetric',&
+        sameBraKet=NEFr4%sameBraKet)
+      allocate(acc(rowSpace%numSpace(),colSpace%numSpace()))
+      ax = [ia,ja,ka,la]
+      do d1 = 1, NEFr4%blockSize(ia)
+       do d2 = 1, NEFr4%blockSize(ja)
+        do d3 = 1, NEFr4%blockSize(ka)
+         do d4 = 1, NEFr4%blockSize(la)
+          if(NEFr4%isBlockZero([ia,d1],[ja,d2],[ka,d3],[la,d4])) cycle
+          blk(ia) = d1
+          blk(ja) = d2
+          blk(ka) = d3
+          blk(la) = d4
+          if(NEFr4%isMirrorSlot(int(blk(1)),int(blk(2)),int(blk(3)),int(blk(4)))) then
+            ERIsMirror = NEFr4%iat([ia,d1],[ja,d2],[ka,d3],[la,d4])
+            ERIsP => ERIsMirror
+          else
+            ERIsP => NEFr4%iref([ia,d1],[ja,d2],[ka,d3],[la,d4])
+          end if
+          do s1 = 1, 2
+           do s2 = 1, 2
+            call mqc_nef_r4_side_targets(NEFr4,ia,ja,d1,d2,s1,s2,spinType,keptR,slotR,tBR,tPR)
+            if(.not.keptR) cycle
+            do s3 = 1, 2
+             do s4 = 1, 2
+              call mqc_nef_r4_side_targets(NEFr4,ka,la,d3,d4,s3,s4,spinTypeKet,keptC,slotC,&
+                tBC,tPC)
+              if(.not.keptC) cycle
+              call mqc_nef_r4_collapse_channel(ERIsP,[spinChar(s1),spinChar(s2),spinChar(s3),&
+                spinChar(s4)],ax,DR,DC,isCmplx)
+!             channel arrays are (ja,ia,la,ka)
+              do k = 1, size(tBC,2)
+               do l = 1, size(tBC,1)
+                cb = tBC(l,k)
+                col = tPC(l,k)
+                if(slotC.eq.2) col = col + colSpace%storedSize(cb,'a')
+                do i = 1, size(tBR,2)
+                 do j = 1, size(tBR,1)
+                  rb = tBR(j,i)
+                  row = tPR(j,i)
+                  if(slotR.eq.2) row = row + rowSpace%storedSize(rb,'a')
+                  if(.not.acc(rb,cb)%started) then
+                    allocate(acc(rb,cb)%R(rowSpace%storedSize(rb,'a')+rowSpace%storedSize(rb,'b'),&
+                      colSpace%storedSize(cb,'a')+colSpace%storedSize(cb,'b')))
+                    acc(rb,cb)%R = 0.0
+                    acc(rb,cb)%started = .true.
+                  end if
+                  if(isCmplx.and..not.acc(rb,cb)%isCmplx) then
+                    acc(rb,cb)%C = cmplx(acc(rb,cb)%R,kind=real64)
+                    deallocate(acc(rb,cb)%R)
+                    acc(rb,cb)%isCmplx = .true.
+                  end if
+                  if(acc(rb,cb)%isCmplx) then
+                    if(isCmplx) then
+                      acc(rb,cb)%C(row,col) = DC(j,i,l,k)
+                    else
+                      acc(rb,cb)%C(row,col) = cmplx(DR(j,i,l,k),kind=real64)
+                    end if
+                  else
+                    acc(rb,cb)%R(row,col) = DR(j,i,l,k)
+                  end if
+                 end do
+                end do
+               end do
+              end do
+             end do
+            end do
+           end do
+          end do
+          ERIsP => null()
+         end do
+        end do
+       end do
+      end do
+      do rb = 1, rowSpace%numSpace()
+        do cb = 1, colSpace%numSpace()
+          if(.not.acc(rb,cb)%started) cycle
+          blkM = blkMEmpty
+          call blkM%init(rowSpace%storedSize(rb,'a'),rowSpace%storedSize(rb,'b'),0.0,'',&
+            colSpace%storedSize(cb,'a'),colSpace%storedSize(cb,'b'))
+          if(acc(rb,cb)%isCmplx) then
+            call MQC_Array_To_Matrix(fullM,acc(rb,cb)%C,Classify=.false.)
+          else
+            call MQC_Array_To_Matrix(fullM,acc(rb,cb)%R,Classify=.false.)
+          end if
+          call blkM%imp(fullM)
+          if(blkM%getSymm().ne.'fullsymmetric') call NEFMatOut%iput(blkM,rb,cb)
+        end do
+      end do
+!
+      end function mqc_nef_r4_free_collapse
+!
+!
+!     PROCEDURE MQC_NEF_R4_Check_Conform
+!
+!>    \brief <b> MQC_NEF_R4_Check_Conform (private) stops with an error unless the two R4 have
+!>    the same number of blocks and the same stored alpha/beta sizes on every axis (any axis
+!>    kind: orbital, copies, free) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_check_conform(NEFR4A,NEFR4B,routine)
+!
+      implicit none
+      type(mqc_nef_r4),intent(in)::NEFR4A,NEFR4B
+      character(len=*),intent(in)::routine
+      integer::ax,id
+!
+      do ax = 1, 4
+        if(NEFR4A%Space(ax)%numSpace().ne.NEFR4B%Space(ax)%numSpace())&
+          call mqc_error_i('NEF number of subspaces are not conformable in '//routine,6,&
+          'axis',ax,'NEFR4A%NumSpace',NEFR4A%Space(ax)%numSpace(),&
+          'NEFR4B%NumSpace',NEFR4B%Space(ax)%numSpace())
+        do id = 1, NEFR4A%Space(ax)%numSpace()
+          if(NEFR4A%Space(ax)%storedSize(id,'a').ne.NEFR4B%Space(ax)%storedSize(id,'a').or.&
+            NEFR4A%Space(ax)%storedSize(id,'b').ne.NEFR4B%Space(ax)%storedSize(id,'b'))&
+            call mqc_error_i('NEF subspace dimensions are not conformable in '//routine,6,&
+            'axis',ax,'Sub-space index',id,&
+            'NEFR4A alpha size',NEFR4A%Space(ax)%storedSize(id,'a'),&
+            'NEFR4B alpha size',NEFR4B%Space(ax)%storedSize(id,'a'),&
+            'NEFR4A beta size',NEFR4A%Space(ax)%storedSize(id,'b'),&
+            'NEFR4B beta size',NEFR4B%Space(ax)%storedSize(id,'b'))
+        end do
+      end do
+!
+      end subroutine mqc_nef_r4_check_conform
+!
+!
+!     PROCEDURE MQC_NEF_Stacked_Copies
+!
+!>    \brief <b> MQC_NEF_Stacked_Copies (private) is true for an axis of stacked (not merged)
+!>    copies </b>
+!
+      function mqc_nef_stacked_copies(axis) result(stacked)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      logical::stacked
+!
+      stacked = allocated(axis%copyOf).and..not.axis%copyMerged
+!
+      end function mqc_nef_stacked_copies
+!
+!
+!     PROCEDURE MQC_NEF_Free_Pair_Axes
+!
+!>    \brief <b> MQC_NEF_Free_Pair_Axes (private) returns the two R4 axes of a stacked-copies
+!>    side: the copy axis and a free axis with one entry per copy. All copies must be equal.
+!>    </b>
+!
+      subroutine mqc_nef_free_pair_axes(side,copyAxis,freeAxis)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::side
+      type(mqc_nef_space),intent(out)::copyAxis,freeAxis
+!
+      if(size(side%copyMap).gt.1) call mqc_error_i('mqc_nef_matrix_dimention_expand: the '//&
+        'copies of a collapsed side differ',6,'distinct copies',size(side%copyMap))
+      copyAxis = side%getCopy(1)
+      call freeAxis%initFree(side%numCopies())
+!
+      end subroutine mqc_nef_free_pair_axes
+!
+!
+!     PROCEDURE MQC_NEF_R4_Free_Expand_Fill
+!
+!>    \brief <b> MQC_NEF_R4_Free_Expand_Fill (private) fills an R4 with a free (spinless) axis
+!>    from its collapsed NEF_Matrix (the inverse of MQC_NEF_R4_Free_Collapse): one iat per
+!>    stored Matrix block, entries placed by MQC_NEF_R4_Pair_Entries </b>
+!
+      subroutine mqc_nef_r4_free_expand_fill(NEFMat,NEFR4Out,ia,ja,ka,la,spinType,spinTypeKet)
+!
+      implicit none
+      type(mqc_nef_matrix),intent(in)::NEFMat
+      type(mqc_nef_r4),intent(inout)::NEFR4Out
+      integer(kind=int64),intent(in)::ia,ja,ka,la
+      character(len=*),intent(in)::spinType,spinTypeKet
+      type(mqc_nef_space)::rowSpace,colSpace
+      type(mqc_nef_pair_entries),dimension(:,:),allocatable::entR,entC
+      type(mqc_scf_integral)::matBlock
+      integer(kind=int64),dimension(4,4)::sets
+      integer::rb,cb,rs,cs,pr,pc
+!
+      call mqc_nef_r4_pair_entries(NEFR4Out,ia,ja,spinType,rowSpace,entR)
+      call mqc_nef_r4_pair_entries(NEFR4Out,ka,la,spinTypeKet,colSpace,entC)
+      if(.not.(mqc_nef_same_sizes(NEFMat%SpaceRow,rowSpace).and.&
+        mqc_nef_same_sizes(NEFMat%SpaceCol,colSpace))) call mqc_error(&
+        'mqc_nef_matrix_dimention_expand: the matrix axes do not fit the free-pair layout',6)
+      do rb = 1, rowSpace%numSpace()
+        do cb = 1, colSpace%numSpace()
+          if(NEFMat%isBlockZero(rb,cb)) cycle
+          matBlock = NEFMat%iat(rb,cb)
+          do rs = 1, 2
+            do cs = 1, 2
+              do pr = 1, size(entR(rb,rs)%setA,2)
+                do pc = 1, size(entC(cb,cs)%setA,2)
+                  sets(:,entR(rb,rs)%setA(1,pr)) = entR(rb,rs)%setA(:,pr)
+                  sets(:,entR(rb,rs)%setB(1,pr)) = entR(rb,rs)%setB(:,pr)
+                  sets(:,entC(cb,cs)%setA(1,pc)) = entC(cb,cs)%setA(:,pc)
+                  sets(:,entC(cb,cs)%setB(1,pc)) = entC(cb,cs)%setB(:,pc)
+                  call NEFR4Out%put(sets(:,1),sets(:,2),sets(:,3),sets(:,4),&
+                    matBlock%at(pr,pc,mqc_nef_spin_block(3-2*rs,3-2*cs)))
+                end do
+              end do
+            end do
+          end do
+        end do
+      end do
+!
+      end subroutine mqc_nef_r4_free_expand_fill
+!
+!
+!     PROCEDURE MQC_NEF_Set_Num_Space
+!
+!>    \brief <b> MQC_NEF_Set_Num_Space (private) returns the number of spaces of one cell
+!>    axis of a MQC_NEF_Set, -1 when the axis was never set (legacy NumSpace(k)) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSet
+!>    \verbatim
+!>        NEFSet is Class(MQC_NEF_Set)
+!>        The MQC NEF Set.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Integer
+!>        Cell axis, 1..4.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_set_num_space(NEFSet,axis) result(nSpace)
+!
+      implicit none
+      class(mqc_nef_set),intent(in)::NEFSet
+      integer,intent(in)::axis
+      integer::nSpace
+!
+      if(allocated(NEFSet%Space(axis)%Map%sizeAlpha)) then
+        nSpace = size(NEFSet%Space(axis)%Map%sizeAlpha)
+      else
+        nSpace = -1
+      end if
+!
+      end function mqc_nef_set_num_space
+!
+!
+!     PROCEDURE MQC_NEF_Set_Get_Space
+!
+!>    \brief <b> MQC_NEF_Set_Get_Space returns one cell axis of a MQC_NEF_Set </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSet
+!>    \verbatim
+!>        NEFSet is Class(MQC_NEF_Set)
+!>        The MQC NEF Set.
+!>    \endverbatim
+!>
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Integer
+!>        Cell axis, 1..4.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_set_get_space(NEFSet,axis) result(axisSpace)
+!
+      implicit none
+      class(mqc_nef_set),intent(in)::NEFSet
+      integer,intent(in)::axis
+      type(mqc_nef_space)::axisSpace
+!
+      if(axis.lt.1.or.axis.gt.4) call mqc_error_i('mqc_nef_set_get_space: axis must be 1..4',&
+        6,'axis',axis)
+      axisSpace = NEFSet%Space(axis)
+!
+      end function mqc_nef_set_get_space
 !
 !
 !     PROCEDURE MQC_NEF_Set_Put_Vector
@@ -14921,22 +17255,14 @@
       type(mqc_nef_vector),intent(in)::element
 !
       if(NEFSet%isOpen()) then
-        call mqc_nef_set_allocate(NEFSet,'vector',Map_Matrix_1=element%Map_Matrix)
+        call mqc_nef_set_allocate_axes(NEFSet,'vector',[element%Space])
       else if(.not.NEFSet%isVector()) then
         call mqc_error_A('mqc_nef_set_put_vector: NEF_Set already holds a different kind',&
              6,'Array_Type',NEFSet%Array_Type)
-      else if(size(NEFSet%Size_vector_alpha_1).ne.size(element%Size_vector_alpha).or.&
-              size(NEFSet%Size_vector_beta_1).ne.size(element%Size_vector_beta)) then
-        call mqc_error('mqc_nef_set_put_vector: element dimensions do not '//&
-             'match the set''s established dimensions',6)
-      else if(any(NEFSet%Size_vector_alpha_1.ne.element%Size_vector_alpha).or.&
-              any(NEFSet%Size_vector_beta_1.ne.element%Size_vector_beta)) then
-        call mqc_error('mqc_nef_set_put_vector: element dimensions do not '//&
-             'match the set''s established dimensions',6)
+      else if(.not.mqc_nef_axes_equal(NEFSet%Space(1),element%Space)) then
+        call mqc_error_i('mqc_nef_set_put_vector: element axis does not match the set''s '//&
+          'established axis',6,'I',I,'J',J)
       end if
-      if(.not.(mqc_nef_maps_equal(element%Map_Matrix,NEFSet%Map_Matrix_1))) &
-        call mqc_error_i('mqc_nef_set_put_vector: element maps do not match the set''s '//&
-          'established maps',6,'I',I,'J',J)
       if(element%isSameBraKet().neqv.(NEFSet%sameBraKetSpace.and.(I.eq.J))) &
         call mqc_error_i('mqc_nef_set_put_vector: element sameBraKet does not match the '//&
           'set (sameBraKetSpace .and. I = J)',6,'I',I,'J',J)
@@ -15025,29 +17351,15 @@
       type(mqc_nef_matrix),intent(in)::element
 !
       if(NEFSet%isOpen()) then
-        call mqc_nef_set_allocate(NEFSet,'matrix',&
-             Map_Matrix_1=element%Map_Matrix_Row,&
-             Map_Matrix_2=element%Map_Matrix_Col)
+        call mqc_nef_set_allocate_axes(NEFSet,'matrix',[element%SpaceRow,element%SpaceCol])
       else if(.not.NEFSet%isMatrix()) then
         call mqc_error_A('mqc_nef_set_put_matrix: NEF_Set already holds a different kind',&
              6,'Array_Type',NEFSet%Array_Type)
-      else if(size(NEFSet%Size_vector_alpha_1).ne.size(element%Size_vector_alpha_row).or.&
-              size(NEFSet%Size_vector_beta_1).ne.size(element%Size_vector_beta_row).or.&
-              size(NEFSet%Size_vector_alpha_2).ne.size(element%Size_vector_alpha_col).or.&
-              size(NEFSet%Size_vector_beta_2).ne.size(element%Size_vector_beta_col)) then
-        call mqc_error('mqc_nef_set_put_matrix: element dimensions do not '//&
-             'match the set''s established dimensions',6)
-      else if(any(NEFSet%Size_vector_alpha_1.ne.element%Size_vector_alpha_row).or.&
-              any(NEFSet%Size_vector_beta_1.ne.element%Size_vector_beta_row).or.&
-              any(NEFSet%Size_vector_alpha_2.ne.element%Size_vector_alpha_col).or.&
-              any(NEFSet%Size_vector_beta_2.ne.element%Size_vector_beta_col)) then
-        call mqc_error('mqc_nef_set_put_matrix: element dimensions do not '//&
-             'match the set''s established dimensions',6)
+      else if(.not.(mqc_nef_axes_equal(NEFSet%Space(1),element%SpaceRow).and.&
+        mqc_nef_axes_equal(NEFSet%Space(2),element%SpaceCol))) then
+        call mqc_error_i('mqc_nef_set_put_matrix: element axes do not match the set''s '//&
+          'established axes',6,'I',I,'J',J)
       end if
-      if(.not.(mqc_nef_maps_equal(element%Map_Matrix_Row,NEFSet%Map_Matrix_1).and.&
-          mqc_nef_maps_equal(element%Map_Matrix_Col,NEFSet%Map_Matrix_2))) &
-        call mqc_error_i('mqc_nef_set_put_matrix: element maps do not match the set''s '//&
-          'established maps',6,'I',I,'J',J)
       if(element%isSameBraKet().neqv.(NEFSet%sameBraKetSpace.and.(I.eq.J))) &
         call mqc_error_i('mqc_nef_set_put_matrix: element sameBraKet does not match the '//&
           'set (sameBraKetSpace .and. I = J)',6,'I',I,'J',J)
@@ -15136,41 +17448,17 @@
       type(mqc_nef_r4),intent(in)::element
 !
       if(NEFSet%isOpen()) then
-        call mqc_nef_set_allocate(NEFSet,'r4',&
-             Map_Matrix_1=element%Map_Matrix_1,&
-             Map_Matrix_2=element%Map_Matrix_2,&
-             Map_Matrix_3=element%Map_Matrix_3,&
-             Map_Matrix_4=element%Map_Matrix_4)
+        call mqc_nef_set_allocate_axes(NEFSet,'r4',element%Space)
       else if(.not.NEFSet%isR4()) then
         call mqc_error_A('mqc_nef_set_put_r4: NEF_Set already holds a different kind',&
              6,'Array_Type',NEFSet%Array_Type)
-      else if(size(NEFSet%Size_vector_alpha_1).ne.size(element%Size_vector_alpha_1).or.&
-              size(NEFSet%Size_vector_beta_1).ne.size(element%Size_vector_beta_1).or.&
-              size(NEFSet%Size_vector_alpha_2).ne.size(element%Size_vector_alpha_2).or.&
-              size(NEFSet%Size_vector_beta_2).ne.size(element%Size_vector_beta_2).or.&
-              size(NEFSet%Size_vector_alpha_3).ne.size(element%Size_vector_alpha_3).or.&
-              size(NEFSet%Size_vector_beta_3).ne.size(element%Size_vector_beta_3).or.&
-              size(NEFSet%Size_vector_alpha_4).ne.size(element%Size_vector_alpha_4).or.&
-              size(NEFSet%Size_vector_beta_4).ne.size(element%Size_vector_beta_4)) then
-        call mqc_error('mqc_nef_set_put_r4: element dimensions do not '//&
-             'match the set''s established dimensions',6)
-      else if(any(NEFSet%Size_vector_alpha_1.ne.element%Size_vector_alpha_1).or.&
-              any(NEFSet%Size_vector_beta_1.ne.element%Size_vector_beta_1).or.&
-              any(NEFSet%Size_vector_alpha_2.ne.element%Size_vector_alpha_2).or.&
-              any(NEFSet%Size_vector_beta_2.ne.element%Size_vector_beta_2).or.&
-              any(NEFSet%Size_vector_alpha_3.ne.element%Size_vector_alpha_3).or.&
-              any(NEFSet%Size_vector_beta_3.ne.element%Size_vector_beta_3).or.&
-              any(NEFSet%Size_vector_alpha_4.ne.element%Size_vector_alpha_4).or.&
-              any(NEFSet%Size_vector_beta_4.ne.element%Size_vector_beta_4)) then
-        call mqc_error('mqc_nef_set_put_r4: element dimensions do not '//&
-             'match the set''s established dimensions',6)
+      else if(.not.(mqc_nef_axes_equal(NEFSet%Space(1),element%Space(1)).and.&
+        mqc_nef_axes_equal(NEFSet%Space(2),element%Space(2)).and.&
+        mqc_nef_axes_equal(NEFSet%Space(3),element%Space(3)).and.&
+        mqc_nef_axes_equal(NEFSet%Space(4),element%Space(4)))) then
+        call mqc_error_i('mqc_nef_set_put_r4: element axes do not match the set''s '//&
+          'established axes',6,'I',I,'J',J)
       end if
-      if(.not.(mqc_nef_maps_equal(element%Map_Matrix_1,NEFSet%Map_Matrix_1).and.&
-          mqc_nef_maps_equal(element%Map_Matrix_2,NEFSet%Map_Matrix_2).and.&
-          mqc_nef_maps_equal(element%Map_Matrix_3,NEFSet%Map_Matrix_3).and.&
-          mqc_nef_maps_equal(element%Map_Matrix_4,NEFSet%Map_Matrix_4))) &
-        call mqc_error_i('mqc_nef_set_put_r4: element maps do not match the set''s '//&
-          'established maps',6,'I',I,'J',J)
       if(element%isSameBraKet().neqv.(NEFSet%sameBraKetSpace.and.(I.eq.J))) &
         call mqc_error_i('mqc_nef_set_put_r4: element sameBraKet does not match the '//&
           'set (sameBraKetSpace .and. I = J)',6,'I',I,'J',J)
@@ -15249,8 +17537,13 @@
            'mqc_nef_set_at_vector: NEF_Set does not hold vector elements (or is still open)',&
            6,'Array_Type',NEFSet%Array_Type)
       if(NEFSet%isZero(I,J)) then
-        call element%init(NEFSet%Map_Matrix_1,symmetry=NEFSet%Symmetry,&
-             sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
+        if(NEFSet%Space(1)%isTrailHead()) then
+          call element%init(NEFSet%Space(1)%Map%trailHead(1)%orbitalMap,symmetry=NEFSet%Symmetry,&
+               sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
+        else
+          call element%init(NEFSet%Space(1),symmetry=NEFSet%Symmetry,&
+               sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
+        end if
       else if(NEFSet%GridMirrored.and.I.lt.J) then
 !       Grid symmetry: +/- conj of the stored (J,I) cell.
         element = conjg(NEFSet%Set_Vector(J,I))
@@ -15318,7 +17611,8 @@
            'mqc_nef_set_at_matrix: NEF_Set does not hold matrix elements (or is still open)',&
            6,'Array_Type',NEFSet%Array_Type)
       if(NEFSet%isZero(I,J)) then
-        call element%init(NEFSet%Map_Matrix_1,initial_map_matrix_col=NEFSet%Map_Matrix_2,&
+        call element%init(mqc_nef_out_axis(NEFSet%Space(1),.false.),&
+            colSpace=mqc_nef_out_axis(NEFSet%Space(2),.false.),&
              symmetry=NEFSet%Symmetry,sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
       else if(NEFSet%GridMirrored.and.I.lt.J) then
 !       Grid symmetry: +/- dagger of the stored (J,I) cell.
@@ -15387,8 +17681,9 @@
            'mqc_nef_set_at_r4: NEF_Set does not hold r4 elements (or is still open)',&
            6,'Array_Type',NEFSet%Array_Type)
       if(NEFSet%isZero(I,J)) then
-        call element%init(NEFSet%Map_Matrix_1,NEFSet%Map_Matrix_2,&
-             NEFSet%Map_Matrix_3,NEFSet%Map_Matrix_4,symmetry=NEFSet%Symmetry,&
+        call element%init(mqc_nef_out_axis(NEFSet%Space(1),.false.),&
+             mqc_nef_out_axis(NEFSet%Space(2),.false.),mqc_nef_out_axis(NEFSet%Space(3),.false.),&
+             mqc_nef_out_axis(NEFSet%Space(4),.false.),symmetry=NEFSet%Symmetry,&
              sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
       else if(NEFSet%GridMirrored.and.I.lt.J) then
 !       Grid symmetry: +/- dagger of the stored (J,I) cell.
@@ -15462,10 +17757,10 @@
            'mqc_nef_set_get_map: NEFSet type is matrix, axis out-of-bound',&
            6,'myaxis',myaxis)
 !
-      if(myaxis.eq.1) mapOut = NEFSet%Map_Matrix_1
-      if(myaxis.eq.2) mapOut = NEFSet%Map_Matrix_2
-      if(myaxis.eq.3) mapOut = NEFSet%Map_Matrix_3
-      if(myaxis.eq.4) mapOut = NEFSet%Map_Matrix_4
+      if(myaxis.eq.1) mapOut = mqc_nef_axis_maps(NEFSet%Space(1))
+      if(myaxis.eq.2) mapOut = mqc_nef_axis_maps(NEFSet%Space(2))
+      if(myaxis.eq.3) mapOut = mqc_nef_axis_maps(NEFSet%Space(3))
+      if(myaxis.eq.4) mapOut = mqc_nef_axis_maps(NEFSet%Space(4))
 !
       end function mqc_nef_set_get_map
 !
@@ -15506,15 +17801,23 @@
 !>        length must equal NEFSetA's NumJ.
 !>    \endverbatim
 !
+!>
+!>    \param[in] stateIds
+!>    \verbatim
+!>        stateIds is Integer,Dimension(:),Optional
+!>        Vacuum ids of the contracted states, one per coefficient vector (one), negative and distinct.
+!>        Default: -1..-n.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nefset_vector_multiply(NEFSetA,VecB) result(NEFSetOut)
+      function mqc_nefset_vector_multiply(NEFSetA,VecB,stateIds) result(NEFSetOut)
 !
       implicit none
+      integer,dimension(:),intent(in),optional::stateIds
       type(mqc_nef_set),intent(in)::NEFSetA
       type(mqc_vector),intent(in)::VecB
       type(mqc_nef_set)::NEFSetOut
@@ -15525,6 +17828,10 @@
       logical::first
 !
       call NEFSetOut%init(NEFSetA%NumI,1)
+      call NEFSetOut%Grid%init(NEFSetA%NumI,1,NEFSetA%Grid%rowId,&
+        mqc_nef_grid_state_ids(stateIds,1,'mqc_nefset_vector_multiply'))
+!     outer sides keep the folded ids of a merged operand
+      NEFSetOut%foldedGrid = mqc_nef_grid_outer_folded(gridA=NEFSetA%Grid,foldedA=NEFSetA%foldedGrid)
 !
       select case(trim(NEFSetA%Type()))
       case('vector')
@@ -15614,15 +17921,23 @@
 !>        The (I,J) grid to contract.
 !>    \endverbatim
 !
+!>
+!>    \param[in] stateIds
+!>    \verbatim
+!>        stateIds is Integer,Dimension(:),Optional
+!>        Vacuum ids of the contracted states, one per coefficient vector (one), negative and distinct.
+!>        Default: -1..-n.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_vector_nefset_multiply(VecA,NEFSetB) result(NEFSetOut)
+      function mqc_vector_nefset_multiply(VecA,NEFSetB,stateIds) result(NEFSetOut)
 !
       implicit none
+      integer,dimension(:),intent(in),optional::stateIds
       type(mqc_vector),intent(in)::VecA
       type(mqc_nef_set),intent(in)::NEFSetB
       type(mqc_nef_set)::NEFSetOut
@@ -15633,6 +17948,10 @@
       logical::first
 !
       call NEFSetOut%init(1,NEFSetB%NumJ)
+      call NEFSetOut%Grid%init(1,NEFSetB%NumJ,mqc_nef_grid_state_ids(stateIds,1,&
+        'mqc_vector_nefset_multiply'),NEFSetB%Grid%colId)
+!     outer sides keep the folded ids of a merged operand
+      NEFSetOut%foldedGrid = mqc_nef_grid_outer_folded(gridB=NEFSetB%Grid,foldedB=NEFSetB%foldedGrid)
 !
       select case(trim(NEFSetB%Type()))
       case('vector')
@@ -15725,15 +18044,23 @@
 !>        number of rows must equal NEFSetA's NumJ.
 !>    \endverbatim
 !
+!>
+!>    \param[in] stateIds
+!>    \verbatim
+!>        stateIds is Integer,Dimension(:),Optional
+!>        Vacuum ids of the contracted states, one per column (root) of MatB, negative and distinct.
+!>        Default: -1..-n.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nefset_matrix_multiply(NEFSetA,MatB) result(NEFSetOut)
+      function mqc_nefset_matrix_multiply(NEFSetA,MatB,stateIds) result(NEFSetOut)
 !
       implicit none
+      integer,dimension(:),intent(in),optional::stateIds
       type(mqc_nef_set),intent(in)::NEFSetA
       type(mqc_matrix),intent(in)::MatB
       type(mqc_nef_set)::NEFSetOut
@@ -15745,6 +18072,10 @@
 !
       NumK = size(MatB,2)
       call NEFSetOut%init(NEFSetA%NumI,NumK)
+      call NEFSetOut%Grid%init(NEFSetA%NumI,NumK,NEFSetA%Grid%rowId,&
+        mqc_nef_grid_state_ids(stateIds,NumK,'mqc_nefset_matrix_multiply'))
+!     outer sides keep the folded ids of a merged operand
+      NEFSetOut%foldedGrid = mqc_nef_grid_outer_folded(gridA=NEFSetA%Grid,foldedA=NEFSetA%foldedGrid)
 !
       select case(trim(NEFSetA%Type()))
       case('vector')
@@ -15843,15 +18174,23 @@
 !>        The (I,J) grid to contract.
 !>    \endverbatim
 !
+!>
+!>    \param[in] stateIds
+!>    \verbatim
+!>        stateIds is Integer,Dimension(:),Optional
+!>        Vacuum ids of the contracted states, one per row (root) of MatA, negative and distinct.
+!>        Default: -1..-n.
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_matrix_nefset_multiply(MatA,NEFSetB) result(NEFSetOut)
+      function mqc_matrix_nefset_multiply(MatA,NEFSetB,stateIds) result(NEFSetOut)
 !
       implicit none
+      integer,dimension(:),intent(in),optional::stateIds
       type(mqc_matrix),intent(in)::MatA
       type(mqc_nef_set),intent(in)::NEFSetB
       type(mqc_nef_set)::NEFSetOut
@@ -15863,6 +18202,10 @@
 !
       NumK = size(MatA,1)
       call NEFSetOut%init(NumK,NEFSetB%NumJ)
+      call NEFSetOut%Grid%init(NumK,NEFSetB%NumJ,mqc_nef_grid_state_ids(stateIds,NumK,&
+        'mqc_matrix_nefset_multiply'),NEFSetB%Grid%colId)
+!     outer sides keep the folded ids of a merged operand
+      NEFSetOut%foldedGrid = mqc_nef_grid_outer_folded(gridB=NEFSetB%Grid,foldedB=NEFSetB%foldedGrid)
 !
       select case(trim(NEFSetB%Type()))
       case('vector')
@@ -15975,6 +18318,8 @@
            6,'Array_Type',NEFSetA%Type())
 !
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ)
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
 !
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
@@ -16041,6 +18386,8 @@
       integer::I,J
 !
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ)
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
 !
       select case(trim(NEFSetB%Type()))
       case('matrix')
@@ -16135,7 +18482,14 @@
            6,'NEFSetA%NumJ',int(NEFSetA%NumJ,kind=int64),&
            'NEFSetB%NumI',int(NEFSetB%NumI,kind=int64))
 !
+      call mqc_nef_grid_check_inner(NEFSetA%Grid,NEFSetB%Grid,NEFSetA%foldedGrid,&
+        NEFSetB%foldedGrid,'mqc_nefset_nefset_multiply')
       call NEFOut%init(NEFSetA%NumI,NEFSetB%NumJ)
+      call NEFOut%Grid%init(NEFSetA%NumI,NEFSetB%NumJ,NEFSetA%Grid%rowId,&
+        NEFSetB%Grid%colId)
+!     outer sides keep the folded ids of a merged operand
+      NEFOut%foldedGrid = mqc_nef_grid_outer_folded(gridA=NEFSetA%Grid,foldedA=NEFSetA%foldedGrid,&
+        gridB=NEFSetB%Grid,foldedB=NEFSetB%foldedGrid)
 !
       select case(trim(NEFSetA%Type()))
       case('vector')
@@ -16358,6 +18712,8 @@
       myLabel = 'coulomb'
       if(present(label)) myLabel = label
 !
+      call mqc_nef_grid_check_inner(NEFSetA%Grid,NEFSetB%Grid,NEFSetA%foldedGrid,&
+        NEFSetB%foldedGrid,'mqc_nefset_nefset_contraction')
       call MatOut%init(int(NEFSetA%NumI,kind=int64),int(NEFSetB%NumJ,kind=int64))
 !
       select case(trim(NEFSetA%Type()))
@@ -16672,7 +19028,7 @@
       integer(kind=int64)::a,b,c,d,contractedA,contractedB
       logical::myTransposeA,myTransposeB,swapOut,first
       integer::I,J,K
-      type(mqc_scf_eigenvalues),dimension(:),allocatable::outMap1,outMap2
+      type(mqc_nef_space)::outAx1,outAx2
 !
       if(NEFSetA%NumJ.ne.NEFSetB%NumI) call mqc_error_i(&
            'mqc_nefset_nefset_partial_contraction: NEFSetA%NumJ must equal NEFSetB%NumI',&
@@ -16682,7 +19038,14 @@
       myLabel = 'coulomb'
       if(present(label)) myLabel = label
 !
+      call mqc_nef_grid_check_inner(NEFSetA%Grid,NEFSetB%Grid,NEFSetA%foldedGrid,&
+        NEFSetB%foldedGrid,'mqc_nefset_nefset_partial_contraction')
       call NEFSetOut%init(NEFSetA%NumI,NEFSetB%NumJ)
+      call NEFSetOut%Grid%init(NEFSetA%NumI,NEFSetB%NumJ,NEFSetA%Grid%rowId,&
+        NEFSetB%Grid%colId)
+!     outer sides keep the folded ids of a merged operand
+      NEFSetOut%foldedGrid = mqc_nef_grid_outer_folded(gridA=NEFSetA%Grid,foldedA=NEFSetA%foldedGrid,&
+        gridB=NEFSetB%Grid,foldedB=NEFSetB%foldedGrid)
 !
       select case(trim(NEFSetA%Type())//'_'//trim(NEFSetB%Type()))
       case('r4_r4')
@@ -16709,18 +19072,18 @@
             c=3 ; d=4
           end if
           select case(c)
-          case(1); outMap1 = NEFSetA%Map_Matrix_1
-          case(2); outMap1 = NEFSetA%Map_Matrix_2
-          case(3); outMap1 = NEFSetA%Map_Matrix_3
-          case(4); outMap1 = NEFSetA%Map_Matrix_4
+          case(1); outAx1 = NEFSetA%Space(1)
+          case(2); outAx1 = NEFSetA%Space(2)
+          case(3); outAx1 = NEFSetA%Space(3)
+          case(4); outAx1 = NEFSetA%Space(4)
           end select
           select case(d)
-          case(1); outMap2 = NEFSetA%Map_Matrix_1
-          case(2); outMap2 = NEFSetA%Map_Matrix_2
-          case(3); outMap2 = NEFSetA%Map_Matrix_3
-          case(4); outMap2 = NEFSetA%Map_Matrix_4
+          case(1); outAx2 = NEFSetA%Space(1)
+          case(2); outAx2 = NEFSetA%Space(2)
+          case(3); outAx2 = NEFSetA%Space(3)
+          case(4); outAx2 = NEFSetA%Space(4)
           end select
-          call mqc_nef_set_allocate(NEFSetOut,'matrix',Map_Matrix_1=outMap1,Map_Matrix_2=outMap2)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[outAx1,outAx2])
         end if
       case('matrix_matrix')
         if(present(index1)) then
@@ -16787,19 +19150,19 @@
         end do
         if(NEFSetOut%isOpen()) then
           if(myTransposeA) then
-            outMap1 = NEFSetA%Map_Matrix_2
+            outAx1 = NEFSetA%Space(2)
           else
-            outMap1 = NEFSetA%Map_Matrix_1
+            outAx1 = NEFSetA%Space(1)
           end if
           if(myTransposeB) then
-            outMap2 = NEFSetB%Map_Matrix_1
+            outAx2 = NEFSetB%Space(1)
           else
-            outMap2 = NEFSetB%Map_Matrix_2
+            outAx2 = NEFSetB%Space(2)
           end if
           if(swapOut) then
-            call mqc_nef_set_allocate(NEFSetOut,'matrix',Map_Matrix_1=outMap2,Map_Matrix_2=outMap1)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[outAx2,outAx1])
           else
-            call mqc_nef_set_allocate(NEFSetOut,'matrix',Map_Matrix_1=outMap1,Map_Matrix_2=outMap2)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[outAx1,outAx2])
           end if
         end if
       case('matrix_vector')
@@ -16850,9 +19213,9 @@
         end do
         if(NEFSetOut%isOpen()) then
           if(myTransposeA) then
-            call mqc_nef_set_allocate(NEFSetOut,'vector',Map_Matrix_1=NEFSetA%Map_Matrix_2)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'vector',[NEFSetA%Space(2)])
           else
-            call mqc_nef_set_allocate(NEFSetOut,'vector',Map_Matrix_1=NEFSetA%Map_Matrix_1)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'vector',[NEFSetA%Space(1)])
           end if
         end if
       case('vector_matrix')
@@ -16903,9 +19266,9 @@
         end do
         if(NEFSetOut%isOpen()) then
           if(myTransposeB) then
-            call mqc_nef_set_allocate(NEFSetOut,'vector',Map_Matrix_1=NEFSetB%Map_Matrix_2)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'vector',[NEFSetB%Space(2)])
           else
-            call mqc_nef_set_allocate(NEFSetOut,'vector',Map_Matrix_1=NEFSetB%Map_Matrix_1)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'vector',[NEFSetB%Space(1)])
           end if
         end if
       case('r4_matrix')
@@ -16932,18 +19295,18 @@
             c=3 ; d=4
           end if
           select case(c)
-          case(1); outMap1 = NEFSetA%Map_Matrix_1
-          case(2); outMap1 = NEFSetA%Map_Matrix_2
-          case(3); outMap1 = NEFSetA%Map_Matrix_3
-          case(4); outMap1 = NEFSetA%Map_Matrix_4
+          case(1); outAx1 = NEFSetA%Space(1)
+          case(2); outAx1 = NEFSetA%Space(2)
+          case(3); outAx1 = NEFSetA%Space(3)
+          case(4); outAx1 = NEFSetA%Space(4)
           end select
           select case(d)
-          case(1); outMap2 = NEFSetA%Map_Matrix_1
-          case(2); outMap2 = NEFSetA%Map_Matrix_2
-          case(3); outMap2 = NEFSetA%Map_Matrix_3
-          case(4); outMap2 = NEFSetA%Map_Matrix_4
+          case(1); outAx2 = NEFSetA%Space(1)
+          case(2); outAx2 = NEFSetA%Space(2)
+          case(3); outAx2 = NEFSetA%Space(3)
+          case(4); outAx2 = NEFSetA%Space(4)
           end select
-          call mqc_nef_set_allocate(NEFSetOut,'matrix',Map_Matrix_1=outMap1,Map_Matrix_2=outMap2)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[outAx1,outAx2])
         end if
       case default
         call mqc_error_A('mqc_nefset_nefset_partial_contraction: unsupported NEF_Set '//&
@@ -17037,7 +19400,14 @@
            'NEFSetB%NumI',6,'NEFSetA%NumJ',int(NEFSetA%NumJ,kind=int64),&
            'NEFSetB%NumI',int(NEFSetB%NumI,kind=int64))
 !
+      call mqc_nef_grid_check_inner(NEFSetA%Grid,NEFSetB%Grid,NEFSetA%foldedGrid,&
+        NEFSetB%foldedGrid,'mqc_nefset_nefset_partial_contraction_2nef_r4')
       call NEFSetOut%init(NEFSetA%NumI,NEFSetB%NumJ)
+      call NEFSetOut%Grid%init(NEFSetA%NumI,NEFSetB%NumJ,NEFSetA%Grid%rowId,&
+        NEFSetB%Grid%colId)
+!     outer sides keep the folded ids of a merged operand
+      NEFSetOut%foldedGrid = mqc_nef_grid_outer_folded(gridA=NEFSetA%Grid,foldedA=NEFSetA%foldedGrid,&
+        gridB=NEFSetB%Grid,foldedB=NEFSetB%foldedGrid)
 !
       do I = 1, NEFSetA%NumI
         do K = 1, NEFSetB%NumJ
@@ -17165,6 +19535,10 @@
 !
       type(mqc_nef_set),target::full_NEFSet
       class(mqc_nef_set),pointer::ref_NEFSet
+      logical::haveMaps
+      type(mqc_nef_vector)::emptyVec
+      type(mqc_nef_matrix)::emptyMat
+      type(mqc_nef_r4)::emptyR4
 !     Mirror cells of a grid-symmetric input are read from a full-grid copy;
 !     other inputs are read in place.
       ref_NEFSet => NEFSet
@@ -17174,17 +19548,19 @@
       end if
       select case(trim(NEFSet%Type()))
       case('vector')
-        if(.not.(present(map_matrix_1).and.present(map_matrix_2))) call mqc_error(&
-             'mqc_nef_set_expand: vector-type NEF_Set requires map_matrix_1 '//&
-             'and map_matrix_2',6)
-        if(NEFSet%NumSpace(1).ne.size(map_matrix_1)*size(map_matrix_2)) call mqc_error_i(&
+!       S2: without maps the cell axes come from the collapsed Space (as Vector%expand)
+        haveMaps = present(map_matrix_1).and.present(map_matrix_2)
+        if(.not.haveMaps.and.(present(map_matrix_1).or.present(map_matrix_2))) call mqc_error(&
+             'mqc_nef_set_expand: give both map_matrix_1 and map_matrix_2, or neither',6)
+        if(haveMaps) then
+        if(mqc_nef_set_num_space(NEFSet,1).ne.size(map_matrix_1)*size(map_matrix_2)) call mqc_error_i(&
              'mqc_nef_set_expand: vector cells'' NumSpace does not match '//&
              'size(map_matrix_1)*size(map_matrix_2) -- supplied maps do not '//&
              'match this NEF_Set''s actual per-cell content',6,&
-             'NEFSet%NumSpace(1)',NEFSet%NumSpace(1),&
+             'NEFSet%NumSpace(1)',mqc_nef_set_num_space(NEFSet,1),&
              'size(map_matrix_1)*size(map_matrix_2)',&
              size(map_matrix_1)*size(map_matrix_2))
-!
+        end if
         if(present(Order))  call mqc_error(&
              'mqc_nef_set_expand: vector-type should not recieve a Order input',6)
         if(present(spinTypeKet))  call mqc_error(&
@@ -17204,21 +19580,37 @@
 !          
   !     (matrix <-> vector: the dagger reverses the vector index, label 'asymmetric')
       call NEFSetOut%init(NEFSet%NumI,NEFSet%NumJ,sameBraKetSpace=NEFSet%isSameBraKetSpace())
+      NEFSetOut%Grid = NEFSet%Grid
+      NEFSetOut%foldedGrid = NEFSet%foldedGrid
         do I = 1, NEFSet%NumI
           do J = 1, NEFSet%NumJ
             if(NEFSet%isZero(I,J)) cycle
-            call NEFSetOut%put(ref_NEFSet%Set_Vector(I,J)%expand(&
-                 map_matrix_1,map_matrix_2,spinType=mySpinType,swapOrder=mySwap),I,J)
+            if(haveMaps) then
+              call NEFSetOut%put(ref_NEFSet%Set_Vector(I,J)%expand(&
+                   map_matrix_1,map_matrix_2,spinType=mySpinType,swapOrder=mySwap),I,J)
+            else
+              call NEFSetOut%put(ref_NEFSet%Set_Vector(I,J)%expand(spinType=spinType,&
+                   swapOrder=mySwap),I,J)
+            end if
           end do
         end do
-        if(NEFSetOut%isOpen()) &
-          call mqc_nef_set_allocate(NEFSetOut,'matrix',&
-               Map_Matrix_1=map_matrix_1,Map_Matrix_2=map_matrix_2)
+        if(NEFSetOut%isOpen()) then
+          if(haveMaps) then
+            call mqc_nef_set_allocate(NEFSetOut,'matrix',&
+                 Map_Matrix_1=map_matrix_1,Map_Matrix_2=map_matrix_2)
+          else
+!           all cells zero: the axes of an expanded empty cell
+            call emptyVec%init(NEFSet%Space(1))
+            emptyMat = emptyVec%expand(spinType=spinType,swapOrder=mySwap)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[emptyMat%SpaceRow,emptyMat%SpaceCol])
+          end if
+        end if
       case('matrix')
-        if(.not.(present(map_matrix_1).and.present(map_matrix_2).and.&
-                 present(map_matrix_3).and.present(map_matrix_4))) call mqc_error(&
-             'mqc_nef_set_expand: matrix-type NEF_Set requires map_matrix_1, '//&
-             'map_matrix_2, map_matrix_3 and map_matrix_4',6)
+        haveMaps = present(map_matrix_1).and.present(map_matrix_2).and.&
+                   present(map_matrix_3).and.present(map_matrix_4)
+        if(.not.haveMaps.and.(present(map_matrix_1).or.present(map_matrix_2).or.&
+          present(map_matrix_3).or.present(map_matrix_4))) call mqc_error(&
+             'mqc_nef_set_expand: give all of map_matrix_1..4, or none',6)
 !
         if(present(swapOrder))  call mqc_error(&
              'mqc_nef_set_expand: matrix-type should not recieve a swapOrder input',6)
@@ -17230,6 +19622,7 @@
           ia=1 ; ja=2 ; ka=3 ; la=4
           myOrder = [1,2,3,4]
         end if
+        if(haveMaps) then
         if(ia.eq.1) then
           s1 = size(map_matrix_1)
         else if(ja.eq.1) then
@@ -17266,7 +19659,7 @@
         else
           s4 = size(map_matrix_4)
         end if
-!
+        end if
         if(present(spinTypeKet)) then
           mySpinTypeKet = spinTypeKet
         else
@@ -17279,27 +19672,43 @@
           mySpinType = 'all'
         end if
 !          
+        if(haveMaps) then
         expectedRow = s1*s2
         expectedCol = s3*s4
-        if(NEFSet%NumSpace(1).ne.expectedRow.or.NEFSet%NumSpace(2).ne.expectedCol) &
+        end if
+        if(haveMaps.and.(mqc_nef_set_num_space(NEFSet,1).ne.expectedRow.or.&
+          mqc_nef_set_num_space(NEFSet,2).ne.expectedCol)) &
           call mqc_error_i(&
              'mqc_nef_set_expand: matrix cells'' row/col NumSpace does not '//&
              'match the expected sizes implied by map_matrix_1..4 and Order '//&
              '-- supplied maps do not match this NEF_Set''s actual per-cell '//&
              'content',6,&
-             'NEFSet%NumSpace(1)',NEFSet%NumSpace(1),'expectedRow',expectedRow,&
-             'NEFSet%NumSpace(2)',NEFSet%NumSpace(2),'expectedCol',expectedCol)
+             'NEFSet%NumSpace(1)',mqc_nef_set_num_space(NEFSet,1),'expectedRow',expectedRow,&
+             'NEFSet%NumSpace(2)',mqc_nef_set_num_space(NEFSet,2),'expectedCol',expectedCol)
         call NEFSetOut%init(NEFSet%NumI,NEFSet%NumJ,sameBraKetSpace=NEFSet%isSameBraKetSpace(),&
            symmetry=mqc_nef_pair_order_label(NEFSet%getSymm(),spinType,spinTypeKet,Order))
+        NEFSetOut%Grid = NEFSet%Grid
+        NEFSetOut%foldedGrid = NEFSet%foldedGrid
         do I = 1, NEFSet%NumI
           do J = 1, NEFSet%NumJ
             if(NEFSet%isZero(I,J)) cycle
-            call NEFSetOut%put(ref_NEFSet%Set_Matrix(I,J)%expand(&
-                 map_matrix_1,map_matrix_2,map_matrix_3,map_matrix_4,&
-                 spinType=mySpinType,spinTypeKet=mySpinTypeKet,Order=myOrder),I,J)
+            if(haveMaps) then
+              call NEFSetOut%put(ref_NEFSet%Set_Matrix(I,J)%expand(&
+                   map_matrix_1,map_matrix_2,map_matrix_3,map_matrix_4,&
+                   spinType=mySpinType,spinTypeKet=mySpinTypeKet,Order=myOrder),I,J)
+            else
+              call NEFSetOut%put(ref_NEFSet%Set_Matrix(I,J)%expand(spinType=spinType,&
+                   spinTypeKet=spinTypeKet,Order=myOrder),I,J)
+            end if
           end do
         end do
-        if(NEFSetOut%isOpen()) then
+        if(NEFSetOut%isOpen().and..not.haveMaps) then
+!         all cells zero: the axes of an expanded empty cell
+          call emptyMat%init(NEFSet%Space(1),colSpace=NEFSet%Space(2))
+          emptyR4 = emptyMat%expand(spinType=spinType,spinTypeKet=spinTypeKet,Order=myOrder)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'r4',[emptyR4%Space(1),emptyR4%Space(2),&
+            emptyR4%Space(3),emptyR4%Space(4)])
+        else if(NEFSetOut%isOpen()) then
           if(ia.eq.1) then
             outMap1 = map_matrix_1
           else if(ja.eq.1) then
@@ -17440,6 +19849,8 @@
              'mqc_nef_set_collapse: matrix-type should not recieve a Order input',6)
   !     (matrix <-> vector: the dagger reverses the vector index, label 'asymmetric')
       call NEFSetOut%init(NEFSet%NumI,NEFSet%NumJ,sameBraKetSpace=NEFSet%isSameBraKetSpace())
+      NEFSetOut%Grid = NEFSet%Grid
+      NEFSetOut%foldedGrid = NEFSet%foldedGrid
         do I = 1, NEFSet%NumI
           do J = 1, NEFSet%NumJ
             if(NEFSet%isZero(I,J)) cycle
@@ -17457,50 +19868,50 @@
           else
             mySwapOrder = .false.
           end if
-          allocate(outMap1(NEFSet%NumSpace(1)*NEFSet%NumSpace(2)))
+          allocate(outMap1(mqc_nef_set_num_space(NEFSet,1)*mqc_nef_set_num_space(NEFSet,2)))
           select case(trim(mySpinType))
           case('singlet')
-            do row = 1, NEFSet%NumSpace(1)
-              do col = 1, NEFSet%NumSpace(2)
-                id = (row-1)*NEFSet%NumSpace(2)+col
+            do row = 1, mqc_nef_set_num_space(NEFSet,1)
+              do col = 1, mqc_nef_set_num_space(NEFSet,2)
+                id = (row-1)*mqc_nef_set_num_space(NEFSet,2)+col
                 if(mySwapOrder) then
-                  outId = (col-1)*NEFSet%NumSpace(1)+row
+                  outId = (col-1)*mqc_nef_set_num_space(NEFSet,1)+row
                 else
                   outId = id
                 end if
                 call outMap1(outId)%init(&
-                     NEFSet%Size_vector_alpha_2(col)*NEFSet%Size_vector_alpha_1(row),0,&
-                     NEFSet%Size_vector_beta_2(col)*NEFSet%Size_vector_beta_1(row))
+                     NEFSet%Space(2)%Map%sizeAlpha(col)*NEFSet%Space(1)%Map%sizeAlpha(row),0,&
+                     NEFSet%Space(2)%Map%sizeBeta(col)*NEFSet%Space(1)%Map%sizeBeta(row))
               end do
             end do
           case('triplet')
-            do row = 1, NEFSet%NumSpace(1)
-              do col = 1, NEFSet%NumSpace(2)
-                id = (row-1)*NEFSet%NumSpace(2)+col
+            do row = 1, mqc_nef_set_num_space(NEFSet,1)
+              do col = 1, mqc_nef_set_num_space(NEFSet,2)
+                id = (row-1)*mqc_nef_set_num_space(NEFSet,2)+col
                 if(mySwapOrder) then
-                  outId = (col-1)*NEFSet%NumSpace(1)+row
+                  outId = (col-1)*mqc_nef_set_num_space(NEFSet,1)+row
                 else
                   outId = id
                 end if
                 call outMap1(outId)%init(&
-                     NEFSet%Size_vector_alpha_2(col)*NEFSet%Size_vector_beta_1(row),0,&
-                     NEFSet%Size_vector_beta_2(col)*NEFSet%Size_vector_alpha_1(row))
+                     NEFSet%Space(2)%Map%sizeAlpha(col)*NEFSet%Space(1)%Map%sizeBeta(row),0,&
+                     NEFSet%Space(2)%Map%sizeBeta(col)*NEFSet%Space(1)%Map%sizeAlpha(row))
               end do
             end do
           case('all','full')
-            do row = 1, NEFSet%NumSpace(1)
-              do col = 1, NEFSet%NumSpace(2)
-                id = (row-1)*NEFSet%NumSpace(2)+col
+            do row = 1, mqc_nef_set_num_space(NEFSet,1)
+              do col = 1, mqc_nef_set_num_space(NEFSet,2)
+                id = (row-1)*mqc_nef_set_num_space(NEFSet,2)+col
                 if(mySwapOrder) then
-                  outId = (col-1)*NEFSet%NumSpace(1)+row
+                  outId = (col-1)*mqc_nef_set_num_space(NEFSet,1)+row
                 else
                   outId = id
                 end if
                 call outMap1(outId)%init(&
-                     NEFSet%Size_vector_alpha_2(col)*NEFSet%Size_vector_alpha_1(row)+&
-                     NEFSet%Size_vector_alpha_2(col)*NEFSet%Size_vector_beta_1(row),0,&
-                     NEFSet%Size_vector_beta_2(col)*NEFSet%Size_vector_beta_1(row)+&
-                     NEFSet%Size_vector_beta_2(col)*NEFSet%Size_vector_alpha_1(row))
+                     NEFSet%Space(2)%Map%sizeAlpha(col)*NEFSet%Space(1)%Map%sizeAlpha(row)+&
+                     NEFSet%Space(2)%Map%sizeAlpha(col)*NEFSet%Space(1)%Map%sizeBeta(row),0,&
+                     NEFSet%Space(2)%Map%sizeBeta(col)*NEFSet%Space(1)%Map%sizeBeta(row)+&
+                     NEFSet%Space(2)%Map%sizeBeta(col)*NEFSet%Space(1)%Map%sizeAlpha(row))
               end do
             end do
           case default
@@ -17515,6 +19926,8 @@
              'mqc_nef_set_collapse: r4-type should not recieve a swapOrder input',6)
         call NEFSetOut%init(NEFSet%NumI,NEFSet%NumJ,sameBraKetSpace=NEFSet%isSameBraKetSpace(),&
            symmetry=mqc_nef_pair_order_label(NEFSet%getSymm(),spinType,spinTypeKet,Order))
+        NEFSetOut%Grid = NEFSet%Grid
+        NEFSetOut%foldedGrid = NEFSet%foldedGrid
         do I = 1, NEFSet%NumI
           do J = 1, NEFSet%NumJ
             if(NEFSet%isZero(I,J)) cycle
@@ -17628,10 +20041,10 @@
         integer,intent(in)::axis,idx
         integer::sz
         select case(axis)
-        case(1); sz = NEFSet%Size_vector_alpha_1(idx)
-        case(2); sz = NEFSet%Size_vector_alpha_2(idx)
-        case(3); sz = NEFSet%Size_vector_alpha_3(idx)
-        case(4); sz = NEFSet%Size_vector_alpha_4(idx)
+        case(1); sz = NEFSet%Space(1)%Map%sizeAlpha(idx)
+        case(2); sz = NEFSet%Space(2)%Map%sizeAlpha(idx)
+        case(3); sz = NEFSet%Space(3)%Map%sizeAlpha(idx)
+        case(4); sz = NEFSet%Space(4)%Map%sizeAlpha(idx)
         end select
         end function axisAlphaSize
 !
@@ -17640,10 +20053,10 @@
         integer,intent(in)::axis,idx
         integer::sz
         select case(axis)
-        case(1); sz = NEFSet%Size_vector_beta_1(idx)
-        case(2); sz = NEFSet%Size_vector_beta_2(idx)
-        case(3); sz = NEFSet%Size_vector_beta_3(idx)
-        case(4); sz = NEFSet%Size_vector_beta_4(idx)
+        case(1); sz = NEFSet%Space(1)%Map%sizeBeta(idx)
+        case(2); sz = NEFSet%Space(2)%Map%sizeBeta(idx)
+        case(3); sz = NEFSet%Space(3)%Map%sizeBeta(idx)
+        case(4); sz = NEFSet%Space(4)%Map%sizeBeta(idx)
         end select
         end function axisBetaSize
 !
@@ -17651,7 +20064,7 @@
         implicit none
         integer,intent(in)::axis
         integer::n
-        n = NEFSet%NumSpace(axis)
+        n = mqc_nef_set_num_space(NEFSet,axis)
         end function axisNumSpace
 !
       end function mqc_nef_set_collapse
@@ -17822,6 +20235,8 @@
       type(mqc_nef_r4)::NEFR4Out
       type(mqc_scf_eigenvalues),dimension(:),allocatable::New_Map_1,New_Map_2,New_Map_3,New_Map_4
       type(mqc_scalar)::tmpScalar
+      type(mqc_nef_space)::gridAxis,rowAxis,colAxis
+      type(mqc_nef_space),dimension(4)::r4Axes
 !
       if(present(jointIJ)) then
         myJointIJ = jointIJ
@@ -17849,16 +20264,16 @@
 !
       select case(trim(NEFSet%Type()))
       case('vector')
-        origNumSpace = NEFSet%NumSpace(1)
+        origNumSpace = mqc_nef_set_num_space(NEFSet,1)
         if(myJointIJ) then
           allocate(New_Map_1(myNumI*myNumJ*origNumSpace))
           do outerIdx = 1, myNumI*myNumJ
             do b = 1, origNumSpace
               call New_Map_1((outerIdx-1)*origNumSpace+b)%init(&
-                   NEFSet%Size_vector_alpha_1(b),0,lengthBeta=NEFSet%Size_vector_beta_1(b))
+                   NEFSet%Space(1)%Map%sizeAlpha(b),0,lengthBeta=NEFSet%Space(1)%Map%sizeBeta(b))
             end do
           end do
-          call NEFVecOut%init(New_Map_1)
+          call NEFVecOut%init(mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'full'))
           outSymm = 'asymmetric'
           outSBK = .false.
           do I = 1, myNumI
@@ -17881,7 +20296,7 @@
           do I = 1, myNumI
             do b = 1, origNumSpace
               call New_Map_1((I-1)*origNumSpace+b)%init(&
-                   NEFSet%Size_vector_alpha_1(b),0,lengthBeta=NEFSet%Size_vector_beta_1(b))
+                   NEFSet%Space(1)%Map%sizeAlpha(b),0,lengthBeta=NEFSet%Space(1)%Map%sizeBeta(b))
             end do
           end do
 !         J is a spin-free column (alpha slot only): alpha rows go to the alpha
@@ -17893,7 +20308,9 @@
 !         rows (I,u), columns J: bra x ket kept, no dagger pairing ('asymmetric')
           outSymm = 'asymmetric'
           outSBK = NEFSet%isSameBraKetSpace()
-          call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,sameBraKet=outSBK)
+          call gridAxis%init(New_Map_2,spinFree=.false.)
+          call NEFMatOut%init(mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'row'),&
+            colSpace=gridAxis,sameBraKet=outSBK)
           do I = 1, myNumI
             do J = 1, myNumJ
               if(NEFSet%isZero(I,J)) cycle
@@ -17903,13 +20320,13 @@
                 blkCV => cellVector%iref(b)
                 newRowId = (I-1)*origNumSpace+b
                 call blockTmp%init(&
-                     NEFSet%Size_vector_alpha_1(b),NEFSet%Size_vector_beta_1(b),&
+                     NEFSet%Space(1)%Map%sizeAlpha(b),NEFSet%Space(1)%Map%sizeBeta(b),&
                      nAlpha2=1,nBeta2=0)
-                do ka = 1, NEFSet%Size_vector_alpha_1(b)
+                do ka = 1, NEFSet%Space(1)%Map%sizeAlpha(b)
                   tmpScalar = blkCV%at(ka,'alpha')
                   call blockTmp%put(tmpScalar,ka,1_int64,'aa')
                 end do
-                do ka = 1, NEFSet%Size_vector_beta_1(b)
+                do ka = 1, NEFSet%Space(1)%Map%sizeBeta(b)
                   tmpScalar = blkCV%at(ka,'beta')
                   call blockTmp%put(tmpScalar,ka,1_int64,'ab')
                 end do
@@ -17922,21 +20339,21 @@
         end if
 !
       case('matrix')
-        origNumSpace_row = NEFSet%NumSpace(1)
-        origNumSpace_col = NEFSet%NumSpace(2)
+        origNumSpace_row = mqc_nef_set_num_space(NEFSet,1)
+        origNumSpace_col = mqc_nef_set_num_space(NEFSet,2)
         if(.not.myJointIJ) then
           allocate(New_Map_1(myNumI*origNumSpace_row))
           do I = 1, myNumI
             do r = 1, origNumSpace_row
               call New_Map_1((I-1)*origNumSpace_row+r)%init(&
-                   NEFSet%Size_vector_alpha_1(r),0,lengthBeta=NEFSet%Size_vector_beta_1(r))
+                   NEFSet%Space(1)%Map%sizeAlpha(r),0,lengthBeta=NEFSet%Space(1)%Map%sizeBeta(r))
             end do
           end do
           allocate(New_Map_2(myNumJ*origNumSpace_col))
           do J = 1, myNumJ
             do c = 1, origNumSpace_col
               call New_Map_2((J-1)*origNumSpace_col+c)%init(&
-                   NEFSet%Size_vector_alpha_2(c),0,lengthBeta=NEFSet%Size_vector_beta_2(c))
+                   NEFSet%Space(2)%Map%sizeAlpha(c),0,lengthBeta=NEFSet%Space(2)%Map%sizeBeta(c))
             end do
           end do
         else
@@ -17948,25 +20365,25 @@
             do G = 1, myNumI*myNumJ
               do r = 1, origNumSpace_row
                 call New_Map_1((G-1)*origNumSpace_row+r)%init(&
-                     NEFSet%Size_vector_alpha_1(r),0,lengthBeta=NEFSet%Size_vector_beta_1(r))
+                     NEFSet%Space(1)%Map%sizeAlpha(r),0,lengthBeta=NEFSet%Space(1)%Map%sizeBeta(r))
               end do
             end do
             allocate(New_Map_2(origNumSpace_col))
             do c = 1, origNumSpace_col
               call New_Map_2(c)%init(&
-                   NEFSet%Size_vector_alpha_2(c),0,lengthBeta=NEFSet%Size_vector_beta_2(c))
+                   NEFSet%Space(2)%Map%sizeAlpha(c),0,lengthBeta=NEFSet%Space(2)%Map%sizeBeta(c))
             end do
           else
             allocate(New_Map_1(origNumSpace_row))
             do r = 1, origNumSpace_row
               call New_Map_1(r)%init(&
-                   NEFSet%Size_vector_alpha_1(r),0,lengthBeta=NEFSet%Size_vector_beta_1(r))
+                   NEFSet%Space(1)%Map%sizeAlpha(r),0,lengthBeta=NEFSet%Space(1)%Map%sizeBeta(r))
             end do
             allocate(New_Map_2(myNumI*myNumJ*origNumSpace_col))
             do G = 1, myNumI*myNumJ
               do c = 1, origNumSpace_col
                 call New_Map_2((G-1)*origNumSpace_col+c)%init(&
-                     NEFSet%Size_vector_alpha_2(c),0,lengthBeta=NEFSet%Size_vector_beta_2(c))
+                     NEFSet%Space(2)%Map%sizeAlpha(c),0,lengthBeta=NEFSet%Space(2)%Map%sizeBeta(c))
               end do
             end do
           end if
@@ -17976,8 +20393,17 @@
         outSymm = 'asymmetric'
         if(.not.myJointIJ) outSymm = NEFSet%getSymm()
         outSBK = (NEFSet%isSameBraKetSpace().and..not.myJointIJ)
-        call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,symmetry=outSymm,&
-             sameBraKet=outSBK)
+        if(.not.myJointIJ) then
+          rowAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'row')
+          colAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(2),'col')
+        else if(myJointAxis.eq.1) then
+          rowAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'full')
+          colAxis = NEFSet%Space(2)
+        else
+          rowAxis = NEFSet%Space(1)
+          colAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(2),'full')
+        end if
+        call NEFMatOut%init(rowAxis,colSpace=colAxis,symmetry=outSymm,sameBraKet=outSBK)
         do I = 1, myNumI
           do J = 1, myNumJ
             if(NEFSet%isZero(I,J)) cycle
@@ -18005,10 +20431,10 @@
         call NEFSetOut%put(NEFMatOut,1,1)
 !
       case('r4')
-        origNumSpace1 = NEFSet%NumSpace(1)
-        origNumSpace2 = NEFSet%NumSpace(2)
-        origNumSpace3 = NEFSet%NumSpace(3)
-        origNumSpace4 = NEFSet%NumSpace(4)
+        origNumSpace1 = mqc_nef_set_num_space(NEFSet,1)
+        origNumSpace2 = mqc_nef_set_num_space(NEFSet,2)
+        origNumSpace3 = mqc_nef_set_num_space(NEFSet,3)
+        origNumSpace4 = mqc_nef_set_num_space(NEFSet,4)
         axisNumSpace = [origNumSpace1,origNumSpace2,origNumSpace3,origNumSpace4]
         foldGridSize = 1
         if(.not.myJointIJ) then
@@ -18033,7 +20459,7 @@
         do kk = 1, foldGridSize(1)
           do b1 = 1, axisNumSpace(1)
             call New_Map_1((kk-1)*axisNumSpace(1)+b1)%init(&
-                 NEFSet%Size_vector_alpha_1(b1),0,lengthBeta=NEFSet%Size_vector_beta_1(b1))
+                 NEFSet%Space(1)%Map%sizeAlpha(b1),0,lengthBeta=NEFSet%Space(1)%Map%sizeBeta(b1))
           end do
         end do
 !
@@ -18041,7 +20467,7 @@
         do kk = 1, foldGridSize(2)
           do b2 = 1, axisNumSpace(2)
             call New_Map_2((kk-1)*axisNumSpace(2)+b2)%init(&
-                 NEFSet%Size_vector_alpha_2(b2),0,lengthBeta=NEFSet%Size_vector_beta_2(b2))
+                 NEFSet%Space(2)%Map%sizeAlpha(b2),0,lengthBeta=NEFSet%Space(2)%Map%sizeBeta(b2))
           end do
         end do
 !
@@ -18049,7 +20475,7 @@
         do kk = 1, foldGridSize(3)
           do b3 = 1, axisNumSpace(3)
             call New_Map_3((kk-1)*axisNumSpace(3)+b3)%init(&
-                 NEFSet%Size_vector_alpha_3(b3),0,lengthBeta=NEFSet%Size_vector_beta_3(b3))
+                 NEFSet%Space(3)%Map%sizeAlpha(b3),0,lengthBeta=NEFSet%Space(3)%Map%sizeBeta(b3))
           end do
         end do
 !
@@ -18057,7 +20483,7 @@
         do kk = 1, foldGridSize(4)
           do b4 = 1, axisNumSpace(4)
             call New_Map_4((kk-1)*axisNumSpace(4)+b4)%init(&
-                 NEFSet%Size_vector_alpha_4(b4),0,lengthBeta=NEFSet%Size_vector_beta_4(b4))
+                 NEFSet%Space(4)%Map%sizeAlpha(b4),0,lengthBeta=NEFSet%Space(4)%Map%sizeBeta(b4))
           end do
         end do
 !
@@ -18067,7 +20493,16 @@
         outSymm = 'asymmetric'
         if(.not.myJointIJ.and.myIAxisR4+myJAxisR4.eq.5) outSymm = NEFSet%getSymm()
         outSBK = (NEFSet%isSameBraKetSpace().and..not.myJointIJ)
-        call NEFR4Out%init(New_Map_1,New_Map_2,New_Map_3,New_Map_4,symmetry=outSymm,&
+        do kk = 1, 4
+          r4Axes(kk) = NEFSet%Space(kk)
+          if(.not.myJointIJ) then
+            if(kk.eq.myIAxisR4) r4Axes(kk) = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(kk),'row')
+            if(kk.eq.myJAxisR4) r4Axes(kk) = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(kk),'col')
+          else if(kk.eq.myJointAxis) then
+            r4Axes(kk) = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(kk),'full')
+          end if
+        end do
+        call NEFR4Out%init(r4Axes(1),r4Axes(2),r4Axes(3),r4Axes(4),symmetry=outSymm,&
              sameBraKet=outSBK)
         do I = 1, myNumI
           do J = 1, myNumJ
@@ -18126,6 +20561,7 @@
         call mqc_error_A('mqc_nef_set_outer_collapse: NEF_Set is open (holds no elements)',&
              6,'Array_Type',NEFSet%Type())
       end select
+      call mqc_nef_set_fold_grid(NEFSetOut,NEFSet)
 !
       end function mqc_nef_set_outer_collapse
 !
@@ -18225,11 +20661,15 @@
       type(mqc_nef_matrix)::cellMatrix,NEFMatOut
       type(mqc_nef_r4),target::cellR4
       type(mqc_nef_r4)::NEFR4Out
-      type(mqc_scf_eigenvalues),dimension(:),allocatable::New_Map_1,New_Map_2,New_Map_3,New_Map_4
+      type(mqc_scf_eigenvalues),dimension(:),allocatable::New_Map_2
+      type(mqc_nef_space)::gridAxis,rowAxis,colAxis
       type(mqc_scalar)::tmpScalar
       type(mqc_nef_merge_acc),dimension(:,:),allocatable::mergeAcc
       type(mqc_matrix)::fullM
       integer(kind=int64)::nAr,nBr,nAc,nBc
+      type(mqc_nef_space),dimension(4)::r4Axes
+      logical,dimension(4)::r4Folded
+      integer,dimension(4)::r4Q
 !
       if(present(jointIJ)) then
         myJointIJ = jointIJ
@@ -18257,16 +20697,11 @@
 !
       select case(trim(NEFSet%Type()))
       case('vector')
-        origNumSpace = NEFSet%NumSpace(1)
+        origNumSpace = mqc_nef_set_num_space(NEFSet,1)
         if(myJointIJ) then
-          allocate(New_Map_1(origNumSpace))
-          do b = 1, origNumSpace
-            call New_Map_1(b)%init(&
-                 NEFSet%Size_vector_alpha_1(b)*myNumI*myNumJ,0,&
-                 lengthBeta=NEFSet%Size_vector_beta_1(b)*myNumI*myNumJ)
-          end do
+!         one axis, the cell axis merged over every (I,J) copy
           started=.false.
-          call NEFVecOut%init(New_Map_1)
+          call NEFVecOut%init(mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'full',merged=.true.))
           outSymm = 'asymmetric'
           outSBK = .false.
           do b = 1, origNumSpace
@@ -18280,18 +20715,18 @@
                 started=.true.
                 if (.not.vecStarted) then
                    blkE = blkEEmpty
-                   call blkE%init(NEFVecOut%Size_vector_alpha(b),&
-                                      0.0,lengthBeta=NEFVecOut%Size_vector_beta(b))
+                   call blkE%init(NEFVecOut%Space%spaceSize(b,'a'),&
+                                      0.0,lengthBeta=NEFVecOut%Space%spaceSize(b,'b'))
                 end if
                 vecStarted = .true.
                 !!! THIS BLOCK should be a vput in mqc_est !!!
-                outerIdx = ((I-1)*myNumJ+J-1)*NEFSet%Size_vector_alpha_1(b)
-                do b1 = 1, NEFSet%Size_vector_alpha_1(b)
+                outerIdx = ((I-1)*myNumJ+J-1)*NEFSet%Space(1)%Map%sizeAlpha(b)
+                do b1 = 1, NEFSet%Space(1)%Map%sizeAlpha(b)
                   call blkE%put(&
                        blkCV%at(b1,'alpha'),b1+outerIdx,'alpha')
                 end do
-                outerIdxb = ((I-1)*myNumJ+J-1)*NEFSet%Size_vector_beta_1(b)
-                do b1 = 1, NEFSet%Size_vector_beta_1(b)
+                outerIdxb = ((I-1)*myNumJ+J-1)*NEFSet%Space(1)%Map%sizeBeta(b)
+                do b1 = 1, NEFSet%Space(1)%Map%sizeBeta(b)
                   call blkE%put(&
                        blkCV%at(b1,'beta'),b1+outerIdxb,'beta')
                 end do
@@ -18304,27 +20739,24 @@
           if (started) then 
             call NEFSetOut%put(NEFVecOut,1,1)
           else
-            call mqc_nef_set_allocate(NEFSetOut,'vector',Map_Matrix_1=New_Map_1)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'vector',[NEFVecOut%Space])
           end if
         else
-          allocate(New_Map_1(origNumSpace))
-          allocate(New_Map_2(1))
-          do b = 1, origNumSpace
-            call New_Map_1(b)%init(&
-                            NEFSet%Size_vector_alpha_1(b)*myNumI,0,&
-                 lengthBeta=NEFSet%Size_vector_beta_1(b)*myNumI)
-          end do
-          call New_Map_2(1)%init(myNumJ,0,lengthBeta=0)
+!         rows: the cell axis merged over I; columns: J (one element per J)
 !         rows (I,u), columns J: bra x ket kept, no dagger pairing ('asymmetric')
+          allocate(New_Map_2(1))
+          call New_Map_2(1)%init(myNumJ,0,lengthBeta=0)
           outSymm = 'asymmetric'
           outSBK = NEFSet%isSameBraKetSpace()
-          call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,sameBraKet=outSBK)
+          call gridAxis%init(New_Map_2,spinFree=.false.)
+          call NEFMatOut%init(mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'row',merged=.true.),&
+            colSpace=gridAxis,sameBraKet=outSBK)
           started=.false.
           do b = 1, origNumSpace
             blockStarted = .false.
             do I = 1, myNumI
-              outerIdx = (I-1)*NEFSet%Size_vector_alpha_1(b)
-              outerIdxb = (I-1)*NEFSet%Size_vector_beta_1(b)
+              outerIdx = (I-1)*NEFSet%Space(1)%Map%sizeAlpha(b)
+              outerIdxb = (I-1)*NEFSet%Space(1)%Map%sizeBeta(b)
               do J = 1, myNumJ
                 if(NEFSet%isZero(I,J)) cycle
                 cellVector = NEFSet%atVector(I,J)
@@ -18332,16 +20764,16 @@
                 blkCV => cellVector%iref(b)
                 started=.true.
                 if (.not.blockStarted)&
-                   call blockTmp%init(NEFMatOut%Size_vector_alpha_row(b),&
-                                      NEFMatOut%Size_vector_beta_row(b),&
+                   call blockTmp%init(NEFMatOut%SpaceRow%Map%sizeAlpha(b),&
+                                      NEFMatOut%SpaceRow%Map%sizeBeta(b),&
                                       0.0,'',myNumJ,0)
                 blockStarted = .true.
                 !!! THIS BLOCK should be a mput in mqc_est !!!
-                do b1 = 1, NEFSet%Size_vector_alpha_1(b)
+                do b1 = 1, NEFSet%Space(1)%Map%sizeAlpha(b)
                   call blockTmp%put(&
                        blkCV%at(b1,'alpha'),b1+outerIdx,J,'alpha')
                 end do
-                do b1 = 1, NEFSet%Size_vector_beta_1(b)
+                do b1 = 1, NEFSet%Space(1)%Map%sizeBeta(b)
                   call blockTmp%put(&
                        blkCV%at(b1,'beta'),b1+outerIdxb,J,'alphaBeta')
                 end do
@@ -18354,59 +20786,33 @@
           if (started) then 
             call NEFSetOut%put(NEFMatOut,1,1)
           else
-            call mqc_nef_set_allocate(NEFSetOut,'matrix',Map_Matrix_1=New_Map_1,Map_Matrix_2=New_Map_2)
+            call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[NEFMatOut%SpaceRow,NEFMatOut%SpaceCol])
           end if
         end if
 !
       case('matrix')
-        origNumSpace_row = NEFSet%NumSpace(1)
-        origNumSpace_col = NEFSet%NumSpace(2)
-        allocate(New_Map_1(origNumSpace_row))
-        allocate(New_Map_2(origNumSpace_col))
+        origNumSpace_row = mqc_nef_set_num_space(NEFSet,1)
+        origNumSpace_col = mqc_nef_set_num_space(NEFSet,2)
+        if(myJointIJ.and.myJointAxis.ne.1.and.myJointAxis.ne.2) call mqc_error_i(&
+             'mqc_nef_set_outer_merge_space: jointAxis out-of-bounds for matrix',6,&
+             'jointAxis',myJointAxis)
+!       folded axes: the cell axis merged over I (rows), J (columns) or (I,J) (joint axis)
         if(.not.myJointIJ) then
-          do r = 1, origNumSpace_row
-            call New_Map_1(r)%init(&
-                            NEFSet%Size_vector_alpha_1(r)*myNumI,0,&
-                 lengthBeta=NEFSet%Size_vector_beta_1(r)*myNumI)
-          end do
-          do c = 1, origNumSpace_col
-            call New_Map_2(c)%init(&
-                            NEFSet%Size_vector_alpha_2(c)*myNumJ,0,&
-                 lengthBeta=NEFSet%Size_vector_beta_2(c)*myNumJ)
-          end do
+          rowAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'row',merged=.true.)
+          colAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(2),'col',merged=.true.)
+        else if(myJointAxis.eq.1) then
+          rowAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(1),'full',merged=.true.)
+          colAxis = NEFSet%Space(2)
         else
-          if(myJointAxis.ne.1.and.myJointAxis.ne.2) call mqc_error_i(&
-               'mqc_nef_set_outer_collapse: jointAxis out-of-bounds for matrix',6,&
-               'jointAxis',myJointAxis)
-          if(myJointAxis.eq.1) then
-            do r = 1, origNumSpace_row
-              call New_Map_1(r)%init(&
-                              NEFSet%Size_vector_alpha_1(r)*myNumI*myNumJ,0,&
-                   lengthBeta=NEFSet%Size_vector_beta_1(r)*myNumI*myNumJ)
-            end do
-            do c = 1, origNumSpace_col
-              call New_Map_2(c)%init(&
-                   NEFSet%Size_vector_alpha_2(c),0,lengthBeta=NEFSet%Size_vector_beta_2(c))
-            end do
-          else
-            do r = 1, origNumSpace_row
-              call New_Map_1(r)%init(&
-                   NEFSet%Size_vector_alpha_1(r),0,lengthBeta=NEFSet%Size_vector_beta_1(r))
-            end do
-            do c = 1, origNumSpace_col
-              call New_Map_2(c)%init(&
-                              NEFSet%Size_vector_alpha_2(c)*myNumI*myNumJ,0,&
-                   lengthBeta=NEFSet%Size_vector_beta_2(c)*myNumI*myNumJ)
-            end do
-          end if
+          rowAxis = NEFSet%Space(1)
+          colAxis = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(2),'full',merged=.true.)
         end if
 !       Grid -> object symmetry (rule G): I folded into the rows and J into the columns
 !       keeps the set label and gives a <Psi|O|Psi>-like matrix; a joint index does not.
         outSymm = 'asymmetric'
         if(.not.myJointIJ) outSymm = NEFSet%getSymm()
         outSBK = (NEFSet%isSameBraKetSpace().and..not.myJointIJ)
-        call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,symmetry=outSymm,&
-             sameBraKet=outSBK)
+        call NEFMatOut%init(rowAxis,colSpace=colAxis,symmetry=outSymm,sameBraKet=outSBK)
         started=.false.
 !       One pass over the cells: each cell's NEF_Matrix is copied once (not once per output
 !       block), and each of its space blocks is placed as whole spin-block slices into the dense
@@ -18425,30 +20831,30 @@
                 if(cellMatrix%isBlockZero(r,c)) cycle
                 cellBlk = cellMatrix%iat(r,c)
                 started=.true.
-                nAr = NEFMatOut%Size_vector_alpha_row(r)
-                nBr = NEFMatOut%Size_vector_beta_row(r)
-                nAc = NEFMatOut%Size_vector_alpha_col(c)
-                nBc = NEFMatOut%Size_vector_beta_col(c)
+                nAr = NEFMatOut%SpaceRow%Map%sizeAlpha(r)
+                nBr = NEFMatOut%SpaceRow%Map%sizeBeta(r)
+                nAc = NEFMatOut%SpaceCol%Map%sizeAlpha(c)
+                nBc = NEFMatOut%SpaceCol%Map%sizeBeta(c)
                 if(.not.mergeAcc(r,c)%started) then
                   allocate(mergeAcc(r,c)%R(nAr+nBr,nAc+nBc))
                   mergeAcc(r,c)%R = 0.0
                   mergeAcc(r,c)%started = .true.
                 end if
                 if(.not.myJointIJ) then
-                  newRowId = (I-1)*NEFSet%Size_vector_alpha_1(r)
-                  newRowIdb = (I-1)*NEFSet%Size_vector_beta_1(r)
-                  newColId = (J-1)*NEFSet%Size_vector_alpha_2(c)
-                  newColIdb = (J-1)*NEFSet%Size_vector_beta_2(c)
+                  newRowId = (I-1)*NEFSet%Space(1)%Map%sizeAlpha(r)
+                  newRowIdb = (I-1)*NEFSet%Space(1)%Map%sizeBeta(r)
+                  newColId = (J-1)*NEFSet%Space(2)%Map%sizeAlpha(c)
+                  newColIdb = (J-1)*NEFSet%Space(2)%Map%sizeBeta(c)
                 else if(myJointAxis.eq.1) then
-                  newRowId = (G-1)*NEFSet%Size_vector_alpha_1(r)
-                  newRowIdb = (G-1)*NEFSet%Size_vector_beta_1(r)
+                  newRowId = (G-1)*NEFSet%Space(1)%Map%sizeAlpha(r)
+                  newRowIdb = (G-1)*NEFSet%Space(1)%Map%sizeBeta(r)
                   newColId = 0
                   newColIdb = 0
                 else
                   newRowId = 0
                   newRowIdb = 0
-                  newColId = (G-1)*NEFSet%Size_vector_alpha_2(c)
-                  newColIdb = (G-1)*NEFSet%Size_vector_beta_2(c)
+                  newColId = (G-1)*NEFSet%Space(2)%Map%sizeAlpha(c)
+                  newColIdb = (G-1)*NEFSet%Space(2)%Map%sizeBeta(c)
                 end if
                 call mqc_nef_merge_place(mergeAcc(r,c),cellBlk%getBlock('alpha'),newRowId,newColId)
                 call mqc_nef_merge_place(mergeAcc(r,c),cellBlk%getBlock('beta'),nAr+newRowIdb,&
@@ -18467,10 +20873,10 @@
           do c = 1, origNumSpace_col
             if(mergeAcc(r,c)%started) then
               blkM = blkMEmpty
-              call blkM%init(NEFMatOut%Size_vector_alpha_row(r),&
-                             NEFMatOut%Size_vector_beta_row(r),&
-                             0.0,'',NEFMatOut%Size_vector_alpha_col(c),&
-                             NEFMatOut%Size_vector_beta_col(c))
+              call blkM%init(NEFMatOut%SpaceRow%Map%sizeAlpha(r),&
+                             NEFMatOut%SpaceRow%Map%sizeBeta(r),&
+                             0.0,'',NEFMatOut%SpaceCol%Map%sizeAlpha(c),&
+                             NEFMatOut%SpaceCol%Map%sizeBeta(c))
               if(mergeAcc(r,c)%isCmplx) then
                 call MQC_Array_To_Matrix(fullM,mergeAcc(r,c)%C,Classify=.false.)
               else
@@ -18485,16 +20891,64 @@
         if (started) then 
           call NEFSetOut%put(NEFMatOut,1,1)
         else
-          call mqc_nef_set_allocate(NEFSetOut,'matrix',Map_Matrix_1=New_Map_1,Map_Matrix_2=New_Map_2)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',[NEFMatOut%SpaceRow,NEFMatOut%SpaceCol])
         end if
 !
       case('r4')
-        call mqc_error('mqc_nef_set_outer_merge_space: r4 case not yet implemented',6)
+!       S2: the folded axes are merged copies (copy k inside each block after copies 1..k-1,
+!       per spin slot); elements are moved one by one (MQC_NEF_R4_Merge_Move). Labels as
+!       outerCollapse: the operator label is kept only for I and J on a pairing (1,4)/(2,3).
+        if(.not.myJointIJ) then
+          if(myIAxisR4.lt.1.or.myIAxisR4.gt.4.or.myJAxisR4.lt.1.or.myJAxisR4.gt.4.or.&
+            myIAxisR4.eq.myJAxisR4) call mqc_error_i('mqc_nef_set_outer_merge_space: IAxisR4 and JAxisR4 must be '//&
+            'distinct axes 1-4',6,'IAxisR4',myIAxisR4,'JAxisR4',myJAxisR4)
+        else if(myJointAxis.lt.1.or.myJointAxis.gt.4) then
+          call mqc_error_i('mqc_nef_set_outer_merge_space: jointAxis out-of-bounds for r4',6,'jointAxis',myJointAxis)
+        end if
+        outSymm = 'asymmetric'
+        if(.not.myJointIJ.and.myIAxisR4+myJAxisR4.eq.5) outSymm = NEFSet%getSymm()
+        outSBK = (NEFSet%isSameBraKetSpace().and..not.myJointIJ)
+        do kk = 1, 4
+          r4Axes(kk) = NEFSet%Space(kk)
+          r4Folded(kk) = .false.
+          if(.not.myJointIJ) then
+            if(kk.eq.myIAxisR4) then
+              r4Axes(kk) = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(kk),'row',merged=.true.)
+              r4Folded(kk) = .true.
+            else if(kk.eq.myJAxisR4) then
+              r4Axes(kk) = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(kk),'col',merged=.true.)
+              r4Folded(kk) = .true.
+            end if
+          else if(kk.eq.myJointAxis) then
+            r4Axes(kk) = mqc_nef_fold_axis(NEFSet%Grid,NEFSet%Space(kk),'full',merged=.true.)
+            r4Folded(kk) = .true.
+          end if
+        end do
+        call NEFR4Out%init(r4Axes(1),r4Axes(2),r4Axes(3),r4Axes(4),symmetry=outSymm,&
+             sameBraKet=outSBK)
+        started = .false.
+        do I = 1, myNumI
+          do J = 1, myNumJ
+            if(NEFSet%isZero(I,J)) cycle
+            cellR4 = NEFSet%atR4(int(I),int(J))
+            r4Q = mqc_nef_r4_copy_index(myJointIJ,myJointAxis,myIAxisR4,myJAxisR4,int(I),int(J),&
+              int(myNumJ))
+            call mqc_nef_r4_merge_move(cellR4,NEFR4Out,r4Folded,r4Q,.false.,.true.)
+            started = .true.
+          end do
+        end do
+        call NEFSetOut%init(1,1,sameBraKetSpace=outSBK,symmetry=outSymm)
+        if(started) then
+          call NEFSetOut%put(NEFR4Out,1,1)
+        else
+          call mqc_nef_set_allocate_axes(NEFSetOut,'r4',r4Axes)
+        end if
 !
       case default
         call mqc_error_A('mqc_nef_set_outer_collapse: NEF_Set is open (holds no elements)',&
              6,'Array_Type',NEFSet%Type())
       end select
+      call mqc_nef_set_fold_grid(NEFSetOut,NEFSet)
 !
       end function mqc_nef_set_outer_merge_space
 !
@@ -18569,11 +21023,15 @@
 !>
 !>    MQC_NEF_Set_Outer_Unmerge_Space takes the single merged NEF_Vector/
 !>    NEF_Matrix produced by MQC_NEF_Set_Outer_Merge_Space and splits it
-!>    back into the original (NumI x NumJ) grid of per-cell objects, using
-!>    a template NEF_Set (the original, pre-merge NEF_Set) to recover the
-!>    grid size and the per-block alpha/beta lengths needed to slice the
-!>    merged object apart. jointIJ/jointAxis must match whatever was passed
-!>    to the forward merge call.
+!>    back into the original (NumI x NumJ) grid of per-cell objects.
+!>    Without a template, the grid shape comes from the folded grid and
+!>    each cell axis is the matching copy of the merged-copies axis
+!>    (getCopy), with its positions inside each merged block; a merged
+!>    matrix whose columns are not merged and no joint index is split as
+!>    a vector Set (rows merged over I, columns J). With a template (the
+!>    original, pre-merge NEF_Set), its grid size and axes are used, as
+!>    before. jointIJ/jointAxis must match whatever was passed to the
+!>    forward merge call.
 !>
 !>    \endverbatim
 !
@@ -18587,9 +21045,9 @@
 !>
 !>    \param[in] template
 !>    \verbatim
-!>        template is Class(MQC_NEF_Set)
-!>        The original, pre-merge NEF_Set (NumI, NumJ, NumSpace and the
-!>        per-block Size_vector_* arrays are read from this object).
+!>        template is Class(MQC_NEF_Set),Optional
+!>        The original, pre-merge NEF_Set (grid size and cell axes are read
+!>        from this object). Absent: from the folded grid and merged copies.
 !>    \endverbatim
 !
 !     Authors:
@@ -18597,48 +21055,99 @@
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_set_outer_unmerge_space(mergedSet,template,jointIJ,jointAxis) result(NEFSetOut)
+      function mqc_nef_set_outer_unmerge_space(mergedSet,template,jointIJ,jointAxis,IAxisR4,JAxisR4) &
+        result(NEFSetOut)
 !
       implicit none
       character(len=16)::outSymm
       logical::outSBK
       type(mqc_scf_integral)::mergedBlock,cellBlock
-      class(mqc_nef_set),intent(in)::mergedSet,template
+      class(mqc_nef_set),intent(in)::mergedSet
+      class(mqc_nef_set),intent(in),optional::template
       logical,intent(in),optional::jointIJ
       integer,intent(in),optional::jointAxis
+      integer,intent(in),optional::IAxisR4,JAxisR4
+      integer::myIAxisR4,myJAxisR4,kk
+      type(mqc_nef_r4)::mergedR4,cellR4Out,emptyR4
+      type(mqc_nef_space),dimension(4)::tplAx,cellAx
+      logical,dimension(4)::r4Folded
+      integer,dimension(4)::r4Q
       type(mqc_nef_set)::NEFSetOut
-      logical::myJointIJ
-      integer::myJointAxis
+      logical::myJointIJ,haveTemplate,rowFolded,colFolded
+      integer::myJointAxis,kRow,kCol,nRa,nRb,nCa,nCb
+      character(len=16)::cellType
       integer(kind=int64)::I,J,myNumI,myNumJ,G
       integer(kind=int64)::b,origNumSpace,outerIdxAlpha,outerIdxBeta,b1,b2
       integer(kind=int64)::r,c,origNumSpace_row,origNumSpace_col
-      integer(kind=int64)::newRowId,newRowIdb,newColId,newColIdb,origId
+      integer(kind=int64)::newRowId,newRowIdb,newColId,newColIdb
       type(mqc_nef_vector)::cellVector
       type(mqc_nef_vector),target::mergedVec
       type(mqc_scf_eigenvalues),pointer::blkMV
       type(mqc_scf_eigenvalues)::blkE,blkEEmpty
       type(mqc_nef_matrix)::cellMatrix,mergedMat
+      type(mqc_nef_space)::tplRow,tplCol,cellRow,cellCol
       type(mqc_scalar)::tmpScalar
 !
+!     --- grid shape and cell kind: from the template, else from the folded grid ---
+      haveTemplate = present(template)
+      if(haveTemplate) then
+        myNumI = template%NumI
+        myNumJ = template%NumJ
+        cellType = template%Type()
+        tplRow = template%Space(1)
+        if(cellType.eq.'matrix') tplCol = template%Space(2)
+        if(cellType.eq.'r4') then
+          do kk = 1, 4
+            tplAx(kk) = template%Space(kk)
+          end do
+        end if
+      else
+!       per side: the folded ids give the size; a side without folded ids kept its single
+!       entry (not folded) and keeps its size
+        myNumI = mergedSet%NumI
+        myNumJ = mergedSet%NumJ
+        if(mergedSet%foldedGrid%numRows().gt.0) then
+          myNumI = mergedSet%foldedGrid%numRows()
+        else if(mergedSet%Grid%numRows().eq.1) then
+          if(mergedSet%Grid%rowId(1).eq.0) call mqc_error('mqc_nef_set_outer_unmerge_space: rows folded '//&
+            '(id 0) but no folded row ids; give template',6)
+        end if
+        if(mergedSet%foldedGrid%numCols().gt.0) then
+          myNumJ = mergedSet%foldedGrid%numCols()
+        else if(mergedSet%Grid%numCols().eq.1) then
+          if(mergedSet%Grid%colId(1).eq.0) call mqc_error('mqc_nef_set_outer_unmerge_space: columns '//&
+            'folded (id 0) but no folded column ids; give template',6)
+        end if
+        cellType = mergedSet%Type()
+      end if
       if(present(jointIJ)) then
         myJointIJ = jointIJ
       else
-        myJointIJ = (trim(template%Type()).eq.'vector')
+        myJointIJ = (trim(cellType).eq.'vector')
+      end if
+!     without a template, a merged matrix whose columns were not folded and no joint index
+!     comes from a vector Set (rows merged over I, columns = J)
+      if(.not.haveTemplate.and.trim(cellType).eq.'matrix'.and..not.myJointIJ) then
+        if(.not.mergedSet%Space(2)%isMerged()) cellType = 'vector'
       end if
       if(present(jointAxis)) then
         myJointAxis = jointAxis
       else
         myJointAxis = 1
       end if
-!
-      myNumI = template%NumI
-      myNumJ = template%NumJ
-!
-      select case(trim(template%Type()))
+      if(present(IAxisR4)) then
+        myIAxisR4 = IAxisR4
+      else
+        myIAxisR4 = 1
+      end if
+      if(present(JAxisR4)) then
+        myJAxisR4 = JAxisR4
+      else
+        myJAxisR4 = 4
+      end if
+      select case(trim(cellType))
       case('vector')
-        origNumSpace = template%NumSpace(1)
         if(myJointIJ) then
-!         joint (I,J) index: no bra x ket structure
           outSymm = 'asymmetric'
           outSBK = .false.
           call NEFSetOut%init(int(myNumI),int(myNumJ))
@@ -18646,20 +21155,27 @@
           do I = 1, myNumI
             do J = 1, myNumJ
               G = (I-1)*myNumJ+J
-              call cellVector%init(template%Map_Matrix_1)
+              cellRow = mqc_nef_unmerge_cell_axis(mergedVec%Space,int(G),.true.,haveTemplate,&
+                tplRow)
+              if(haveTemplate) cellRow = mqc_nef_out_axis(tplRow)
+              call cellVector%init(cellRow)
+              origNumSpace = cellRow%numSpace()
               do b = 1, origNumSpace
                 if(mergedVec%isBlockZero(b)) cycle
                 blkMV => mergedVec%iref(b)
-                outerIdxAlpha = (G-1)*template%Size_vector_alpha_1(b)
-                outerIdxBeta  = (G-1)*template%Size_vector_beta_1(b)
+                nRa = cellRow%storedSize(int(b),'a')
+                nRb = cellRow%storedSize(int(b),'b')
+                outerIdxAlpha = mqc_nef_unmerge_offset(mergedVec%Space,int(G),int(b),1,.true.,&
+                  haveTemplate,nRa)
+                outerIdxBeta  = mqc_nef_unmerge_offset(mergedVec%Space,int(G),int(b),2,.true.,&
+                  haveTemplate,nRb)
                 blkE = blkEEmpty
-                call blkE%init(template%Size_vector_alpha_1(b),&
-                        0.0,lengthBeta=template%Size_vector_beta_1(b))
-                do b1 = 1, template%Size_vector_alpha_1(b)
+                call blkE%init(nRa,0.0,lengthBeta=nRb)
+                do b1 = 1, nRa
                   tmpScalar = blkMV%at(b1+outerIdxAlpha,'alpha')
                   call blkE%put(tmpScalar,b1,'alpha')
                 end do
-                do b1 = 1, template%Size_vector_beta_1(b)
+                do b1 = 1, nRb
                   tmpScalar = blkMV%at(b1+outerIdxBeta,'beta')
                   call blkE%put(tmpScalar,b1,'beta')
                 end do
@@ -18670,26 +21186,32 @@
           end do
         else
           mergedMat = mergedSet%atMatrix(1,1)
-!         rows (I,u), columns J: the bra x ket structure follows the merged matrix
           outSymm = 'asymmetric'
           outSBK = (mergedMat%isSameBraKet().and.myNumI.eq.myNumJ)
           call NEFSetOut%init(int(myNumI),int(myNumJ),sameBraKetSpace=outSBK)
           do I = 1, myNumI
+            cellRow = mqc_nef_unmerge_cell_axis(mergedMat%SpaceRow,int(I),.true.,haveTemplate,&
+              tplRow)
+            if(haveTemplate) cellRow = mqc_nef_out_axis(tplRow)
+            origNumSpace = cellRow%numSpace()
             do J = 1, myNumJ
-              call cellVector%init(template%Map_Matrix_1,sameBraKet=(outSBK.and.I.eq.J))
+              call cellVector%init(cellRow,sameBraKet=(outSBK.and.I.eq.J))
               do b = 1, origNumSpace
                 if(mergedMat%isBlockZero(b,1)) cycle
                 mergedBlock = mergedMat%iat(b,1)
-                outerIdxAlpha = (I-1)*template%Size_vector_alpha_1(b)
-                outerIdxBeta = (I-1)*template%Size_vector_beta_1(b)
+                nRa = cellRow%storedSize(int(b),'a')
+                nRb = cellRow%storedSize(int(b),'b')
+                outerIdxAlpha = mqc_nef_unmerge_offset(mergedMat%SpaceRow,int(I),int(b),1,.true.,&
+                  haveTemplate,nRa)
+                outerIdxBeta  = mqc_nef_unmerge_offset(mergedMat%SpaceRow,int(I),int(b),2,.true.,&
+                  haveTemplate,nRb)
                 blkE = blkEEmpty
-                call blkE%init(template%Size_vector_alpha_1(b),&
-                        0.0,lengthBeta=template%Size_vector_beta_1(b))
-                do b1 = 1, template%Size_vector_alpha_1(b)
+                call blkE%init(nRa,0.0,lengthBeta=nRb)
+                do b1 = 1, nRa
                   tmpScalar = mergedBlock%at(b1+outerIdxAlpha,J,'alpha')
                   call blkE%put(tmpScalar,b1,'alpha')
                 end do
-                do b1 = 1, template%Size_vector_beta_1(b)
+                do b1 = 1, nRb
                   tmpScalar = mergedBlock%at(b1+outerIdxBeta,J,'alphaBeta')
                   call blkE%put(tmpScalar,b1,'beta')
                 end do
@@ -18699,66 +21221,71 @@
             end do
           end do
         end if
-!
       case('matrix')
-        origNumSpace_row = template%NumSpace(1)
-        origNumSpace_col = template%NumSpace(2)
         mergedMat = mergedSet%atMatrix(1,1)
-!       Object -> grid symmetry (inverse of rule G): a non-joint merge keeps the label of
-!       the merged matrix; its sameBraKet gives the bra x ket grid (square grid only).
         outSymm = 'asymmetric'
         if(.not.myJointIJ) outSymm = mergedMat%getSymm()
         outSBK = (mergedMat%isSameBraKet().and..not.myJointIJ.and.myNumI.eq.myNumJ)
         call NEFSetOut%init(int(myNumI),int(myNumJ),sameBraKetSpace=outSBK,symmetry=outSymm)
+        rowFolded = (.not.myJointIJ.or.myJointAxis.eq.1)
+        colFolded = (.not.myJointIJ.or.myJointAxis.ne.1)
         do I = 1, myNumI
           do J = 1, myNumJ
             G = (I-1)*myNumJ+J
-            call cellMatrix%init(template%Map_Matrix_1,initial_map_matrix_col=template%Map_Matrix_2,&
-                 symmetry=outSymm,sameBraKet=(outSBK.and.I.eq.J))
+            if(.not.myJointIJ) then
+              kRow = int(I)
+              kCol = int(J)
+            else
+              kRow = int(G)
+              kCol = int(G)
+            end if
+            cellRow = mqc_nef_unmerge_cell_axis(mergedMat%SpaceRow,kRow,rowFolded,haveTemplate,&
+              tplRow)
+            cellCol = mqc_nef_unmerge_cell_axis(mergedMat%SpaceCol,kCol,colFolded,haveTemplate,&
+              tplCol)
+            origNumSpace_row = cellRow%numSpace()
+            origNumSpace_col = cellCol%numSpace()
+            call cellMatrix%init(cellRow,colSpace=cellCol,symmetry=outSymm,&
+              sameBraKet=(outSBK.and.I.eq.J))
             do r = 1, origNumSpace_row
               do c = 1, origNumSpace_col
                 if(mergedMat%isBlockZero(r,c)) cycle
                 mergedBlock = mergedMat%iat(r,c)
-                if(.not.myJointIJ) then
-                  newRowId  = (I-1)*template%Size_vector_alpha_1(r)
-                  newRowIdb = (I-1)*template%Size_vector_beta_1(r)
-                  newColId  = (J-1)*template%Size_vector_alpha_2(c)
-                  newColIdb = (J-1)*template%Size_vector_beta_2(c)
-                else if(myJointAxis.eq.1) then
-                  newRowId  = (G-1)*template%Size_vector_alpha_1(r)
-                  newRowIdb = (G-1)*template%Size_vector_beta_1(r)
-                  newColId  = 0
-                  newColIdb = 0
-                else
-                  newRowId  = 0
-                  newRowIdb = 0
-                  newColId  = (G-1)*template%Size_vector_alpha_2(c)
-                  newColIdb = (G-1)*template%Size_vector_beta_2(c)
-                end if
-                call cellBlock%init(template%Size_vector_alpha_1(r),&
-                     template%Size_vector_beta_1(r),0.0,'',template%Size_vector_alpha_2(c),&
-                     template%Size_vector_beta_2(c))
-                do b1 = 1, template%Size_vector_alpha_1(r)
-                  do b2 = 1, template%Size_vector_alpha_2(c)
+                nRa = cellRow%storedSize(int(r),'a')
+                nRb = cellRow%storedSize(int(r),'b')
+                nCa = cellCol%storedSize(int(c),'a')
+                nCb = cellCol%storedSize(int(c),'b')
+                newRowId  = mqc_nef_unmerge_offset(mergedMat%SpaceRow,kRow,int(r),1,rowFolded,&
+                  haveTemplate,nRa)
+                newRowIdb = mqc_nef_unmerge_offset(mergedMat%SpaceRow,kRow,int(r),2,rowFolded,&
+                  haveTemplate,nRb)
+                newColId  = mqc_nef_unmerge_offset(mergedMat%SpaceCol,kCol,int(c),1,colFolded,&
+                  haveTemplate,nCa)
+                newColIdb = mqc_nef_unmerge_offset(mergedMat%SpaceCol,kCol,int(c),2,colFolded,&
+                  haveTemplate,nCb)
+                call cellBlock%init(nRa,nRb,0.0,'',nCa,nCb)
+                do b1 = 1, nRa
+                  do b2 = 1, nCa
                     tmpScalar = mergedBlock%at(newRowId+b1,newColId+b2,'alpha')
                     call cellBlock%put(tmpScalar,b1,b2,'alpha')
                   end do
                 end do
-                do b1 = 1, template%Size_vector_beta_1(r)
-                  do b2 = 1, template%Size_vector_beta_2(c)
+                do b1 = 1, nRb
+                  do b2 = 1, nCb
                     tmpScalar = mergedBlock%at(newRowIdb+b1,newColIdb+b2,'beta')
                     call cellBlock%put(tmpScalar,b1,b2,'beta')
                   end do
                 end do
-                if(cellBlock%Type().eq.'general') then
-                  do b1 = 1, template%Size_vector_alpha_1(r)
-                    do b2 = 1, template%Size_vector_beta_2(c)
+!               cross spin blocks: present when the merged block holds them
+                if(mergedBlock%Type().eq.'general') then
+                  do b1 = 1, nRa
+                    do b2 = 1, nCb
                       tmpScalar = mergedBlock%at(newRowId+b1,newColIdb+b2,'betaalpha')
                       call cellBlock%put(tmpScalar,b1,b2,'betaalpha')
                     end do
                   end do
-                  do b1 = 1, template%Size_vector_beta_1(r)
-                    do b2 = 1, template%Size_vector_alpha_2(c)
+                  do b1 = 1, nRb
+                    do b2 = 1, nCa
                       tmpScalar = mergedBlock%at(newRowIdb+b1,newColId+b2,'alphabeta')
                       call cellBlock%put(tmpScalar,b1,b2,'alphabeta')
                     end do
@@ -18770,13 +21297,48 @@
             call NEFSetOut%put(cellMatrix,int(I),int(J))
           end do
         end do
-!
       case('r4')
-        call mqc_error('mqc_nef_set_outer_unmerge_space: r4 case not yet implemented',6)
+!       S2: the inverse of the mergeSpace r4 case (same jointIJ/jointAxis/IAxisR4/JAxisR4);
+!       cell axes from the merged copies (or the template), elements moved one by one
+        if(.not.myJointIJ) then
+          if(myIAxisR4.lt.1.or.myIAxisR4.gt.4.or.myJAxisR4.lt.1.or.myJAxisR4.gt.4.or.&
+            myIAxisR4.eq.myJAxisR4) call mqc_error_i('mqc_nef_set_outer_unmerge_space: IAxisR4 and JAxisR4 must be '//&
+            'distinct axes 1-4',6,'IAxisR4',myIAxisR4,'JAxisR4',myJAxisR4)
+        else if(myJointAxis.lt.1.or.myJointAxis.gt.4) then
+          call mqc_error_i('mqc_nef_set_outer_unmerge_space: jointAxis out-of-bounds for r4',6,'jointAxis',myJointAxis)
+        end if
+        mergedR4 = mergedSet%atR4(1,1)
+        outSymm = 'asymmetric'
+        if(.not.myJointIJ.and.myIAxisR4+myJAxisR4.eq.5) outSymm = mergedR4%getSymm()
+        outSBK = (mergedR4%isSameBraKet().and..not.myJointIJ.and.myNumI.eq.myNumJ)
+        call NEFSetOut%init(int(myNumI),int(myNumJ),sameBraKetSpace=outSBK,symmetry=outSymm)
+        do kk = 1, 4
+          if(.not.myJointIJ) then
+            r4Folded(kk) = (kk.eq.myIAxisR4.or.kk.eq.myJAxisR4)
+          else
+            r4Folded(kk) = (kk.eq.myJointAxis)
+          end if
+        end do
+        do I = 1, myNumI
+          do J = 1, myNumJ
+            r4Q = mqc_nef_r4_copy_index(myJointIJ,myJointAxis,myIAxisR4,myJAxisR4,int(I),int(J),&
+              int(myNumJ))
+            do kk = 1, 4
+              cellAx(kk) = mqc_nef_unmerge_cell_axis(mergedR4%Space(kk),r4Q(kk),r4Folded(kk),&
+                haveTemplate,tplAx(kk))
+            end do
+            cellR4Out = emptyR4
+            call cellR4Out%init(cellAx(1),cellAx(2),cellAx(3),cellAx(4),symmetry=outSymm,&
+              sameBraKet=(outSBK.and.I.eq.J))
+            call mqc_nef_r4_merge_move(cellR4Out,mergedR4,r4Folded,r4Q,haveTemplate,.false.)
+            call NEFSetOut%put(cellR4Out,int(I),int(J))
+          end do
+        end do
       case default
-        call mqc_error_A('mqc_nef_set_outer_unmerge_space: template NEF_Set is open (holds no elements)',&
-             6,'Array_Type',template%Type())
+        call mqc_error_A('mqc_nef_set_outer_unmerge_space: NEF_Set is open (holds no elements)',&
+             6,'Array_Type',cellType)
       end select
+      call mqc_nef_set_unfold_grid(NEFSetOut,mergedSet,template)
 !
       end function mqc_nef_set_outer_unmerge_space
 !
@@ -18866,7 +21428,7 @@
       character(len=16)::outSymm
       logical::outSBK
       class(mqc_nef_set),intent(in)::NEFSet
-      type(mqc_nef_set),intent(in)::templateSet
+      type(mqc_nef_set),intent(in),optional::templateSet
       logical,intent(in),optional::jointIJ
       integer,intent(in),optional::jointAxis,IAxisR4,JAxisR4
 !
@@ -18879,9 +21441,9 @@
       integer(kind=int64)::b1,b2,b3,b4,nb1,nb2,nb3,nb4
       integer(kind=int64)::origNumSpace1,origNumSpace2,origNumSpace3,origNumSpace4
       integer(kind=int64)::origId,newId,newRowId,newColId,newIdx,ka
-      integer,dimension(:),allocatable::mySizeAlpha1,mySizeBeta1,mySizeAlpha2,mySizeBeta2
-      integer,dimension(:),allocatable::mySizeAlpha3,mySizeBeta3,mySizeAlpha4,mySizeBeta4
-      type(mqc_scf_eigenvalues),dimension(:),allocatable::cellMap1,cellMap2,cellMap3,cellMap4
+      type(mqc_nef_space),dimension(4)::tplAx
+      logical::haveTpl
+      integer::kTpl
       type(mqc_nef_vector),target::combVector
       type(mqc_nef_vector)::cellVector
       type(mqc_nef_matrix)::combMatrix,cellMatrix
@@ -18889,6 +21451,9 @@
       type(mqc_nef_r4)::cellR4
       type(mqc_scalar)::tmpScalar
       integer(kind=int64),dimension(4)::foldFactor
+      type(mqc_nef_space)::rowAxis,colAxis
+      integer,dimension(4)::copyIdx
+      integer::k4
 !
 !     --- resolve grid shape (the ONLY thing templateSet is used for --
 !     everything about per-cell structure below comes directly from
@@ -18896,8 +21461,35 @@
 !     are always self-consistent with NEFSet's actual content
 !     regardless of templateSet's own type/shape or whether any
 !     particular cell of templateSet happens to be zero-flagged) ---
-      myNumI = templateSet%NumI
-      myNumJ = templateSet%NumJ
+!     S2: the grid shape comes from the folded grid (templateSet only when there is none);
+!     the cell axes are the copies of the folded axes.
+      haveTpl = present(templateSet)
+      if(haveTpl) then
+        do kTpl = 1, 4
+          tplAx(kTpl) = templateSet%Space(kTpl)
+        end do
+      end if
+      if(present(templateSet)) then
+        myNumI = templateSet%NumI
+        myNumJ = templateSet%NumJ
+      else
+!       per side: the folded ids give the size; a side without folded ids kept its single
+!       entry (not folded) and keeps its size
+        myNumI = NEFSet%NumI
+        myNumJ = NEFSet%NumJ
+        if(NEFSet%foldedGrid%numRows().gt.0) then
+          myNumI = NEFSet%foldedGrid%numRows()
+        else if(NEFSet%Grid%numRows().eq.1) then
+          if(NEFSet%Grid%rowId(1).eq.0) call mqc_error('mqc_nef_set_outer_expand: rows folded '//&
+            '(id 0) but no folded row ids; give templateSet',6)
+        end if
+        if(NEFSet%foldedGrid%numCols().gt.0) then
+          myNumJ = NEFSet%foldedGrid%numCols()
+        else if(NEFSet%Grid%numCols().eq.1) then
+          if(NEFSet%Grid%colId(1).eq.0) call mqc_error('mqc_nef_set_outer_expand: columns '//&
+            'folded (id 0) but no folded column ids; give templateSet',6)
+        end if
+      end if
 !
 !     --- resolve mode selectors (same defaults as outerCollapse) ---
       if(present(jointIJ)) then
@@ -18930,24 +21522,19 @@
              'object -- call this with that matrix-type NEFSet, not this '//&
              'vector-type one)',6)
         combVector = NEFSet%Set_Vector(1,1)
-        if(mod(combVector%NumSpace,myNumI*myNumJ).ne.0) call mqc_error_i(&
+        if(mod(combVector%Space%numSpace(),myNumI*myNumJ).ne.0) call mqc_error_i(&
              'mqc_nef_set_outer_expand: NEFSet''s combined Vector length is '//&
              'not evenly divisible by templateSet''s NumI*NumJ -- '//&
              'templateSet''s grid shape does not match this NEFSet',6,&
-             'combVector%NumSpace',combVector%NumSpace,&
+             'combVector%NumSpace',combVector%Space%numSpace(),&
              'myNumI*myNumJ',myNumI*myNumJ)
-        origNumSpace = combVector%NumSpace/(myNumI*myNumJ)
-        mySizeAlpha1 = NEFSet%Size_vector_alpha_1(1:origNumSpace)
-        mySizeBeta1 = NEFSet%Size_vector_beta_1(1:origNumSpace)
-        allocate(cellMap1(origNumSpace))
-        do b = 1, origNumSpace
-          call cellMap1(b)%init(mySizeAlpha1(b),0,lengthBeta=mySizeBeta1(b))
-        end do
+        origNumSpace = combVector%Space%numSpace()/(myNumI*myNumJ)
         call NEFSetOut%init(int(myNumI),int(myNumJ))
         do I = 1, myNumI
           do J = 1, myNumJ
             outerIdx = (I-1)*myNumJ+J
-            call cellVector%init(cellMap1)
+            call cellVector%init(mqc_nef_unfold_axis(combVector%Space,int(outerIdx),int(origNumSpace),&
+              haveTpl,tplAx(1)))
             do b = 1, origNumSpace
               newIdx = (outerIdx-1)*origNumSpace+b
               if(combVector%isBlockZero(newIdx)) cycle
@@ -18963,46 +21550,34 @@
              'jointAxis',myJointAxis)
         combMatrix = NEFSet%Set_Matrix(1,1)
         if(.not.myJointIJ) then
-          if(mod(combMatrix%NumSpace_row,myNumI).ne.0.or.&
-             mod(combMatrix%NumSpace_col,myNumJ).ne.0) call mqc_error_i(&
+          if(mod(combMatrix%SpaceRow%numSpace(),myNumI).ne.0.or.&
+             mod(combMatrix%SpaceCol%numSpace(),myNumJ).ne.0) call mqc_error_i(&
                'mqc_nef_set_outer_expand: NEFSet''s combined Matrix row/col '//&
                'sizes are not evenly divisible by templateSet''s NumI/NumJ '//&
                '-- templateSet''s grid shape does not match this NEFSet',6,&
-               'combMatrix%NumSpace_row',combMatrix%NumSpace_row,'myNumI',myNumI,&
-               'combMatrix%NumSpace_col',combMatrix%NumSpace_col,'myNumJ',myNumJ)
-          origNumSpace_row = combMatrix%NumSpace_row/myNumI
-          origNumSpace_col = combMatrix%NumSpace_col/myNumJ
+               'combMatrix%NumSpace_row',combMatrix%SpaceRow%numSpace(),'myNumI',myNumI,&
+               'combMatrix%NumSpace_col',combMatrix%SpaceCol%numSpace(),'myNumJ',myNumJ)
+          origNumSpace_row = combMatrix%SpaceRow%numSpace()/myNumI
+          origNumSpace_col = combMatrix%SpaceCol%numSpace()/myNumJ
         else if(myJointAxis.eq.1) then
-          if(mod(combMatrix%NumSpace_row,myNumI*myNumJ).ne.0) call mqc_error_i(&
+          if(mod(combMatrix%SpaceRow%numSpace(),myNumI*myNumJ).ne.0) call mqc_error_i(&
                'mqc_nef_set_outer_expand: NEFSet''s combined Matrix row size '//&
                'is not evenly divisible by templateSet''s NumI*NumJ -- '//&
                'templateSet''s grid shape does not match this NEFSet',6,&
-               'combMatrix%NumSpace_row',combMatrix%NumSpace_row,&
+               'combMatrix%NumSpace_row',combMatrix%SpaceRow%numSpace(),&
                'myNumI*myNumJ',myNumI*myNumJ)
-          origNumSpace_row = combMatrix%NumSpace_row/(myNumI*myNumJ)
-          origNumSpace_col = combMatrix%NumSpace_col
+          origNumSpace_row = combMatrix%SpaceRow%numSpace()/(myNumI*myNumJ)
+          origNumSpace_col = combMatrix%SpaceCol%numSpace()
         else
-          if(mod(combMatrix%NumSpace_col,myNumI*myNumJ).ne.0) call mqc_error_i(&
+          if(mod(combMatrix%SpaceCol%numSpace(),myNumI*myNumJ).ne.0) call mqc_error_i(&
                'mqc_nef_set_outer_expand: NEFSet''s combined Matrix col size '//&
                'is not evenly divisible by templateSet''s NumI*NumJ -- '//&
                'templateSet''s grid shape does not match this NEFSet',6,&
-               'combMatrix%NumSpace_col',combMatrix%NumSpace_col,&
+               'combMatrix%NumSpace_col',combMatrix%SpaceCol%numSpace(),&
                'myNumI*myNumJ',myNumI*myNumJ)
-          origNumSpace_row = combMatrix%NumSpace_row
-          origNumSpace_col = combMatrix%NumSpace_col/(myNumI*myNumJ)
+          origNumSpace_row = combMatrix%SpaceRow%numSpace()
+          origNumSpace_col = combMatrix%SpaceCol%numSpace()/(myNumI*myNumJ)
         end if
-        mySizeAlpha1 = NEFSet%Size_vector_alpha_1(1:origNumSpace_row)
-        mySizeBeta1 = NEFSet%Size_vector_beta_1(1:origNumSpace_row)
-        mySizeAlpha2 = NEFSet%Size_vector_alpha_2(1:origNumSpace_col)
-        mySizeBeta2 = NEFSet%Size_vector_beta_2(1:origNumSpace_col)
-        allocate(cellMap1(origNumSpace_row))
-        do r = 1, origNumSpace_row
-          call cellMap1(r)%init(mySizeAlpha1(r),0,lengthBeta=mySizeBeta1(r))
-        end do
-        allocate(cellMap2(origNumSpace_col))
-        do c = 1, origNumSpace_col
-          call cellMap2(c)%init(mySizeAlpha2(c),0,lengthBeta=mySizeBeta2(c))
-        end do
 !       Object -> grid symmetry (inverse of rule G): a non-joint fold keeps the label of
 !       the combined matrix; its sameBraKet gives the bra x ket grid (square grid only).
         outSymm = 'asymmetric'
@@ -19012,7 +21587,18 @@
         do I = 1, myNumI
           do J = 1, myNumJ
             G = (I-1)*myNumJ+J
-            call cellMatrix%init(cellMap1,initial_map_matrix_col=cellMap2,symmetry=outSymm,&
+            if(.not.myJointIJ) then
+              rowAxis = mqc_nef_unfold_axis(combMatrix%SpaceRow,int(I),int(origNumSpace_row),&
+                haveTpl,tplAx(1))
+              colAxis = mqc_nef_unfold_axis(combMatrix%SpaceCol,int(J),int(origNumSpace_col),&
+                haveTpl,tplAx(2))
+            else
+              rowAxis = mqc_nef_unfold_axis(combMatrix%SpaceRow,int(G),int(origNumSpace_row),&
+                haveTpl,tplAx(1))
+              colAxis = mqc_nef_unfold_axis(combMatrix%SpaceCol,int(G),int(origNumSpace_col),&
+                haveTpl,tplAx(2))
+            end if
+            call cellMatrix%init(rowAxis,colSpace=colAxis,symmetry=outSymm,&
                  sameBraKet=(outSBK.and.I.eq.J))
             do r = 1, origNumSpace_row
               do c = 1, origNumSpace_col
@@ -19055,48 +21641,24 @@
         else
           foldFactor(myJointAxis) = myNumI*myNumJ
         end if
-        if(mod(combR4%NumSpace_1,foldFactor(1)).ne.0.or.&
-           mod(combR4%NumSpace_2,foldFactor(2)).ne.0) call mqc_error_i(&
+        if(mod(combR4%Space(1)%numSpace(),foldFactor(1)).ne.0.or.&
+           mod(combR4%Space(2)%numSpace(),foldFactor(2)).ne.0) call mqc_error_i(&
              'mqc_nef_set_outer_expand: NEFSet''s combined R4 axis 1/2 sizes '//&
              'are not evenly divisible by the expected grid fold factor -- '//&
              'templateSet''s grid shape does not match this NEFSet',6,&
-             'combR4%NumSpace_1',combR4%NumSpace_1,'foldFactor_1',foldFactor(1),&
-             'combR4%NumSpace_2',combR4%NumSpace_2,'foldFactor_2',foldFactor(2))
-        if(mod(combR4%NumSpace_3,foldFactor(3)).ne.0.or.&
-           mod(combR4%NumSpace_4,foldFactor(4)).ne.0) call mqc_error_i(&
+             'combR4%NumSpace_1',combR4%Space(1)%numSpace(),'foldFactor_1',foldFactor(1),&
+             'combR4%NumSpace_2',combR4%Space(2)%numSpace(),'foldFactor_2',foldFactor(2))
+        if(mod(combR4%Space(3)%numSpace(),foldFactor(3)).ne.0.or.&
+           mod(combR4%Space(4)%numSpace(),foldFactor(4)).ne.0) call mqc_error_i(&
              'mqc_nef_set_outer_expand: NEFSet''s combined R4 axis 3/4 sizes '//&
              'are not evenly divisible by the expected grid fold factor -- '//&
              'templateSet''s grid shape does not match this NEFSet',6,&
-             'combR4%NumSpace_3',combR4%NumSpace_3,'foldFactor_3',foldFactor(3),&
-             'combR4%NumSpace_4',combR4%NumSpace_4,'foldFactor_4',foldFactor(4))
-        origNumSpace1 = combR4%NumSpace_1/foldFactor(1)
-        origNumSpace2 = combR4%NumSpace_2/foldFactor(2)
-        origNumSpace3 = combR4%NumSpace_3/foldFactor(3)
-        origNumSpace4 = combR4%NumSpace_4/foldFactor(4)
-        mySizeAlpha1 = NEFSet%Size_vector_alpha_1(1:origNumSpace1)
-        mySizeBeta1 = NEFSet%Size_vector_beta_1(1:origNumSpace1)
-        mySizeAlpha2 = NEFSet%Size_vector_alpha_2(1:origNumSpace2)
-        mySizeBeta2 = NEFSet%Size_vector_beta_2(1:origNumSpace2)
-        mySizeAlpha3 = NEFSet%Size_vector_alpha_3(1:origNumSpace3)
-        mySizeBeta3 = NEFSet%Size_vector_beta_3(1:origNumSpace3)
-        mySizeAlpha4 = NEFSet%Size_vector_alpha_4(1:origNumSpace4)
-        mySizeBeta4 = NEFSet%Size_vector_beta_4(1:origNumSpace4)
-        allocate(cellMap1(origNumSpace1))
-        do b1 = 1, origNumSpace1
-          call cellMap1(b1)%init(mySizeAlpha1(b1),0,lengthBeta=mySizeBeta1(b1))
-        end do
-        allocate(cellMap2(origNumSpace2))
-        do b2 = 1, origNumSpace2
-          call cellMap2(b2)%init(mySizeAlpha2(b2),0,lengthBeta=mySizeBeta2(b2))
-        end do
-        allocate(cellMap3(origNumSpace3))
-        do b3 = 1, origNumSpace3
-          call cellMap3(b3)%init(mySizeAlpha3(b3),0,lengthBeta=mySizeBeta3(b3))
-        end do
-        allocate(cellMap4(origNumSpace4))
-        do b4 = 1, origNumSpace4
-          call cellMap4(b4)%init(mySizeAlpha4(b4),0,lengthBeta=mySizeBeta4(b4))
-        end do
+             'combR4%NumSpace_3',combR4%Space(3)%numSpace(),'foldFactor_3',foldFactor(3),&
+             'combR4%NumSpace_4',combR4%Space(4)%numSpace(),'foldFactor_4',foldFactor(4))
+        origNumSpace1 = combR4%Space(1)%numSpace()/foldFactor(1)
+        origNumSpace2 = combR4%Space(2)%numSpace()/foldFactor(2)
+        origNumSpace3 = combR4%Space(3)%numSpace()/foldFactor(3)
+        origNumSpace4 = combR4%Space(4)%numSpace()/foldFactor(4)
 !       Object -> grid symmetry (inverse of rule G): I and J unfolded from the
 !       dagger-paired axes (IAxisR4+JAxisR4 = 5) keep the label of the combined R4.
         outSymm = 'asymmetric'
@@ -19106,7 +21668,21 @@
         do I = 1, myNumI
           do J = 1, myNumJ
             G = (I-1)*myNumJ+J
-            call cellR4%init(cellMap1,cellMap2,cellMap3,cellMap4,symmetry=outSymm,&
+            do k4 = 1, 4
+              if(.not.myJointIJ) then
+                copyIdx(k4) = merge(int(I),merge(int(J),1,k4.eq.myJAxisR4),k4.eq.myIAxisR4)
+              else
+                copyIdx(k4) = int(G)
+              end if
+            end do
+            call cellR4%init(mqc_nef_unfold_axis(combR4%Space(1),copyIdx(1),int(origNumSpace1),&
+                 haveTpl,tplAx(1)),&
+                 mqc_nef_unfold_axis(combR4%Space(2),copyIdx(2),int(origNumSpace2),&
+                 haveTpl,tplAx(2)),&
+                 mqc_nef_unfold_axis(combR4%Space(3),copyIdx(3),int(origNumSpace3),&
+                 haveTpl,tplAx(3)),&
+                 mqc_nef_unfold_axis(combR4%Space(4),copyIdx(4),int(origNumSpace4),&
+                 haveTpl,tplAx(4)),symmetry=outSymm,&
                  sameBraKet=(outSBK.and.I.eq.J))
             do b1 = 1, origNumSpace1
               do b2 = 1, origNumSpace2
@@ -19158,6 +21734,11 @@
              'vector, matrix, or r4 elements (it holds whatever '//&
              'outerCollapse actually produced)',6,'NEFSet%Type()',NEFSet%Type())
       end select
+      if(present(templateSet)) then
+        call mqc_nef_set_unfold_grid(NEFSetOut,NEFSet,templateSet)
+      else
+        call mqc_nef_set_unfold_grid(NEFSetOut,NEFSet)
+      end if
 !
       end function mqc_nef_set_outer_expand
 !
@@ -19284,6 +21865,7 @@
       type(mqc_nef_r4)::tmpR4In
       type(mqc_scf_eigenvalues),dimension(:),allocatable::New_Map_1,New_Map_2
       type(mqc_scalar)::tmpScalar
+      type(mqc_nef_space)::gridAxis,rowAxis,colAxis
 !
       myNumI = NEFSet%NumI
       myNumJ = NEFSet%NumJ
@@ -19313,16 +21895,16 @@
         end if
         tmpMatIn = NEFSet%atMatrix(1,1)
         cellVector = tmpMatIn%collapse(spinType=spinType,swapOrder=swapOrder)
-        origNumSpace = cellVector%NumSpace
+        origNumSpace = cellVector%Space%numSpace()
         if(myJointIJ) then
           allocate(New_Map_1(myNumI*myNumJ*origNumSpace))
           do outerIdx = 1, myNumI*myNumJ
             do b = 1, origNumSpace
               call New_Map_1((outerIdx-1)*origNumSpace+b)%init(&
-                   cellVector%Size_vector_alpha(b),0,lengthBeta=cellVector%Size_vector_beta(b))
+                   cellVector%Space%spaceSize(b,'a'),0,lengthBeta=cellVector%Space%spaceSize(b,'b'))
             end do
           end do
-          call NEFVecOut%init(New_Map_1)
+          call NEFVecOut%init(mqc_nef_fold_axis(NEFSet%Grid,cellVector%Space,'full'))
           outSymm = 'asymmetric'
           outSBK = .false.
           do I = 1, myNumI
@@ -19345,7 +21927,7 @@
           do I = 1, myNumI
             do b = 1, origNumSpace
               call New_Map_1((I-1)*origNumSpace+b)%init(&
-                   cellVector%Size_vector_alpha(b),0,lengthBeta=cellVector%Size_vector_beta(b))
+                   cellVector%Space%spaceSize(b,'a'),0,lengthBeta=cellVector%Space%spaceSize(b,'b'))
             end do
           end do
 !         J is a spin-free column (alpha slot only): alpha rows go to the alpha
@@ -19357,7 +21939,9 @@
 !         matrix cells collapse to vectors (label 'asymmetric'); rows (I,u), columns J
           outSymm = 'asymmetric'
           outSBK = NEFSet%isSameBraKetSpace()
-          call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,sameBraKet=outSBK)
+          call gridAxis%init(New_Map_2,spinFree=.false.)
+          call NEFMatOut%init(mqc_nef_fold_axis(NEFSet%Grid,cellVector%Space,'row'),&
+            colSpace=gridAxis,sameBraKet=outSBK)
           do I = 1, myNumI
             do J = 1, myNumJ
               tmpMatIn = NEFSet%atMatrix(I,J)
@@ -19367,13 +21951,13 @@
                 blkCV => cellVector%iref(b)
                 newRowId = (I-1)*origNumSpace+b
                 call blockTmp%init(&
-                     cellVector%Size_vector_alpha(b),cellVector%Size_vector_beta(b),&
+                     cellVector%Space%spaceSize(b,'a'),cellVector%Space%spaceSize(b,'b'),&
                      nAlpha2=1,nBeta2=0)
-                do ka = 1, cellVector%Size_vector_alpha(b)
+                do ka = 1, cellVector%Space%spaceSize(b,'a')
                   tmpScalar = blkCV%at(ka,'alpha')
                   call blockTmp%put(tmpScalar,ka,1_int64,'aa')
                 end do
-                do ka = 1, cellVector%Size_vector_beta(b)
+                do ka = 1, cellVector%Space%spaceSize(b,'b')
                   tmpScalar = blkCV%at(ka,'beta')
                   call blockTmp%put(tmpScalar,ka,1_int64,'ab')
                 end do
@@ -19400,8 +21984,8 @@
         tmpR4In = NEFSet%atR4(1,1)
         cellMatrix = tmpR4In%collapse(&
              spinType=spinType,spinTypeKet=spinTypeKet,Order=Order)
-        origNumSpace_row = cellMatrix%NumSpace_row
-        origNumSpace_col = cellMatrix%NumSpace_col
+        origNumSpace_row = cellMatrix%SpaceRow%numSpace()
+        origNumSpace_col = cellMatrix%SpaceCol%numSpace()
         if(.not.myJointIJ) then
           allocate(New_Map_1(myNumI*origNumSpace_row))
           do I = 1, myNumI
@@ -19410,7 +21994,7 @@
                  spinType=spinType,spinTypeKet=spinTypeKet,Order=Order)
             do r = 1, origNumSpace_row
               call New_Map_1((I-1)*origNumSpace_row+r)%init(&
-                   cellMatrix%Size_vector_alpha_row(r),0,lengthBeta=cellMatrix%Size_vector_beta_row(r))
+                   cellMatrix%SpaceRow%Map%sizeAlpha(r),0,lengthBeta=cellMatrix%SpaceRow%Map%sizeBeta(r))
             end do
           end do
           allocate(New_Map_2(myNumJ*origNumSpace_col))
@@ -19420,7 +22004,7 @@
                  spinType=spinType,spinTypeKet=spinTypeKet,Order=Order)
             do c = 1, origNumSpace_col
               call New_Map_2((J-1)*origNumSpace_col+c)%init(&
-                   cellMatrix%Size_vector_alpha_col(c),0,lengthBeta=cellMatrix%Size_vector_beta_col(c))
+                   cellMatrix%SpaceCol%Map%sizeAlpha(c),0,lengthBeta=cellMatrix%SpaceCol%Map%sizeBeta(c))
             end do
           end do
         else
@@ -19437,20 +22021,20 @@
                 G = (I-1)*myNumJ+J
                 do r = 1, origNumSpace_row
                   call New_Map_1((G-1)*origNumSpace_row+r)%init(&
-                       cellMatrix%Size_vector_alpha_row(r),0,lengthBeta=cellMatrix%Size_vector_beta_row(r))
+                       cellMatrix%SpaceRow%Map%sizeAlpha(r),0,lengthBeta=cellMatrix%SpaceRow%Map%sizeBeta(r))
                 end do
               end do
             end do
             allocate(New_Map_2(origNumSpace_col))
             do c = 1, origNumSpace_col
               call New_Map_2(c)%init(&
-                   cellMatrix%Size_vector_alpha_col(c),0,lengthBeta=cellMatrix%Size_vector_beta_col(c))
+                   cellMatrix%SpaceCol%Map%sizeAlpha(c),0,lengthBeta=cellMatrix%SpaceCol%Map%sizeBeta(c))
             end do
           else
             allocate(New_Map_1(origNumSpace_row))
             do r = 1, origNumSpace_row
               call New_Map_1(r)%init(&
-                   cellMatrix%Size_vector_alpha_row(r),0,lengthBeta=cellMatrix%Size_vector_beta_row(r))
+                   cellMatrix%SpaceRow%Map%sizeAlpha(r),0,lengthBeta=cellMatrix%SpaceRow%Map%sizeBeta(r))
             end do
             allocate(New_Map_2(myNumI*myNumJ*origNumSpace_col))
             do I = 1, myNumI
@@ -19461,7 +22045,7 @@
                 G = (I-1)*myNumJ+J
                 do c = 1, origNumSpace_col
                   call New_Map_2((G-1)*origNumSpace_col+c)%init(&
-                       cellMatrix%Size_vector_alpha_col(c),0,lengthBeta=cellMatrix%Size_vector_beta_col(c))
+                       cellMatrix%SpaceCol%Map%sizeAlpha(c),0,lengthBeta=cellMatrix%SpaceCol%Map%sizeBeta(c))
                 end do
               end do
             end do
@@ -19473,8 +22057,17 @@
         if(.not.myJointIJ) outSymm = mqc_nef_pair_order_label(NEFSet%getSymm(),spinType,&
                                      spinTypeKet,Order)
         outSBK = (NEFSet%isSameBraKetSpace().and..not.myJointIJ)
-        call NEFMatOut%init(New_Map_1,initial_map_matrix_col=New_Map_2,symmetry=outSymm,&
-             sameBraKet=outSBK)
+        if(.not.myJointIJ) then
+          rowAxis = mqc_nef_fold_axis(NEFSet%Grid,cellMatrix%SpaceRow,'row')
+          colAxis = mqc_nef_fold_axis(NEFSet%Grid,cellMatrix%SpaceCol,'col')
+        else if(myJointAxis.eq.1) then
+          rowAxis = mqc_nef_fold_axis(NEFSet%Grid,cellMatrix%SpaceRow,'full')
+          colAxis = cellMatrix%SpaceCol
+        else
+          rowAxis = cellMatrix%SpaceRow
+          colAxis = mqc_nef_fold_axis(NEFSet%Grid,cellMatrix%SpaceCol,'full')
+        end if
+        call NEFMatOut%init(rowAxis,colSpace=colAxis,symmetry=outSymm,sameBraKet=outSBK)
         do I = 1, myNumI
           do J = 1, myNumJ
             tmpR4In = NEFSet%atR4(I,J)
@@ -19505,6 +22098,7 @@
         call mqc_error_A('mqc_nef_set_full_collapse: NEF_Set kind does not support '//&
              'fullCollapse (must be matrix or r4)',6,'Array_Type',NEFSet%Type())
       end select
+      call mqc_nef_set_fold_grid(NEFSetOut,NEFSet)
 !
       end function mqc_nef_set_full_collapse
 !
@@ -19606,7 +22200,7 @@
 !
       implicit none
       class(mqc_nef_set),intent(in)::NEFSet
-      type(mqc_nef_set),intent(in)::templateSet
+      type(mqc_nef_set),intent(in),optional::templateSet
       logical,intent(in),optional::jointIJ
       integer,intent(in),optional::jointAxis
       character(len=*),intent(in),optional::spinType,spinTypeKet
@@ -19619,41 +22213,49 @@
       Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable::tMap1,tMap2,tMap3,tMap4
 !
 !
-      select case(trim(templateSet%Type()))
-      case('matrix')
-        if(present(spinTypeKet)) call mqc_error(&
-             'mqc_nef_set_full_expand: matrix templateSet should not recieve a spinTypeKet input',6)
-        if(present(Order)) call mqc_error(&
-             'mqc_nef_set_full_expand: matrix templateSet should not recieve a Order input',6)
-        tmpMat = templateSet%atMatrix(1,1)
-        tMap1 = mqc_nef_matrix_get_map(tmpMat,1)
-        tMap2 = mqc_nef_matrix_get_map(tmpMat,2)
-      case('r4')
-        if(present(swapOrder)) call mqc_error(&
-             'mqc_nef_set_full_expand: r4 templateSet should not recieve a swapOrder input',6)
-        tmpR4 = templateSet%atR4(1,1)
-        tMap1 = mqc_nef_r4_map(tmpR4,1)
-        tMap2 = mqc_nef_r4_map(tmpR4,2)
-        tMap3 = mqc_nef_r4_map(tmpR4,3)
-        tMap4 = mqc_nef_r4_map(tmpR4,4)
-      case default
-        call mqc_error_A('mqc_nef_set_full_expand: templateSet must hold '//&
-             'matrix or r4 elements',6,'Array_Type',templateSet%Type())
-      end select
-!
-      intermediateSet = mqc_nef_set_outer_expand(NEFSet,&
-                       templateSet,jointIJ=jointIJ,jointAxis=jointAxis)
-      if(trim(templateSet%Type()).eq.'matrix') then
-        NEFSetOut = mqc_nef_set_expand(intermediateSet,&
-             map_matrix_1=tMap1,map_matrix_2=tMap2,&
-             spinType=spinType,spinTypeKet=spinTypeKet,swapOrder=swapOrder)
+      if(.not.present(templateSet)) then
+!       S2: no template: the folded grid restores the cells (outerExpand) and their collapsed
+!       Spaces give the expanded axes (expand without maps)
+        intermediateSet = mqc_nef_set_outer_expand(NEFSet,jointIJ=jointIJ,jointAxis=jointAxis)
+        NEFSetOut = mqc_nef_set_expand(intermediateSet,spinType=spinType,&
+             spinTypeKet=spinTypeKet,Order=Order,swapOrder=swapOrder)
       else
-        NEFSetOut = mqc_nef_set_expand(intermediateSet,&
-             map_matrix_1=tMap1,map_matrix_2=tMap2,&
-             map_matrix_3=tMap3,map_matrix_4=tMap4,&
-             spinType=spinType,spinTypeKet=spinTypeKet,Order=Order)
+        select case(trim(templateSet%Type()))
+        case('matrix')
+          if(present(spinTypeKet)) call mqc_error(&
+               'mqc_nef_set_full_expand: matrix templateSet should not recieve a spinTypeKet input',6)
+          if(present(Order)) call mqc_error(&
+               'mqc_nef_set_full_expand: matrix templateSet should not recieve a Order input',6)
+          tmpMat = templateSet%atMatrix(1,1)
+          tMap1 = mqc_nef_matrix_get_map(tmpMat,1)
+          tMap2 = mqc_nef_matrix_get_map(tmpMat,2)
+        case('r4')
+          if(present(swapOrder)) call mqc_error(&
+               'mqc_nef_set_full_expand: r4 templateSet should not recieve a swapOrder input',6)
+          tmpR4 = templateSet%atR4(1,1)
+          tMap1 = mqc_nef_r4_map(tmpR4,1)
+          tMap2 = mqc_nef_r4_map(tmpR4,2)
+          tMap3 = mqc_nef_r4_map(tmpR4,3)
+          tMap4 = mqc_nef_r4_map(tmpR4,4)
+        case default
+          call mqc_error_A('mqc_nef_set_full_expand: templateSet must hold '//&
+               'matrix or r4 elements',6,'Array_Type',templateSet%Type())
+        end select
+  !
+        intermediateSet = mqc_nef_set_outer_expand(NEFSet,&
+                         templateSet,jointIJ=jointIJ,jointAxis=jointAxis)
+        if(trim(templateSet%Type()).eq.'matrix') then
+          NEFSetOut = mqc_nef_set_expand(intermediateSet,&
+               map_matrix_1=tMap1,map_matrix_2=tMap2,&
+               spinType=spinType,spinTypeKet=spinTypeKet,swapOrder=swapOrder)
+        else
+          NEFSetOut = mqc_nef_set_expand(intermediateSet,&
+               map_matrix_1=tMap1,map_matrix_2=tMap2,&
+               map_matrix_3=tMap3,map_matrix_4=tMap4,&
+               spinType=spinType,spinTypeKet=spinTypeKet,Order=Order)
+        end if
+  !
       end if
-!
       end function mqc_nef_set_full_expand
 !
 !
@@ -19721,6 +22323,9 @@
 !
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,sameBraKetSpace=NEFSetB%isSameBraKetSpace(),&
            symmetry=mqc_nef_scalar_symmetry(NEFSetB%getSymm(),scalar))
+!     same grid: same vacuum ids
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
 !
       if(abs(scalar).ne.0.0) then
         select case(trim(NEFSetB%Type()))
@@ -19752,18 +22357,11 @@
       else
         select case(trim(NEFSetB%Type()))
         case('vector')
-          call mqc_nef_set_allocate(NEFSetOut,'vector',&
-               Map_Matrix_1=NEFSetB%Map_Matrix_1)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'vector',[NEFSetB%Space(1)])
         case('matrix')
-          call mqc_nef_set_allocate(NEFSetOut,'matrix',&
-               Map_Matrix_1=NEFSetB%Map_Matrix_1,&
-               Map_Matrix_2=NEFSetB%Map_Matrix_2)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'matrix',NEFSetB%Space(1:2))
         case('r4')
-          call mqc_nef_set_allocate(NEFSetOut,'r4',&
-               Map_Matrix_1=NEFSetB%Map_Matrix_1,&
-               Map_Matrix_2=NEFSetB%Map_Matrix_2,&
-               Map_Matrix_3=NEFSetB%Map_Matrix_3,&
-               Map_Matrix_4=NEFSetB%Map_Matrix_4)
+          call mqc_nef_set_allocate_axes(NEFSetOut,'r4',NEFSetB%Space(1:4))
         case default
           call mqc_error_A('mqc_scalar_nefset_multiply: NEF_Set is open '//&
                '(holds no elements)',6,'Array_Type',NEFSetB%Type())
@@ -19872,6 +22470,9 @@
 !
       call NEFSetOut%init(NEFSet%NumJ,NEFSet%NumI,sameBraKetSpace=NEFSet%isSameBraKetSpace(),&
            symmetry=NEFSet%getSymm())
+!     bra and ket swap: the grid ids (and a folded grid) swap with them
+      NEFSetOut%Grid = mqc_nef_grid_swapped(NEFSet%Grid)
+      NEFSetOut%foldedGrid = mqc_nef_grid_swapped(NEFSet%foldedGrid)
 !
       select case(trim(NEFSet%Type()))
       case('vector')
@@ -19941,6 +22542,9 @@
 !
       call NEFSetOut%init(NEFSet%NumI,NEFSet%NumJ,sameBraKetSpace=NEFSet%isSameBraKetSpace(),&
            symmetry=NEFSet%getSymm())
+!     same bra and ket: same grid ids
+      NEFSetOut%Grid = NEFSet%Grid
+      NEFSetOut%foldedGrid = NEFSet%foldedGrid
 !
       select case(trim(NEFSet%Type()))
       case('vector')
@@ -20012,6 +22616,9 @@
 !
       call NEFSetOut%init(NEFSet%NumJ,NEFSet%NumI,sameBraKetSpace=NEFSet%isSameBraKetSpace(),&
            symmetry=NEFSet%getSymm())
+!     bra and ket swap: the grid ids (and a folded grid) swap with them
+      NEFSetOut%Grid = mqc_nef_grid_swapped(NEFSet%Grid)
+      NEFSetOut%foldedGrid = mqc_nef_grid_swapped(NEFSet%foldedGrid)
 !
       select case(trim(NEFSet%Type()))
       case('vector')
@@ -20072,6 +22679,8 @@
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFVecB%isSameBraKet()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFVecB%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
           if(NEFSetA%isZero(I,J)) then
@@ -20115,6 +22724,8 @@
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,&
            sameBraKetSpace=(NEFSetB%isSameBraKetSpace().and.NEFVecA%isSameBraKet()),&
            symmetry=merge(NEFSetB%getSymm(),'asymmetric      ',NEFSetB%getSymm().eq.NEFVecA%getSymm()))
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       do I = 1, NEFSetB%NumI
         do J = 1, NEFSetB%NumJ
           if(NEFSetB%isZero(I,J)) then
@@ -20158,6 +22769,8 @@
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFVecB%isSameBraKet()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFVecB%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
           if(NEFSetA%isZero(I,J)) then
@@ -20201,6 +22814,8 @@
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,&
            sameBraKetSpace=(NEFSetB%isSameBraKetSpace().and.NEFVecA%isSameBraKet()),&
            symmetry=merge(NEFSetB%getSymm(),'asymmetric      ',NEFSetB%getSymm().eq.NEFVecA%getSymm()))
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       do I = 1, NEFSetB%NumI
         do J = 1, NEFSetB%NumJ
           if(NEFSetB%isZero(I,J)) then
@@ -20243,6 +22858,8 @@
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFMatB%isSameBraKet()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFMatB%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
           if(NEFSetA%isZero(I,J)) then
@@ -20286,6 +22903,8 @@
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,&
            sameBraKetSpace=(NEFSetB%isSameBraKetSpace().and.NEFMatA%isSameBraKet()),&
            symmetry=merge(NEFSetB%getSymm(),'asymmetric      ',NEFSetB%getSymm().eq.NEFMatA%getSymm()))
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       do I = 1, NEFSetB%NumI
         do J = 1, NEFSetB%NumJ
           if(NEFSetB%isZero(I,J)) then
@@ -20329,6 +22948,8 @@
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFMatB%isSameBraKet()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFMatB%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
           if(NEFSetA%isZero(I,J)) then
@@ -20372,6 +22993,8 @@
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,&
            sameBraKetSpace=(NEFSetB%isSameBraKetSpace().and.NEFMatA%isSameBraKet()),&
            symmetry=merge(NEFSetB%getSymm(),'asymmetric      ',NEFSetB%getSymm().eq.NEFMatA%getSymm()))
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       do I = 1, NEFSetB%NumI
         do J = 1, NEFSetB%NumJ
           if(NEFSetB%isZero(I,J)) then
@@ -20414,6 +23037,8 @@
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFR4B%isSameBraKet()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFR4B%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
           if(NEFSetA%isZero(I,J)) then
@@ -20457,6 +23082,8 @@
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,&
            sameBraKetSpace=(NEFSetB%isSameBraKetSpace().and.NEFR4A%isSameBraKet()),&
            symmetry=merge(NEFSetB%getSymm(),'asymmetric      ',NEFSetB%getSymm().eq.NEFR4A%getSymm()))
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       do I = 1, NEFSetB%NumI
         do J = 1, NEFSetB%NumJ
           if(NEFSetB%isZero(I,J)) then
@@ -20499,6 +23126,8 @@
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFR4B%isSameBraKet()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFR4B%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
       do I = 1, NEFSetA%NumI
         do J = 1, NEFSetA%NumJ
           if(NEFSetA%isZero(I,J)) then
@@ -20542,6 +23171,8 @@
       call NEFSetOut%init(NEFSetB%NumI,NEFSetB%NumJ,&
            sameBraKetSpace=(NEFSetB%isSameBraKetSpace().and.NEFR4A%isSameBraKet()),&
            symmetry=merge(NEFSetB%getSymm(),'asymmetric      ',NEFSetB%getSymm().eq.NEFR4A%getSymm()))
+      NEFSetOut%Grid = NEFSetB%Grid
+      NEFSetOut%foldedGrid = NEFSetB%foldedGrid
       do I = 1, NEFSetB%NumI
         do J = 1, NEFSetB%NumJ
           if(NEFSetB%isZero(I,J)) then
@@ -20591,9 +23222,18 @@
            'grid shape',6,'NEFSetA%NumI',int(NEFSetA%NumI,kind=int64),&
            'NEFSetB%NumI',int(NEFSetB%NumI,kind=int64))
 !
+      if(.not.(NEFSetA%Grid%isEqual(NEFSetB%Grid).and.NEFSetA%foldedGrid%isEqual(&
+        NEFSetB%foldedGrid))) then
+        call mqc_nef_grid_report(NEFSetA,'A')
+        call mqc_nef_grid_report(NEFSetB,'B')
+        call mqc_error_i('mqc_nefset_nefset_sum: the two grids have different vacuum ids '//&
+          '(ids of both written above)',6,'NumI',NEFSetA%NumI,'NumJ',NEFSetA%NumJ)
+      end if
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFSetB%isSameBraKetSpace()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFSetB%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
 !
       select case(trim(NEFSetA%Type()))
       case('vector')
@@ -20682,9 +23322,18 @@
            'identical grid shape',6,'NEFSetA%NumI',int(NEFSetA%NumI,kind=int64),&
            'NEFSetB%NumI',int(NEFSetB%NumI,kind=int64))
 !
+      if(.not.(NEFSetA%Grid%isEqual(NEFSetB%Grid).and.NEFSetA%foldedGrid%isEqual(&
+        NEFSetB%foldedGrid))) then
+        call mqc_nef_grid_report(NEFSetA,'A')
+        call mqc_nef_grid_report(NEFSetB,'B')
+        call mqc_error_i('mqc_nefset_nefset_difference: the two grids have different vacuum ids '//&
+          '(ids of both written above)',6,'NumI',NEFSetA%NumI,'NumJ',NEFSetA%NumJ)
+      end if
       call NEFSetOut%init(NEFSetA%NumI,NEFSetA%NumJ,&
            sameBraKetSpace=(NEFSetA%isSameBraKetSpace().and.NEFSetB%isSameBraKetSpace()),&
            symmetry=merge(NEFSetA%getSymm(),'asymmetric      ',NEFSetA%getSymm().eq.NEFSetB%getSymm()))
+      NEFSetOut%Grid = NEFSetA%Grid
+      NEFSetOut%foldedGrid = NEFSetA%foldedGrid
 !
       select case(trim(NEFSetA%Type()))
       case('vector')
@@ -20836,12 +23485,18 @@
       implicit none
       type(mqc_scf_integral)::matBlock
       class(mqc_nef_matrix),intent(in)::NEFMat
-      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,intent(in)::&
+      Type(MQC_SCF_Eigenvalues),Dimension(:),Allocatable,intent(in),optional::&
            map_matrix_1,map_matrix_2,map_matrix_3,map_matrix_4
       character(len=*),intent(in),optional::spinType,spinTypeKet
       integer(kind=int64),dimension(4),intent(in),optional::Order
       type(mqc_nef_r4)::NEFR4Out
       type(mqc_scf_eigenvalues),dimension(:),allocatable::axisMap1,axisMap2,axisMap3,axisMap4
+      type(mqc_nef_space),dimension(4)::axes
+      logical::haveMaps
+      integer(kind=int64)::si,sj,sk,sl
+      character(len=9)::label
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      character(len=1),dimension(2),parameter::spinChar = ['a','b']
       character(len=64)::mySpinType,mySpinTypeKet
       integer(kind=int64)::ia,ja,ka,la
       integer(kind=int64)::dimi,dimj,dimk,diml,i,j,k,l,idij,idlk
@@ -20895,289 +23550,7872 @@
 !
 !     Role (1=ia,2=ja,3=ka,4=la) -> physical axis assignment of the four
 !     supplied maps, mirroring collapse's own Order convention.
-      if(ia.eq.1) then
-        axisMap1 = map_matrix_1
-      else if(ja.eq.1) then
-        axisMap1 = map_matrix_2
-      else if(ka.eq.1) then
-        axisMap1 = map_matrix_3
-      else
-        axisMap1 = map_matrix_4
-      end if
-      if(ia.eq.2) then
-        axisMap2 = map_matrix_1
-      else if(ja.eq.2) then
-        axisMap2 = map_matrix_2
-      else if(ka.eq.2) then
-        axisMap2 = map_matrix_3
-      else
-        axisMap2 = map_matrix_4
-      end if
-      if(ia.eq.3) then
-        axisMap3 = map_matrix_1
-      else if(ja.eq.3) then
-        axisMap3 = map_matrix_2
-      else if(ka.eq.3) then
-        axisMap3 = map_matrix_3
-      else
-        axisMap3 = map_matrix_4
-      end if
-      if(ia.eq.4) then
-        axisMap4 = map_matrix_1
-      else if(ja.eq.4) then
-        axisMap4 = map_matrix_2
-      else if(ka.eq.4) then
-        axisMap4 = map_matrix_3
-      else
-        axisMap4 = map_matrix_4
-      end if
 !
 !     The expanded R4 (inverse of collapse) is the dagger-consistent image of R(p,q,r,s) = <I|a+_p a_q O a+_r a_s|J> only when the
 !     row pair is the excitation q->p of the bra and the column pair r->s of the ket, i.e.
 !     the dagger (axis x -> 5-x) maps them onto each other: ka=5-ia, la=5-ja (e.g. Order
 !     [2,1,3,4]; user, 2026-11-09), with the same spin type on bra and ket. Checked for the
 !     singlet, triplet and all expands (triplet/all column pair fixed 2026-11-09).
-      call NEFR4Out%init(axisMap1,axisMap2,axisMap3,axisMap4,&
-           symmetry=merge(NEFMat%Symmetry,'asymmetric      ',ka.eq.5-ia.and.la.eq.5-ja.and.&
-           mySpinType.eq.mySpinTypeKet),sameBraKet=NEFMat%sameBraKet)
+!     S2: the axes come from the trailHeads of the collapsed axes (rows: annihilation Order(1),
+!     creation Order(2); columns: Order(3), Order(4)); given maps (legacy template) set them instead
+!     (any matrix whose axis sizes are those of the maps' pair Spaces).
+      haveMaps = present(map_matrix_1).and.present(map_matrix_2).and.present(map_matrix_3).and.&
+        present(map_matrix_4)
+      if(.not.haveMaps) then
+!       a side on stacked copies (collapse with a free axis): (copy axis, free(nCopies)) on
+!       the pair (ia,ja) / (ka,la); Order states which R4 axis gets the free index
+        if(mqc_nef_stacked_copies(NEFMat%SpaceRow)) then
+          call mqc_nef_free_pair_axes(NEFMat%SpaceRow,axes(ia),axes(ja))
+        else
+          call mqc_nef_pair_heads_axes(NEFMat%SpaceRow,axes(ia),axes(ja),&
+            'mqc_nef_matrix_dimention_expand')
+        end if
+        if(mqc_nef_stacked_copies(NEFMat%SpaceCol)) then
+          call mqc_nef_free_pair_axes(NEFMat%SpaceCol,axes(ka),axes(la))
+        else
+          call mqc_nef_pair_heads_axes(NEFMat%SpaceCol,axes(ka),axes(la),&
+            'mqc_nef_matrix_dimention_expand')
+        end if
+      end if
+      if(haveMaps) then
+        if(ia.eq.1) then
+          axisMap1 = map_matrix_1
+        else if(ja.eq.1) then
+          axisMap1 = map_matrix_2
+        else if(ka.eq.1) then
+          axisMap1 = map_matrix_3
+        else
+          axisMap1 = map_matrix_4
+        end if
+        if(ia.eq.2) then
+          axisMap2 = map_matrix_1
+        else if(ja.eq.2) then
+          axisMap2 = map_matrix_2
+        else if(ka.eq.2) then
+          axisMap2 = map_matrix_3
+        else
+          axisMap2 = map_matrix_4
+        end if
+        if(ia.eq.3) then
+          axisMap3 = map_matrix_1
+        else if(ja.eq.3) then
+          axisMap3 = map_matrix_2
+        else if(ka.eq.3) then
+          axisMap3 = map_matrix_3
+        else
+          axisMap3 = map_matrix_4
+        end if
+        if(ia.eq.4) then
+          axisMap4 = map_matrix_1
+        else if(ja.eq.4) then
+          axisMap4 = map_matrix_2
+        else if(ka.eq.4) then
+          axisMap4 = map_matrix_3
+        else
+          axisMap4 = map_matrix_4
+        end if
+        call NEFR4Out%init(axisMap1,axisMap2,axisMap3,axisMap4,&
+             symmetry=merge(NEFMat%Symmetry,'asymmetric      ',ka.eq.5-ia.and.la.eq.5-ja.and.&
+             mySpinType.eq.mySpinTypeKet),sameBraKet=NEFMat%sameBraKet)
+        if(.not.(mqc_nef_same_sizes(NEFMat%SpaceRow,mqc_nef_r4_pair_space(NEFR4Out,ia,ja,mySpinType)).and.&
+          mqc_nef_same_sizes(NEFMat%SpaceCol,mqc_nef_r4_pair_space(NEFR4Out,ka,la,mySpinTypeKet)))) &
+          call mqc_error('mqc_nef_matrix_dimention_expand: given maps do not fit the matrix axes',6)
+      else
+        call NEFR4Out%init(axes(1),axes(2),axes(3),axes(4),&
+          symmetry=merge(NEFMat%Symmetry,'asymmetric      ',ka.eq.5-ia.and.la.eq.5-ja.and.&
+          mySpinType.eq.mySpinTypeKet),sameBraKet=NEFMat%sameBraKet)
+      end if
 !
-      select case(mySpinType)
-      case ('singlet')
-        do dimi = 1, NEFR4Out%blockSize(ia)
-         do dimj = 1, NEFR4Out%blockSize(ja)
-          idij = NEFR4Out%blockSize(ja)*(dimi-1) + dimj
-          do dimk = 1, NEFR4Out%blockSize(ka)
-           do diml = 1, NEFR4Out%blockSize(la)
-            idlk = NEFR4Out%blockSize(la)*(dimk-1) + diml
-            if (NEFMat%isBlockZero(idij,idlk)) cycle
-            matBlock = NEFMat%iat(idij,idlk)
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'alpha')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'alpha')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','a',dimi,dimj,ia,ja,'singlet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','a',dimk,diml,ka,la,'singlet')),&
-                       'alpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','a',dimi,dimj,ia,ja,'singlet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','b',dimk,diml,ka,la,'singlet')),&
-                       'betaalpha'))
-               end do
-              end do
-             end do
-            end do
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'beta')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'beta')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','b',dimi,dimj,ia,ja,'singlet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','a',dimk,diml,ka,la,'singlet')),&
-                       'alphabeta'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','b',dimi,dimj,ia,ja,'singlet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','b',dimk,diml,ka,la,'singlet')),&
-                       'beta'))
-               end do
-              end do
-             end do
-            end do
-           end do
-          end do
-         end do
-        end do
-      case ('triplet')
-        do dimi = 1, NEFR4Out%blockSize(ia)
-         do dimj = 1, NEFR4Out%blockSize(ja)
-          idij = NEFR4Out%blockSize(ja)*(dimi-1) + dimj
-          do dimk = 1, NEFR4Out%blockSize(ka)
-           do diml = 1, NEFR4Out%blockSize(la)
-            idlk = NEFR4Out%blockSize(la)*(dimk-1) + diml
-            if (NEFMat%isBlockZero(idij,idlk)) cycle
-            matBlock = NEFMat%iat(idij,idlk)
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'alpha')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'beta')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','b',dimi,dimj,ia,ja,'triplet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','b',dimk,diml,ka,la,'triplet')),&
-                       'alpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','b',dimi,dimj,ia,ja,'triplet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','a',dimk,diml,ka,la,'triplet')),&
-                       'alphabeta'))
-               end do
-              end do
-             end do
-            end do
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'beta')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'alpha')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','a',dimi,dimj,ia,ja,'triplet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','b',dimk,diml,ka,la,'triplet')),&
-                       'betaalpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','a',dimi,dimj,ia,ja,'triplet')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','a',dimk,diml,ka,la,'triplet')),&
-                       'beta'))
-               end do
-              end do
-             end do
-            end do
-           end do
-          end do
-         end do
-        end do
-      case ('all')
-        do dimi = 1, NEFR4Out%blockSize(ia)
-         do dimj = 1, NEFR4Out%blockSize(ja)
-          idij = NEFR4Out%blockSize(ja)*(dimi-1) + dimj
-          do dimk = 1, NEFR4Out%blockSize(ka)
-           do diml = 1, NEFR4Out%blockSize(la)
-            idlk = NEFR4Out%blockSize(la)*(dimk-1) + diml
-            if (NEFMat%isBlockZero(idij,idlk)) cycle
-            matBlock = NEFMat%iat(idij,idlk)
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'alpha')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'alpha')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','a',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','a',dimk,diml,ka,la,'all')),&
-                       'alpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','a',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','b',dimk,diml,ka,la,'all')),&
-                       'alphabeta'))
-               end do
-              end do
-             end do
-            end do
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'beta')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'beta')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','b',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','a',dimk,diml,ka,la,'all')),&
-                       'betaalpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','b',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','b',dimk,diml,ka,la,'all')),&
-                       'beta'))
-               end do
-              end do
-             end do
-            end do
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'alpha')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'beta')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','b',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','b',dimk,diml,ka,la,'all')),&
-                       'alpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,1_int64],[ja,dimj,j,-1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'a','b',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','a',dimk,diml,ka,la,'all')),&
-                       'alphabeta'))
-               end do
-              end do
-             end do
-            end do
-            do i = 1, NEFR4Out%blockSize(ia,dimi,'beta')
-             do j = 1, NEFR4Out%blockSize(ja,dimj,'alpha')
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'alpha')
-               do l = 1, NEFR4Out%blockSize(la,diml,'beta')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,1_int64],[la,diml,l,-1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','a',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'a','b',dimk,diml,ka,la,'all')),&
-                       'betaalpha'))
-               end do
-              end do
-              do k = 1, NEFR4Out%blockSize(ka,dimk,'beta')
-               do l = 1, NEFR4Out%blockSize(la,diml,'alpha')
-                call NEFR4Out%put([ia,dimi,i,-1_int64],[ja,dimj,j,1_int64],&
-                     [ka,dimk,k,-1_int64],[la,diml,l,1_int64],&
-                     matBlock%at(&
-                       int(NEFR4Out%collapseIndex(i,j,'b','a',dimi,dimj,ia,ja,'all')),&
-                       int(NEFR4Out%collapseIndex(k,l,'b','a',dimk,diml,ka,la,'all')),&
-                       'beta'))
-               end do
-              end do
-             end do
-            end do
-           end do
-          end do
-         end do
-        end do
-      case default
+!     S2: one loop over the spin pairs each side keeps (singlet: same spins; triplet:
+!     different; all: any), positions from collapseIndex, matrix spin block from the row slot
+!     (spin of the Order(1) orbital) and the column slot (spin of the Order(3) orbital).
+      if(.not.(mqc_nef_valid_pair_type(mySpinType).and.mqc_nef_valid_pair_type(mySpinTypeKet))) &
         call mqc_error_a('mqc_nef_matrix_dimention_expand: Unrecognized excitation type',6,&
-          'spinType',mySpinType)
-      end select
+          'spinType',mySpinType,'spinTypeKet',mySpinTypeKet)
+      if(any([NEFR4Out%Space(1)%isFree(),NEFR4Out%Space(2)%isFree(),NEFR4Out%Space(3)%isFree(),&
+        NEFR4Out%Space(4)%isFree()])) then
+        call mqc_nef_r4_free_expand_fill(NEFMat,NEFR4Out,ia,ja,ka,la,mySpinType,mySpinTypeKet)
+      else
+      do dimi = 1, NEFR4Out%blockSize(ia)
+       do dimj = 1, NEFR4Out%blockSize(ja)
+        idij = NEFR4Out%blockSize(ja)*(dimi-1) + dimj
+        do dimk = 1, NEFR4Out%blockSize(ka)
+         do diml = 1, NEFR4Out%blockSize(la)
+          idlk = NEFR4Out%blockSize(la)*(dimk-1) + diml
+          if (NEFMat%isBlockZero(idij,idlk)) cycle
+          matBlock = NEFMat%iat(idij,idlk)
+          do si = 1, 2
+           do sj = 1, 2
+            if(.not.mqc_nef_pair_kept(mySpinType,si,sj)) cycle
+            do sk = 1, 2
+             do sl = 1, 2
+              if(.not.mqc_nef_pair_kept(mySpinTypeKet,sk,sl)) cycle
+              label = mqc_nef_spin_block(3-2*si,3-2*sk)
+              do i = 1, NEFR4Out%blockSize(ia,dimi,spinName(si))
+               do j = 1, NEFR4Out%blockSize(ja,dimj,spinName(sj))
+                do k = 1, NEFR4Out%blockSize(ka,dimk,spinName(sk))
+                 do l = 1, NEFR4Out%blockSize(la,diml,spinName(sl))
+                  call NEFR4Out%put([ia,dimi,i,3-2*si],[ja,dimj,j,3-2*sj],&
+                       [ka,dimk,k,3-2*sk],[la,diml,l,3-2*sl],&
+                       matBlock%at(&
+                         int(NEFR4Out%collapseIndex(i,j,spinChar(si),spinChar(sj),dimi,dimj,ia,ja,&
+                           mySpinType)),&
+                         int(NEFR4Out%collapseIndex(k,l,spinChar(sk),spinChar(sl),dimk,diml,ka,la,&
+                           mySpinTypeKet)),trim(label)))
+                 end do
+                end do
+               end do
+              end do
+             end do
+            end do
+           end do
+          end do
+         end do
+        end do
+       end do
+      end do
+      end if
 !
       end function mqc_nef_matrix_dimention_expand
 !
+!
+!
+!     PROCEDURE MQC_NEF_Space_Two_DMs
+!
+!>    \brief <b> MQC_NEF_Space_Two_DMs (private) returns 2*dMs of a spin type (spin string) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    label = c1..ck a1..al (k = kCre): 2*dMs = sum over creation spins - sum over
+!>    annihilation spins, alpha = +1, beta = -1.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] label
+!>    \verbatim
+!>        label is Character(Len=*)
+!>        Spin string c1..ck a1..al ('a' alpha, 'b' beta), creation spins first.
+!>    \endverbatim
+!>
+!>    \param[in] kCre
+!>    \verbatim
+!>        kCre is Integer
+!>        Number of creation orbitals in the spin string.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_two_dms(label,kCre) result(twoDMs)
+!
+      implicit none
+      character(len=*),intent(in)::label
+      integer,intent(in)::kCre
+      integer::twoDMs,i,sgn
+!
+      twoDMs = 0
+      do i = 1, len_trim(label)
+        sgn = 1
+        if(i.gt.kCre) sgn = -1
+        if(label(i:i).eq.'a') then
+          twoDMs = twoDMs + sgn
+        else
+          twoDMs = twoDMs - sgn
+        end if
+      end do
+!
+      end function mqc_nef_space_two_dms
+!
+!
+!     PROCEDURE MQC_NEF_Space_Reversed
+!
+!>    \brief <b> MQC_NEF_Space_Reversed (private) returns a spin string reversed (slowest
+!>    orbital first), the sort key of the spin-type order </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] label
+!>    \verbatim
+!>        label is Character(Len=*)
+!>        Spin string to reverse.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_reversed(label) result(key)
+!
+      implicit none
+      character(len=*),intent(in)::label
+      character(len=8)::key
+      integer::i,n
+!
+      key = ' '
+      n = len_trim(label)
+      do i = 1, n
+        key(i:i) = label(n-i+1:n-i+1)
+      end do
+!
+      end function mqc_nef_space_reversed
+!
+!
+!     PROCEDURE MQC_NEF_Space_Spin_Name
+!
+!>    \brief <b> MQC_NEF_Space_Spin_Name (private) returns 'alpha' or 'beta' for a spin
+!>    character 'a' or 'b' </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        Spin character, 'a' or 'b'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_spin_name(spin) result(spinName)
+!
+      implicit none
+      character(len=1),intent(in)::spin
+      character(len=5)::spinName
+!
+      if(spin.eq.'a') then
+        spinName = 'alpha'
+      else
+        spinName = 'beta'
+      end if
+!
+      end function mqc_nef_space_spin_name
+!
+!
+!     PROCEDURE MQC_NEF_Space_Slot
+!
+!>    \brief <b> MQC_NEF_Space_Slot (private) converts a user spin argument ('alpha'/'a',
+!>    'beta'/'b', case insensitive) to 'a' or 'b' </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        Spin argument: 'alpha', 'a', 'beta' or 'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_slot(spin) result(slot)
+!
+      implicit none
+      character(len=*),intent(in)::spin
+      character(len=1)::slot
+      character(len=64)::mySpin
+!
+      slot = 'a'
+      call string_change_case(spin,'l',mySpin)
+      select case(mySpin)
+      case('alpha','a')
+        slot = 'a'
+      case('beta','b')
+        slot = 'b'
+      case default
+        call mqc_error_a('mqc_nef_space_slot: unrecognized spin',6,'spin',trim(spin))
+      end select
+!
+      end function mqc_nef_space_slot
+!
+!
+!     PROCEDURE MQC_NEF_Map_Trail_Head_Init
+!
+!>    \brief <b> MQC_NEF_Map_Trail_Head_Init initializes an MQC_NEF_Map_TrailHead from one map
+!>    per space, the original space ids, the basis representation and the full basis size </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    maps(s): original orbital indices of space s (alpha/beta). spaceId: original space id
+!>    of each entry (never renumbered; default 1..size(maps)). basisRep: 0 AO, < 0 common
+!>    basis group (default -1), k > 0 MOs of |k>. nBasis: full basis size (default 0 = not
+!>    given; when given, every index is checked to lie in 1..nBasis).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] TrailHead
+!>    \verbatim
+!>        TrailHead is Class(MQC_NEF_Map_TrailHead)
+!>        The MQC_NEF_Map_TrailHead object to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] maps
+!>    \verbatim
+!>        maps is Type(MQC_SCF_Eigenvalues),Dimension(:)
+!>        One map per space: the original orbital indices of the space (alpha and beta parts).
+!>    \endverbatim
+!>
+!>    \param[in] spaceId
+!>    \verbatim
+!>        spaceId is Integer,Dimension(:),Optional
+!>        Original space id of each space (never renumbered). Default: 1..size(maps).
+!>    \endverbatim
+!>
+!>    \param[in] basisRep
+!>    \verbatim
+!>        basisRep is Integer,Optional
+!>        Basis representation: 0 AO, < 0 a common basis group, k > 0 the MOs of |k>.
+!>        Default: -1 (common basis).
+!>    \endverbatim
+!>
+!>    \param[in] nBasis
+!>    \verbatim
+!>        nBasis is Integer,Optional
+!>        Full basis size (also for MO and NO representations). When given, every orbital
+!>        index is checked to lie in 1..nBasis. Default: 0 (not given).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_trail_head_init(TrailHead,maps,spaceId,basisRep,nBasis)
+!
+      implicit none
+      class(mqc_nef_map_trailhead),intent(inout)::TrailHead
+      type(mqc_scf_eigenvalues),dimension(:),intent(in)::maps
+      integer,dimension(:),intent(in),optional::spaceId
+      integer,intent(in),optional::basisRep,nBasis
+      integer::s,i,orb
+!
+      if(present(spaceId)) then
+        if(size(spaceId).ne.size(maps)) call mqc_error_i('mqc_nef_map_trail_head_init: '//&
+          'spaceId length differs from the number of spaces',6,'size(spaceId)',size(spaceId),&
+          'nSpace',size(maps))
+        TrailHead%spaceId = spaceId
+      else
+        TrailHead%spaceId = [(s, s = 1, size(maps))]
+      end if
+      TrailHead%basisRep = -1
+      if(present(basisRep)) TrailHead%basisRep = basisRep
+      TrailHead%nBasis = 0
+      if(present(nBasis)) TrailHead%nBasis = nBasis
+      if(TrailHead%nBasis.lt.0) call mqc_error_i('mqc_nef_map_trail_head_init: negative nBasis',&
+        6,'nBasis',TrailHead%nBasis)
+      TrailHead%orbitalMap = maps
+      if(allocated(TrailHead%sizeAlpha)) deallocate(TrailHead%sizeAlpha)
+      if(allocated(TrailHead%sizeBeta)) deallocate(TrailHead%sizeBeta)
+      allocate(TrailHead%sizeAlpha(size(maps)),TrailHead%sizeBeta(size(maps)))
+      do s = 1, size(maps)
+        TrailHead%sizeAlpha(s) = maps(s)%blockSize('alpha')
+        TrailHead%sizeBeta(s) = maps(s)%blockSize('beta')
+        if(TrailHead%nBasis.gt.0) then
+          do i = 1, TrailHead%sizeAlpha(s)
+            orb = maps(s)%at(i,'alpha')
+            if(orb.lt.1.or.orb.gt.TrailHead%nBasis) call mqc_error_i(&
+              'mqc_nef_map_trail_head_init: orbital index outside the basis',6,'index',orb,&
+              'nBasis',TrailHead%nBasis)
+          end do
+          do i = 1, TrailHead%sizeBeta(s)
+            orb = maps(s)%at(i,'beta')
+            if(orb.lt.1.or.orb.gt.TrailHead%nBasis) call mqc_error_i(&
+              'mqc_nef_map_trail_head_init: orbital index outside the basis',6,'index',orb,&
+              'nBasis',TrailHead%nBasis)
+          end do
+        end if
+      end do
+!
+      end subroutine mqc_nef_map_trail_head_init
+!
+!
+!     PROCEDURE MQC_NEF_Map_Trail_Head_Slice
+!
+!>    \brief <b> MQC_NEF_Map_Trail_Head_Slice returns the trailHead restricted to the listed
+!>    spaces; spaceId, basisRep and nBasis are copied (spaceId never renumbered) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHead
+!>    \verbatim
+!>        trailHead is Class(MQC_NEF_Map_TrailHead)
+!>        The trailHead to slice.
+!>    \endverbatim
+!>
+!>    \param[in] spaces
+!>    \verbatim
+!>        spaces is Integer,Dimension(:)
+!>        Positions (in the trailHead) of the spaces to keep, in the wanted order.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_trail_head_slice(trailHead,spaces) result(newHead)
+!
+      implicit none
+      class(mqc_nef_map_trailhead),intent(in)::trailHead
+      integer,dimension(:),intent(in)::spaces
+      type(mqc_nef_map_trailhead)::newHead
+      integer::s
+!
+      do s = 1, size(spaces)
+        if(spaces(s).lt.1.or.spaces(s).gt.size(trailHead%orbitalMap)) call mqc_error_i(&
+          'mqc_nef_map_trail_head_slice: space out of bounds',6,'space',spaces(s),&
+          'numSpace',size(trailHead%orbitalMap))
+      end do
+      call newHead%init(trailHead%orbitalMap(spaces),trailHead%spaceId(spaces),&
+        trailHead%basisRep,trailHead%nBasis)
+!
+      end function mqc_nef_map_trail_head_slice
+!
+!
+!     PROCEDURE MQC_NEF_Space_Same_Trail_Head
+!
+!>    \brief <b> MQC_NEF_Space_Same_Trail_Head (private) tests whether two trailHeads hold
+!>    the same orbitals in the same basis representation; spaceId compared only when asked </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHeadA
+!>    \verbatim
+!>        trailHeadA is Type(MQC_NEF_Map_TrailHead)
+!>        First trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] trailHeadB
+!>    \verbatim
+!>        trailHeadB is Type(MQC_NEF_Map_TrailHead)
+!>        Second trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] withSpaceId
+!>    \verbatim
+!>        withSpaceId is Logical
+!>        .True.: the spaceId lists must also be equal.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_same_trail_head(trailHeadA,trailHeadB,withSpaceId) result(same)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHeadA,trailHeadB
+      logical,intent(in)::withSpaceId
+      logical::same
+!
+      same = trailHeadA%basisRep.eq.trailHeadB%basisRep.and.&
+        trailHeadA%nBasis.eq.trailHeadB%nBasis.and.&
+        mqc_nef_maps_equal(trailHeadA%orbitalMap,trailHeadB%orbitalMap)
+      if(same.and.withSpaceId) same = all(trailHeadA%spaceId.eq.trailHeadB%spaceId)
+!
+      end function mqc_nef_space_same_trail_head
+!
+!
+!     PROCEDURE MQC_NEF_Space_Trail_Head_Size
+!
+!>    \brief <b> MQC_NEF_Space_Trail_Head_Size (private) returns the size of one trailHead
+!>    space and spin ('a'/'b') </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHead
+!>    \verbatim
+!>        trailHead is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] s
+!>    \verbatim
+!>        s is Integer
+!>        Space position in the trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        Spin character, 'a' or 'b'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_trail_head_size(trailHead,s,spin) result(nSize)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHead
+      integer,intent(in)::s
+      character(len=1),intent(in)::spin
+      integer::nSize
+!
+      if(spin.eq.'a') then
+        nSize = trailHead%sizeAlpha(s)
+      else
+        nSize = trailHead%sizeBeta(s)
+      end if
+!
+      end function mqc_nef_space_trail_head_size
+!
+!
+!     PROCEDURE MQC_NEF_Space_Id_Order
+!
+!>    \brief <b> MQC_NEF_Space_Id_Order (private) returns the positions of a trailHead's
+!>    spaces sorted by ascending spaceId (spaceIds must be distinct) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] spaceId
+!>    \verbatim
+!>        spaceId is Integer,Dimension(:)
+!>        Space ids of a trailHead (must be distinct).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_id_order(spaceId) result(order)
+!
+      implicit none
+      integer,dimension(:),intent(in)::spaceId
+      integer,dimension(:),allocatable::order
+      integer::i,j,swap
+!
+      order = [(i, i = 1, size(spaceId))]
+      do i = 2, size(order)
+        j = i
+        do while(j.gt.1)
+          if(spaceId(order(j-1)).gt.spaceId(order(j))) then
+            swap = order(j-1)
+            order(j-1) = order(j)
+            order(j) = swap
+            j = j - 1
+          else
+            exit
+          end if
+        end do
+      end do
+      do i = 2, size(order)
+        if(spaceId(order(i)).eq.spaceId(order(i-1))) call mqc_error_i(&
+          'mqc_nef_space_id_order: repeated spaceId in one trailHead',6,'spaceId',&
+          spaceId(order(i)))
+      end do
+!
+      end function mqc_nef_space_id_order
+!
+!
+!     PROCEDURE MQC_NEF_Space_Side_Empty
+!
+!>    \brief <b> MQC_NEF_Space_Side_Empty (private) returns the block list of an empty side: no
+!>    orbital, one block </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_side_empty() result(blockOrigin)
+!
+      implicit none
+      integer,dimension(:,:),allocatable::blockOrigin
+!
+      allocate(blockOrigin(0,1))
+!
+      end function mqc_nef_space_side_empty
+!
+!
+!     PROCEDURE MQC_NEF_Space_Side_One
+!
+!>    \brief <b> MQC_NEF_Space_Side_One (private) returns the block list of a one-orbital side: the
+!>    trailHead spaces in trailHead order </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHead
+!>    \verbatim
+!>        trailHead is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead of the orbital.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_side_one(trailHead) result(blockOrigin)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHead
+      integer,dimension(:,:),allocatable::blockOrigin
+      integer::s
+!
+      allocate(blockOrigin(1,size(trailHead%sizeAlpha)))
+      blockOrigin(1,:) = [(s, s = 1, size(trailHead%sizeAlpha))]
+!
+      end function mqc_nef_space_side_one
+!
+!
+!     PROCEDURE MQC_NEF_Space_Side_Two
+!
+!>    \brief <b> MQC_NEF_Space_Side_Two (private) returns the block list of a two-orbital side
+!>    a trailHead for x and a trailHead for y (the same one or two different ones) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Entry (x,y), y slow; x from trailHeadX, y from trailHeadY. Blocks (s,t), s a space of
+!>    trailHeadX, t a space of trailHeadY; t slow, s fast, each in ascending spaceId. A pair
+!>    of spaces is stored once (redundancy key (basisRep,spaceId)): with one
+!>    basisRep, block (s,t) is kept when spaceId(s) <= spaceId(t), or when spaceId(s) >
+!>    spaceId(t) and the reversed block does not exist; same-space blocks (equal key) must
+!>    hold equal orbitals. Different basisRep: every block is kept (full rectangle, one
+!>    orientation; no same-space triangle, no diagonal zero). Spin-type sizes: MQC_NEF_Space_Side_Spin_Type_Size.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHeadX
+!>    \verbatim
+!>        trailHeadX is Type(MQC_NEF_Map_TrailHead)
+!>        TrailHead of orbital x (fast).
+!>    \endverbatim
+!>
+!>    \param[in] trailHeadY
+!>    \verbatim
+!>        trailHeadY is Type(MQC_NEF_Map_TrailHead)
+!>        TrailHead of orbital y (slow).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_side_two(trailHeadX,trailHeadY) result(blockOrigin)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHeadX,trailHeadY
+      integer,dimension(:,:),allocatable::blockOrigin
+      integer,dimension(:),allocatable::orderX,orderY
+      integer,dimension(:,:),allocatable::origin
+      integer::it,is,s,t,k,idS,idT
+      logical::keep
+!
+      orderX = mqc_nef_space_id_order(trailHeadX%spaceId)
+      orderY = mqc_nef_space_id_order(trailHeadY%spaceId)
+      allocate(origin(2,size(orderX)*size(orderY)))
+      k = 0
+      do it = 1, size(orderY)
+        t = orderY(it)
+        idT = trailHeadY%spaceId(t)
+        do is = 1, size(orderX)
+          s = orderX(is)
+          idS = trailHeadX%spaceId(s)
+          keep = idS.le.idT
+          if(idS.gt.idT) keep = .not.(any(trailHeadX%spaceId.eq.idT).and.&
+            any(trailHeadY%spaceId.eq.idS))
+          if(trailHeadX%basisRep.ne.trailHeadY%basisRep) keep = .true.
+          if(keep) then
+            k = k + 1
+            origin(:,k) = [s,t]
+            if(idS.eq.idT.and.trailHeadX%basisRep.eq.trailHeadY%basisRep) then
+              if(.not.mqc_nef_maps_equal(trailHeadX%orbitalMap(s:s),trailHeadY%orbitalMap(t:t))) &
+                call mqc_error_i('mqc_nef_space_side_two: same spaceId with different orbitals',&
+                6,'spaceId',idS)
+            end if
+          end if
+        end do
+      end do
+      blockOrigin = origin(:,1:k)
+!
+      end function mqc_nef_space_side_two
+!
+!
+!     PROCEDURE MQC_NEF_Space_Side_Spin_Types
+!
+!>    \brief <b> MQC_NEF_Space_Side_Spin_Types (private) returns the spin types of a side with k
+!>    orbitals: k = 0 one empty string; k = 1 'a','b'; k = 2 'aa','ba','ab','bb' (spin of
+!>    x, spin of y) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] k
+!>    \verbatim
+!>        k is Integer
+!>        Number of orbitals on the side (0, 1 or 2).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_side_spin_types(k) result(spinTypes)
+!
+      implicit none
+      integer,intent(in)::k
+      character(len=8),dimension(:),allocatable::spinTypes
+!
+      select case(k)
+      case(0)
+        spinTypes = ['        ']
+      case(1)
+        spinTypes = ['a       ','b       ']
+      case(2)
+        spinTypes = ['aa      ','ba      ','ab      ','bb      ']
+      case default
+        call mqc_error_i('mqc_nef_space_side_spin_types: side size not implemented',6,'k',k)
+      end select
+!
+      end function mqc_nef_space_side_spin_types
+!
+!
+!     PROCEDURE MQC_NEF_Space_Side_Spin_Type_Size
+!
+!>    \brief <b> MQC_NEF_Space_Side_Spin_Type_Size (private) returns the number of entries of one
+!>    side spin type in one side block, computed from the trailHead sizes </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    k = 0: 1. k = 1, space s: n_spin(s). k = 2, block (s,t): same space (equal spaceId,
+!>    same spins) n(n-1)/2, 'ba' in a same-space block 0, otherwise n_x(s)*n_y(t).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] origin
+!>    \verbatim
+!>        origin is Integer,Dimension(:)
+!>        Space position of each orbital of the side block (one column of a side block list).
+!>    \endverbatim
+!>
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The trailHead list of the Map.
+!>    \endverbatim
+!>
+!>    \param[in] ids
+!>    \verbatim
+!>        ids is Integer,Dimension(:)
+!>        Position in trailHeads of the trailHead of each orbital of the side.
+!>    \endverbatim
+!>
+!>    \param[in] spinType
+!>    \verbatim
+!>        spinType is Character(Len=*)
+!>        Side spin type: '' (empty side), 'a'/'b', or 'aa','ba','ab','bb' (x, y).
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1),Optional
+!>        'n' (default) or a same-space mixed-pair shape of a spin-free Map ('F' full, 's'
+!>        i < j, 'l' i <= j, 'd' i = j; lower triangle of (row y, column x)). A shape
+!>        other than 'n' holds only for a same-space pair (size 0 otherwise).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_side_spin_type_size(origin,trailHeads,ids,spinType,shape) result(nSize)
+!
+      implicit none
+      integer,dimension(:),intent(in)::origin,ids
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      character(len=*),intent(in)::spinType
+      character(len=1),intent(in),optional::shape
+      integer::nSize,nx,ny
+      character(len=1)::myShape
+!
+      myShape = 'n'
+      if(present(shape)) myShape = shape
+      if(myShape.ne.'n') then
+        nSize = 0
+        if(mqc_nef_map_side_same_space(origin,trailHeads,ids)) nSize = mqc_nef_map_shape_size(&
+          mqc_nef_space_trail_head_size(trailHeads(ids(1)),origin(1),'a'),myShape)
+      else
+        select case(size(origin))
+        case(0)
+          nSize = 1
+        case(1)
+          nSize = mqc_nef_space_trail_head_size(trailHeads(ids(1)),origin(1),spinType(1:1))
+        case(2)
+          nx = mqc_nef_space_trail_head_size(trailHeads(ids(1)),origin(1),spinType(1:1))
+          ny = mqc_nef_space_trail_head_size(trailHeads(ids(2)),origin(2),spinType(2:2))
+          if(mqc_nef_map_same_key(trailHeads(ids(1)),origin(1),trailHeads(ids(2)),origin(2))) then
+            select case(spinType(1:2))
+            case('aa','bb')
+              nSize = nx*(nx-1)/2
+            case('ba')
+              nSize = 0
+            case default
+              nSize = nx*ny
+            end select
+          else
+            nSize = nx*ny
+          end if
+        case default
+          call mqc_error_i('mqc_nef_space_side_spin_type_size: side size not implemented',6,&
+            'k',size(origin))
+        end select
+      end if
+!
+      end function mqc_nef_space_side_spin_type_size
+!
+!
+!     PROCEDURE MQC_NEF_Space_Side_Index
+!
+!>    \brief <b> MQC_NEF_Space_Side_Index (private) returns the plain orbital indices of one
+!>    entry of one side block and spin type, in side storage order (none for an empty side) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] origin
+!>    \verbatim
+!>        origin is Integer,Dimension(:)
+!>        Space position of each orbital of the side block (one column of a side block list).
+!>    \endverbatim
+!>
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The trailHead list of the Map.
+!>    \endverbatim
+!>
+!>    \param[in] ids
+!>    \verbatim
+!>        ids is Integer,Dimension(:)
+!>        Position in trailHeads of the trailHead of each orbital of the side.
+!>    \endverbatim
+!>
+!>    \param[in] spinType
+!>    \verbatim
+!>        spinType is Character(Len=*)
+!>        Side spin type: '' (empty side), 'a'/'b', or 'aa','ba','ab','bb' (x, y).
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer
+!>        Position inside the side block and spin type.
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1),Optional
+!>        'n' (default) or a same-space mixed-pair shape of a spin-free Map ('F' full, 's'
+!>        i < j, 'l' i <= j, 'd' i = j; lower triangle of (row y, column x)). A shape
+!>        other than 'n' holds only for a same-space pair (size 0 otherwise).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_side_index(origin,trailHeads,ids,spinType,pos,shape) result(idx)
+!
+      implicit none
+      integer,dimension(:),intent(in)::origin,ids
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      character(len=*),intent(in)::spinType
+      integer,intent(in)::pos
+      character(len=1),intent(in),optional::shape
+      integer,dimension(:),allocatable::idx
+      integer::i,j,nx
+      character(len=1)::myShape
+!
+      myShape = 'n'
+      if(present(shape)) myShape = shape
+      if(myShape.ne.'n') then
+        nx = mqc_nef_space_trail_head_size(trailHeads(ids(1)),origin(1),'a')
+        call mqc_nef_map_shape_ij(pos,nx,myShape,i,j)
+        allocate(idx(2))
+        idx(1) = trailHeads(ids(1))%orbitalMap(origin(1))%at(i,'alpha')
+        idx(2) = trailHeads(ids(2))%orbitalMap(origin(2))%at(j,'beta')
+      else
+        select case(size(origin))
+        case(0)
+          allocate(idx(0))
+        case(1)
+          allocate(idx(1))
+          idx(1) = trailHeads(ids(1))%orbitalMap(origin(1))%at(pos,&
+            mqc_nef_space_spin_name(spinType(1:1)))
+        case(2)
+          if(mqc_nef_map_same_key(trailHeads(ids(1)),origin(1),trailHeads(ids(2)),origin(2)).and.&
+            spinType(1:1).eq.spinType(2:2)) then
+            j = 2
+            do while(j*(j-1)/2.lt.pos)
+              j = j + 1
+            end do
+            i = pos - (j-1)*(j-2)/2
+          else
+            nx = mqc_nef_space_trail_head_size(trailHeads(ids(1)),origin(1),spinType(1:1))
+            j = (pos-1)/nx + 1
+            i = mod(pos-1,nx) + 1
+          end if
+          allocate(idx(2))
+          idx(1) = trailHeads(ids(1))%orbitalMap(origin(1))%at(i,&
+            mqc_nef_space_spin_name(spinType(1:1)))
+          idx(2) = trailHeads(ids(2))%orbitalMap(origin(2))%at(j,&
+            mqc_nef_space_spin_name(spinType(2:2)))
+        case default
+          call mqc_error_i('mqc_nef_space_side_index: side size not implemented',6,'k',size(origin))
+        end select
+      end if
+!
+      end function mqc_nef_space_side_index
+!
+!
+!     PROCEDURE MQC_NEF_Map_Side_List
+!
+!>    \brief <b> MQC_NEF_Map_Side_List (private) returns all entries of one side block and
+!>    side spin type, list(k, n) in stored order, with signed orbital indices (- beta) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] origin
+!>    \verbatim
+!>        origin is Integer,Dimension(:)
+!>        Space position of each orbital of the side block (one column of a side block list).
+!>    \endverbatim
+!>
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The trailHead list of the Map.
+!>    \endverbatim
+!>
+!>    \param[in] ids
+!>    \verbatim
+!>        ids is Integer,Dimension(:)
+!>        Position in trailHeads of the trailHead of each orbital of the side.
+!>    \endverbatim
+!>
+!>    \param[in] spinType
+!>    \verbatim
+!>        spinType is Character(Len=*)
+!>        Side spin type: '' (empty side), 'a'/'b', or 'aa','ba','ab','bb' (x, y).
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1),Optional
+!>        'n' (default) or a same-space mixed-pair shape of a spin-free Map ('F' full, 's'
+!>        i < j, 'l' i <= j, 'd' i = j; lower triangle of (row y, column x)). A shape
+!>        other than 'n' holds only for a same-space pair (size 0 otherwise).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_side_list(origin,trailHeads,ids,spinType,shape) result(list)
+!
+      implicit none
+      integer,dimension(:),intent(in)::origin,ids
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      character(len=*),intent(in)::spinType
+      character(len=1),intent(in),optional::shape
+      integer,dimension(:,:),allocatable::list
+      character(len=1)::myShape
+      integer,dimension(:),allocatable::xList,yList
+      integer::n,nx,ny,i,j,p
+!
+      myShape = 'n'
+      if(present(shape)) myShape = shape
+      n = mqc_nef_space_side_spin_type_size(origin,trailHeads,ids,spinType,myShape)
+      allocate(list(size(origin),n))
+      if(myShape.ne.'n'.and.n.gt.0) then
+        xList = mqc_nef_map_side_orbitals(trailHeads(ids(1)),origin(1),'a')
+        yList = mqc_nef_map_side_orbitals(trailHeads(ids(2)),origin(2),'b')
+        nx = size(xList)
+        do j = 1, nx
+          do i = 1, nx
+            p = mqc_nef_map_shape_pos(i,j,nx,myShape)
+            if(p.gt.0) list(:,p) = [xList(i),yList(j)]
+          end do
+        end do
+      elseIf(myShape.eq.'n') then
+        select case(size(origin))
+        case(0)
+          continue
+        case(1)
+          xList = mqc_nef_map_side_orbitals(trailHeads(ids(1)),origin(1),spinType(1:1))
+          list(1,:) = xList
+        case(2)
+          xList = mqc_nef_map_side_orbitals(trailHeads(ids(1)),origin(1),spinType(1:1))
+          yList = mqc_nef_map_side_orbitals(trailHeads(ids(2)),origin(2),spinType(2:2))
+          nx = size(xList)
+          ny = size(yList)
+          p = 0
+          if(mqc_nef_map_same_key(trailHeads(ids(1)),origin(1),trailHeads(ids(2)),origin(2)).and.&
+            spinType(1:1).eq.spinType(2:2)) then
+            do j = 2, ny
+              do i = 1, j-1
+                p = p + 1
+                list(:,p) = [xList(i),yList(j)]
+              end do
+            end do
+          elseIf(n.gt.0) then
+            do j = 1, ny
+              do i = 1, nx
+                p = p + 1
+                list(:,p) = [xList(i),yList(j)]
+              end do
+            end do
+          end if
+        case default
+          call mqc_error_i('mqc_nef_map_side_list: side size not implemented',6,'k',size(origin))
+        end select
+      end if
+!
+      end function mqc_nef_map_side_list
+!
+!
+!     PROCEDURE MQC_NEF_Map_Side_Orbitals
+!
+!>    \brief <b> MQC_NEF_Map_Side_Orbitals (private) returns the signed orbital indices of one
+!>    space of a trailHead for one spin (+ alpha, - beta) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHead
+!>    \verbatim
+!>        trailHead is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] s
+!>    \verbatim
+!>        s is Integer
+!>        Space position in the trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=1)
+!>        Spin character, 'a' or 'b'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_side_orbitals(trailHead,s,spin) result(orbs)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHead
+      integer,intent(in)::s
+      character(len=1),intent(in)::spin
+      integer,dimension(:),allocatable::orbs
+      integer::q,m
+!
+      m = mqc_nef_space_trail_head_size(trailHead,s,spin)
+      allocate(orbs(m))
+      do q = 1, m
+        orbs(q) = trailHead%orbitalMap(s)%at(q,mqc_nef_space_spin_name(spin))
+      end do
+      if(spin.eq.'b') orbs = -orbs
+!
+      end function mqc_nef_map_side_orbitals
+!
+!
+!     PROCEDURE MQC_NEF_Map_Shape_Size
+!
+!>    \brief <b> MQC_NEF_Map_Shape_Size (private) returns the number of entries of a shaped
+!>    same-space mixed pair </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] n
+!>    \verbatim
+!>        n is Integer
+!>        Number of orbitals of the space (alpha = beta).
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1)
+!>        Shape of a same-space mixed pair (x alpha, y beta), lower triangle of
+!>        (row y, column x): 'F' full n*n, 's' strict i < j, 'l' i <= j, 'd' diagonal i = j.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_shape_size(n,shape) result(nSize)
+!
+      implicit none
+      integer,intent(in)::n
+      character(len=1),intent(in)::shape
+      integer::nSize
+!
+      select case(shape)
+      case('F')
+        nSize = n*n
+      case('s')
+        nSize = n*(n-1)/2
+      case('l')
+        nSize = n*(n+1)/2
+      case('d')
+        nSize = n
+      case default
+        call mqc_error_a('mqc_nef_map_shape_size: unknown shape',6,'shape',shape)
+      end select
+!
+      end function mqc_nef_map_shape_size
+!
+!
+!     PROCEDURE MQC_NEF_Map_Shape_Pos
+!
+!>    \brief <b> MQC_NEF_Map_Shape_Pos (private) returns the position of (i,j) in a shaped
+!>    same-space mixed pair, 0 if the shape does not hold it </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] i
+!>    \verbatim
+!>        i is Integer
+!>        Position of x (alpha, fast).
+!>    \endverbatim
+!>
+!>    \param[in] j
+!>    \verbatim
+!>        j is Integer
+!>        Position of y (beta, slow).
+!>    \endverbatim
+!>
+!>    \param[in] n
+!>    \verbatim
+!>        n is Integer
+!>        Number of orbitals of the space (alpha = beta).
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1)
+!>        Shape of a same-space mixed pair (x alpha, y beta), lower triangle of
+!>        (row y, column x): 'F' full n*n, 's' strict i < j, 'l' i <= j, 'd' diagonal i = j.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_shape_pos(i,j,n,shape) result(pos)
+!
+      implicit none
+      integer,intent(in)::i,j,n
+      character(len=1),intent(in)::shape
+      integer::pos
+!
+      pos = 0
+      select case(shape)
+      case('F')
+        pos = (j-1)*n + i
+      case('s')
+        if(i.lt.j) pos = (j-1)*(j-2)/2 + i
+      case('l')
+        if(i.le.j) pos = j*(j-1)/2 + i
+      case('d')
+        if(i.eq.j) pos = i
+      case default
+        call mqc_error_a('mqc_nef_map_shape_pos: unknown shape',6,'shape',shape)
+      end select
+!
+      end function mqc_nef_map_shape_pos
+!
+!
+!     PROCEDURE MQC_NEF_Map_Shape_IJ
+!
+!>    \brief <b> MQC_NEF_Map_Shape_IJ (private) returns (i,j) of a position in a shaped
+!>    same-space mixed pair (reverse of MQC_NEF_Map_Shape_Pos) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer
+!>        Position in the shape.
+!>    \endverbatim
+!>
+!>    \param[in] n
+!>    \verbatim
+!>        n is Integer
+!>        Number of orbitals of the space (alpha = beta).
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1)
+!>        Shape of a same-space mixed pair (x alpha, y beta), lower triangle of
+!>        (row y, column x): 'F' full n*n, 's' strict i < j, 'l' i <= j, 'd' diagonal i = j.
+!>    \endverbatim
+!>
+!>    \param[out] i
+!>    \verbatim
+!>        i is Integer
+!>        Position of x (alpha, fast).
+!>    \endverbatim
+!>
+!>    \param[out] j
+!>    \verbatim
+!>        j is Integer
+!>        Position of y (beta, slow).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_shape_ij(pos,n,shape,i,j)
+!
+      implicit none
+      integer,intent(in)::pos,n
+      character(len=1),intent(in)::shape
+      integer,intent(out)::i,j
+!
+      select case(shape)
+      case('F')
+        j = (pos-1)/n + 1
+        i = mod(pos-1,n) + 1
+      case('s')
+        j = 2
+        do while(j*(j-1)/2.lt.pos)
+          j = j + 1
+        end do
+        i = pos - (j-1)*(j-2)/2
+      case('l')
+        j = 1
+        do while(j*(j+1)/2.lt.pos)
+          j = j + 1
+        end do
+        i = pos - j*(j-1)/2
+      case('d')
+        i = pos
+        j = pos
+      case default
+        call mqc_error_a('mqc_nef_map_shape_ij: unknown shape',6,'shape',shape)
+      end select
+!
+      end subroutine mqc_nef_map_shape_ij
+!
+!
+!     PROCEDURE MQC_NEF_Map_Side_Same_Space
+!
+!>    \brief <b> MQC_NEF_Map_Side_Same_Space (private) returns .true. if a side block is a
+!>    two-orbital pair inside one space (equal spaceId) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] origin
+!>    \verbatim
+!>        origin is Integer,Dimension(:)
+!>        Space position of each orbital of the side block.
+!>    \endverbatim
+!>
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The trailHead list of the Map.
+!>    \endverbatim
+!>
+!>    \param[in] ids
+!>    \verbatim
+!>        ids is Integer,Dimension(:)
+!>        Position in trailHeads of the trailHead of each orbital of the side.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_side_same_space(origin,trailHeads,ids) result(same)
+!
+      implicit none
+      integer,dimension(:),intent(in)::origin,ids
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      logical::same
+!
+      same = .false.
+      if(size(origin).eq.2) same = mqc_nef_map_same_key(trailHeads(ids(1)),origin(1),&
+        trailHeads(ids(2)),origin(2))
+!
+      end function mqc_nef_map_side_same_space
+!
+!
+!     PROCEDURE MQC_NEF_Map_Same_Key
+!
+!>    \brief <b> MQC_NEF_Map_Same_Key (private) returns .true. if space sA of trailHeadA and
+!>    space sB of trailHeadB have the same key (basisRep, spaceId), i.e. are the same space </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHeadA
+!>    \verbatim
+!>        trailHeadA is Type(MQC_NEF_Map_TrailHead)
+!>        First trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] sA
+!>    \verbatim
+!>        sA is Integer
+!>        Space position in trailHeadA.
+!>    \endverbatim
+!>
+!>    \param[in] trailHeadB
+!>    \verbatim
+!>        trailHeadB is Type(MQC_NEF_Map_TrailHead)
+!>        Second trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] sB
+!>    \verbatim
+!>        sB is Integer
+!>        Space position in trailHeadB.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_same_key(trailHeadA,sA,trailHeadB,sB) result(same)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHeadA,trailHeadB
+      integer,intent(in)::sA,sB
+      logical::same
+!
+      same = trailHeadA%basisRep.eq.trailHeadB%basisRep.and.&
+        trailHeadA%spaceId(sA).eq.trailHeadB%spaceId(sB)
+!
+      end function mqc_nef_map_same_key
+!
+!
+!     PROCEDURE MQC_NEF_Map_Find_Key
+!
+!>    \brief <b> MQC_NEF_Map_Find_Key (private) returns the position in a trailHead of the
+!>    space with key (basisRep, spaceId), 0 if it has none </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHead
+!>    \verbatim
+!>        trailHead is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] basisRep
+!>    \verbatim
+!>        basisRep is Integer
+!>        Basis representation of the key.
+!>    \endverbatim
+!>
+!>    \param[in] spaceId
+!>    \verbatim
+!>        spaceId is Integer
+!>        Space id of the key.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_find_key(trailHead,basisRep,spaceId) result(s)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::trailHead
+      integer,intent(in)::basisRep,spaceId
+      integer::s
+!
+      s = 0
+      if(trailHead%basisRep.eq.basisRep) s = findloc(trailHead%spaceId,spaceId,1)
+!
+      end function mqc_nef_map_find_key
+!
+!
+!     PROCEDURE MQC_NEF_Map_Check_Keys
+!
+!>    \brief <b> MQC_NEF_Map_Check_Keys (private) stops with an error when two trailHeads of a
+!>    Map give the same key (basisRep, spaceId) to different orbitals </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The Map identifies spaces by their key: same key = same space (triangles, diagonal
+!>    zeros, swapped orientation looked up in the other trailHead). Two trailHeads sharing a
+!>    key must therefore hold the same alpha and beta orbital lists for it, and the same
+!>    nBasis when both give one (> 0).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The distinct trailHeads of a Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_check_keys(trailHeads)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      integer::i,j,s,t
+!
+      do i = 1, size(trailHeads)
+        do j = i+1, size(trailHeads)
+          if(trailHeads(i)%basisRep.eq.trailHeads(j)%basisRep) then
+            if(trailHeads(i)%nBasis.gt.0.and.trailHeads(j)%nBasis.gt.0.and.&
+              trailHeads(i)%nBasis.ne.trailHeads(j)%nBasis) call mqc_error_i(&
+              'mqc_nef_map_check_keys: same basisRep with different nBasis',6,'basisRep',&
+              trailHeads(i)%basisRep,'nBasis',trailHeads(i)%nBasis,'other nBasis',&
+              trailHeads(j)%nBasis)
+            do s = 1, size(trailHeads(i)%spaceId)
+              t = findloc(trailHeads(j)%spaceId,trailHeads(i)%spaceId(s),1)
+              if(t.gt.0) then
+                if(.not.mqc_nef_maps_equal(trailHeads(i)%orbitalMap(s:s),&
+                  trailHeads(j)%orbitalMap(t:t))) call mqc_error_i('mqc_nef_map_check_keys: '//&
+                  'same (basisRep, spaceId) with different orbitals',6,'basisRep',&
+                  trailHeads(i)%basisRep,'spaceId',trailHeads(i)%spaceId(s))
+              end if
+            end do
+          end if
+        end do
+      end do
+!
+      end subroutine mqc_nef_map_check_keys
+!
+!
+!     PROCEDURE MQC_NEF_Map_Shaped_Pos
+!
+!>    \brief <b> MQC_NEF_Map_Shaped_Pos (private) returns the side position of a canonical side
+!>    entry for one shape: sidePos for shape 'n', else its place in the shape (0 if not
+!>    held or the side is not a same-space pair) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] origin
+!>    \verbatim
+!>        origin is Integer,Dimension(:)
+!>        Space position of each orbital of the side block.
+!>    \endverbatim
+!>
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The trailHead list of the Map.
+!>    \endverbatim
+!>
+!>    \param[in] ids
+!>    \verbatim
+!>        ids is Integer,Dimension(:)
+!>        Position in trailHeads of the trailHead of each orbital of the side.
+!>    \endverbatim
+!>
+!>    \param[in] shape
+!>    \verbatim
+!>        shape is Character(Len=1)
+!>        'n' (no shape) or a same-space mixed-pair shape ('F','s','l','d').
+!>    \endverbatim
+!>
+!>    \param[in] sidePos
+!>    \verbatim
+!>        sidePos is Integer
+!>        Position from MQC_NEF_Map_Side_Path (used for shape n).
+!>    \endverbatim
+!>
+!>    \param[in] canon
+!>    \verbatim
+!>        canon is Integer,Dimension(2)
+!>        Canonical (i,j) of the pair from MQC_NEF_Map_Side_Path.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_shaped_pos(origin,trailHeads,ids,shape,sidePos,canon) result(pos)
+!
+      implicit none
+      integer,dimension(:),intent(in)::origin,ids
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      character(len=1),intent(in)::shape
+      integer,intent(in)::sidePos
+      integer,dimension(2),intent(in)::canon
+      integer::pos
+!
+      if(shape.eq.'n') then
+        pos = sidePos
+      else
+        pos = 0
+        if(mqc_nef_map_side_same_space(origin,trailHeads,ids)) pos = mqc_nef_map_shape_pos(&
+          canon(1),canon(2),mqc_nef_space_trail_head_size(trailHeads(ids(1)),origin(1),'a'),shape)
+      end if
+!
+      end function mqc_nef_map_shaped_pos
+!
+!
+!     PROCEDURE MQC_NEF_Map_Spin_Type_Size
+!
+!>    \brief <b> MQC_NEF_Map_Spin_Type_Size (private) returns the size of spin type c in block
+!>    block of a Map, normal ordered or a product of factors </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Product of factors: the product of the factor sizes of the factor spin types and blocks
+!>    of (c, block); normal ordered: MQC_NEF_Map_Single_Type_Size.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] c
+!>    \verbatim
+!>        c is Integer
+!>        Spin type (index into the Map spin types).
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer
+!>        Block.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_spin_type_size(Map,c,block) result(nSize)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::Map
+      integer,intent(in)::c,block
+      integer::nSize,f
+      logical::isProduct
+!
+      isProduct = .false.
+      nSize = 1
+      select type(Map)
+      type is(mqc_nef_map)
+        if(allocated(Map%factor)) then
+          isProduct = .true.
+          do f = 1, size(Map%factor)
+            nSize = nSize*mqc_nef_map_single_type_size(Map%factor(f),Map%factorType(f,c),&
+              Map%factorBlock(f,block))
+          end do
+        end if
+      end select
+      if(.not.isProduct) nSize = mqc_nef_map_single_type_size(Map,c,block)
+!
+      end function mqc_nef_map_spin_type_size
+!
+!
+!     PROCEDURE MQC_NEF_Map_Single_Type_Size
+!
+!     (normal-ordered Map, one factor; MQC_NEF_Map_Spin_Type_Size dispatches)
+!
+!>    \brief <b> MQC_NEF_Map_Single_Type_Size (private) returns the number of entries of one spin
+!>    type of one Map block: creation side size x annihilation side size </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map object.
+!>    \endverbatim
+!>
+!>    \param[in] c
+!>    \verbatim
+!>        c is Integer
+!>        Spin type number in Map%spinType.
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer
+!>        Block number, 1..number of blocks.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_single_type_size(Map,c,block) result(nSize)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::Map
+      integer,intent(in)::c,block
+      integer::nSize
+      character(len=8),dimension(:),allocatable::creTypes,annTypes
+!
+      creTypes = mqc_nef_space_side_spin_types(Map%kCre)
+      annTypes = mqc_nef_space_side_spin_types(Map%kAnn)
+      nSize = mqc_nef_space_side_spin_type_size(Map%creBlockOrigin(:,Map%sideBlock(1,block)),&
+        Map%trailHead,Map%trailHeadId(1:Map%kCre),creTypes(Map%spinTypePair(1,c)),&
+        Map%spinTypeShape(1,c))*&
+        mqc_nef_space_side_spin_type_size(Map%annBlockOrigin(:,Map%sideBlock(2,block)),&
+        Map%trailHead,Map%trailHeadId(Map%kCre+1:Map%kCre+Map%kAnn),annTypes(Map%spinTypePair(2,c)),&
+        Map%spinTypeShape(2,c))
+!
+      end function mqc_nef_map_single_type_size
+!
+!
+!     PROCEDURE MQC_NEF_Map_Add_Trail_Head
+!
+!>    \brief <b> MQC_NEF_Map_Add_Trail_Head (private) appends a trailHead to a list unless an
+!>    identical one (same orbitals, spaceId, basisRep, nBasis) is there; returns its id </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:),Allocatable
+!>        TrailHead list (allocated or not); the trailHead is appended unless an
+!>        identical one is present.
+!>    \endverbatim
+!>
+!>    \param[in] trailHead
+!>    \verbatim
+!>        trailHead is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead to add.
+!>    \endverbatim
+!>
+!>    \param[out] id
+!>    \verbatim
+!>        id is Integer
+!>        Position of the trailHead (new or existing) in trailHeads.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_add_trail_head(trailHeads,trailHead,id)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),dimension(:),allocatable,intent(inout)::trailHeads
+      type(mqc_nef_map_trailhead),intent(in)::trailHead
+      integer,intent(out)::id
+      integer::i
+!
+      id = 0
+      if(allocated(trailHeads)) then
+        do i = 1, size(trailHeads)
+          if(mqc_nef_space_same_trail_head(trailHeads(i),trailHead,.true.)) then
+            id = i
+            exit
+          end if
+        end do
+        if(id.eq.0) then
+          trailHeads = [trailHeads,trailHead]
+          id = size(trailHeads)
+        end if
+      else
+        trailHeads = [trailHead]
+        id = 1
+      end if
+!
+      end subroutine mqc_nef_map_add_trail_head
+!
+!
+!     PROCEDURE MQC_NEF_Map_Build
+!
+!>    \brief <b> MQC_NEF_Map_Build (private) builds the blocks, spin types and sizes of an
+!>    MQC_NEF_Map from its two side block lists and msChange </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    kCre/kAnn = rows of creBlockOrigin/annBlockOrigin. Blocks k = (ka-1)*nCreBlocks + kc,
+!>    blockOrigin(:,k) = [creation side origin, annihilation side origin]. Spin types: every
+!>    (creation spin type, annihilation spin type) pair whose 2*dMs is in msChange (all when
+!>    absent), sorted by the reversed spin string, alpha before beta; the slot
+!>    of a spin type is its last spin. Sizes per block and slot are summed from the spin-type
+!>    sizes (computed from the trailHead sizes). Any previous layout is replaced.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map; its trailHeads, trailHeadId and side block lists must be set.
+!>        The layout (blocks, spin types, sizes) is rebuilt.
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs values. Absent: no filter.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_build(Map,msChange)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(inout)::Map
+      integer,dimension(:),intent(in),optional::msChange
+      character(len=8),dimension(:),allocatable::label,creTypes,annTypes
+      character(len=8)::swapLabel
+      integer,dimension(:,:),allocatable::pairs
+      integer,dimension(2)::swapPair
+      integer::nCC,nAC,nCB,nAB,cc,ac,n,i,j,c,k,kc,ka,last,nSize,m,q,nChoice,sSide
+      logical::keep
+      character(len=8),dimension(:),allocatable::newLabel
+      character(len=8)::sType,oType
+      integer,dimension(:,:),allocatable::newPairs
+      character(len=1),dimension(:,:),allocatable::newShape
+      character(len=1),dimension(2,2)::choice
+!
+      if(allocated(Map%spinTypeShape)) deallocate(Map%spinTypeShape)
+      if(allocated(Map%blockOrigin)) deallocate(Map%blockOrigin)
+      if(allocated(Map%sideBlock)) deallocate(Map%sideBlock)
+      if(allocated(Map%spinType)) deallocate(Map%spinType)
+      if(allocated(Map%spinTypePair)) deallocate(Map%spinTypePair)
+      if(allocated(Map%sizeAlpha)) deallocate(Map%sizeAlpha)
+      if(allocated(Map%sizeBeta)) deallocate(Map%sizeBeta)
+      Map%kCre = size(Map%creBlockOrigin,1)
+      Map%kAnn = size(Map%annBlockOrigin,1)
+      if(size(Map%trailHeadId).ne.Map%kCre+Map%kAnn) call mqc_error_i('mqc_nef_map_build: '//&
+        'trailHeadId length differs from kCre+kAnn',6,'size(trailHeadId)',size(Map%trailHeadId),&
+        'kCre+kAnn',Map%kCre+Map%kAnn)
+      creTypes = mqc_nef_space_side_spin_types(Map%kCre)
+      annTypes = mqc_nef_space_side_spin_types(Map%kAnn)
+      nCC = size(creTypes)
+      nAC = size(annTypes)
+      nCB = size(Map%creBlockOrigin,2)
+      nAB = size(Map%annBlockOrigin,2)
+      allocate(label(nCC*nAC),pairs(2,nCC*nAC))
+      n = 0
+      do ac = 1, nAC
+        do cc = 1, nCC
+          keep = .true.
+          if(present(msChange)) keep = any(msChange.eq.mqc_nef_space_two_dms(&
+            trim(creTypes(cc))//trim(annTypes(ac)),Map%kCre))
+          if(keep) then
+            n = n + 1
+            label(n) = trim(creTypes(cc))//trim(annTypes(ac))
+            pairs(:,n) = [cc,ac]
+          end if
+        end do
+      end do
+      do i = 2, n
+        j = i
+        do while(j.gt.1)
+          if(mqc_nef_space_reversed(label(j-1)).gt.mqc_nef_space_reversed(label(j))) then
+            swapLabel = label(j-1)
+            label(j-1) = label(j)
+            label(j) = swapLabel
+            swapPair = pairs(:,j-1)
+            pairs(:,j-1) = pairs(:,j)
+            pairs(:,j) = swapPair
+            j = j - 1
+          else
+            exit
+          end if
+        end do
+      end do
+      if(Map%spinFree) then
+        if(present(msChange)) then
+          do i = 1, size(msChange)
+            if(.not.any(msChange.eq.-msChange(i))) call mqc_error_i('mqc_nef_map_build: '//&
+              'spinFree needs a symmetric msChange',6,'msChange',msChange(i))
+          end do
+        end if
+        do i = 1, size(Map%trailHead)
+          if(any(Map%trailHead(i)%sizeAlpha.ne.Map%trailHead(i)%sizeBeta)) call mqc_error_i(&
+            'mqc_nef_map_build: spinFree needs equal alpha and beta trailHead sizes',6,&
+            'trailHead',i)
+        end do
+!       Flip pairs are stored once. An alpha-slot entry's partner is in the beta slot, so
+!       alpha-slot types are kept whole and beta-slot types dropped, except when the slot
+!       side (annihilation side, or creation side if kAnn = 0) is a same-space mixed pair
+!       'ab': its flip folds back into 'ab' (both partners in the beta slot). Those types
+!       are kept with shapes (lower triangle of (row y, column x), as mqc_algebra packs):
+!         other side empty:      c(i,j) = -P c(j,i): 's' (i < j) for P = +1, 'l' (i <= j)
+!                                for P = -1;
+!         other side 'a' / 'aa' / 'ba': kept whole ('F'), partner has the other side flipped;
+!         other side same-space 'ab': c(i,j|k,l) = P c(j,i|l,k): ('s','F') plus ('d', 'l'
+!                                for P = +1 / 's' for P = -1) on (slot side, other side).
+!       Shapes other than 'n' hold only in blocks where that side is a same-space pair.
+        last = Map%kCre + Map%kAnn
+        allocate(newLabel(2*n),newPairs(2,2*n),newShape(2,2*n))
+        newShape = 'n'
+        sSide = 1
+        if(Map%kAnn.gt.0) sSide = 2
+        m = 0
+        do i = 1, n
+          nChoice = 0
+          if(label(i)(last:last).eq.'a') then
+            nChoice = 1
+            choice(:,1) = ['n','n']
+          else
+            if(Map%kAnn.gt.0) then
+              sType = annTypes(pairs(2,i))
+              oType = creTypes(pairs(1,i))
+            else
+              sType = creTypes(pairs(1,i))
+              oType = ''
+            end if
+            if(trim(sType).eq.'ab') then
+              select case(len_trim(oType))
+              case(0)
+                nChoice = 1
+                choice(:,1) = [merge('s','l',Map%flipParity.eq.1),'n']
+              case(1)
+                if(oType(1:1).eq.'a') then
+                  nChoice = 1
+                  choice(:,1) = ['F','n']
+                end if
+              case default
+                select case(oType(1:2))
+                case('aa','ba')
+                  nChoice = 1
+                  choice(:,1) = ['F','n']
+                case('ab')
+                  nChoice = 2
+                  choice(:,1) = ['s','F']
+                  choice(:,2) = ['d',merge('l','s',Map%flipParity.eq.1)]
+                case default
+                  nChoice = 0
+                end select
+              end select
+            end if
+          end if
+          do q = 1, nChoice
+            m = m + 1
+            newLabel(m) = label(i)
+            newPairs(:,m) = pairs(:,i)
+            newShape(sSide,m) = choice(1,q)
+            newShape(3-sSide,m) = choice(2,q)
+          end do
+        end do
+        Map%spinType = newLabel(1:m)
+        Map%spinTypePair = newPairs(:,1:m)
+        Map%spinTypeShape = newShape(:,1:m)
+      else
+        Map%spinType = label(1:n)
+        Map%spinTypePair = pairs(:,1:n)
+        allocate(Map%spinTypeShape(2,n))
+        Map%spinTypeShape = 'n'
+      end if
+      n = size(Map%spinType)
+!
+      allocate(Map%blockOrigin(Map%kCre+Map%kAnn,nCB*nAB),Map%sideBlock(2,nCB*nAB))
+      allocate(Map%sizeAlpha(nCB*nAB),Map%sizeBeta(nCB*nAB))
+      last = Map%kCre + Map%kAnn
+      do ka = 1, nAB
+        do kc = 1, nCB
+          k = (ka-1)*nCB + kc
+          Map%sideBlock(:,k) = [kc,ka]
+          Map%blockOrigin(:,k) = [Map%creBlockOrigin(:,kc),Map%annBlockOrigin(:,ka)]
+          Map%sizeAlpha(k) = 0
+          Map%sizeBeta(k) = 0
+          do c = 1, n
+            nSize = mqc_nef_map_spin_type_size(Map,c,k)
+            if(Map%spinType(c)(last:last).eq.'a') then
+              Map%sizeAlpha(k) = Map%sizeAlpha(k) + nSize
+            else
+              Map%sizeBeta(k) = Map%sizeBeta(k) + nSize
+            end if
+          end do
+        end do
+      end do
+!
+      end subroutine mqc_nef_map_build
+!
+!
+!     PROCEDURE MQC_NEF_No_Heads
+!
+!>    \brief <b> MQC_NEF_No_Heads (private) returns an empty trailHead list (an empty side
+!>    for MQC_NEF_Map_Init) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_no_heads() result(heads)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+!
+      allocate(heads(0))
+!
+      end function mqc_nef_no_heads
+!
+!
+!     PROCEDURE MQC_NEF_Single_Space
+!
+!>    \brief <b> MQC_NEF_Single_Space (private) builds the single Space (one creation, one
+!>    annihilation) of two orbital trailHeads: the collapsed axis of a Matrix </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    swapOrder .true.: creation = rowHead; .false.: creation = colHead. spinType: singlet
+!>    (msChange [0]), triplet ([-2,2]), all/full ([-2,0,2]). opDirection ket. Axes built from
+!>    plain maps carry default space ids (1..n on both axes); when a row and a column space
+!>    share a key but hold different orbitals, the column ids are shifted past the row ids
+!>    (the ids were not real).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] rowHead
+!>    \verbatim
+!>        rowHead is Type(MQC_NEF_Map_TrailHead)
+!>        Row trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] colHead
+!>    \verbatim
+!>        colHead is Type(MQC_NEF_Map_TrailHead)
+!>        Column trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] spinType
+!>    \verbatim
+!>        spinType is Character(Len=*)
+!>        singlet, triplet, all or full.
+!>    \endverbatim
+!>
+!>    \param[in] swapOrder
+!>    \verbatim
+!>        swapOrder is Logical
+!>        Creation on the rows.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_single_space(rowHead,colHead,spinType,swapOrder) result(single)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::rowHead,colHead
+      character(len=*),intent(in)::spinType
+      logical,intent(in)::swapOrder
+      type(mqc_nef_space)::single
+      type(mqc_nef_map)::Map
+      integer,dimension(:),allocatable::ms
+      type(mqc_nef_map_trailhead)::myColHead
+!
+      select case(trim(spinType))
+      case('singlet')
+        ms = [0]
+      case('triplet')
+        ms = [-2,2]
+      case('all','full')
+        ms = [-2,0,2]
+      case default
+        call mqc_error_a('mqc_nef_single_space: Unrecognized excitation type',6,'spinType',spinType)
+      end select
+      myColHead = colHead
+      if(mqc_nef_heads_clash(rowHead,colHead)) myColHead%spaceId = colHead%spaceId + maxval(rowHead%spaceId)
+      if(swapOrder) then
+        call Map%init([rowHead],[myColHead])
+      else
+        call Map%init([myColHead],[rowHead])
+      end if
+      call single%init(Map,ms,'ket')
+!
+      end function mqc_nef_single_space
+!
+!
+!     PROCEDURE MQC_NEF_Heads_Clash
+!
+!>    \brief <b> MQC_NEF_Heads_Clash (private) is true when two trailHeads have a space with the
+!>    same key (basisRep, spaceId) but different orbitals </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] A
+!>    \verbatim
+!>        A is Type(MQC_NEF_Map_TrailHead)
+!>        First trailHead.
+!>    \endverbatim
+!>
+!>    \param[in] B
+!>    \verbatim
+!>        B is Type(MQC_NEF_Map_TrailHead)
+!>        Second trailHead.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_heads_clash(A,B) result(clash)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::A,B
+      logical::clash
+      integer::s,t,i,iSpin
+      character(len=5)::spin
+      integer::a1,b1
+!
+      clash = .false.
+      if(A%basisRep.eq.B%basisRep) then
+        do s = 1, size(A%spaceId)
+          do t = 1, size(B%spaceId)
+            if(A%spaceId(s).ne.B%spaceId(t)) cycle
+            do iSpin = 1, 2
+              spin = merge('alpha','beta ',iSpin.eq.1)
+              if(A%orbitalMap(s)%blockSize(trim(spin)).ne.B%orbitalMap(t)%blockSize(trim(spin))) then
+                clash = .true.
+              else
+                do i = 1, A%orbitalMap(s)%blockSize(trim(spin))
+                  a1 = A%orbitalMap(s)%at(i,trim(spin))
+                  b1 = B%orbitalMap(t)%at(i,trim(spin))
+                  if(a1.ne.b1) clash = .true.
+                end do
+              end if
+            end do
+          end do
+        end do
+      end if
+!
+      end function mqc_nef_heads_clash
+!
+!
+!     PROCEDURE MQC_NEF_Axis_Head
+!
+!>    \brief <b> MQC_NEF_Axis_Head (private) returns the trailHead of an orbital axis (one
+!>    creation or one annihilation) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The orbital axis.
+!>    \endverbatim
+!>
+!>    \param[in] caller
+!>    \verbatim
+!>        caller is Character(Len=*)
+!>        Caller name for the error.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_axis_head(axis,caller) result(head)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      character(len=*),intent(in)::caller
+      type(mqc_nef_map_trailhead)::head
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+!
+      if(axis%isFree()) call mqc_error(trim(caller)//': a free (spinless) axis cannot be '//&
+        'collapsed or expanded yet (pair layout undecided)',6)
+      if(axis%getKCre()+axis%getKAnn().ne.1) call mqc_error_i(trim(caller)//&
+        ': the axis is not an orbital axis',6,'kCre',axis%getKCre(),'kAnn',axis%getKAnn())
+      if(axis%getKCre().eq.1) then
+        heads = axis%getTrailHeads('cre')
+      else
+        heads = axis%getTrailHeads('ann')
+      end if
+      head = heads(1)
+!
+      end function mqc_nef_axis_head
+!
+!
+!     PROCEDURE MQC_NEF_Head_Space
+!
+!>    \brief <b> MQC_NEF_Head_Space (private) builds the orbital axis (creation side) of a trailHead </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] head
+!>    \verbatim
+!>        head is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead.
+!>    \endverbatim
+!>
+!>    \param[out] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The orbital axis.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_head_space(head,axis)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::head
+      type(mqc_nef_space),intent(out)::axis
+      type(mqc_nef_map)::Map
+!
+      call Map%init([head],mqc_nef_no_heads())
+      call axis%init(Map)
+!
+      end subroutine mqc_nef_head_space
+!
+!
+!     PROCEDURE MQC_NEF_Head_Lookup
+!
+!>    \brief <b> MQC_NEF_Head_Lookup (private) returns the local position of every orbital in
+!>    every space of a trailHead </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    loc(orbital,space,1|2) = position in the alpha|beta list of that space (0 = absent).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] head
+!>    \verbatim
+!>        head is Type(MQC_NEF_Map_TrailHead)
+!>        The trailHead.
+!>    \endverbatim
+!>
+!>    \param[out] loc
+!>    \verbatim
+!>        loc is Integer,Dimension(:,:,:),Allocatable
+!>        loc(0:maxOrbital,nSpace,2).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_head_lookup(head,loc)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),intent(in)::head
+      integer,dimension(:,:,:),allocatable,intent(out)::loc
+      integer::s,i,iSpin,maxOrb,orb
+      character(len=5)::spin
+!
+      maxOrb = 0
+      do s = 1, size(head%orbitalMap)
+        do iSpin = 1, 2
+          spin = merge('alpha','beta ',iSpin.eq.1)
+          do i = 1, head%orbitalMap(s)%blockSize(trim(spin))
+            orb = head%orbitalMap(s)%at(i,trim(spin))
+            maxOrb = max(maxOrb,orb)
+          end do
+        end do
+      end do
+      allocate(loc(0:maxOrb,size(head%orbitalMap),2))
+      loc = 0
+      do s = 1, size(head%orbitalMap)
+        do iSpin = 1, 2
+          spin = merge('alpha','beta ',iSpin.eq.1)
+          do i = 1, head%orbitalMap(s)%blockSize(trim(spin))
+            orb = head%orbitalMap(s)%at(i,trim(spin))
+            loc(orb,s,iSpin) = i
+          end do
+        end do
+      end do
+!
+      end subroutine mqc_nef_head_lookup
+!
+!
+!     PROCEDURE MQC_NEF_Single_Row_Col
+!
+!>    \brief <b> MQC_NEF_Single_Row_Col (private) splits a single entry [creation, annihilation]
+!>    (spaces or signed orbitals) into its row and column parts </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] pair
+!>    \verbatim
+!>        pair is Integer,Dimension(2)
+!>        [creation, annihilation].
+!>    \endverbatim
+!>
+!>    \param[in] swapOrder
+!>    \verbatim
+!>        swapOrder is Logical
+!>        Creation on the rows.
+!>    \endverbatim
+!>
+!>    \param[out] row
+!>    \verbatim
+!>        row is Integer
+!>        Row part.
+!>    \endverbatim
+!>
+!>    \param[out] col
+!>    \verbatim
+!>        col is Integer
+!>        Column part.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_single_row_col(pair,swapOrder,row,col)
+!
+      implicit none
+      integer,dimension(:),intent(in)::pair
+      logical,intent(in)::swapOrder
+      integer,intent(out)::row,col
+!
+      if(swapOrder) then
+        row = pair(1)
+        col = pair(2)
+      else
+        row = pair(2)
+        col = pair(1)
+      end if
+!
+      end subroutine mqc_nef_single_row_col
+!
+!
+!     PROCEDURE MQC_NEF_Spin_Slot
+!
+!>    \brief <b> MQC_NEF_Spin_Slot (private) returns 1 for an alpha (positive) and 2 for a beta
+!>    (negative) signed orbital </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] orb
+!>    \verbatim
+!>        orb is Integer
+!>        Signed orbital.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_spin_slot(orb) result(iSpin)
+!
+      implicit none
+      integer,intent(in)::orb
+      integer::iSpin
+!
+      iSpin = merge(2,1,orb.lt.0)
+!
+      end function mqc_nef_spin_slot
+!
+!
+!     PROCEDURE MQC_NEF_Spin_Block
+!
+!>    \brief <b> MQC_NEF_Spin_Block (private) returns the MQC_SCF_Integral spin block of a
+!>    (row, column) pair of signed orbitals </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    alpha (alpha, alpha), beta (beta, beta), betaalpha (row alpha, column beta), alphabeta (row
+!>    beta, column alpha).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] row
+!>    \verbatim
+!>        row is Integer
+!>        Signed row orbital.
+!>    \endverbatim
+!>
+!>    \param[in] col
+!>    \verbatim
+!>        col is Integer
+!>        Signed column orbital.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_spin_block(row,col) result(label)
+!
+      implicit none
+      integer,intent(in)::row,col
+      character(len=9)::label
+!
+      if(row.gt.0.and.col.gt.0) then
+        label = 'alpha'
+      else if(row.lt.0.and.col.lt.0) then
+        label = 'beta'
+      else if(row.gt.0) then
+        label = 'betaalpha'
+      else
+        label = 'alphabeta'
+      end if
+!
+      end function mqc_nef_spin_block
+!
+!
+!     PROCEDURE MQC_NEF_Axis_List_Size
+!
+!>    \brief <b> MQC_NEF_Axis_List_Size (private) returns the alpha (a) or beta (b) list size of
+!>    one space of an orbital axis </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        The orbital axis.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer
+!>        Space.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=1)
+!>        a or b.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_axis_list_size(axis,space,spin) result(n)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer,intent(in)::space
+      character(len=1),intent(in)::spin
+      integer::n
+!
+      if(spin.eq.'a') then
+        n = axis%Map%sizeAlpha(space)
+      else
+        n = axis%Map%sizeBeta(space)
+      end if
+!
+      end function mqc_nef_axis_list_size
+!
+!
+!     PROCEDURE MQC_NEF_Same_Sizes
+!
+!>    \brief <b> MQC_NEF_Same_Sizes (private) is true when two axes have the same block count and
+!>    slot sizes </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] A
+!>    \verbatim
+!>        A is Type(MQC_NEF_Space)
+!>        First axis.
+!>    \endverbatim
+!>
+!>    \param[in] B
+!>    \verbatim
+!>        B is Type(MQC_NEF_Space)
+!>        Second axis.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_same_sizes(A,B) result(same)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::A,B
+      logical::same
+      integer::k
+!
+      same = (A%numSpace().eq.B%numSpace())
+      if(same) then
+        do k = 1, A%numSpace()
+          if(A%spaceSize(k,'alpha').ne.B%spaceSize(k,'alpha').or.&
+            A%spaceSize(k,'beta').ne.B%spaceSize(k,'beta')) then
+            same = .false.
+            exit
+          end if
+        end do
+      end if
+!
+      end function mqc_nef_same_sizes
+!
+!
+!     PROCEDURE MQC_NEF_Pair_Heads_Axes
+!
+!>    \brief <b> MQC_NEF_Pair_Heads_Axes (private) returns the two orbital axes (annihilation,
+!>    creation) of a single Space </b>
+!
+      subroutine mqc_nef_pair_heads_axes(single,annAxis,creAxis,caller)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::single
+      type(mqc_nef_space),intent(out)::annAxis,creAxis
+      character(len=*),intent(in)::caller
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::cre,ann
+!
+      if(allocated(single%copyOf).or.single%getKCre().ne.1.or.single%getKAnn().ne.1) &
+        call mqc_error(trim(caller)//': the axis is not a single',6)
+      cre = single%getTrailHeads('cre')
+      ann = single%getTrailHeads('ann')
+      if(size(ann).eq.0) ann = cre
+      call mqc_nef_head_space(ann(1),annAxis)
+      call mqc_nef_head_space(cre(1),creAxis)
+!
+      end subroutine mqc_nef_pair_heads_axes
+!
+!
+!     PROCEDURE MQC_NEF_Map_Init
+!
+!>    \brief <b> MQC_NEF_Map_Init initializes an MQC_NEF_Map from one trailHead per creation
+!>    orbital and one per annihilation orbital </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    (kCre,kAnn) = (size(creHeads),size(annHeads)), each 0, 1 or 2. Identical trailHeads
+!>    (same orbitals, spaceId, basisRep, nBasis) are stored once. Side block
+!>    lists: one orbital = the trailHead spaces; two orbitals = pairs by (basisRep, spaceId)
+!>    (x from heads(1), y from heads(2)). Normal-ordered layout needs one basis: if the
+!>    trailHeads are in more than one basis, the operator string [creHeads, annHeads
+!>    reversed] is passed to MQC_NEF_Map_Init_String, which stores it as a product of
+!>    factors (no reordering across bases). TrailHeads that share a key (basisRep, spaceId) must
+!>    hold the same orbitals (and nBasis when both give it), checked here. msChange: allowed 2*dMs
+!>    (absent = no filter).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] creHeads
+!>    \verbatim
+!>        creHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        One trailHead per creation orbital (0, 1 or 2 entries; x first, then y).
+!>    \endverbatim
+!>
+!>    \param[in] annHeads
+!>    \verbatim
+!>        annHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        One trailHead per annihilation orbital (0, 1 or 2 entries; x first, then y).
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs values. Absent: no filter.
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        .True.: spin-flip symmetric operator (value unchanged when every spin is flipped,
+!>        e.g. restricted / closed-shell objects): each flip pair is stored once, in the
+!>        alpha slot; the beta slot is empty and getPath maps beta-slot entries onto their
+!>        alpha partner (phase +1). Needs a symmetric msChange and equal alpha/beta trailHead
+!>        sizes. A same-space mixed pair on the slot side flips into itself: its lower
+!>        triangle (row y, column x) is kept, see MQC_NEF_Map_Build. Default: .False.
+!>    \endverbatim
+!>
+!>    \param[in] flipParity
+!>    \verbatim
+!>        flipParity is Integer,Optional
+!>        Spin-flip parity of a spin-free Map: c(every spin flipped) = flipParity * c.
+!>        +1: singlet-like (restricted Fock, singlet excitations); -1: triplet Ms = 0 type
+!>        (a+_qa a_pa - a+_qb a_pb, spin-density-like). Storage is the same (alpha slot);
+!>        getPath returns phase flipParity for a beta-slot entry. Needs spinFree = .true.
+!>        Default: +1.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive subroutine mqc_nef_map_init(Map,creHeads,annHeads,msChange,spinFree,flipParity)
+!
+      implicit none
+      class(mqc_nef_map),intent(inout)::Map
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::creHeads,annHeads
+      integer,dimension(:),intent(in),optional::msChange
+      logical,intent(in),optional::spinFree
+      integer,intent(in),optional::flipParity
+      type(mqc_nef_map)::newMap
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::allHeads
+      integer::i,id
+      logical::oneBasis
+!
+      allHeads = [creHeads,annHeads(size(annHeads):1:-1)]
+      oneBasis = .true.
+      do i = 2, size(allHeads)
+        if(allHeads(i)%basisRep.ne.allHeads(1)%basisRep) oneBasis = .false.
+      end do
+      if(oneBasis) then
+        allocate(newMap%trailHeadId(size(creHeads)+size(annHeads)))
+        do i = 1, size(creHeads)
+          call mqc_nef_map_add_trail_head(newMap%trailHead,creHeads(i),id)
+          newMap%trailHeadId(i) = id
+        end do
+        do i = 1, size(annHeads)
+          call mqc_nef_map_add_trail_head(newMap%trailHead,annHeads(i),id)
+          newMap%trailHeadId(size(creHeads)+i) = id
+        end do
+        call mqc_nef_map_check_keys(newMap%trailHead)
+        newMap%creBlockOrigin = mqc_nef_map_side_blocks(creHeads)
+        newMap%annBlockOrigin = mqc_nef_map_side_blocks(annHeads)
+        if(present(spinFree)) newMap%spinFree = spinFree
+        if(present(flipParity)) then
+          if(flipParity.ne.1.and.flipParity.ne.-1) call mqc_error_i('mqc_nef_map_init: '//&
+            'flipParity must be +1 or -1',6,'flipParity',flipParity)
+          if(.not.newMap%spinFree) call mqc_error_i('mqc_nef_map_init: flipParity needs '//&
+            'spinFree = .true.',6,'flipParity',flipParity)
+          newMap%flipParity = flipParity
+        end if
+        call mqc_nef_map_build(newMap,msChange)
+        select type(Map)
+        type is(mqc_nef_map)
+          Map = newMap
+        class default
+          call mqc_error_a('mqc_nef_map_init: extended types not supported',6,&
+            'type','class(mqc_nef_map)')
+        end select
+      else
+        call mqc_nef_map_init_string(Map,allHeads,repeat('c',size(creHeads))//&
+          repeat('a',size(annHeads)),msChange,spinFree,flipParity)
+      end if
+!
+      end subroutine mqc_nef_map_init
+!
+!
+!     PROCEDURE MQC_NEF_Map_Init_String
+!
+!>    \brief <b> MQC_NEF_Map_Init_String initializes an MQC_NEF_Map from an operator string: one
+!>    trailHead and one kind (creation or annihilation) per operator, in string order </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The string is cut into factors: a factor is a maximal run of creations followed by
+!>    annihilations, all in one basis (basisRep). A new factor starts where an annihilation is
+!>    followed by a creation, or where the basis changes; operators are never reordered across
+!>    factors. Example: p+ q r+ s+ l k (kinds 'caccaa', one basis) = (q->p) x (lk->rs).
+!>    One factor: the normal-ordered Map of MQC_NEF_Map_Init (creHeads = the creations,
+!>    annHeads = the annihilations reversed). More: a product of factors (MQC_NEF_Map_Init_
+!>    Product): layout = plain product of the factor layouts, reductions only inside a factor;
+!>    getBlaze/getPath/getMap take and return the orbitals in string order; getPath phase =
+!>    product of the factor phases. msChange filters the total 2*dMs of the string.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] heads
+!>    \verbatim
+!>        heads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        One trailHead per operator, in string order (at most 8 operators).
+!>    \endverbatim
+!>
+!>    \param[in] kinds
+!>    \verbatim
+!>        kinds is Character(Len=*)
+!>        One character per operator, in string order: 'c' creation, 'a'
+!>        annihilation (case ignored).
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed total 2*dMs values. Absent: no filter.
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        As in MQC_NEF_Map_Init. A product needs one orbital on the slot side
+!>        (annihilation side, or creation side if it has no annihilation) of the last factor.
+!>    \endverbatim
+!>
+!>    \param[in] flipParity
+!>    \verbatim
+!>        flipParity is Integer,Optional
+!>        As in MQC_NEF_Map_Init.
+!>    \endverbatim
+!>
+!>    \param[in] normalOrdered
+!>    \verbatim
+!>        normalOrdered is Logical,Dimension(:),Optional
+!>        One flag per factor of the string, in string order. .True.: the factor uses the
+!>        normal-order reductions (one orientation per same-side pair with its sign, same-
+!>        space triangles, Pauli zeros). .False.: every orientation and every repeated
+!>        orbital is its own entry, getPath never swaps inside the factor (stored as one-
+!>        operator pieces). One-operator factors are stored as .true. Default: all .true.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive subroutine mqc_nef_map_init_string(Map,heads,kinds,msChange,spinFree,flipParity,&
+        normalOrdered)
+!
+      implicit none
+      class(mqc_nef_map),intent(inout)::Map
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::heads
+      character(len=*),intent(in)::kinds
+      integer,dimension(:),intent(in),optional::msChange
+      logical,intent(in),optional::spinFree
+      integer,intent(in),optional::flipParity
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_map)::newMap
+      character(len=len(kinds))::myKinds
+      integer,dimension(:),allocatable::first,pieceFirst,group
+      logical,dimension(:),allocatable::flags
+      integer::i,nOp,nCre,nLog,f
+!
+      nOp = size(heads)
+      call string_change_case(kinds,'l',myKinds)
+      if(len_trim(myKinds).ne.nOp) call mqc_error_i('mqc_nef_map_init_string: kinds length '//&
+        'differs from size(heads)',6,'len_trim(kinds)',len_trim(myKinds),'size(heads)',nOp)
+      do i = 1, nOp
+        if(myKinds(i:i).ne.'c'.and.myKinds(i:i).ne.'a') call mqc_error_a(&
+          'mqc_nef_map_init_string: kinds holds c (creation) or a (annihilation) only',6,&
+          'kinds',trim(kinds))
+      end do
+      first = [1]
+      do i = 2, nOp
+        if((myKinds(i:i).eq.'c'.and.myKinds(i-1:i-1).eq.'a').or.&
+          heads(i)%basisRep.ne.heads(i-1)%basisRep) first = [first,i]
+      end do
+      first = [first,nOp+1]
+      nLog = size(first) - 1
+      allocate(flags(nLog))
+      flags = .true.
+      if(present(normalOrdered)) then
+        if(size(normalOrdered).ne.nLog) call mqc_error_i('mqc_nef_map_init_string: '//&
+          'normalOrdered needs one entry per factor of the string',6,'size(normalOrdered)',&
+          size(normalOrdered),'nFactor',nLog)
+        flags = normalOrdered
+      end if
+!     a one-operator factor has nothing to reduce: its flag is stored as .true.
+      do f = 1, nLog
+        if(first(f+1)-first(f).le.1) flags(f) = .true.
+      end do
+      allocate(pieceFirst(0),group(0))
+      do f = 1, nLog
+        if(flags(f)) then
+          pieceFirst = [pieceFirst,first(f)]
+          group = [group,f]
+        else
+          do i = first(f), first(f+1)-1
+            pieceFirst = [pieceFirst,i]
+            group = [group,f]
+          end do
+        end if
+      end do
+      pieceFirst = [pieceFirst,nOp+1]
+      if(size(pieceFirst).le.2) then
+        nCre = 0
+        do i = 1, nOp
+          if(myKinds(i:i).eq.'c') nCre = nCre + 1
+        end do
+        call mqc_nef_map_init(Map,heads(1:nCre),heads(nOp:nCre+1:-1),msChange,spinFree,&
+          flipParity)
+      else
+        call mqc_nef_map_init_product(newMap,heads,myKinds,pieceFirst,group,flags,msChange,&
+          spinFree,flipParity)
+        select type(Map)
+        type is(mqc_nef_map)
+          Map = newMap
+        class default
+          call mqc_error_a('mqc_nef_map_init_string: extended types not supported',6,&
+            'type','class(mqc_nef_map)')
+        end select
+      end if
+!
+      end subroutine mqc_nef_map_init_string
+!
+!
+!     PROCEDURE MQC_NEF_Map_Init_Product
+!
+!>    \brief <b> MQC_NEF_Map_Init_Product (private) builds a product-of-factors Map from an
+!>    operator string already cut into factors </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Each factor is a normal-ordered Map with every spin type (no msChange). Blocks: one per
+!>    combination of factor blocks, factor 1 fastest. Spin types: combinations of factor spin
+!>    types whose total 2*dMs is in msChange (spinFree: alpha-slot combinations only), label =
+!>    the factor labels joined, sorted like MQC_NEF_Map_Build (by reversed label); slot = spin
+!>    of the last label character. Inside a spin type the position runs over the factor
+!>    positions, factor 1 fastest. trailHeadId and blockOrigin are in head order: per factor,
+!>    creations then annihilations as the factor's annHeads.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[out] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The product Map.
+!>    \endverbatim
+!>
+!>    \param[in] heads
+!>    \verbatim
+!>        heads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        One trailHead per operator, in string order.
+!>    \endverbatim
+!>
+!>    \param[in] kinds
+!>    \verbatim
+!>        kinds is Character(Len=*)
+!>        Lower-case kinds ('c'/'a'), in string order.
+!>    \endverbatim
+!>
+!>    \param[in] first
+!>    \verbatim
+!>        first is Integer,Dimension(:)
+!>        First string position of each piece (stored factor), then size(heads)+1.
+!>    \endverbatim
+!>
+!>    \param[in] group
+!>    \verbatim
+!>        group is Integer,Dimension(:)
+!>        String factor of each piece.
+!>    \endverbatim
+!>
+!>    \param[in] flags
+!>    \verbatim
+!>        flags is Logical,Dimension(:)
+!>        Normal-order flag of each string factor.
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed total 2*dMs values.
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        Spin-free product (see MQC_NEF_Map_Init_String).
+!>    \endverbatim
+!>
+!>    \param[in] flipParity
+!>    \verbatim
+!>        flipParity is Integer,Optional
+!>        Spin-flip parity (needs spinFree).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_init_product(Map,heads,kinds,first,group,flags,msChange,spinFree,&
+        flipParity)
+!
+      implicit none
+      type(mqc_nef_map),intent(out)::Map
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::heads
+      character(len=*),intent(in)::kinds
+      integer,dimension(:),intent(in)::first,group,msChange
+      logical,dimension(:),intent(in)::flags
+      logical,intent(in)::spinFree
+      integer,intent(in)::flipParity
+      optional::msChange,spinFree,flipParity
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::fHeads
+      type(mqc_nef_map)::fMap
+      character(len=8),dimension(:),allocatable::label
+      character(len=8)::lab,swapLabel
+      integer,dimension(:,:),allocatable::types
+      integer,dimension(:),allocatable::nB,nT,swapType
+      integer::nF,nOp,f,i,j,m,id,nCre,iLast,nBlock,nCombo,q,rem,t,twoDMs,n,k,o,nf1,c,nSize,nSlot
+      logical::keep
+!
+      nF = size(first) - 1
+      nOp = size(heads)
+      if(nOp.gt.8) call mqc_error_i('mqc_nef_map_init_product: at most 8 operators',6,&
+        'size(heads)',nOp)
+      allocate(Map%factor(nF),Map%trailHeadId(nOp),nB(nF),nT(nF),swapType(nF))
+      if(size(group).ne.nF) call mqc_error_i('mqc_nef_map_init_product: group needs one entry '//&
+        'per piece',6,'size(group)',size(group),'nPiece',nF)
+      Map%factorGroup = group
+      Map%groupNormalOrdered = flags
+      m = 0
+      do f = 1, nF
+        iLast = first(f+1) - 1
+        nCre = 0
+        do i = first(f), iLast
+          if(kinds(i:i).eq.'c') nCre = nCre + 1
+        end do
+        fHeads = [heads(first(f):first(f)+nCre-1),heads(iLast:first(f)+nCre:-1)]
+        call mqc_nef_map_init(fMap,fHeads(1:nCre),fHeads(nCre+1:))
+        Map%factor(f) = fMap%MQC_NEF_Map_Factor
+        do i = 1, size(fHeads)
+          call mqc_nef_map_add_trail_head(Map%trailHead,fHeads(i),id)
+          m = m + 1
+          Map%trailHeadId(m) = id
+        end do
+        Map%kCre = Map%kCre + Map%factor(f)%kCre
+        Map%kAnn = Map%kAnn + Map%factor(f)%kAnn
+        nB(f) = size(Map%factor(f)%sizeAlpha)
+        nT(f) = size(Map%factor(f)%spinType)
+      end do
+      call mqc_nef_map_check_keys(Map%trailHead)
+      if(present(spinFree)) Map%spinFree = spinFree
+      if(present(flipParity)) then
+        if(flipParity.ne.1.and.flipParity.ne.-1) call mqc_error_i('mqc_nef_map_init_product: '//&
+          'flipParity must be +1 or -1',6,'flipParity',flipParity)
+        if(.not.Map%spinFree) call mqc_error_i('mqc_nef_map_init_product: flipParity needs '//&
+          'spinFree = .true.',6,'flipParity',flipParity)
+        Map%flipParity = flipParity
+      end if
+      if(Map%spinFree) then
+        if(present(msChange)) then
+          do i = 1, size(msChange)
+            if(.not.any(msChange.eq.-msChange(i))) call mqc_error_i('mqc_nef_map_init_product: '//&
+              'spinFree needs a symmetric msChange',6,'msChange',msChange(i))
+          end do
+        end if
+        do i = 1, size(Map%trailHead)
+          if(any(Map%trailHead(i)%sizeAlpha.ne.Map%trailHead(i)%sizeBeta)) call mqc_error_i(&
+            'mqc_nef_map_init_product: spinFree needs equal alpha and beta trailHead sizes',6,&
+            'trailHead',i)
+        end do
+        nSlot = Map%factor(nF)%kAnn
+        if(nSlot.eq.0) nSlot = Map%factor(nF)%kCre
+        if(nSlot.ne.1) call mqc_error_i('mqc_nef_map_init_product: a spin-free product needs '//&
+          'one orbital on the slot side of the last factor (not supported yet)',6,&
+          'slot side orbitals',nSlot)
+      end if
+!
+!     blocks: factor 1 fastest
+      nBlock = product(nB)
+      allocate(Map%factorBlock(nF,nBlock))
+      do k = 1, nBlock
+        rem = k - 1
+        do f = 1, nF
+          Map%factorBlock(f,k) = mod(rem,nB(f)) + 1
+          rem = rem/nB(f)
+        end do
+      end do
+!
+!     spin types: factor type combinations, total 2*dMs filtered, sorted by reversed label
+      nCombo = product(nT)
+      allocate(label(nCombo),types(nF,nCombo))
+      n = 0
+      do q = 1, nCombo
+        rem = q - 1
+        twoDMs = 0
+        lab = ''
+        do f = 1, nF
+          t = mod(rem,nT(f)) + 1
+          rem = rem/nT(f)
+          swapType(f) = t
+          twoDMs = twoDMs + mqc_nef_space_two_dms(Map%factor(f)%spinType(t),Map%factor(f)%kCre)
+          lab = trim(lab)//trim(Map%factor(f)%spinType(t))
+        end do
+        keep = .true.
+        if(present(msChange)) keep = any(msChange.eq.twoDMs)
+        if(Map%spinFree.and.lab(nOp:nOp).eq.'b') keep = .false.
+        if(keep) then
+          n = n + 1
+          label(n) = lab
+          types(:,n) = swapType
+        end if
+      end do
+      do i = 2, n
+        j = i
+        do while(j.gt.1)
+          if(mqc_nef_space_reversed(label(j-1)).gt.mqc_nef_space_reversed(label(j))) then
+            swapLabel = label(j-1)
+            label(j-1) = label(j)
+            label(j) = swapLabel
+            swapType = types(:,j-1)
+            types(:,j-1) = types(:,j)
+            types(:,j) = swapType
+            j = j - 1
+          else
+            exit
+          end if
+        end do
+      end do
+      Map%spinType = label(1:n)
+      Map%factorType = types(:,1:n)
+!
+!     block origins (head order) and slot sizes
+      allocate(Map%blockOrigin(nOp,nBlock),Map%sizeAlpha(nBlock),Map%sizeBeta(nBlock))
+      do k = 1, nBlock
+        o = 0
+        do f = 1, nF
+          nf1 = Map%factor(f)%kCre + Map%factor(f)%kAnn
+          Map%blockOrigin(o+1:o+nf1,k) = Map%factor(f)%blockOrigin(:,Map%factorBlock(f,k))
+          o = o + nf1
+        end do
+        Map%sizeAlpha(k) = 0
+        Map%sizeBeta(k) = 0
+        do c = 1, n
+          nSize = mqc_nef_map_spin_type_size(Map,c,k)
+          if(Map%spinType(c)(nOp:nOp).eq.'a') then
+            Map%sizeAlpha(k) = Map%sizeAlpha(k) + nSize
+          else
+            Map%sizeBeta(k) = Map%sizeBeta(k) + nSize
+          end if
+        end do
+      end do
+!
+      end subroutine mqc_nef_map_init_product
+!
+!
+!     PROCEDURE MQC_NEF_Map_Rebuild
+!
+!>    \brief <b> MQC_NEF_Map_Rebuild (private) rebuilds the layout of a Map with a new msChange
+!>    filter: MQC_NEF_Map_Build for a normal-ordered Map, the operator string again for a
+!>    product of factors </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    spinFree (product only) overrides the spin-free flag; the flip parity is kept.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed total 2*dMs values. Absent: no filter.
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        Product of factors: new spin-free flag. Default: unchanged.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_rebuild(Map,msChange,spinFree)
+!
+      implicit none
+      type(mqc_nef_map),intent(inout)::Map
+      integer,dimension(:),intent(in),optional::msChange
+      logical,intent(in),optional::spinFree
+      type(mqc_nef_map)::newMap
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads,annHeads
+      integer,dimension(:),allocatable::first
+      logical::mySpinFree
+      integer::f
+!
+      if(allocated(Map%factor)) then
+        mySpinFree = Map%spinFree
+        if(present(spinFree)) mySpinFree = spinFree
+        allocate(heads(0))
+        first = [1]
+        do f = 1, size(Map%factor)
+          annHeads = mqc_nef_map_heads(Map%factor(f),.false.)
+          heads = [heads,mqc_nef_map_heads(Map%factor(f),.true.),annHeads(size(annHeads):1:-1)]
+          first = [first,size(heads)+1]
+        end do
+        if(mySpinFree) then
+          call mqc_nef_map_init_product(newMap,heads,Map%getKinds(),first,Map%factorGroup,&
+            Map%groupNormalOrdered,msChange,mySpinFree,Map%flipParity)
+        else
+          call mqc_nef_map_init_product(newMap,heads,Map%getKinds(),first,Map%factorGroup,&
+            Map%groupNormalOrdered,msChange,mySpinFree)
+        end if
+        Map = newMap
+      else
+        if(present(spinFree)) call mqc_error_a('mqc_nef_map_rebuild: spinFree is only changed '//&
+          'for a product of factors',6,'Map','normal ordered')
+        call mqc_nef_map_build(Map,msChange)
+      end if
+!
+      end subroutine mqc_nef_map_rebuild
+!
+!
+!     PROCEDURE MQC_NEF_Map_Is_Product
+!
+!>    \brief <b> MQC_NEF_Map_Is_Product returns .true. if the Map is a product of factors (an
+!>    operator string that is not one normal-ordered run in one basis) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_is_product(Map) result(isProduct)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      logical::isProduct
+!
+      isProduct = allocated(Map%factor)
+!
+      end function mqc_nef_map_is_product
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Kinds
+!
+!>    \brief <b> MQC_NEF_Map_Get_Kinds returns the operator kinds in string order: 'c' creation,
+!>    'a' annihilation (normal ordered: kCre 'c' then kAnn 'a') </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_kinds(Map) result(kinds)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      character(len=:),allocatable::kinds
+      integer::f
+!
+      if(allocated(Map%factor)) then
+        kinds = ''
+        do f = 1, size(Map%factor)
+          kinds = kinds//repeat('c',Map%factor(f)%kCre)//repeat('a',Map%factor(f)%kAnn)
+        end do
+      else
+        kinds = repeat('c',Map%kCre)//repeat('a',Map%kAnn)
+      end if
+!
+      end function mqc_nef_map_get_kinds
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Normal_Ordered
+!
+!>    \brief <b> MQC_NEF_Map_Get_Normal_Ordered returns the normal-order flag of every factor of
+!>    the operator string, in string order (normal-ordered Map: [.true.]) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_normal_ordered(Map) result(flags)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      logical,dimension(:),allocatable::flags
+!
+      if(allocated(Map%factor)) then
+        flags = Map%groupNormalOrdered
+      else
+        flags = [.true.]
+      end if
+!
+      end function mqc_nef_map_get_normal_ordered
+!
+!
+!     PROCEDURE MQC_NEF_Map_Side_Blocks
+!
+!>    \brief <b> MQC_NEF_Map_Side_Blocks (private) returns the block list of one side from
+!>    its trailHeads (one per orbital) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] heads
+!>    \verbatim
+!>        heads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        One trailHead per orbital of the side (0, 1 or 2 entries).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_side_blocks(heads) result(blockOrigin)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::heads
+      integer,dimension(:,:),allocatable::blockOrigin
+!
+      select case(size(heads))
+      case(0)
+        blockOrigin = mqc_nef_space_side_empty()
+      case(1)
+        blockOrigin = mqc_nef_space_side_one(heads(1))
+      case(2)
+        blockOrigin = mqc_nef_space_side_two(heads(1),heads(2))
+      case default
+        call mqc_error_i('mqc_nef_map_side_blocks: side size not implemented',6,'k',size(heads))
+      end select
+!
+      end function mqc_nef_map_side_blocks
+!
+!
+!     PROCEDURE MQC_NEF_Map_Heads
+!
+!>    \brief <b> MQC_NEF_Map_Heads (private) returns the trailHead of every creation ('cre')
+!>    or annihilation ('ann') orbital of an MQC_NEF_Map </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] isCre
+!>    \verbatim
+!>        isCre is Logical
+!>        .True.: the creation side; .False.: the annihilation side.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive function mqc_nef_map_heads(Map,isCre) result(heads)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::Map
+      logical,intent(in)::isCre
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      integer::i,first,n,f
+      logical::isProduct
+!
+      isProduct = .false.
+      select type(Map)
+      type is(mqc_nef_map)
+        if(allocated(Map%factor)) then
+          isProduct = .true.
+          allocate(heads(0))
+          do f = 1, size(Map%factor)
+            heads = [heads,mqc_nef_map_heads(Map%factor(f),isCre)]
+          end do
+        end if
+      end select
+      if(.not.isProduct) then
+        first = Map%kCre + 1
+        n = Map%kAnn
+        if(isCre) then
+          first = 1
+          n = Map%kCre
+        end if
+        allocate(heads(n))
+        do i = 1, n
+          heads(i) = Map%trailHead(Map%trailHeadId(first+i-1))
+        end do
+      end if
+!
+      end function mqc_nef_map_heads
+!
+!
+!     PROCEDURE MQC_NEF_Map_Equal
+!
+!>    \brief <b> MQC_NEF_Map_Equal (private) tests whether two MQC_NEF_Map describe the same
+!>    operator layout: same (kCre,kAnn), per orbital the same trailHead contents (spaceId not
+!>    compared) and the same trailHead sharing pattern </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] MapA
+!>    \verbatim
+!>        MapA is Type(MQC_NEF_Map)
+!>        First MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] MapB
+!>    \verbatim
+!>        MapB is Type(MQC_NEF_Map)
+!>        Second MQC_NEF_Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive function mqc_nef_map_equal(MapA,MapB) result(same)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::MapA,MapB
+      logical::same
+      integer::i,j,f
+!
+      same = MapA%kCre.eq.MapB%kCre.and.MapA%kAnn.eq.MapB%kAnn.and.&
+        (MapA%spinFree.eqv.MapB%spinFree).and.MapA%nFree.eq.MapB%nFree
+      if(same.and.MapA%spinFree) same = MapA%flipParity.eq.MapB%flipParity
+      if(same) then
+        select type(MapA)
+        type is(mqc_nef_map)
+          select type(MapB)
+          type is(mqc_nef_map)
+            same = allocated(MapA%factor).eqv.allocated(MapB%factor)
+            if(same.and.allocated(MapA%factor)) then
+              same = size(MapA%factor).eq.size(MapB%factor)
+              if(same) same = all(MapA%factorGroup.eq.MapB%factorGroup).and.&
+                size(MapA%groupNormalOrdered).eq.size(MapB%groupNormalOrdered)
+              if(same) same = all(MapA%groupNormalOrdered.eqv.MapB%groupNormalOrdered)
+              if(same) then
+                do f = 1, size(MapA%factor)
+                  if(.not.mqc_nef_map_equal(MapA%factor(f),MapB%factor(f))) same = .false.
+                end do
+              end if
+            end if
+          class default
+            same = .false.
+          end select
+        class default
+          select type(MapB)
+          type is(mqc_nef_map)
+            same = .not.allocated(MapB%factor)
+          end select
+        end select
+      end if
+      if(same) then
+        do i = 1, MapA%kCre+MapA%kAnn
+          if(.not.mqc_nef_space_same_trail_head(MapA%trailHead(MapA%trailHeadId(i)),&
+            MapB%trailHead(MapB%trailHeadId(i)),.false.)) same = .false.
+          do j = 1, i-1
+            if((MapA%trailHeadId(i).eq.MapA%trailHeadId(j)).neqv.&
+               (MapB%trailHeadId(i).eq.MapB%trailHeadId(j))) same = .false.
+          end do
+        end do
+      end if
+!
+      end function mqc_nef_map_equal
+!
+!
+!     PROCEDURE MQC_NEF_Map_Register
+!
+!>    \brief <b> MQC_NEF_Map_Register (private) returns the shared-table entry of a Map: an
+!>    existing entry identical to it (MQC_NEF_Map_Identical), or a new entry holding a copy </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Entries are allocated one by one and never changed or freed, so a pointer to an entry
+!>    stays valid for the whole run. Search: entries with the same key (MQC_NEF_Map_Key),
+!>    then a full compare. Inside an OpenMP critical section (one table for all threads).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The Map to register.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_register(Map) result(entry)
+!
+      implicit none
+      type(mqc_nef_map),intent(in)::Map
+      type(mqc_nef_map),pointer::entry
+      type(mqc_nef_map_slot),dimension(:),allocatable::grown
+      integer,dimension(6)::key
+      integer::i
+!
+      if(allocated(mqc_nef_empty_map%sizeAlpha).or.allocated(mqc_nef_empty_map%trailHead)) &
+        call mqc_error('mqc_nef_map_register: the shared empty Map was written to (a write '//&
+        'through an unset Space''s Map pointer)',6)
+      key = mqc_nef_map_key(Map)
+      entry => null()
+!$omp critical (mqc_nef_map_table_lock)
+      do i = 1, mqc_nef_map_count
+        if(all(mqc_nef_map_table(i)%key.eq.key)) then
+          if(mqc_nef_map_identical(mqc_nef_map_table(i)%p,Map)) then
+            entry => mqc_nef_map_table(i)%p
+            exit
+          end if
+        end if
+      end do
+      if(.not.associated(entry)) then
+        if(.not.allocated(mqc_nef_map_table)) allocate(mqc_nef_map_table(64))
+        if(mqc_nef_map_count.eq.size(mqc_nef_map_table)) then
+          allocate(grown(2*size(mqc_nef_map_table)))
+          grown(1:mqc_nef_map_count) = mqc_nef_map_table(1:mqc_nef_map_count)
+          call move_alloc(grown,mqc_nef_map_table)
+        end if
+        mqc_nef_map_count = mqc_nef_map_count + 1
+        allocate(mqc_nef_map_table(mqc_nef_map_count)%p)
+        mqc_nef_map_table(mqc_nef_map_count)%p = Map
+        mqc_nef_map_table(mqc_nef_map_count)%key = key
+        entry => mqc_nef_map_table(mqc_nef_map_count)%p
+      end if
+!$omp end critical (mqc_nef_map_table_lock)
+!
+      end function mqc_nef_map_register
+!
+!
+!     PROCEDURE MQC_NEF_Map_Table_Size
+!
+!>    \brief <b> MQC_NEF_Map_Table_Size returns the number of distinct Maps in the shared
+!>    Map table (entries are never freed: a growing count shows new layouts being built) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_table_size() result(n)
+!
+      implicit none
+      integer::n
+!
+      n = mqc_nef_map_count
+!
+      end function mqc_nef_map_table_size
+!
+!
+!     PROCEDURE MQC_NEF_Map_Key
+!
+!>    \brief <b> MQC_NEF_Map_Key (private) returns a short summary of a Map (operator counts,
+!>    free entries, number of blocks, total alpha and beta sizes, number of factors), compared
+!>    before the full compare in MQC_NEF_Map_Register </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_key(Map) result(key)
+!
+      implicit none
+      type(mqc_nef_map),intent(in)::Map
+      integer,dimension(6)::key
+!
+      key = [Map%kCre,Map%kAnn,Map%nFree,-1,0,0]
+      if(allocated(Map%sizeAlpha)) key(4:5) = [size(Map%sizeAlpha),sum(Map%sizeAlpha)]
+      if(allocated(Map%sizeBeta)) key(6) = sum(Map%sizeBeta)
+      if(allocated(Map%factor)) key(3) = key(3) + 1000*size(Map%factor)
+!
+      end function mqc_nef_map_key
+!
+!
+!     PROCEDURE MQC_NEF_Map_Identical
+!
+!>    \brief <b> MQC_NEF_Map_Identical (private) is true when two Maps hold the same value in
+!>    every component (factors compared the same way; trailHeads by basis, orbital lists and
+!>    space ids). Every component of MQC_NEF_Map_Factor and MQC_NEF_Map must be listed here
+!>    </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive function mqc_nef_map_identical(MapA,MapB) result(same)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::MapA,MapB
+      logical::same
+      integer::i
+!
+      same = MapA%kCre.eq.MapB%kCre.and.MapA%kAnn.eq.MapB%kAnn.and.&
+        (MapA%spinFree.eqv.MapB%spinFree).and.MapA%flipParity.eq.MapB%flipParity.and.&
+        MapA%nFree.eq.MapB%nFree
+      if(same) same = mqc_nef_same_i1(MapA%trailHeadId,MapB%trailHeadId).and.&
+        mqc_nef_same_i2(MapA%creBlockOrigin,MapB%creBlockOrigin).and.&
+        mqc_nef_same_i2(MapA%annBlockOrigin,MapB%annBlockOrigin).and.&
+        mqc_nef_same_i2(MapA%blockOrigin,MapB%blockOrigin).and.&
+        mqc_nef_same_i2(MapA%sideBlock,MapB%sideBlock).and.&
+        mqc_nef_same_c1(MapA%spinType,MapB%spinType).and.&
+        mqc_nef_same_i2(MapA%spinTypePair,MapB%spinTypePair).and.&
+        mqc_nef_same_i1(MapA%sizeAlpha,MapB%sizeAlpha).and.&
+        mqc_nef_same_i1(MapA%sizeBeta,MapB%sizeBeta).and.&
+        mqc_nef_same_c2(MapA%spinTypeShape,MapB%spinTypeShape)
+      if(same) same = allocated(MapA%trailHead).eqv.allocated(MapB%trailHead)
+      if(same.and.allocated(MapA%trailHead)) then
+        same = size(MapA%trailHead).eq.size(MapB%trailHead)
+        if(same) then
+          do i = 1, size(MapA%trailHead)
+            if(.not.(mqc_nef_space_same_trail_head(MapA%trailHead(i),MapB%trailHead(i),.true.)&
+              .and.mqc_nef_same_i1(MapA%trailHead(i)%sizeAlpha,MapB%trailHead(i)%sizeAlpha)&
+              .and.mqc_nef_same_i1(MapA%trailHead(i)%sizeBeta,MapB%trailHead(i)%sizeBeta)))&
+              same = .false.
+          end do
+        end if
+      end if
+      if(same) then
+        select type(MapA)
+        type is(mqc_nef_map)
+          select type(MapB)
+          type is(mqc_nef_map)
+            same = mqc_nef_same_i2(MapA%factorBlock,MapB%factorBlock).and.&
+              mqc_nef_same_i2(MapA%factorType,MapB%factorType).and.&
+              mqc_nef_same_i1(MapA%factorGroup,MapB%factorGroup).and.&
+              mqc_nef_same_l1(MapA%groupNormalOrdered,MapB%groupNormalOrdered).and.&
+              (allocated(MapA%factor).eqv.allocated(MapB%factor))
+            if(same.and.allocated(MapA%factor)) then
+              same = size(MapA%factor).eq.size(MapB%factor)
+              if(same) then
+                do i = 1, size(MapA%factor)
+                  if(.not.mqc_nef_map_identical(MapA%factor(i),MapB%factor(i))) same = .false.
+                end do
+              end if
+            end if
+          class default
+            same = .false.
+          end select
+        class default
+          select type(MapB)
+          type is(mqc_nef_map)
+            same = .false.
+          end select
+        end select
+      end if
+!
+      end function mqc_nef_map_identical
+!
+!
+!     PROCEDURES MQC_NEF_Same_I1, _I2, _L1, _C1, _C2
+!
+!>    \brief <b> MQC_NEF_Same_* (private) are true when two allocatable arrays are both
+!>    unallocated, or both allocated with the same shape and values </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_same_i1(a,b) result(same)
+      implicit none
+      integer,dimension(:),allocatable,intent(in)::a,b
+      logical::same
+      same = allocated(a).eqv.allocated(b)
+      if(same.and.allocated(a)) same = size(a).eq.size(b)
+      if(same.and.allocated(a)) same = all(a.eq.b)
+      end function mqc_nef_same_i1
+!
+      function mqc_nef_same_i2(a,b) result(same)
+      implicit none
+      integer,dimension(:,:),allocatable,intent(in)::a,b
+      logical::same
+      same = allocated(a).eqv.allocated(b)
+      if(same.and.allocated(a)) same = all(shape(a).eq.shape(b))
+      if(same.and.allocated(a)) same = all(a.eq.b)
+      end function mqc_nef_same_i2
+!
+      function mqc_nef_same_l1(a,b) result(same)
+      implicit none
+      logical,dimension(:),allocatable,intent(in)::a,b
+      logical::same
+      same = allocated(a).eqv.allocated(b)
+      if(same.and.allocated(a)) same = size(a).eq.size(b)
+      if(same.and.allocated(a)) same = all(a.eqv.b)
+      end function mqc_nef_same_l1
+!
+      function mqc_nef_same_c1(a,b) result(same)
+      implicit none
+      character(len=8),dimension(:),allocatable,intent(in)::a,b
+      logical::same
+      same = allocated(a).eqv.allocated(b)
+      if(same.and.allocated(a)) same = size(a).eq.size(b)
+      if(same.and.allocated(a)) same = all(a.eq.b)
+      end function mqc_nef_same_c1
+!
+      function mqc_nef_same_c2(a,b) result(same)
+      implicit none
+      character(len=1),dimension(:,:),allocatable,intent(in)::a,b
+      logical::same
+      same = allocated(a).eqv.allocated(b)
+      if(same.and.allocated(a)) same = all(shape(a).eq.shape(b))
+      if(same.and.allocated(a)) same = all(a.eq.b)
+      end function mqc_nef_same_c2
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Blaze
+!
+!>    \brief <b> MQC_NEF_Map_Get_Blaze returns the excitation index of one entry: the trail
+!>    back from a stored position to the trailHeads </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Signed orbital indices (+p alpha, -p beta), one per orbital, for every kind: n-orbital,
+!>    n-excitation, n-m (APO-type). The base order is the operator order, creation first:
+!>    orbital [p]; single [q,p] = a+_q a_p; two-orbital [x,y] (a+_x a+_y or a_y a_x);
+!>    double [q,n,m,p] = a+_q a+_n a_m a_p; APO [q,m,p]. order(i) = position in the base
+!>    order of result i (default: the base order). slot ('alpha'/'a', 'beta'/'b') is the
+!>    spin of the slowest orbital; the position is split over the slot's spin types in stored
+!>    order, then into the annihilation entry (slow) and the creation entry (fast). Product
+!>    of factors: base order = string order; the position inside a spin type is split over
+!>    the factors (factor 1 fastest) and each factor as above.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map object.
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer
+!>        Block number, 1..number of blocks.
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer
+!>        Position inside the block and slot, 1..block size of the slot.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*)
+!>        Slot: spin of the slowest orbital, 'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!>
+!>    \param[in] order
+!>    \verbatim
+!>        order is Integer,Dimension(:),Optional
+!>        Permutation of 1..kCre+kAnn giving the orbital order of the result: result(i) =
+!>        base(order(i)), base = operator order (creation first). Default: the operator order.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_blaze(Map,block,pos,slot,order) result(idx)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      integer,intent(in)::block,pos
+      character(len=*),intent(in)::slot
+      integer,dimension(:),intent(in),optional::order
+      integer,dimension(:),allocatable::idx,base,seg
+      character(len=1)::mySlot
+      integer::chosen,local,last,nSize,k,f,rem,t,kf,nType
+!
+      mySlot = mqc_nef_space_slot(slot)
+      if(block.lt.1.or.block.gt.size(Map%sizeAlpha)) call mqc_error_i(&
+        'mqc_nef_map_get_blaze: block out of bounds',6,'block',block,'nBlock',size(Map%sizeAlpha))
+      nSize = Map%sizeAlpha(block)
+      if(mySlot.eq.'b') nSize = Map%sizeBeta(block)
+      if(pos.lt.1.or.pos.gt.nSize) call mqc_error_i('mqc_nef_map_get_blaze: position out of '//&
+        'bounds',6,'pos',pos,'size',nSize)
+      last = Map%kCre + Map%kAnn
+      call mqc_nef_map_locate(Map,block,mySlot,pos,chosen,local)
+      if(allocated(Map%factor)) then
+        allocate(base(0))
+        rem = local - 1
+        do f = 1, size(Map%factor)
+          kf = Map%factorBlock(f,block)
+          t = Map%factorType(f,chosen)
+          nType = mqc_nef_map_single_type_size(Map%factor(f),t,kf)
+          seg = mqc_nef_map_blaze_core(Map%factor(f),kf,t,mod(rem,nType)+1)
+!         annihilation-only factor: index [x,y] = a_y a_x, back to string order
+          if(Map%factor(f)%kCre.eq.0) seg = seg(size(seg):1:-1)
+          base = [base,seg]
+          rem = rem/nType
+        end do
+      else
+        base = mqc_nef_map_blaze_core(Map,block,chosen,local)
+      end if
+      if(present(order)) then
+        if(size(order).ne.last) call mqc_error_i('mqc_nef_map_get_blaze: order length differs '//&
+          'from kCre+kAnn',6,'size(order)',size(order),'kCre+kAnn',last)
+        do k = 1, last
+          if(count(order.eq.k).ne.1) call mqc_error_i('mqc_nef_map_get_blaze: order is not a '//&
+            'permutation',6,'missing or repeated',k)
+        end do
+        idx = base(order)
+      else
+        idx = base
+      end if
+!
+      end function mqc_nef_map_get_blaze
+!
+!
+!     PROCEDURE MQC_NEF_Map_Locate
+!
+!>    \brief <b> MQC_NEF_Map_Locate (private) finds the spin type and the position inside it of a
+!>    stored position (block, slot, pos) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer
+!>        Block.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=1)
+!>        Slot, 'a' or 'b'.
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer
+!>        Position in the slot of the block.
+!>    \endverbatim
+!>
+!>    \param[out] chosen
+!>    \verbatim
+!>        chosen is Integer
+!>        Spin type holding the position.
+!>    \endverbatim
+!>
+!>    \param[out] local
+!>    \verbatim
+!>        local is Integer
+!>        Position inside the spin type.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_locate(Map,block,slot,pos,chosen,local)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::Map
+      integer,intent(in)::block,pos
+      character(len=1),intent(in)::slot
+      integer,intent(out)::chosen,local
+      integer::c,last,nType
+!
+      last = Map%kCre + Map%kAnn
+      local = pos
+      chosen = 0
+      do c = 1, size(Map%spinType)
+        if(Map%spinType(c)(last:last).eq.slot) then
+          nType = mqc_nef_map_spin_type_size(Map,c,block)
+          if(local.le.nType) then
+            chosen = c
+            exit
+          end if
+          local = local - nType
+        end if
+      end do
+      if(chosen.eq.0) call mqc_error_i('mqc_nef_map_locate: no spin type holds the position',&
+        6,'pos',pos,'block',block)
+!
+      end subroutine mqc_nef_map_locate
+!
+!
+!     PROCEDURE MQC_NEF_Map_Blaze_Core
+!
+!>    \brief <b> MQC_NEF_Map_Blaze_Core (private) returns the signed orbital indices, in operator
+!>    order, of position local of spin type chosen in block of a normal-ordered Map </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer
+!>        Block.
+!>    \endverbatim
+!>
+!>    \param[in] chosen
+!>    \verbatim
+!>        chosen is Integer
+!>        Spin type.
+!>    \endverbatim
+!>
+!>    \param[in] local
+!>    \verbatim
+!>        local is Integer
+!>        Position inside the spin type.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_blaze_core(Map,block,chosen,local) result(base)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::Map
+      integer,intent(in)::block,chosen,local
+      integer,dimension(:),allocatable::base,creIdx,annIdx
+      character(len=8)::label
+      character(len=8),dimension(:),allocatable::creTypes,annTypes
+      integer::kc,ka,cc,ac,nCre,i,last
+!
+      last = Map%kCre + Map%kAnn
+      kc = Map%sideBlock(1,block)
+      ka = Map%sideBlock(2,block)
+      cc = Map%spinTypePair(1,chosen)
+      ac = Map%spinTypePair(2,chosen)
+      label = Map%spinType(chosen)
+      creTypes = mqc_nef_space_side_spin_types(Map%kCre)
+      annTypes = mqc_nef_space_side_spin_types(Map%kAnn)
+      nCre = mqc_nef_space_side_spin_type_size(Map%creBlockOrigin(:,kc),Map%trailHead,&
+        Map%trailHeadId(1:Map%kCre),creTypes(cc),Map%spinTypeShape(1,chosen))
+      creIdx = mqc_nef_space_side_index(Map%creBlockOrigin(:,kc),Map%trailHead,&
+        Map%trailHeadId(1:Map%kCre),creTypes(cc),mod(local-1,nCre)+1,Map%spinTypeShape(1,chosen))
+      annIdx = mqc_nef_space_side_index(Map%annBlockOrigin(:,ka),Map%trailHead,&
+        Map%trailHeadId(Map%kCre+1:last),annTypes(ac),(local-1)/nCre+1,Map%spinTypeShape(2,chosen))
+      do i = 1, Map%kCre
+        if(label(i:i).eq.'b') creIdx(i) = -creIdx(i)
+      end do
+      do i = 1, Map%kAnn
+        if(label(Map%kCre+i:Map%kCre+i).eq.'b') annIdx(i) = -annIdx(i)
+      end do
+      if(Map%kCre.gt.0) annIdx = annIdx(size(annIdx):1:-1)
+      base = [creIdx,annIdx]
+!
+      end function mqc_nef_map_blaze_core
+!
+!
+!     PROCEDURE MQC_NEF_Map_Side_Path
+!
+!>    \brief <b> MQC_NEF_Map_Side_Path (private) finds the side block, side spin type and
+!>    position inside them of the orbitals of one side, given in trailHead coordinates </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Reverse of MQC_NEF_Space_Side_Index. A two-orbital pair stored the other way round
+!>    (block (t,s) instead of (s,t), i > j inside a same-space triangle, or 'ba' of a
+!>    same-space pair) is swapped and phase = -1; a pair that is not stored (x = y with the
+!>    same spin, or no such side block) gives phase = 0. An empty side gives side block 1,
+!>    spin type '' and position 1.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] blockOrigin
+!>    \verbatim
+!>        blockOrigin is Integer,Dimension(:,:)
+!>        The side block list of the Map (creBlockOrigin or annBlockOrigin).
+!>    \endverbatim
+!>
+!>    \param[in] trailHeads
+!>    \verbatim
+!>        trailHeads is Type(MQC_NEF_Map_TrailHead),Dimension(:)
+!>        The trailHead list of the Map.
+!>    \endverbatim
+!>
+!>    \param[in] ids
+!>    \verbatim
+!>        ids is Integer,Dimension(:)
+!>        Position in trailHeads of the trailHead of each orbital of the side.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer,Dimension(:)
+!>        Space position (in its trailHead) of each orbital of the side (x first).
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer,Dimension(:)
+!>        Signed position of each orbital inside its space: +p alpha, -p beta.
+!>    \endverbatim
+!>
+!>    \param[out] sideBlock
+!>    \verbatim
+!>        sideBlock is Integer
+!>        Side block number (0 when not stored).
+!>    \endverbatim
+!>
+!>    \param[out] spinType
+!>    \verbatim
+!>        spinType is Character(Len=*)
+!>        Side spin type of the stored entry ('', 'a'/'b', 'aa','ab','ba','bb').
+!>    \endverbatim
+!>
+!>    \param[out] sidePos
+!>    \verbatim
+!>        sidePos is Integer
+!>        Position inside the side block and spin type.
+!>    \endverbatim
+!>
+!>    \param[out] phase
+!>    \verbatim
+!>        phase is Integer
+!>        +1 stored order, -1 swapped pair, 0 not stored.
+!>    \endverbatim
+!>
+!>    \param[out] canon
+!>    \verbatim
+!>        canon is Integer,Dimension(2),Optional
+!>        Canonical (i,j) positions of a two-orbital side after the swaps (0 otherwise).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_map_side_path(blockOrigin,trailHeads,ids,space,pos,sideBlock,spinType,&
+        sidePos,phase,canon)
+!
+      implicit none
+      integer,dimension(:,:),intent(in)::blockOrigin
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::trailHeads
+      integer,dimension(:),intent(in)::ids,space,pos
+      integer,intent(out)::sideBlock,sidePos,phase
+      character(len=*),intent(out)::spinType
+      integer,dimension(2),intent(out),optional::canon
+      integer,dimension(2)::sp,ip,sw
+      character(len=1),dimension(2)::sn
+      integer::k,n,i,j,nx
+      logical::sameSpace
+!
+      n = size(space)
+      do k = 1, n
+        if(space(k).lt.1.or.space(k).gt.size(trailHeads(ids(k))%sizeAlpha)) call mqc_error_i(&
+          'mqc_nef_map_side_path: space out of bounds',6,'space',space(k),'numSpace',&
+          size(trailHeads(ids(k))%sizeAlpha))
+        if(pos(k).eq.0.or.abs(pos(k)).gt.mqc_nef_space_trail_head_size(trailHeads(ids(k)),&
+          space(k),merge('a','b',pos(k).gt.0))) call mqc_error_i('mqc_nef_map_side_path: '//&
+          'position out of bounds',6,'pos',pos(k),'space',space(k))
+      end do
+      sideBlock = 0
+      sidePos = 0
+      spinType = ''
+      phase = 1
+      select case(n)
+      case(0)
+        sideBlock = 1
+        sidePos = 1
+      case(1)
+        do k = 1, size(blockOrigin,2)
+          if(blockOrigin(1,k).eq.space(1)) then
+            sideBlock = k
+            exit
+          end if
+        end do
+        spinType = merge('a','b',pos(1).gt.0)
+        sidePos = abs(pos(1))
+      case(2)
+        sp = space(1:2)
+        ip = abs(pos(1:2))
+        sn = [merge('a','b',pos(1).gt.0),merge('a','b',pos(2).gt.0)]
+        do k = 1, size(blockOrigin,2)
+          if(all(blockOrigin(:,k).eq.sp)) then
+            sideBlock = k
+            exit
+          end if
+        end do
+!       swapped orientation: each space moves to the other orbital's trailHead (found by its
+!       key (basisRep, spaceId); for one trailHead simply the two positions exchanged)
+        sw(1) = mqc_nef_map_find_key(trailHeads(ids(1)),trailHeads(ids(2))%basisRep,&
+          trailHeads(ids(2))%spaceId(sp(2)))
+        sw(2) = mqc_nef_map_find_key(trailHeads(ids(2)),trailHeads(ids(1))%basisRep,&
+          trailHeads(ids(1))%spaceId(sp(1)))
+        if(sideBlock.eq.0.and.all(sw.gt.0)) then
+          do k = 1, size(blockOrigin,2)
+            if(all(blockOrigin(:,k).eq.sw)) then
+              sideBlock = k
+              exit
+            end if
+          end do
+          if(sideBlock.ne.0) then
+            sp = sw
+            ip = ip(2:1:-1)
+            sn = sn(2:1:-1)
+            phase = -phase
+          end if
+        end if
+        if(sideBlock.ne.0) then
+          sameSpace = mqc_nef_map_same_key(trailHeads(ids(1)),sp(1),trailHeads(ids(2)),sp(2))
+          if(sameSpace.and.sn(1).eq.'b'.and.sn(2).eq.'a') then
+            ip = ip(2:1:-1)
+            sn = sn(2:1:-1)
+            phase = -phase
+          end if
+          if(sameSpace.and.sn(1).eq.sn(2)) then
+            if(ip(1).eq.ip(2)) then
+              phase = 0
+            else
+              if(ip(1).gt.ip(2)) then
+                ip = ip(2:1:-1)
+                phase = -phase
+              end if
+              i = ip(1)
+              j = ip(2)
+              sidePos = (j-1)*(j-2)/2 + i
+            end if
+          else
+            nx = mqc_nef_space_trail_head_size(trailHeads(ids(1)),sp(1),sn(1))
+            sidePos = (ip(2)-1)*nx + ip(1)
+          end if
+          spinType = sn(1)//sn(2)
+        end if
+      case default
+        call mqc_error_i('mqc_nef_map_side_path: side size not implemented',6,'k',n)
+      end select
+      if(present(canon)) then
+        canon = 0
+        if(n.eq.2) canon = ip
+      end if
+      if(sideBlock.eq.0) phase = 0
+      if(phase.eq.0) then
+        sideBlock = 0
+        sidePos = 0
+      end if
+!
+      end subroutine mqc_nef_map_side_path
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Path
+!
+!>    \brief <b> MQC_NEF_Map_Get_Path returns where an excitation, given per orbital in
+!>    trailHead coordinates, is stored: the reverse of MQC_NEF_Map_Get_Blaze </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    path = [block, +-pos, phase]: block number, position inside the block (negative = beta
+!>    slot, the sign convention of getBlaze) and phase:
+!>      +1  stored as given;
+!>      -1  stored with the two orbitals of one side swapped (a+_x a+_y = -a+_y a+_x,
+!>          a_y a_x = -a_x a_y): block (t,s) of a pair stored as (s,t), i > j in a
+!>          same-space triangle, or 'ba' of a same-space pair; both sides swapped give +1;
+!>       0  not stored (x = y with the same spin, a spin type removed by msChange, or no
+!>          such block): path = [0, 0, 0].
+!>    The orbitals are given in the order of getBlaze's result for the same order argument:
+!>    if getBlaze(b,p,slot,order) returns orbitals at trailHead coordinates (space, +-pos),
+!>    getPath(space,pos,order) returns [b, +-p, 1] (- for the beta slot).
+!>    Computed arithmetically from the side block lists; no search over orbital indices.
+!>    Spin-free Map: an entry of the (empty) beta slot is found as its spin-flipped alpha
+!>    partner, phase multiplied by flipParity (+1 singlet-like, -1 triplet-like).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer,Dimension(:)
+!>        Space position, in the trailHead of that orbital, of each of the kCre+kAnn
+!>        orbitals.
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer,Dimension(:)
+!>        Signed position of each orbital inside its space: +p alpha, -p beta.
+!>    \endverbatim
+!>
+!>    \param[in] order
+!>    \verbatim
+!>        order is Integer,Dimension(:),Optional
+!>        Permutation of 1..kCre+kAnn giving the orbital order of space and pos, as in
+!>        getBlaze: input(i) belongs to operator orbital order(i). Default: operator order
+!>        (creation first; compounds with the annihilation two-orbital reversed).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_path(Map,space,pos,order) result(path)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      integer,dimension(:),intent(in)::space,pos
+      integer,dimension(:),intent(in),optional::order
+      integer,dimension(3)::path
+      integer,dimension(:),allocatable::bSpace,bPos
+      integer::last,k
+!
+      last = Map%kCre + Map%kAnn
+      path = 0
+      if(size(space).ne.last.or.size(pos).ne.last) call mqc_error_i('mqc_nef_map_get_path: '//&
+        'space/pos length differs from kCre+kAnn',6,'size(space)',size(space),'kCre+kAnn',last)
+      allocate(bSpace(last),bPos(last))
+      if(present(order)) then
+        if(size(order).ne.last) call mqc_error_i('mqc_nef_map_get_path: order length differs '//&
+          'from kCre+kAnn',6,'size(order)',size(order),'kCre+kAnn',last)
+        do k = 1, last
+          if(count(order.eq.k).ne.1) call mqc_error_i('mqc_nef_map_get_path: order is not a '//&
+            'permutation',6,'missing or repeated',k)
+        end do
+        bSpace(order) = space
+        bPos(order) = pos
+      else
+        bSpace = space
+        bPos = pos
+      end if
+      select type(Map)
+      type is(mqc_nef_map)
+        path = mqc_nef_map_path_any(Map,bSpace,bPos)
+        if(Map%spinFree.and.path(3).eq.0) then
+          path = mqc_nef_map_path_any(Map,bSpace,-bPos)
+          path(3) = Map%flipParity*path(3)
+        end if
+      class default
+        call mqc_error_a('mqc_nef_map_get_path: extended types not supported',6,&
+          'type','class(mqc_nef_map)')
+      end select
+!
+      end function mqc_nef_map_get_path
+!
+!
+!     PROCEDURE MQC_NEF_Map_Path_Core
+!
+!>    \brief <b> MQC_NEF_Map_Path_Core (private) is MQC_NEF_Map_Get_Path for orbitals already
+!>    in operator order (no order permutation, no spin-free flip) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] bSpace
+!>    \verbatim
+!>        bSpace is Integer,Dimension(:)
+!>        Space position of each orbital in its trailHead, operator order.
+!>    \endverbatim
+!>
+!>    \param[in] bPos
+!>    \verbatim
+!>        bPos is Integer,Dimension(:)
+!>        Signed position of each orbital in its space (+ alpha, - beta), operator order.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_path_core(Map,bSpace,bPos) result(path)
+!
+      implicit none
+      class(mqc_nef_map_factor),intent(in)::Map
+      integer,dimension(:),intent(in)::bSpace,bPos
+      integer,dimension(3)::path
+      integer,dimension(:),allocatable::creSpace,crePos,annSpace,annPos
+      character(len=8),dimension(:),allocatable::creTypes,annTypes
+      character(len=8)::creType,annType,label
+      integer::last,k,kc,ka,cPos,aPos,cPhase,aPhase,cc,ac,c,chosen,block,nCre,offset,cP,aP
+      integer,dimension(2)::cCanon,aCanon
+      character(len=1)::slot
+!
+      last = Map%kCre + Map%kAnn
+      path = 0
+      cP = 0
+      aP = 0
+      creSpace = bSpace(1:Map%kCre)
+      crePos = bPos(1:Map%kCre)
+      annSpace = bSpace(Map%kCre+1:last)
+      annPos = bPos(Map%kCre+1:last)
+      if(Map%kCre.gt.0) then
+        annSpace = annSpace(size(annSpace):1:-1)
+        annPos = annPos(size(annPos):1:-1)
+      end if
+      call mqc_nef_map_side_path(Map%creBlockOrigin,Map%trailHead,Map%trailHeadId(1:Map%kCre),&
+        creSpace,crePos,kc,creType,cPos,cPhase,cCanon)
+      call mqc_nef_map_side_path(Map%annBlockOrigin,Map%trailHead,&
+        Map%trailHeadId(Map%kCre+1:last),annSpace,annPos,ka,annType,aPos,aPhase,aCanon)
+      block = 0
+      if(cPhase.ne.0.and.aPhase.ne.0) then
+        do k = 1, size(Map%sideBlock,2)
+          if(Map%sideBlock(1,k).eq.kc.and.Map%sideBlock(2,k).eq.ka) then
+            block = k
+            exit
+          end if
+        end do
+      end if
+      chosen = 0
+      if(block.ne.0) then
+        creTypes = mqc_nef_space_side_spin_types(Map%kCre)
+        annTypes = mqc_nef_space_side_spin_types(Map%kAnn)
+        cc = findloc(creTypes,creType,1)
+        ac = findloc(annTypes,annType,1)
+!       a spin type may appear with several shapes (spin-free same-space pairs): take the
+!       one whose shapes hold the canonical positions
+        do c = 1, size(Map%spinType)
+          if(Map%spinTypePair(1,c).eq.cc.and.Map%spinTypePair(2,c).eq.ac) then
+            cP = mqc_nef_map_shaped_pos(Map%creBlockOrigin(:,kc),Map%trailHead,&
+              Map%trailHeadId(1:Map%kCre),Map%spinTypeShape(1,c),cPos,cCanon)
+            aP = mqc_nef_map_shaped_pos(Map%annBlockOrigin(:,ka),Map%trailHead,&
+              Map%trailHeadId(Map%kCre+1:last),Map%spinTypeShape(2,c),aPos,aCanon)
+            if(cP.gt.0.and.aP.gt.0) then
+              chosen = c
+              exit
+            end if
+          end if
+        end do
+      end if
+      if(chosen.ne.0) then
+        label = Map%spinType(chosen)
+        slot = label(last:last)
+        offset = 0
+        do c = 1, chosen-1
+          if(Map%spinType(c)(last:last).eq.slot) offset = offset + &
+            mqc_nef_map_spin_type_size(Map,c,block)
+        end do
+        nCre = mqc_nef_space_side_spin_type_size(Map%creBlockOrigin(:,kc),Map%trailHead,&
+          Map%trailHeadId(1:Map%kCre),creType,Map%spinTypeShape(1,chosen))
+        path(1) = block
+        path(2) = offset + (aP-1)*nCre + cP
+        if(slot.eq.'b') path(2) = -path(2)
+        path(3) = cPhase*aPhase
+      end if
+!
+      end function mqc_nef_map_path_core
+!
+!
+!     PROCEDURE MQC_NEF_Map_Path_Any
+!
+!>    \brief <b> MQC_NEF_Map_Path_Any (private) returns [block, signed position, phase] of the
+!>    orbitals (bSpace, bPos) in operator order, for a normal-ordered Map or a product </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] bSpace
+!>    \verbatim
+!>        bSpace is Integer,Dimension(:)
+!>        TrailHead space of each orbital, in operator order.
+!>    \endverbatim
+!>
+!>    \param[in] bPos
+!>    \verbatim
+!>        bPos is Integer,Dimension(:)
+!>        Signed position of each orbital in its space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_path_any(Map,bSpace,bPos) result(path)
+!
+      implicit none
+      type(mqc_nef_map),intent(in)::Map
+      integer,dimension(:),intent(in)::bSpace,bPos
+      integer,dimension(3)::path
+!
+      if(allocated(Map%factor)) then
+        path = mqc_nef_map_path_product(Map,bSpace,bPos)
+      else
+        path = mqc_nef_map_path_core(Map,bSpace,bPos)
+      end if
+!
+      end function mqc_nef_map_path_any
+!
+!
+!     PROCEDURE MQC_NEF_Map_Path_Product
+!
+!>    \brief <b> MQC_NEF_Map_Path_Product (private) returns [block, signed position, phase] of
+!>    the orbitals of a product-of-factors Map, given in string order </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Each factor resolves its own orbitals (MQC_NEF_Map_Path_Core: swaps and zeros inside the
+!>    factor); phase = product of the factor phases; [0,0,0] if a factor gives zero or the
+!>    combination of factor spin types is not stored (msChange or spin-free filter).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] bSpace
+!>    \verbatim
+!>        bSpace is Integer,Dimension(:)
+!>        TrailHead space of each orbital, in string order.
+!>    \endverbatim
+!>
+!>    \param[in] bPos
+!>    \verbatim
+!>        bPos is Integer,Dimension(:)
+!>        Signed position of each orbital in its space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_path_product(Map,bSpace,bPos) result(path)
+!
+      implicit none
+      type(mqc_nef_map),intent(in)::Map
+      integer,dimension(:),intent(in)::bSpace,bPos
+      integer,dimension(3)::path,fPath
+      integer,dimension(:),allocatable::fType,fLocal,fSize
+      character(len=1)::slot,fSlot
+      integer::nF,f,o,n,block,stride,c,chosen,offset,local,phase,last
+      logical::found
+!
+      nF = size(Map%factor)
+      last = Map%kCre + Map%kAnn
+      allocate(fType(nF),fLocal(nF),fSize(nF))
+      path = 0
+      phase = 1
+      block = 1
+      stride = 1
+      o = 0
+      found = .true.
+      do f = 1, nF
+        n = Map%factor(f)%kCre + Map%factor(f)%kAnn
+        if(Map%factor(f)%kCre.eq.0) then
+          fPath = mqc_nef_map_path_core(Map%factor(f),bSpace(o+n:o+1:-1),bPos(o+n:o+1:-1))
+        else
+          fPath = mqc_nef_map_path_core(Map%factor(f),bSpace(o+1:o+n),bPos(o+1:o+n))
+        end if
+        o = o + n
+        if(fPath(3).eq.0) then
+          found = .false.
+          exit
+        end if
+        fSlot = 'a'
+        if(fPath(2).lt.0) fSlot = 'b'
+        call mqc_nef_map_locate(Map%factor(f),fPath(1),fSlot,abs(fPath(2)),fType(f),fLocal(f))
+        fSize(f) = mqc_nef_map_single_type_size(Map%factor(f),fType(f),fPath(1))
+        phase = phase*fPath(3)
+        block = block + (fPath(1)-1)*stride
+        stride = stride*size(Map%factor(f)%sizeAlpha)
+      end do
+      chosen = 0
+      if(found) then
+        do c = 1, size(Map%spinType)
+          if(all(Map%factorType(:,c).eq.fType)) then
+            chosen = c
+            exit
+          end if
+        end do
+      end if
+      if(chosen.ne.0) then
+        slot = Map%spinType(chosen)(last:last)
+        offset = 0
+        do c = 1, chosen-1
+          if(Map%spinType(c)(last:last).eq.slot) offset = offset + &
+            mqc_nef_map_spin_type_size(Map,c,block)
+        end do
+        local = 1
+        stride = 1
+        do f = 1, nF
+          local = local + (fLocal(f)-1)*stride
+          stride = stride*fSize(f)
+        end do
+        path(1) = block
+        path(2) = offset + local
+        if(slot.eq.'b') path(2) = -path(2)
+        path(3) = phase
+      end if
+!
+      end function mqc_nef_map_path_product
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Map
+!
+!>    \brief <b> MQC_NEF_Map_Get_Map returns the full indexing of an MQC_NEF_Map:
+!>    idxMap(kCre+kAnn,nEntries), one excitation (getBlaze) per column </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Stored order: block slow, inside a block the alpha slot then the beta slot. block and
+!>    slot restrict the result to one block and/or one slot. Signed indices and order as in
+!>    getBlaze. Fast path: each (block, slot) starts at the column given by the offsets
+!>    (getOffsets), and the side index lists are built once per block and spin type and
+!>    combined (annihilation slow, creation fast); no per-entry getBlaze.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map object.
+!>    \endverbatim
+!>
+!>    \param[in] order
+!>    \verbatim
+!>        order is Integer,Dimension(:),Optional
+!>        Permutation of 1..kCre+kAnn giving the orbital order of the result: result(i) =
+!>        base(order(i)), base = operator order (creation first). Default: the operator order.
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer,Optional
+!>        Restrict the result to this block. Absent: all blocks.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*),Optional
+!>        Restrict the result to this slot ('alpha'/'a' or 'beta'/'b'). Absent: both slots.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_map(Map,order,block,slot) result(idxMap)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      integer,dimension(:),intent(in),optional::order
+      integer,intent(in),optional::block
+      character(len=*),intent(in),optional::slot
+      integer,dimension(:,:),allocatable::idxMap,creList,annList
+      integer,dimension(:),allocatable::offA,offB,base,myOrder
+      character(len=8),dimension(:),allocatable::creTypes,annTypes
+      character(len=1)::cSlot
+      integer::k,kFirst,kLast,sFirst,sLast,nTotal,last,c,kc,ka,nC,nA,ic,ia,col,i,typeStart
+      integer,dimension(2)::start,typeOff
+!
+      last = Map%kCre + Map%kAnn
+      if(present(order)) then
+        if(size(order).ne.last) call mqc_error_i('mqc_nef_map_get_map: order length differs '//&
+          'from kCre+kAnn',6,'size(order)',size(order),'kCre+kAnn',last)
+        do k = 1, last
+          if(count(order.eq.k).ne.1) call mqc_error_i('mqc_nef_map_get_map: order is not a '//&
+            'permutation',6,'missing or repeated',k)
+        end do
+        myOrder = order
+      else
+        myOrder = [(i, i = 1, last)]
+      end if
+      kFirst = 1
+      kLast = size(Map%sizeAlpha)
+      if(present(block)) then
+        if(block.lt.1.or.block.gt.kLast) call mqc_error_i('mqc_nef_map_get_map: block out of '//&
+          'bounds',6,'block',block,'nBlock',kLast)
+        kFirst = block
+        kLast = block
+      end if
+      sFirst = 1
+      sLast = 2
+      if(present(slot)) then
+        if(mqc_nef_space_slot(slot).eq.'a') then
+          sLast = 1
+        else
+          sFirst = 2
+        end if
+      end if
+!     column of the first entry of (block k, slot): offsets of the included slots, rebased
+!     to kFirst; the beta part of a block follows its alpha part.
+      offA = Map%getOffsets('a')
+      offB = Map%getOffsets('b')
+      if(sFirst.eq.2) offA = 0
+      if(sLast.eq.1) offB = 0
+      nTotal = 0
+      do k = kFirst, kLast
+        if(sFirst.eq.1) nTotal = nTotal + Map%sizeAlpha(k)
+        if(sLast.eq.2) nTotal = nTotal + Map%sizeBeta(k)
+      end do
+      allocate(idxMap(last,nTotal),base(last))
+      if(allocated(Map%factor)) then
+        col = 0
+        do k = kFirst, kLast
+          do i = sFirst, sLast
+            cSlot = 'a'
+            nC = Map%sizeAlpha(k)
+            if(i.eq.2) then
+              cSlot = 'b'
+              nC = Map%sizeBeta(k)
+            end if
+            do ic = 1, nC
+              col = col + 1
+              idxMap(:,col) = Map%getBlaze(k,ic,cSlot,myOrder)
+            end do
+          end do
+        end do
+      else
+        creTypes = mqc_nef_space_side_spin_types(Map%kCre)
+        annTypes = mqc_nef_space_side_spin_types(Map%kAnn)
+        do k = kFirst, kLast
+          start(1) = offA(k) - offA(kFirst) + offB(k) - offB(kFirst)
+          start(2) = start(1)
+          if(sFirst.eq.1) start(2) = start(2) + Map%sizeAlpha(k)
+          typeOff = 0
+          kc = Map%sideBlock(1,k)
+          ka = Map%sideBlock(2,k)
+          do c = 1, size(Map%spinType)
+            cSlot = Map%spinType(c)(last:last)
+            i = 1
+            if(cSlot.eq.'b') i = 2
+            creList = mqc_nef_map_side_list(Map%creBlockOrigin(:,kc),Map%trailHead,&
+              Map%trailHeadId(1:Map%kCre),creTypes(Map%spinTypePair(1,c)),Map%spinTypeShape(1,c))
+            annList = mqc_nef_map_side_list(Map%annBlockOrigin(:,ka),Map%trailHead,&
+              Map%trailHeadId(Map%kCre+1:last),annTypes(Map%spinTypePair(2,c)),Map%spinTypeShape(2,c))
+            nC = size(creList,2)
+            nA = size(annList,2)
+            if(i.ge.sFirst.and.i.le.sLast) then
+              typeStart = start(i) + typeOff(i)
+              if(Map%kCre.gt.0) annList = annList(size(annList,1):1:-1,:)
+              do ia = 1, nA
+                do ic = 1, nC
+                  col = typeStart + (ia-1)*nC + ic
+                  base(1:Map%kCre) = creList(:,ic)
+                  base(Map%kCre+1:last) = annList(:,ia)
+                  idxMap(:,col) = base(myOrder)
+                end do
+              end do
+            end if
+            typeOff(i) = typeOff(i) + nC*nA
+          end do
+        end do
+      end if
+!
+      end function mqc_nef_map_get_map
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Trail_Heads
+!
+!>    \brief <b> MQC_NEF_Map_Get_Trail_Heads returns the trailHead of every orbital of one side,
+!>    in operator order (creation: x, y; annihilation: x, y as given to MQC_NEF_Map_Init) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Map%init(Map%getTrailHeads('cre'),Map%getTrailHeads('ann')) rebuilds the same Map
+!>    (before msChange). Use it to build new Maps from the axes of existing objects, e.g. the
+!>    collapsed axis of a matrix: Map%init(row%getTrailHeads('cre'),col%getTrailHeads('ann')).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*)
+!>        'cre': creation side; 'ann': annihilation side (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_trail_heads(Map,side) result(heads)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      character(len=*),intent(in)::side
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      character(len=64)::mySide
+!
+      call string_change_case(side,'l',mySide)
+      select type(Map)
+      type is(mqc_nef_map)
+        select case(mySide)
+        case('cre')
+          heads = mqc_nef_map_heads(Map,.true.)
+        case('ann')
+          heads = mqc_nef_map_heads(Map,.false.)
+        case default
+          call mqc_error_a('mqc_nef_map_get_trail_heads: unrecognized side',6,'side',trim(side))
+        end select
+      class default
+        call mqc_error_a('mqc_nef_map_get_trail_heads: extended types not supported',6,&
+          'type','class(mqc_nef_map)')
+      end select
+!
+      end function mqc_nef_map_get_trail_heads
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Offsets
+!
+!>    \brief <b> MQC_NEF_Map_Get_Offsets returns, for one slot, the start of every block in the
+!>    flattened slot: global = offsets(block) + pos </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    offsets(1) = 0, offsets(b) = sum of the slot sizes of blocks 1..b-1 (blocks in stored
+!>    order). With MQC_NEF_Map_Total_Size, replaces the Size_vector_* sums of the NEF objects.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*)
+!>        'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_offsets(Map,slot) result(offsets)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      character(len=*),intent(in)::slot
+      integer,dimension(:),allocatable::offsets
+      integer::b
+!
+      allocate(offsets(size(Map%sizeAlpha)))
+      if(size(offsets).gt.0) offsets(1) = 0
+      if(mqc_nef_space_slot(slot).eq.'a') then
+        do b = 2, size(offsets)
+          offsets(b) = offsets(b-1) + Map%sizeAlpha(b-1)
+        end do
+      else
+        do b = 2, size(offsets)
+          offsets(b) = offsets(b-1) + Map%sizeBeta(b-1)
+        end do
+      end if
+!
+      end function mqc_nef_map_get_offsets
+!
+!
+!     PROCEDURE MQC_NEF_Map_Total_Size
+!
+!>    \brief <b> MQC_NEF_Map_Total_Size returns the number of stored entries of one slot (all
+!>    blocks) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*)
+!>        'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_total_size(Map,slot) result(nSize)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      character(len=*),intent(in)::slot
+      integer::nSize
+!
+      if(mqc_nef_space_slot(slot).eq.'a') then
+        nSize = sum(Map%sizeAlpha)
+      else
+        nSize = sum(Map%sizeBeta)
+      end if
+!
+      end function mqc_nef_map_total_size
+!
+!
+!     PROCEDURE MQC_NEF_Map_Is_Spin_Free
+!
+!>    \brief <b> MQC_NEF_Map_Is_Spin_Free returns .true. if the Map is spin-free (spin-flip
+!>    symmetric: only the alpha slot is stored) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_is_spin_free(Map) result(spinFree)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      logical::spinFree
+!
+      spinFree = Map%spinFree
+!
+      end function mqc_nef_map_is_spin_free
+!
+!
+!     PROCEDURE MQC_NEF_Map_Get_Flip_Parity
+!
+!>    \brief <b> MQC_NEF_Map_Get_Flip_Parity returns the spin-flip parity of the Map: 0
+!>    spin-resolved, +1 spin-free singlet-like, -1 spin-free triplet-like </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Class(MQC_NEF_Map)
+!>        The MQC_NEF_Map.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_get_flip_parity(Map) result(parity)
+!
+      implicit none
+      class(mqc_nef_map),intent(in)::Map
+      integer::parity
+!
+      parity = 0
+      if(Map%spinFree) parity = Map%flipParity
+!
+      end function mqc_nef_map_get_flip_parity
+!
+!
+!     PROCEDURE MQC_NEF_Space_Set_Direction
+!
+!>    \brief <b> MQC_NEF_Space_Set_Direction (private) checks and stores opDirection </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Type(MQC_NEF_Space)
+!>        The MQC_NEF_Space whose opDirection is set.
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*)
+!>        'ket' or 'bra' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_set_direction(NEFSpace,opDirection)
+!
+      implicit none
+      type(mqc_nef_space),intent(inout)::NEFSpace
+      character(len=*),intent(in)::opDirection
+      character(len=64)::myDirection
+!
+      call string_change_case(opDirection,'l',myDirection)
+      select case(myDirection)
+      case('ket','bra')
+        NEFSpace%opDirection = myDirection(1:3)
+      case default
+        call mqc_error_a('mqc_nef_space_set_direction: unrecognized opDirection',6,&
+          'opDirection',trim(opDirection))
+      end select
+!
+      end subroutine mqc_nef_space_set_direction
+!
+!
+!     PROCEDURE MQC_NEF_Space_Direction_Order
+!
+!>    \brief <b> MQC_NEF_Space_Direction_Order (private) returns the orbital order of an
+!>    MQC_NEF_Space's opDirection: ket = operator order, bra = the adjoint (reversed) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Type(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_direction_order(NEFSpace) result(order)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:),allocatable::order
+      integer::i,n
+!
+      n = NEFSpace%Map%kCre + NEFSpace%Map%kAnn
+      if(NEFSpace%opDirection.eq.'bra') then
+        order = [(n-i+1, i = 1, n)]
+      else
+        order = [(i, i = 1, n)]
+      end if
+!
+      end function mqc_nef_space_direction_order
+!
+!
+!     PROCEDURE MQC_NEF_Space_Init_Trail_Head
+!
+!>    \brief <b> MQC_NEF_Space_Init_Trail_Head (generic init) initializes an orbital
+!>    (trailHead) MQC_NEF_Space from maps </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Builds an orbital space, (kCre,kAnn) = (1,0) for side 'cre' (default) or (0,1) for
+!>    side 'ann', from one MQC_SCF_Eigenvalues map per space (the original orbital indices,
+!>    alpha and beta). spaceId: original space id of each entry (never renumbered; default
+!>    1..size(maps)). basisRep: 0 AO, < 0 common basis group (default -1), k > 0 MOs of |k>.
+!>    nBasis: full basis size (default 0 = not given; when given, indices are checked).
+!>    opDirection: 'ket' (default) or 'bra'.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space to initialize as an orbital (trailHead) space.
+!>    \endverbatim
+!>
+!>    \param[in] maps
+!>    \verbatim
+!>        maps is Type(MQC_SCF_Eigenvalues),Dimension(:)
+!>        One map per space: the original orbital indices of the space (alpha and beta parts).
+!>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*),Optional
+!>        'cre' (default): creation orbital (1,0); 'ann': annihilation orbital (0,1).
+!>    \endverbatim
+!>
+!>    \param[in] spaceId
+!>    \verbatim
+!>        spaceId is Integer,Dimension(:),Optional
+!>        Original space id of each space (never renumbered). Default: 1..size(maps).
+!>    \endverbatim
+!>
+!>    \param[in] basisRep
+!>    \verbatim
+!>        basisRep is Integer,Optional
+!>        Basis representation: 0 AO, < 0 a common basis group, k > 0 the MOs of |k>.
+!>        Default: -1 (common basis).
+!>    \endverbatim
+!>
+!>    \param[in] nBasis
+!>    \verbatim
+!>        nBasis is Integer,Optional
+!>        Full basis size (also for MO and NO representations). When given, every orbital
+!>        index is checked to lie in 1..nBasis. Default: 0 (not given).
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra' (case insensitive).
+!>    \endverbatim
+!>
+!>    \param[in] spinFree
+!>    \verbatim
+!>        spinFree is Logical,Optional
+!>        .True.: spin-free orbital axis (alpha and beta share one block, stored in the alpha
+!>        slot; legacy 'space'-type maps). Default: .False.
+!>    \endverbatim
+!>
+!>    \param[in] flipParity
+!>    \verbatim
+!>        flipParity is Integer,Optional
+!>        Spin-flip parity of a spin-free axis: c(beta) = flipParity * c(alpha); -1 for
+!>        spin-density-like (alpha - beta) vectors. Needs spinFree = .true. Default: +1.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_init_trail_head(NEFSpace,maps,side,spaceId,basisRep,nBasis,&
+        opDirection,spinFree,flipParity)
+!
+      implicit none
+      class(mqc_nef_space),intent(inout)::NEFSpace
+      type(mqc_scf_eigenvalues),dimension(:),intent(in)::maps
+      character(len=*),intent(in),optional::side,opDirection
+      integer,dimension(:),intent(in),optional::spaceId
+      integer,intent(in),optional::basisRep,nBasis
+      logical,intent(in),optional::spinFree
+      integer,intent(in),optional::flipParity
+      type(mqc_nef_space)::newSpace
+      type(mqc_nef_map_trailhead)::head
+      type(mqc_nef_map)::work
+      character(len=64)::mySide
+!
+      if(present(opDirection)) call mqc_nef_space_set_direction(newSpace,opDirection)
+      call head%init(maps,spaceId,basisRep,nBasis)
+      mySide = 'cre'
+      if(present(side)) call string_change_case(side,'l',mySide)
+      select case(mySide)
+      case('cre')
+        call work%init([head],mqc_nef_no_heads(),spinFree=spinFree,flipParity=flipParity)
+      case('ann')
+        call work%init(mqc_nef_no_heads(),[head],spinFree=spinFree,flipParity=flipParity)
+      case default
+        call mqc_error_a('mqc_nef_space_init_trail_head: unrecognized side',6,'side',trim(side))
+      end select
+      newSpace%Map => mqc_nef_map_register(work)
+      select type(NEFSpace)
+      type is(mqc_nef_space)
+        NEFSpace = newSpace
+      class default
+        call mqc_error_a('mqc_nef_space_init_trail_head: extended types not supported',6,&
+          'type','class(mqc_nef_space)')
+      end select
+!
+      end subroutine mqc_nef_space_init_trail_head
+!
+!
+!     PROCEDURE MQC_NEF_Space_Init_Map
+!
+!>    \brief <b> MQC_NEF_Space_Init_Map (generic init) initializes an MQC_NEF_Space from an
+!>    MQC_NEF_Map, the allowed spin changes and the operator side </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The Map is copied and its layout (blocks, spin types, sizes) rebuilt with msChange.
+!>    msChange applies to compounds (kCre > 0 and kAnn > 0) only: default [0] when kCre+kAnn
+!>    is even, required when it is odd (e.g. APO [-1] and/or [+1]); ignored for one-sided
+!>    spaces (no filter). opDirection: 'ket' (default) or 'bra'.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] Map
+!>    \verbatim
+!>        Map is Type(MQC_NEF_Map)
+!>        The operator layout: trailHeads and side block lists (from MQC_NEF_Map_Init).
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs values, compounds only (ignored for one-sided spaces). Absent: [0];
+!>        required when kCre+kAnn is odd.
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra' (case insensitive). Sets the orbital order of getBlaze /
+!>        getMap (bra = reversed operator order).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_init_map(NEFSpace,Map,msChange,opDirection)
+!
+      implicit none
+      class(mqc_nef_space),intent(inout)::NEFSpace
+      type(mqc_nef_map),intent(in)::Map
+      integer,dimension(:),intent(in),optional::msChange
+      character(len=*),intent(in),optional::opDirection
+      type(mqc_nef_space)::newSpace
+      type(mqc_nef_map)::work
+      if(present(opDirection)) call mqc_nef_space_set_direction(newSpace,opDirection)
+      work = Map
+      if(Map%nFree.gt.0) then
+!       free axis: nothing to rebuild (no operators, no msChange)
+        continue
+      else if(Map%kCre.gt.0.and.Map%kAnn.gt.0) then
+        if(present(msChange)) then
+          newSpace%msChange = msChange
+        elseIf(mod(Map%kCre+Map%kAnn,2).eq.0) then
+          newSpace%msChange = [0]
+        else
+          call mqc_error_i('mqc_nef_space_init_map: msChange required for an odd number of '//&
+            'orbitals',6,'kCre',Map%kCre,'kAnn',Map%kAnn)
+        end if
+        call mqc_nef_map_rebuild(work,newSpace%msChange)
+      else
+        call mqc_nef_map_rebuild(work)
+      end if
+      newSpace%Map => mqc_nef_map_register(work)
+      select type(NEFSpace)
+      type is(mqc_nef_space)
+        NEFSpace = newSpace
+      class default
+        call mqc_error_a('mqc_nef_space_init_map: extended types not supported',6,&
+          'type','class(mqc_nef_space)')
+      end select
+!
+      end subroutine mqc_nef_space_init_map
+!
+!
+!     PROCEDURE MQC_NEF_Space_Init_Copies
+!
+!>    \brief <b> MQC_NEF_Space_Init_Copies initializes an MQC_NEF_Space made of copies of an
+!>    operator layout, one per grid position, each with its own Map </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Used for collapsed Set axes (one copy per vacuum of the grid; the vacuum ids are kept by
+!>    NEF_Set, not here). Every Map must have the same operator string kinds, normal-order flags,
+!>    spin-free flag and flip parity; their trailHeads (bases, spaces) may differ, e.g. the MOs of
+!>    |I> in copy I. Each copy is built as MQC_NEF_Space_Init_Map(maps(k),msChange,opDirection);
+!>    equal Maps are stored once. Blocks run copy by copy (copy slowest); numSpace, spaceSize,
+!>    getOffsets, totalSize and getBlockOrigin count every copy; getBlaze/getMap take the global
+!>    block; getPath needs copy. Operator accessors (getTrailHeads, getBasisRep, getSpaceId,
+!>    getNBasis, getTrailHead, orbIndex, getGenerator) need all copies equal; otherwise use
+!>    getCopy(k). One Map: a plain Space (no copies).
+!>
+!>    merged = .true. (mergeSpace layout): the copies share the blocks instead; block b holds
+!>    block b of every copy, and inside each slot copy k follows copies 1..k-1 (copy slowest
+!>    inside the slot). Every copy needs the same number of blocks. numSpace is the cell's;
+!>    spaceSize sums the copies; getPath(copy) shifts the position inside the slot.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] maps
+!>    \verbatim
+!>        maps is Type(MQC_NEF_Map),Dimension(:)
+!>        The operator Map of every copy, in grid order.
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        As in MQC_NEF_Space_Init_Map (applied to every copy).
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra'.
+!>    \endverbatim
+!
+!>    \param[in] merged
+!>    \verbatim
+!>        merged is Logical,Optional
+!>        .false. (default): copies stacked, copy slowest over the blocks. .true.: copies merged
+!>        inside each block and slot (mergeSpace layout).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_init_copies(NEFSpace,maps,msChange,opDirection,merged)
+!
+      implicit none
+      class(mqc_nef_space),intent(inout)::NEFSpace
+      type(mqc_nef_map),dimension(:),intent(in)::maps
+      integer,dimension(:),intent(in),optional::msChange
+      character(len=*),intent(in),optional::opDirection
+      logical,intent(in),optional::merged
+      type(mqc_nef_space)::newSpace,copySpace
+      type(mqc_nef_map),dimension(:),allocatable::built
+      type(mqc_nef_map)::work
+      integer,dimension(:),allocatable::sizeA,sizeB
+      integer,dimension(:,:),allocatable::origin
+      integer::n,k,j,nDistinct,nBlock
+      logical::myMerged
+!
+      myMerged = .false.
+      if(present(merged)) myMerged = merged
+      n = size(maps)
+      if(n.lt.1) call mqc_error_i('mqc_nef_space_init_copies: at least one Map needed',6,&
+        'size(maps)',n)
+      do k = 2, n
+        if(maps(k)%getKinds().ne.maps(1)%getKinds()) call mqc_error_a('mqc_nef_space_init_'//&
+          'copies: copies differ in operator string',6,'kinds',maps(k)%getKinds())
+        if(size(maps(k)%getNormalOrdered()).ne.size(maps(1)%getNormalOrdered())) call &
+          mqc_error_i('mqc_nef_space_init_copies: copies differ in factors',6,'copy',k)
+        if(any(maps(k)%getNormalOrdered().neqv.maps(1)%getNormalOrdered())) call mqc_error_i(&
+          'mqc_nef_space_init_copies: copies differ in normal-order flags',6,'copy',k)
+        if(maps(k)%getFlipParity().ne.maps(1)%getFlipParity()) call mqc_error_i(&
+          'mqc_nef_space_init_copies: copies differ in spin-free flag or flip parity',6,'copy',k)
+      end do
+      allocate(built(n),newSpace%copyOf(n),newSpace%copyBlock0(n+1))
+      nDistinct = 0
+      newSpace%copyBlock0(1) = 0
+      allocate(sizeA(0),sizeB(0))
+      do k = 1, n
+        call copySpace%init(maps(k),msChange,opDirection)
+        newSpace%copyOf(k) = 0
+        do j = 1, nDistinct
+          if(mqc_nef_map_equal(built(j),copySpace%Map)) then
+            newSpace%copyOf(k) = j
+            exit
+          end if
+        end do
+        if(newSpace%copyOf(k).eq.0) then
+          nDistinct = nDistinct + 1
+          built(nDistinct) = copySpace%Map
+          newSpace%copyOf(k) = nDistinct
+        end if
+        newSpace%copyBlock0(k+1) = newSpace%copyBlock0(k) + size(copySpace%Map%sizeAlpha)
+        if(myMerged) then
+          if(k.eq.1) then
+            nBlock = size(copySpace%Map%sizeAlpha)
+            allocate(newSpace%copyPos0(n+1,nBlock,2))
+            newSpace%copyPos0(1,:,:) = 0
+          else if(size(copySpace%Map%sizeAlpha).ne.nBlock) then
+            call mqc_error_i('mqc_nef_space_init_copies: merged copies need the same number of '//&
+              'blocks',6,'copy',k,'blocks',size(copySpace%Map%sizeAlpha),'copy 1 blocks',nBlock)
+          end if
+          newSpace%copyPos0(k+1,:,1) = newSpace%copyPos0(k,:,1) + copySpace%Map%sizeAlpha
+          newSpace%copyPos0(k+1,:,2) = newSpace%copyPos0(k,:,2) + copySpace%Map%sizeBeta
+        else
+          sizeA = [sizeA,copySpace%Map%sizeAlpha]
+          sizeB = [sizeB,copySpace%Map%sizeBeta]
+        end if
+        if(k.eq.1) then
+          origin = copySpace%Map%blockOrigin
+        else if(.not.myMerged) then
+          origin = reshape([origin,copySpace%Map%blockOrigin],[size(origin,1),&
+            size(origin,2)+size(copySpace%Map%blockOrigin,2)])
+        end if
+        if(k.eq.1) then
+          work = copySpace%Map
+          if(allocated(copySpace%msChange)) newSpace%msChange = copySpace%msChange
+          newSpace%opDirection = copySpace%opDirection
+        end if
+      end do
+      if(n.eq.1) then
+        newSpace = copySpace
+      else
+        allocate(newSpace%copyMap(nDistinct))
+        do j = 1, nDistinct
+          newSpace%copyMap(j)%p => mqc_nef_map_register(built(j))
+        end do
+        if(myMerged) then
+          newSpace%copyMerged = .true.
+          work%sizeAlpha = newSpace%copyPos0(n+1,:,1)
+          work%sizeBeta = newSpace%copyPos0(n+1,:,2)
+        else
+          work%sizeAlpha = sizeA
+          work%sizeBeta = sizeB
+        end if
+        work%blockOrigin = origin
+        newSpace%Map => mqc_nef_map_register(work)
+      end if
+      select type(NEFSpace)
+      type is(mqc_nef_space)
+        NEFSpace = newSpace
+      class default
+        call mqc_error_a('mqc_nef_space_init_copies: extended types not supported',6,&
+          'type','class(mqc_nef_space)')
+      end select
+!
+      end subroutine mqc_nef_space_init_copies
+!
+!
+!     PROCEDURE MQC_NEF_Space_Num_Copies
+!
+!>    \brief <b> MQC_NEF_Space_Num_Copies returns the number of copies of the operator layout
+!>    (1 for a Space without copies) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_num_copies(NEFSpace) result(nCopy)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer::nCopy
+!
+      nCopy = 1
+      if(allocated(NEFSpace%copyOf)) nCopy = size(NEFSpace%copyOf)
+!
+      end function mqc_nef_space_num_copies
+!
+!
+!     PROCEDURE MQC_NEF_Space_Is_Merged
+!
+!>    \brief <b> MQC_NEF_Space_Is_Merged is true for a Space whose copies are merged inside
+!>    each block (mergeSpace layout) </b>
+!>
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_is_merged(NEFSpace) result(isMerged)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      logical::isMerged
+!
+      isMerged = NEFSpace%copyMerged
+!
+      end function mqc_nef_space_is_merged
+!
+!
+!     PROCEDURE MQC_NEF_Space_Merged_Locate
+!
+!>    \brief <b> MQC_NEF_Space_Merged_Locate (private) returns the copy k and its local position
+!>    of position pos in block space, slot slot, of a merged-copies Space </b>
+!
+      subroutine mqc_nef_space_merged_locate(NEFSpace,space,pos,slot,k,local)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::space,pos
+      character(len=*),intent(in)::slot
+      integer,intent(out)::k,local
+      integer::j,iSlot
+!
+      iSlot = merge(1,2,mqc_nef_space_slot(slot).eq.'a')
+      if(space.lt.1.or.space.gt.size(NEFSpace%copyPos0,2)) call mqc_error_i(&
+        'mqc_nef_space_merged_locate: block out of bounds',6,'space',space,'numSpace',&
+        size(NEFSpace%copyPos0,2))
+      if(pos.lt.1.or.pos.gt.NEFSpace%copyPos0(size(NEFSpace%copyPos0,1),space,iSlot)) call &
+        mqc_error_i('mqc_nef_space_merged_locate: position out of bounds',6,'pos',pos,'size',&
+        NEFSpace%copyPos0(size(NEFSpace%copyPos0,1),space,iSlot))
+      k = 0
+      do j = 1, size(NEFSpace%copyOf)
+        if(pos.le.NEFSpace%copyPos0(j+1,space,iSlot)) then
+          k = j
+          exit
+        end if
+      end do
+      local = pos - NEFSpace%copyPos0(k,space,iSlot)
+!
+      end subroutine mqc_nef_space_merged_locate
+!
+!
+!     PROCEDURE MQC_NEF_Space_Init_Free
+!
+!>    \brief <b> MQC_NEF_Space_Init_Free initializes a free (spinless) axis: one block of n
+!>    entries, no operators </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    A free axis indexes a label that is not an orbital (a state, a grid position, a
+!>    spectator index), so a lower-rank object can be stored in a higher-rank one, e.g. an
+!>    R3 as an R4 with one free axis of size 1. One block, every entry in the alpha slot
+!>    (beta slot empty): spinless, it pairs with either spin of another axis. No trailHeads,
+!>    basis representation or msChange (getBasisRep is empty, so sameRepresentation holds only
+!>    with another free axis). getBlaze(1,p,'a') = [p]; getPath([1],[p]) = [1,p,1];
+!>    getMap = one row 1..n; printString '[f(n)]'. Collapsing a pair with a free axis is not
+!>    defined yet (mqc_error).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space to initialize.
+!>    \endverbatim
+!>
+!>    \param[in] n
+!>    \verbatim
+!>        n is Integer
+!>        Number of entries (>= 1).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_init_free(NEFSpace,n)
+!
+      implicit none
+      class(mqc_nef_space),intent(inout)::NEFSpace
+      integer,intent(in)::n
+      type(mqc_nef_space)::newSpace
+      type(mqc_nef_map)::work
+      if(n.lt.1) call mqc_error_i('mqc_nef_space_init_free: a free axis needs at least one '//&
+        'entry',6,'n',n)
+      work%nFree = n
+      work%sizeAlpha = [n]
+      work%sizeBeta = [0]
+      allocate(work%trailHead(0),work%trailHeadId(0),work%blockOrigin(0,1),work%spinType(0))
+      newSpace%Map => mqc_nef_map_register(work)
+      select type(NEFSpace)
+      type is(mqc_nef_space)
+        NEFSpace = newSpace
+      class default
+        call mqc_error_a('mqc_nef_space_init_free: extended types not supported',6,&
+          'type','class(mqc_nef_space)')
+      end select
+!
+      end subroutine mqc_nef_space_init_free
+!
+!
+!     PROCEDURE MQC_NEF_Space_Is_Free
+!
+!>    \brief <b> MQC_NEF_Space_Is_Free is true for a free (spinless) axis without copies </b>
+!>
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_is_free(NEFSpace) result(isFree)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      logical::isFree
+!
+      isFree = NEFSpace%Map%nFree.gt.0.and..not.allocated(NEFSpace%copyOf)
+!
+      end function mqc_nef_space_is_free
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Copy
+!
+!>    \brief <b> MQC_NEF_Space_Get_Copy returns copy k as a plain MQC_NEF_Space (its Map, msChange
+!>    and opDirection); a Space without copies returns itself for k = 1 </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space.
+!>    \endverbatim
+!>
+!>    \param[in] k
+!>    \verbatim
+!>        k is Integer
+!>        The copy, 1..numCopies().
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_copy(NEFSpace,k) result(copySpace)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::k
+      type(mqc_nef_space)::copySpace
+!
+      if(k.lt.1.or.k.gt.NEFSpace%numCopies()) call mqc_error_i('mqc_nef_space_get_copy: copy '//&
+        'out of bounds',6,'k',k,'nCopy',NEFSpace%numCopies())
+      if(allocated(NEFSpace%copyOf)) then
+        copySpace%Map => NEFSpace%copyMap(NEFSpace%copyOf(k))%p
+        if(allocated(NEFSpace%msChange)) copySpace%msChange = NEFSpace%msChange
+        copySpace%opDirection = NEFSpace%opDirection
+      else
+        select type(NEFSpace)
+        type is(mqc_nef_space)
+          copySpace = NEFSpace
+        class default
+          call mqc_error_a('mqc_nef_space_get_copy: extended types not supported',6,&
+            'type','class(mqc_nef_space)')
+        end select
+      end if
+!
+      end function mqc_nef_space_get_copy
+!
+!
+!     PROCEDURE MQC_NEF_Space_Copy_Locate
+!
+!>    \brief <b> MQC_NEF_Space_Copy_Locate (private) returns the copy and the block inside it of a
+!>    global block of a Space with copies </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space.
+!>    \endverbatim
+!>
+!>    \param[in] block
+!>    \verbatim
+!>        block is Integer
+!>        Global block.
+!>    \endverbatim
+!>
+!>    \param[out] k
+!>    \verbatim
+!>        k is Integer
+!>        Copy.
+!>    \endverbatim
+!>
+!>    \param[out] local
+!>    \verbatim
+!>        local is Integer
+!>        Block inside the copy.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_copy_locate(NEFSpace,block,k,local)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::block
+      integer,intent(out)::k,local
+      integer::j
+!
+      if(block.lt.1.or.block.gt.NEFSpace%copyBlock0(size(NEFSpace%copyBlock0))) call &
+        mqc_error_i('mqc_nef_space_copy_locate: block out of bounds',6,'block',block,'numSpace',&
+        NEFSpace%copyBlock0(size(NEFSpace%copyBlock0)))
+      k = 0
+      do j = 1, size(NEFSpace%copyOf)
+        if(block.le.NEFSpace%copyBlock0(j+1)) then
+          k = j
+          exit
+        end if
+      end do
+      local = block - NEFSpace%copyBlock0(k)
+!
+      end subroutine mqc_nef_space_copy_locate
+!
+!
+!     PROCEDURE MQC_NEF_Space_One_Copy
+!
+!>    \brief <b> MQC_NEF_Space_One_Copy (private) stops with an error when an operator accessor is
+!>    called on a Space whose copies differ </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space.
+!>    \endverbatim
+!>
+!>    \param[in] caller
+!>    \verbatim
+!>        caller is Character(Len=*)
+!>        Name of the calling procedure.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_space_one_copy(NEFSpace,caller)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=*),intent(in)::caller
+!
+      if(allocated(NEFSpace%copyMap)) then
+        if(size(NEFSpace%copyMap).gt.1) call mqc_error_i(trim(caller)//': the copies of this '//&
+          'Space differ; use getCopy(k)',6,'distinct copies',size(NEFSpace%copyMap))
+      end if
+!
+      end subroutine mqc_nef_space_one_copy
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Init
+!
+!>    \brief <b> MQC_NEF_Grid_Init initializes the vacuum ids of an nI x nJ grid </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!>
+!>    \param[in] nI
+!>    \verbatim
+!>        nI is Integer
+!>        Number of grid rows (bra vacua).
+!>    \endverbatim
+!>
+!>    \param[in] nJ
+!>    \verbatim
+!>        nJ is Integer
+!>        Number of grid columns (ket vacua).
+!>    \endverbatim
+!>
+!>    \param[in] rowIds
+!>    \verbatim
+!>        rowIds is Integer,Dimension(:),Optional
+!>        Row ids (size nI), distinct and nonzero; id 0 (merged marker) is allowed
+!>        only when nI = 1. Default: 1..nI (a size-1 side gets id 1, not 0).
+!>    \endverbatim
+!>
+!>    \param[in] colIds
+!>    \verbatim
+!>        colIds is Integer,Dimension(:),Optional
+!>        Column ids (size nJ), distinct and nonzero; id 0 (merged marker) is allowed
+!>        only when nJ = 1. Default: 1..nJ (a size-1 side gets id 1, not 0).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_grid_init(Grid,nI,nJ,rowIds,colIds)
+!
+      implicit none
+      class(mqc_nef_grid),intent(inout)::Grid
+      integer,intent(in)::nI,nJ
+      integer,dimension(:),intent(in),optional::rowIds,colIds
+      integer::i
+!
+      if(nI.lt.0.or.nJ.lt.0) call mqc_error_i('mqc_nef_grid_init: negative grid size',6,&
+        'nI',nI,'nJ',nJ)
+      if(present(rowIds)) then
+        if(size(rowIds).ne.nI) call mqc_error_i('mqc_nef_grid_init: rowIds needs one id per '//&
+          'row',6,'size(rowIds)',size(rowIds),'nI',nI)
+        Grid%rowId = rowIds
+      else
+        Grid%rowId = [(i, i = 1, nI)]
+      end if
+      if(present(colIds)) then
+        if(size(colIds).ne.nJ) call mqc_error_i('mqc_nef_grid_init: colIds needs one id per '//&
+          'column',6,'size(colIds)',size(colIds),'nJ',nJ)
+        Grid%colId = colIds
+      else
+        Grid%colId = [(i, i = 1, nJ)]
+      end if
+      do i = 1, nI
+        if((Grid%rowId(i).eq.0.and.nI.gt.1).or.count(Grid%rowId.eq.Grid%rowId(i)).ne.1) &
+          call mqc_error_i('mqc_nef_grid_init: row ids must be distinct and nonzero (0 only as '//&
+          'the single id of a merged side)',6,'row',i,'id',Grid%rowId(i))
+      end do
+      do i = 1, nJ
+        if((Grid%colId(i).eq.0.and.nJ.gt.1).or.count(Grid%colId.eq.Grid%colId(i)).ne.1) &
+          call mqc_error_i('mqc_nef_grid_init: column ids must be distinct and nonzero (0 only '//&
+          'as the single id of a merged side)',6,'column',i,'id',Grid%colId(i))
+      end do
+!
+      end subroutine mqc_nef_grid_init
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Num_Rows
+!
+!>    \brief <b> MQC_NEF_Grid_Num_Rows returns the number of grid rows </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_num_rows(Grid) result(n)
+!
+      implicit none
+      class(mqc_nef_grid),intent(in)::Grid
+      integer::n
+!
+      n = 0
+      if(allocated(Grid%rowId)) n = size(Grid%rowId)
+!
+      end function mqc_nef_grid_num_rows
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Num_Cols
+!
+!>    \brief <b> MQC_NEF_Grid_Num_Cols returns the number of grid columns </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_num_cols(Grid) result(n)
+!
+      implicit none
+      class(mqc_nef_grid),intent(in)::Grid
+      integer::n
+!
+      n = 0
+      if(allocated(Grid%colId)) n = size(Grid%colId)
+!
+      end function mqc_nef_grid_num_cols
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Get_Row_Ids
+!
+!>    \brief <b> MQC_NEF_Grid_Get_Row_Ids returns the vacuum ids of the grid rows (bra) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_get_row_ids(Grid) result(ids)
+!
+      implicit none
+      class(mqc_nef_grid),intent(in)::Grid
+      integer,dimension(:),allocatable::ids
+!
+      allocate(ids(0))
+      if(allocated(Grid%rowId)) ids = Grid%rowId
+!
+      end function mqc_nef_grid_get_row_ids
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Get_Col_Ids
+!
+!>    \brief <b> MQC_NEF_Grid_Get_Col_Ids returns the vacuum ids of the grid columns (ket) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_get_col_ids(Grid) result(ids)
+!
+      implicit none
+      class(mqc_nef_grid),intent(in)::Grid
+      integer,dimension(:),allocatable::ids
+!
+      allocate(ids(0))
+      if(allocated(Grid%colId)) ids = Grid%colId
+!
+      end function mqc_nef_grid_get_col_ids
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Is_Equal
+!
+!>    \brief <b> MQC_NEF_Grid_Is_Equal returns .true. if two grids have the same row and column
+!>    ids in the same order </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!>
+!>    \param[in] other
+!>    \verbatim
+!>        other is Type(MQC_NEF_Grid)
+!>        The grid compared with.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_is_equal(Grid,other) result(same)
+!
+      implicit none
+      class(mqc_nef_grid),intent(in)::Grid
+      type(mqc_nef_grid),intent(in)::other
+      logical::same
+!
+      same = Grid%numRows().eq.other%numRows().and.Grid%numCols().eq.other%numCols()
+      if(same.and.Grid%numRows().gt.0) same = all(Grid%rowId.eq.other%rowId)
+      if(same.and.Grid%numCols().gt.0) same = all(Grid%colId.eq.other%colId)
+!
+      end function mqc_nef_grid_is_equal
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Copy_Space
+!
+!>    \brief <b> MQC_NEF_Grid_Copy_Space generates the combined Space of a collapsed axis: one
+!>    copy of the operator layout per row, per column or per cell of the grid </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    side 'row': nI copies (row I = copy I); 'col': nJ copies; 'full': nI*nJ copies, copy
+!>    (I-1)*nJ + J (J fastest, as the legacy full collapse). maps: one Map (used for every
+!>    copy) or one Map per copy, e.g. the MOs of |I> in copy I. The Space keeps no ids (the
+!>    Grid does); see MQC_NEF_Space_Init_Copies.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] Grid
+!>    \verbatim
+!>        Grid is Class(MQC_NEF_Grid)
+!>        The MQC_NEF_Grid.
+!>    \endverbatim
+!>
+!>    \param[in] maps
+!>    \verbatim
+!>        maps is Type(MQC_NEF_Map),Dimension(:)
+!>        One Map, or one per copy.
+!>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*)
+!>        'row', 'col' or 'full'.
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        As in MQC_NEF_Space_Init_Map.
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra'.
+!>    \endverbatim
+!
+!>    \param[in] merged
+!>    \verbatim
+!>        merged is Logical,Optional
+!>        .true.: copies merged inside each block (mergeSpace layout); default stacked.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_copy_space(Grid,maps,side,msChange,opDirection,merged) result(axisSpace)
+!
+      implicit none
+      class(mqc_nef_grid),intent(in)::Grid
+      type(mqc_nef_map),dimension(:),intent(in)::maps
+      character(len=*),intent(in)::side
+      integer,dimension(:),intent(in),optional::msChange
+      character(len=*),intent(in),optional::opDirection
+      logical,intent(in),optional::merged
+      type(mqc_nef_space)::axisSpace
+      type(mqc_nef_map),dimension(:),allocatable::copies
+      character(len=64)::mySide
+      integer::nCopy,k
+!
+      call string_change_case(side,'l',mySide)
+      select case(mySide)
+      case('row')
+        nCopy = Grid%numRows()
+      case('col')
+        nCopy = Grid%numCols()
+      case('full')
+        nCopy = Grid%numRows()*Grid%numCols()
+      case default
+        call mqc_error_a('mqc_nef_grid_copy_space: unrecognized side',6,'side',trim(side))
+      end select
+      if(nCopy.lt.1) call mqc_error_i('mqc_nef_grid_copy_space: empty grid side',6,'nCopy',nCopy)
+      if(size(maps).ne.1.and.size(maps).ne.nCopy) call mqc_error_i('mqc_nef_grid_copy_space: '//&
+        'maps needs one Map or one per copy',6,'size(maps)',size(maps),'nCopy',nCopy)
+      allocate(copies(nCopy))
+      do k = 1, nCopy
+        copies(k) = maps(min(k,size(maps)))
+      end do
+      call axisSpace%init(copies,msChange,opDirection,merged)
+!
+      end function mqc_nef_grid_copy_space
+!
+!
+!     PROCEDURE MQC_NEF_Grid_State_Ids
+!
+!>    \brief <b> MQC_NEF_Grid_State_Ids (private) returns the vacuum ids of n contracted states:
+!>    stateIds checked (size n, negative, distinct), or -1..-n </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] stateIds
+!>    \verbatim
+!>        stateIds is Integer,Dimension(:),Optional
+!>        Given ids.
+!>    \endverbatim
+!>
+!>    \param[in] n
+!>    \verbatim
+!>        n is Integer
+!>        Number of states.
+!>    \endverbatim
+!>
+!>    \param[in] caller
+!>    \verbatim
+!>        caller is Character(Len=*)
+!>        Calling procedure.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_state_ids(stateIds,n,caller) result(ids)
+!
+      implicit none
+      integer,dimension(:),intent(in),optional::stateIds
+      integer,intent(in)::n
+      character(len=*),intent(in)::caller
+      integer,dimension(:),allocatable::ids
+      integer::i
+!
+      if(present(stateIds)) then
+        if(size(stateIds).ne.n) call mqc_error_i(trim(caller)//': stateIds needs one id per '//&
+          'state',6,'size(stateIds)',size(stateIds),'nState',n)
+        ids = stateIds
+        do i = 1, n
+          if(ids(i).ge.0.or.count(ids.eq.ids(i)).ne.1) call mqc_error_i(trim(caller)//&
+            ': stateIds must be negative and distinct',6,'state',i,'id',ids(i))
+        end do
+      else
+        ids = [(-i, i = 1, n)]
+      end if
+!
+      end function mqc_nef_grid_state_ids
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Swapped
+!
+!>    \brief <b> MQC_NEF_Grid_Swapped (private) returns a Grid with rows and columns swapped
+!>    (row ids <-> column ids, copied as they are: a merged grid keeps its folded id 0); an
+!>    empty Grid stays empty </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_swapped(Grid) result(swapped)
+!
+      implicit none
+      type(mqc_nef_grid),intent(in)::Grid
+      type(mqc_nef_grid)::swapped
+!
+      swapped = Grid
+      if(allocated(Grid%colId)) swapped%rowId = Grid%colId
+      if(allocated(Grid%rowId)) swapped%colId = Grid%rowId
+!
+      end function mqc_nef_grid_swapped
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Outer_Folded
+!
+!>    \brief <b> MQC_NEF_Grid_Outer_Folded (private) returns the folded grid of a product's
+!>    output: folded rows from A when A's rows are merged (one row, id 0), folded columns from
+!>    B when B's columns are merged; an unmerged or absent side has no folded ids </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_grid_outer_folded(gridA,foldedA,gridB,foldedB) result(folded)
+!
+      implicit none
+      type(mqc_nef_grid),intent(in),optional::gridA,foldedA,gridB,foldedB
+      type(mqc_nef_grid)::folded
+      logical::merged
+!
+      allocate(folded%rowId(0),folded%colId(0))
+      if(present(gridA).and.present(foldedA)) then
+        merged = gridA%numRows().eq.1.and.foldedA%numRows().gt.0
+        if(merged) merged = gridA%rowId(1).eq.0
+        if(merged) folded%rowId = foldedA%rowId
+      end if
+      if(present(gridB).and.present(foldedB)) then
+        merged = gridB%numCols().eq.1.and.foldedB%numCols().gt.0
+        if(merged) merged = gridB%colId(1).eq.0
+        if(merged) folded%colId = foldedB%colId
+      end if
+!
+      end function mqc_nef_grid_outer_folded
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Report
+!
+!>    \brief <b> MQC_NEF_Grid_Report (private) writes the grid and folded-grid vacuum ids of a
+!>    NEF_Set to unit 6 (diagnostics before a grid mismatch error) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_grid_report(NEFSet,label)
+!
+      implicit none
+      type(mqc_nef_set),intent(in)::NEFSet
+      character(len=*),intent(in)::label
+!
+      write(6,'(1X,A)') 'NEF_Set '//trim(label)//' grid ids:'
+      if(allocated(NEFSet%Grid%rowId)) write(6,'(3X,A,*(1X,I0))') 'rows',NEFSet%Grid%rowId
+      if(allocated(NEFSet%Grid%colId)) write(6,'(3X,A,*(1X,I0))') 'cols',NEFSet%Grid%colId
+      if(allocated(NEFSet%foldedGrid%rowId)) write(6,'(3X,A,*(1X,I0))') 'folded rows',&
+        NEFSet%foldedGrid%rowId
+      if(allocated(NEFSet%foldedGrid%colId)) write(6,'(3X,A,*(1X,I0))') 'folded cols',&
+        NEFSet%foldedGrid%colId
+      if(.not.allocated(NEFSet%foldedGrid%rowId)) write(6,'(3X,A)') 'folded grid unset'
+!
+      end subroutine mqc_nef_grid_report
+!
+!
+!     PROCEDURE MQC_NEF_Grid_Check_Inner
+!
+!>    \brief <b> MQC_NEF_Grid_Check_Inner (private) stops unless the column ids of the left grid
+!>    equal the row ids of the right grid, position by position (uncollapsed (I,J)x(J,K)) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] gridA
+!>    \verbatim
+!>        gridA is Type(MQC_NEF_Grid)
+!>        Left grid.
+!>    \endverbatim
+!>
+!>    \param[in] gridB
+!>    \verbatim
+!>        gridB is Type(MQC_NEF_Grid)
+!>        Right grid.
+!>    \endverbatim
+!>
+!>    \param[in] foldedA
+!>    \verbatim
+!>        foldedA is Type(MQC_NEF_Grid)
+!>        Folded grid of the left Set (used when both inner ids are 0).
+!>    \endverbatim
+!>
+!>    \param[in] foldedB
+!>    \verbatim
+!>        foldedB is Type(MQC_NEF_Grid)
+!>        Folded grid of the right Set.
+!>    \endverbatim
+!>
+!>    \param[in] caller
+!>    \verbatim
+!>        caller is Character(Len=*)
+!>        Calling procedure.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_grid_check_inner(gridA,gridB,foldedA,foldedB,caller)
+!
+      implicit none
+      type(mqc_nef_grid),intent(in)::gridA,gridB,foldedA,foldedB
+      character(len=*),intent(in)::caller
+      integer,dimension(:),allocatable::idA,idB
+      logical::foldA,foldB
+      integer::j
+!
+!     a merged side has one inner position with id 0 and a folded grid: its inner ids are
+!     the folded ids. Both merged: compare the folded grids; one merged: compare its folded
+!     ids with the other side's ids; none merged: compare the grid ids.
+      foldA = gridA%numCols().eq.1.and.foldedA%numCols().gt.0
+      if(foldA) foldA = gridA%colId(1).eq.0
+      foldB = gridB%numRows().eq.1.and.foldedB%numRows().gt.0
+      if(foldB) foldB = gridB%rowId(1).eq.0
+      if(foldA) then
+        idA = foldedA%colId
+      else
+        idA = gridA%colId
+      end if
+      if(foldB) then
+        idB = foldedB%rowId
+      else
+        idB = gridB%rowId
+      end if
+      if(.not.(foldA.or.foldB).and.gridA%numCols().ne.gridB%numRows()) call mqc_error_i(&
+        trim(caller)//': inner grid sizes differ',6,'columns of A',gridA%numCols(),'rows of B',&
+        gridB%numRows())
+      if(size(idA).ne.size(idB)) call mqc_error_i(trim(caller)//': inner grid sizes differ '//&
+        '(after unfolding merged sides)',6,'columns of A',size(idA),'rows of B',size(idB),&
+        'A merged (1 yes)',merge(1,0,foldA),'B merged (1 yes)',merge(1,0,foldB))
+      do j = 1, size(idA)
+        if(idA(j).ne.idB(j)) call mqc_error_i(trim(caller)//': inner vacuum ids do not '//&
+          'align',6,'position',j,'column id of A',idA(j),'row id of B',idB(j),&
+          'A merged (1 yes)',merge(1,0,foldA),'B merged (1 yes)',merge(1,0,foldB))
+      end do
+!
+      end subroutine mqc_nef_grid_check_inner
+!
+!
+!     PROCEDURE MQC_NEF_Set_Get_Grid
+!
+!>    \brief <b> MQC_NEF_Set_Get_Grid returns the vacuum-id grid of a NEF_Set </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSet
+!>    \verbatim
+!>        NEFSet is Class(MQC_NEF_Set)
+!>        The NEF_Set.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_set_get_grid(NEFSet) result(Grid)
+!
+      implicit none
+      class(mqc_nef_set),intent(in)::NEFSet
+      type(mqc_nef_grid)::Grid
+!
+      Grid = NEFSet%Grid
+!
+      end function mqc_nef_set_get_grid
+!
+!
+!     PROCEDURE MQC_NEF_Set_Fold_Grid
+!
+!>    \brief <b> MQC_NEF_Set_Fold_Grid (private) marks the grid sides of a grid-collapsed Set:
+!>    a side with two or more entries becomes folded (id 0, original ids kept in foldedGrid);
+!>    a side with a single entry keeps its id and has no folded ids </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSetOut
+!>    \verbatim
+!>        NEFSetOut is Type(MQC_NEF_Set)
+!>        The collapsed Set.
+!>    \endverbatim
+!>
+!>    \param[in] NEFSet
+!>    \verbatim
+!>        NEFSet is Class(MQC_NEF_Set)
+!>        The Set before the collapse.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_set_fold_grid(NEFSetOut,NEFSet)
+!
+      implicit none
+      type(mqc_nef_set),intent(inout)::NEFSetOut
+      class(mqc_nef_set),intent(in)::NEFSet
+!
+      logical::keepRow,keepCol
+!
+!     a single-entry side is unchanged by the collapse: it keeps its id (and any folded ids an
+!     earlier merge gave it)
+      keepRow = NEFSet%Grid%numRows().eq.1.and.NEFSetOut%NumI.eq.1
+      keepCol = NEFSet%Grid%numCols().eq.1.and.NEFSetOut%NumJ.eq.1
+      NEFSetOut%foldedGrid = NEFSet%foldedGrid
+      if(.not.allocated(NEFSetOut%foldedGrid%rowId)) allocate(NEFSetOut%foldedGrid%rowId(0))
+      if(.not.allocated(NEFSetOut%foldedGrid%colId)) allocate(NEFSetOut%foldedGrid%colId(0))
+      if(keepRow) then
+        NEFSetOut%Grid%rowId = NEFSet%Grid%rowId
+      else
+        if(NEFSet%foldedGrid%numRows().eq.0) NEFSetOut%foldedGrid%rowId = NEFSet%Grid%rowId
+        NEFSetOut%Grid%rowId = spread(0,1,NEFSetOut%NumI)
+      end if
+      if(keepCol) then
+        NEFSetOut%Grid%colId = NEFSet%Grid%colId
+      else
+        if(NEFSet%foldedGrid%numCols().eq.0) NEFSetOut%foldedGrid%colId = NEFSet%Grid%colId
+        NEFSetOut%Grid%colId = spread(0,1,NEFSetOut%NumJ)
+      end if
+!
+      end subroutine mqc_nef_set_fold_grid
+!
+!
+!     PROCEDURE MQC_NEF_Set_Unfold_Grid
+!
+!>    \brief <b> MQC_NEF_Set_Unfold_Grid (private) gives an expanded Set the grid folded into the
+!>    collapsed Set (foldedGrid), or the template grid when there is none </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The folded grid must have the shape of the expanded Set (mqc_error otherwise).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFSetOut
+!>    \verbatim
+!>        NEFSetOut is Type(MQC_NEF_Set)
+!>        The expanded Set.
+!>    \endverbatim
+!>
+!>    \param[in] collapsed
+!>    \verbatim
+!>        collapsed is Class(MQC_NEF_Set)
+!>        The collapsed Set.
+!>    \endverbatim
+!>
+!>    \param[in] template
+!>    \verbatim
+!>        template is Class(MQC_NEF_Set)
+!>        The template Set of the expand.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_set_unfold_grid(NEFSetOut,collapsed,template)
+!
+      implicit none
+      type(mqc_nef_set),intent(inout)::NEFSetOut
+      class(mqc_nef_set),intent(in)::collapsed
+      class(mqc_nef_set),intent(in),optional::template
+!
+      integer,dimension(:),allocatable::rowIds,colIds
+!
+!     per side: folded ids when the side was folded; otherwise the collapsed Set's own ids when
+!     the side kept its size (single entry); otherwise the template's ids
+      if(collapsed%foldedGrid%numRows().gt.0) then
+        rowIds = collapsed%foldedGrid%rowId
+      else if(collapsed%Grid%numRows().eq.NEFSetOut%NumI) then
+        rowIds = collapsed%Grid%rowId
+      else if(present(template)) then
+        rowIds = template%Grid%rowId
+      end if
+      if(collapsed%foldedGrid%numCols().gt.0) then
+        colIds = collapsed%foldedGrid%colId
+      else if(collapsed%Grid%numCols().eq.NEFSetOut%NumJ) then
+        colIds = collapsed%Grid%colId
+      else if(present(template)) then
+        colIds = template%Grid%colId
+      end if
+      if(allocated(rowIds)) then
+        if(size(rowIds).ne.NEFSetOut%NumI) call mqc_error_i('mqc_nef_set_unfold_grid: folded '//&
+          'row ids differ from the expanded Set',6,'row ids',size(rowIds),'NumI',NEFSetOut%NumI)
+        NEFSetOut%Grid%rowId = rowIds
+      end if
+      if(allocated(colIds)) then
+        if(size(colIds).ne.NEFSetOut%NumJ) call mqc_error_i('mqc_nef_set_unfold_grid: folded '//&
+          'column ids differ from the expanded Set',6,'column ids',size(colIds),'NumJ',&
+          NEFSetOut%NumJ)
+        NEFSetOut%Grid%colId = colIds
+      end if
+      call NEFSetOut%foldedGrid%init(0,0)
+!
+      end subroutine mqc_nef_set_unfold_grid
+!
+!
+!     PROCEDURE MQC_NEF_Set_Get_Folded_Grid
+!
+!>    \brief <b> MQC_NEF_Set_Get_Folded_Grid returns the grid folded into a collapsed NEF_Set
+!>    (empty grid for a Set that is not grid-collapsed) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSet
+!>    \verbatim
+!>        NEFSet is Class(MQC_NEF_Set)
+!>        The NEF_Set.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_set_get_folded_grid(NEFSet) result(Grid)
+!
+      implicit none
+      class(mqc_nef_set),intent(in)::NEFSet
+      type(mqc_nef_grid)::Grid
+!
+      Grid = NEFSet%foldedGrid
+!
+      end function mqc_nef_set_get_folded_grid
+!
+!
+!     PROCEDURE MQC_NEF_Space_Num_Space
+!
+!>    \brief <b> MQC_NEF_Space_Num_Space returns the number of spaces (blocks) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_num_space(NEFSpace) result(nSpace)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer::nSpace
+!
+      nSpace = 0
+      if(allocated(NEFSpace%Map%sizeAlpha)) nSpace = size(NEFSpace%Map%sizeAlpha)
+!
+      end function mqc_nef_space_num_space
+!
+!
+!     PROCEDURE MQC_NEF_Space_Size
+!
+!>    \brief <b> MQC_NEF_Space_Size returns the size of one space (block) and slot
+!>    ('alpha'/'a' or 'beta'/'b') </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Logical (legacy) size, a spin-free space
+!>    reports its beta size equal to its alpha size, as legacy 'space'-type maps do, although
+!>    its data is stored once. The stored layout (totalSize, getOffsets, getMap, getPath)
+!>    keeps the stored slot sizes (MQC_NEF_Space_Stored_Size).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer
+!>        Block (space) number, 1..numSpace.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        Slot: 'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_size(NEFSpace,space,spin) result(nSize)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::space
+      character(len=*),intent(in)::spin
+      integer::nSize
+!
+      if(NEFSpace%Map%spinFree) then
+        nSize = mqc_nef_space_stored_size(NEFSpace,space,'a')
+      else
+        nSize = mqc_nef_space_stored_size(NEFSpace,space,spin)
+      end if
+!
+      end function mqc_nef_space_size
+!
+!
+!     PROCEDURE MQC_NEF_Space_Spin_Resolved
+!
+!>    \brief <b> MQC_NEF_Space_Spin_Resolved (private) returns a space with the same
+!>    trailHeads, msChange and opDirection but spin-resolved (spinFree off) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Used where a spin-free axis feeds an object that stores alpha and beta (e.g. the outer
+!>    product of two legacy restricted vectors into a Matrix); the logical sizes are kept.
+!>    A space that is not spin-free is returned unchanged.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Type(MQC_NEF_Space)
+!>        The space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive function mqc_nef_space_spin_resolved(NEFSpace) result(outSpace)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::NEFSpace
+      type(mqc_nef_space)::outSpace
+      type(mqc_nef_space)::copySpace
+      type(mqc_nef_map),dimension(:),allocatable::maps
+      type(mqc_nef_map)::work
+      integer::k
+!
+      if(allocated(NEFSpace%copyOf)) then
+        allocate(maps(size(NEFSpace%copyOf)))
+        do k = 1, size(NEFSpace%copyOf)
+          copySpace = mqc_nef_space_spin_resolved(NEFSpace%getCopy(k))
+          maps(k) = copySpace%Map
+        end do
+        if(allocated(NEFSpace%msChange)) then
+          call outSpace%init(maps,NEFSpace%msChange,NEFSpace%opDirection,NEFSpace%copyMerged)
+        else
+          call outSpace%init(maps,opDirection=NEFSpace%opDirection,merged=NEFSpace%copyMerged)
+        end if
+      else
+        outSpace = NEFSpace
+        if(NEFSpace%Map%spinFree.and.allocated(NEFSpace%Map%factor)) then
+          work = NEFSpace%Map
+          if(allocated(NEFSpace%msChange)) then
+            call mqc_nef_map_rebuild(work,NEFSpace%msChange,.false.)
+          else
+            call mqc_nef_map_rebuild(work,spinFree=.false.)
+          end if
+          outSpace%Map => mqc_nef_map_register(work)
+        elseIf(NEFSpace%Map%spinFree) then
+          if(allocated(NEFSpace%msChange)) then
+            call work%init(NEFSpace%getTrailHeads('cre'),NEFSpace%getTrailHeads('ann'),&
+              NEFSpace%msChange)
+          else
+            call work%init(NEFSpace%getTrailHeads('cre'),NEFSpace%getTrailHeads('ann'))
+          end if
+          outSpace%Map => mqc_nef_map_register(work)
+        end if
+      end if
+!
+      end function mqc_nef_space_spin_resolved
+!
+!
+!     PROCEDURE MQC_NEF_Space_Stored_Size
+!
+!>    \brief <b> MQC_NEF_Space_Stored_Size returns the stored size of one space (block) and
+!>    slot, the range of pos in getBlaze / getMap / getPath; differs from MQC_NEF_Space_Size
+!>    only for spin-free spaces </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer
+!>        Block (space) number, 1..numSpace.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        Slot: 'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_stored_size(NEFSpace,space,spin) result(nSize)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::space
+      character(len=*),intent(in)::spin
+      integer::nSize
+!
+      if(space.lt.1.or.space.gt.NEFSpace%numSpace()) call mqc_error_i(&
+        'mqc_nef_space_size: space out of bounds',6,'space',space,'numSpace',NEFSpace%numSpace())
+      if(mqc_nef_space_slot(spin).eq.'a') then
+        nSize = NEFSpace%Map%sizeAlpha(space)
+      else
+        nSize = NEFSpace%Map%sizeBeta(space)
+      end if
+!
+      end function mqc_nef_space_stored_size
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Spin_Type_Size
+!
+!>    \brief <b> MQC_NEF_Space_Get_Spin_Type_Size returns the size of one spin type (spin string
+!>    c1..ck a1..al) of one block; 0 for a spin type the space does not store </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer
+!>        Block (space) number, 1..numSpace.
+!>    \endverbatim
+!>
+!>    \param[in] spinType
+!>    \verbatim
+!>        spinType is Character(Len=*)
+!>        Spin type: spin string c1..ck a1..al ('a' alpha, 'b' beta), creation spins first.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_spin_type_size(NEFSpace,space,spinType) result(nSize)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::space
+      character(len=*),intent(in)::spinType
+      integer::nSize,c
+      type(mqc_nef_space)::copySpace
+      integer::k,local
+!
+      if(NEFSpace%copyMerged) then
+        nSize = 0
+        do k = 1, size(NEFSpace%copyOf)
+          copySpace = NEFSpace%getCopy(k)
+          nSize = nSize + copySpace%getSpinTypeSize(space,spinType)
+        end do
+      else if(allocated(NEFSpace%copyOf)) then
+        call mqc_nef_space_copy_locate(NEFSpace,space,k,local)
+        copySpace = NEFSpace%getCopy(k)
+        nSize = copySpace%getSpinTypeSize(local,spinType)
+      else if(NEFSpace%Map%nFree.gt.0) then
+!       free axis: one spinless type holding every entry
+        if(space.ne.1) call mqc_error_i('mqc_nef_space_get_spin_type_size: a free axis has one '//&
+          'block',6,'space',space)
+        nSize = NEFSpace%Map%nFree
+      else
+        if(space.lt.1.or.space.gt.NEFSpace%numSpace()) call mqc_error_i(&
+          'mqc_nef_space_get_spin_type_size: space out of bounds',6,'space',space,&
+          'numSpace',NEFSpace%numSpace())
+        nSize = 0
+        do c = 1, size(NEFSpace%Map%spinType)
+          if(trim(NEFSpace%Map%spinType(c)).eq.trim(spinType)) then
+            nSize = mqc_nef_map_spin_type_size(NEFSpace%Map,c,space)
+            exit
+          end if
+        end do
+      end if
+!
+      end function mqc_nef_space_get_spin_type_size
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Blaze
+!
+!>    \brief <b> MQC_NEF_Space_Get_Blaze returns the excitation index of one entry in the
+!>    orbital order of the space's opDirection </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Signed orbital indices (+p alpha, -p beta). ket: operator order (single [q,p], double
+!>    [q,n,m,p], APO [q,m,p]); bra: the adjoint order (single [p,q], double [p,m,n,q], APO
+!>    [p,m,q]). See MQC_NEF_Map_Get_Blaze.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer
+!>        Block (space) number, 1..numSpace.
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer
+!>        Position inside the block and slot, 1..block size of the slot.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*)
+!>        Slot: spin of the slowest orbital, 'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_blaze(NEFSpace,space,pos,slot) result(idx)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::space,pos
+      character(len=*),intent(in)::slot
+      integer,dimension(:),allocatable::idx
+      type(mqc_nef_space)::copySpace
+      integer::k,local
+!
+      if(NEFSpace%copyMerged) then
+        call mqc_nef_space_merged_locate(NEFSpace,space,pos,slot,k,local)
+        copySpace = NEFSpace%getCopy(k)
+        idx = copySpace%getBlaze(space,local,slot)
+      else if(allocated(NEFSpace%copyOf)) then
+        call mqc_nef_space_copy_locate(NEFSpace,space,k,local)
+        copySpace = NEFSpace%getCopy(k)
+        idx = copySpace%getBlaze(local,pos,slot)
+      else if(NEFSpace%Map%nFree.gt.0) then
+!       free axis: the entry label itself (no orbitals), alpha slot only
+        if(space.ne.1.or.mqc_nef_space_slot(slot).ne.'a'.or.pos.lt.1.or.pos.gt.NEFSpace%Map%nFree) &
+          call mqc_error_i('mqc_nef_space_get_blaze: a free axis has block 1, slot alpha, '//&
+          'positions 1..n',6,'space',space,'pos',pos,'n',NEFSpace%Map%nFree)
+        idx = [pos]
+      else
+        idx = NEFSpace%Map%getBlaze(space,pos,slot,mqc_nef_space_direction_order(NEFSpace))
+      end if
+!
+      end function mqc_nef_space_get_blaze
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Path
+!
+!>    \brief <b> MQC_NEF_Space_Get_Path returns where an excitation, given per orbital in
+!>    trailHead coordinates and in the space's opDirection order, is stored </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    MQC_NEF_Map_Get_Path with order from opDirection (ket: operator order; bra: reversed),
+!>    the reverse of MQC_NEF_Space_Get_Blaze. path = [space, +-pos, phase] (negative pos =
+!>    beta slot; phase +1, -1 swapped pair, 0 not stored).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer,Dimension(:)
+!>        Space position, in the trailHead of that orbital, of each orbital (opDirection order).
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer,Dimension(:)
+!>        Signed position of each orbital inside its space: +p alpha, -p beta.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_path(NEFSpace,space,pos,copy) result(path)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:),intent(in)::space,pos
+      integer,intent(in),optional::copy
+      integer,dimension(3)::path
+      type(mqc_nef_space)::copySpace
+!
+      if(allocated(NEFSpace%copyOf)) then
+        if(.not.present(copy)) call mqc_error_i('mqc_nef_space_get_path: copy is required for '//&
+          'a Space with copies',6,'nCopy',size(NEFSpace%copyOf))
+        copySpace = NEFSpace%getCopy(copy)
+        path = copySpace%getPath(space,pos)
+        if(path(3).ne.0) then
+          if(NEFSpace%copyMerged) then
+            if(path(2).gt.0) then
+              path(2) = path(2) + NEFSpace%copyPos0(copy,path(1),1)
+            else
+              path(2) = path(2) - NEFSpace%copyPos0(copy,path(1),2)
+            end if
+          else
+            path(1) = path(1) + NEFSpace%copyBlock0(copy)
+          end if
+        end if
+      else if(NEFSpace%Map%nFree.gt.0) then
+!       free axis: space = [1], pos = [p] (alpha); a beta position is not stored
+        if(size(space).ne.1.or.size(pos).ne.1) call mqc_error_i('mqc_nef_space_get_path: a free '//&
+          'axis takes one entry',6,'size(pos)',size(pos))
+        if(space(1).ne.1.or.abs(pos(1)).lt.1.or.abs(pos(1)).gt.NEFSpace%Map%nFree) call &
+          mqc_error_i('mqc_nef_space_get_path: free-axis entry out of bounds',6,'space',space(1),&
+          'pos',pos(1),'n',NEFSpace%Map%nFree)
+        path = [1,pos(1),merge(1,0,pos(1).gt.0)]
+      else
+        if(present(copy)) then
+          if(copy.ne.1) call mqc_error_i('mqc_nef_space_get_path: a Space without copies has '//&
+            'copy 1 only',6,'copy',copy)
+        end if
+        path = NEFSpace%Map%getPath(space,pos,mqc_nef_space_direction_order(NEFSpace))
+      end if
+!
+      end function mqc_nef_space_get_path
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Map
+!
+!>    \brief <b> MQC_NEF_Space_Get_Map returns the full indexing (one excitation per column)
+!>    in the orbital order of the space's opDirection; space and slot restrict it </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer,Optional
+!>        Restrict the result to this block (space). Absent: all blocks.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*),Optional
+!>        Restrict the result to this slot ('alpha'/'a' or 'beta'/'b'). Absent: both slots.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_map(NEFSpace,space,slot) result(idxMap)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in),optional::space
+      character(len=*),intent(in),optional::slot
+      integer,dimension(:,:),allocatable::idxMap
+      type(mqc_nef_space)::copySpace
+      integer,dimension(:,:),allocatable::part
+      integer::k,local,b,iSlot
+      character(len=1),dimension(2),parameter::slots = ['a','b']
+!
+      if(NEFSpace%copyMerged) then
+!       merged: per block, per slot, copy by copy
+        allocate(idxMap(NEFSpace%Map%kCre+NEFSpace%Map%kAnn,0))
+        do b = 1, NEFSpace%numSpace()
+          if(present(space)) then
+            if(b.ne.space) cycle
+          end if
+          do iSlot = 1, 2
+            if(present(slot)) then
+              if(mqc_nef_space_slot(slot).ne.slots(iSlot)) cycle
+            end if
+            do k = 1, size(NEFSpace%copyOf)
+              copySpace = NEFSpace%getCopy(k)
+              part = copySpace%getMap(b,slots(iSlot))
+              idxMap = reshape([idxMap,part],[size(idxMap,1),size(idxMap,2)+size(part,2)])
+            end do
+          end do
+        end do
+      else if(allocated(NEFSpace%copyOf)) then
+        if(present(space)) then
+          call mqc_nef_space_copy_locate(NEFSpace,space,k,local)
+          copySpace = NEFSpace%getCopy(k)
+          idxMap = copySpace%getMap(local,slot)
+        else
+          allocate(idxMap(NEFSpace%Map%kCre+NEFSpace%Map%kAnn,0))
+          do k = 1, size(NEFSpace%copyOf)
+            copySpace = NEFSpace%getCopy(k)
+            part = copySpace%getMap(slot=slot)
+            idxMap = reshape([idxMap,part],[size(part,1),size(idxMap,2)+size(part,2)])
+          end do
+        end if
+      else if(NEFSpace%Map%nFree.gt.0) then
+!       free axis: one row of entry labels (alpha slot); the beta slot is empty
+        if(present(space)) then
+          if(space.ne.1) call mqc_error_i('mqc_nef_space_get_map: a free axis has one block',6,&
+            'space',space)
+        end if
+        k = NEFSpace%Map%nFree
+        if(present(slot)) then
+          if(mqc_nef_space_slot(slot).ne.'a') k = 0
+        end if
+        allocate(idxMap(1,k))
+        idxMap(1,:) = [(local,local=1,k)]
+      else
+        idxMap = NEFSpace%Map%getMap(mqc_nef_space_direction_order(NEFSpace),space,slot)
+      end if
+!
+      end function mqc_nef_space_get_map
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Trail_Heads
+!
+!>    \brief <b> MQC_NEF_Space_Get_Trail_Heads returns the trailHead of every orbital of one
+!>    side of the space (MQC_NEF_Map_Get_Trail_Heads) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*)
+!>        'cre': creation side; 'ann': annihilation side (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_trail_heads(NEFSpace,side) result(heads)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=*),intent(in)::side
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_get_trail_heads')
+!
+      heads = NEFSpace%Map%getTrailHeads(side)
+!
+      end function mqc_nef_space_get_trail_heads
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Offsets
+!
+!>    \brief <b> MQC_NEF_Space_Get_Offsets returns the start of every block (space) in the
+!>    flattened slot (MQC_NEF_Map_Get_Offsets) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*)
+!>        'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_offsets(NEFSpace,slot) result(offsets)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=*),intent(in)::slot
+      integer,dimension(:),allocatable::offsets
+!
+      offsets = NEFSpace%Map%getOffsets(slot)
+!
+      end function mqc_nef_space_get_offsets
+!
+!
+!     PROCEDURE MQC_NEF_Space_Total_Size
+!
+!>    \brief <b> MQC_NEF_Space_Total_Size returns the number of stored entries of one slot
+!>    (MQC_NEF_Map_Total_Size) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] slot
+!>    \verbatim
+!>        slot is Character(Len=*)
+!>        'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_total_size(NEFSpace,slot) result(nSize)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=*),intent(in)::slot
+      integer::nSize
+!
+      nSize = NEFSpace%Map%totalSize(slot)
+!
+      end function mqc_nef_space_total_size
+!
+!
+!     PROCEDURE MQC_NEF_Space_Is_Spin_Free
+!
+!>    \brief <b> MQC_NEF_Space_Is_Spin_Free returns .true. if the space is spin-free
+!>    (MQC_NEF_Map_Is_Spin_Free) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_is_spin_free(NEFSpace) result(spinFree)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      logical::spinFree
+!
+      spinFree = NEFSpace%Map%isSpinFree()
+!
+      end function mqc_nef_space_is_spin_free
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Flip_Parity
+!
+!>    \brief <b> MQC_NEF_Space_Get_Flip_Parity returns the spin-flip parity of the space
+!>    (MQC_NEF_Map_Get_Flip_Parity: 0 spin-resolved, +1 / -1 spin-free) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_flip_parity(NEFSpace) result(parity)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer::parity
+!
+      parity = NEFSpace%Map%getFlipParity()
+!
+      end function mqc_nef_space_get_flip_parity
+!
+!
+!     PROCEDURE MQC_NEF_Space_Same_Representation
+!
+!>    \brief <b> MQC_NEF_Space_Same_Representation returns .true. if two spaces can be
+!>    contracted: the same number of orbitals, each in the same representation (basisRep) </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The only metric guard of mqcPack: arrays are never contracted over axes in distinct representations;
+!>    overlaps between representations are the caller's (SNOWMAN's) job.
+!>    Orbitals are compared in index order (getBlaze order of each space, i.e. after its opDirection),
+!>    so a ket axis contracts with the matching bra axis;
+!>    the creation/annihilation sides themselves are not compared. Use isEqual
+!>    where the whole axis (orbitals, blocks, spin layout) must match.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] otherSpace
+!>    \verbatim
+!>        otherSpace is Type(MQC_NEF_Space)
+!>        The space it is contracted with.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_same_representation(NEFSpace,otherSpace) result(same)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      type(mqc_nef_space),intent(in)::otherSpace
+      logical::same
+      integer,dimension(:),allocatable::repA,repB
+      type(mqc_nef_space)::copyA,copyB
+      integer::k
+!
+      if(NEFSpace%numCopies().gt.1.or.otherSpace%numCopies().gt.1) then
+        same = NEFSpace%numCopies().eq.otherSpace%numCopies()
+        if(same) then
+          do k = 1, NEFSpace%numCopies()
+            copyA = NEFSpace%getCopy(k)
+            copyB = otherSpace%getCopy(k)
+            if(.not.copyA%sameRepresentation(copyB)) same = .false.
+          end do
+        end if
+        allocate(repA(0))
+      else
+        repA = NEFSpace%getBasisRep()
+        repB = otherSpace%getBasisRep()
+        same = size(repA).eq.size(repB)
+      end if
+      if(NEFSpace%numCopies().le.1.and.otherSpace%numCopies().le.1.and.same.and.&
+        size(repA).gt.0) then
+        select type(NEFSpace)
+        type is(mqc_nef_space)
+          repA = repA(mqc_nef_space_direction_order(NEFSpace))
+        class default
+          call mqc_error_a('mqc_nef_space_same_representation: extended types not supported',6,&
+            'type','class(mqc_nef_space)')
+        end select
+        repB = repB(mqc_nef_space_direction_order(otherSpace))
+        same = all(repA.eq.repB)
+      end if
+!
+      end function mqc_nef_space_same_representation
+!
+!
+!     PROCEDURE MQC_NEF_Space_Print_String
+!
+!>    \brief <b> MQC_NEF_Space_Print_String returns the operator string of the Space as text,
+!>    factor by factor </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Format [kc(n),la(m)|{ic(o)ic(o)ia(o)ia(o)}]: one token per operator in string (ket
+!>    operator) order, basisRep then c (creation) or a (annihilation) then (trailHead index in
+!>    the Map's trailHead list); factors separated by |; a normal-ordered factor is written
+!>    {...} with its tokens joined, a factor with normalOrdered = .false. has its tokens
+!>    separated by commas. A normal-ordered Map is one factor: [{2c(1)2c(1)2a(1)2a(1)}].
+!>    Example 'caccaa' with normalOrdered = [.false.,.true.] in basis 2, one trailHead:
+!>    [2c(1),2a(1)|{2c(1)2c(1)2a(1)2a(1)}]. opDirection does not change the text.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      recursive function mqc_nef_space_print_string(NEFSpace) result(text)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=:),allocatable::text
+      integer,dimension(:),allocatable::ids,opIds
+      character(len=:),allocatable::kinds
+      logical,dimension(:),allocatable::flags
+      integer::nPiece,f,o,n,nC,i,g,gLast,k,first
+      logical::normal
+      type(mqc_nef_space)::copySpace
+      integer::nRun
+      character(len=32)::buf
+!
+      if(NEFSpace%Map%nFree.gt.0.and..not.allocated(NEFSpace%copyOf)) then
+        write(buf,'(I0)') NEFSpace%Map%nFree
+        text = '[f('//trim(buf)//')]'
+      else if(allocated(NEFSpace%copyOf)) then
+        text = ''
+        k = 1
+        do while(k.le.size(NEFSpace%copyOf))
+          nRun = 1
+          do while(k+nRun.le.size(NEFSpace%copyOf))
+            if(NEFSpace%copyOf(k+nRun).ne.NEFSpace%copyOf(k)) exit
+            nRun = nRun + 1
+          end do
+          copySpace = NEFSpace%getCopy(k)
+          if(len(text).gt.0) text = text//';'
+          if(nRun.gt.1) then
+            write(buf,'(I0,A)') nRun,'x'
+            text = text//trim(buf)
+          end if
+          text = text//copySpace%printString()
+          k = k + nRun
+        end do
+        if(NEFSpace%copyMerged) text = '<'//text//'>'
+      else
+  !     string-order trailHead ids: per piece (one piece = the whole normal-ordered Map) the
+  !     creations, then the annihilations reversed (head order -> string order)
+        ids = NEFSpace%Map%trailHeadId
+        kinds = NEFSpace%Map%getKinds()
+        flags = NEFSpace%Map%getNormalOrdered()
+        allocate(opIds(size(ids)))
+        nPiece = 1
+        if(allocated(NEFSpace%Map%factor)) nPiece = size(NEFSpace%Map%factor)
+        o = 0
+        do f = 1, nPiece
+          if(allocated(NEFSpace%Map%factor)) then
+            nC = NEFSpace%Map%factor(f)%kCre
+            n = nC + NEFSpace%Map%factor(f)%kAnn
+          else
+            nC = NEFSpace%Map%kCre
+            n = nC + NEFSpace%Map%kAnn
+          end if
+          opIds(o+1:o+nC) = ids(o+1:o+nC)
+          opIds(o+nC+1:o+n) = ids(o+n:o+nC+1:-1)
+          o = o + n
+        end do
+        text = '['
+        o = 0
+        gLast = 0
+        do f = 1, nPiece
+          g = 1
+          n = len(kinds)
+          if(allocated(NEFSpace%Map%factor)) then
+            g = NEFSpace%Map%factorGroup(f)
+            n = NEFSpace%Map%factor(f)%kCre + NEFSpace%Map%factor(f)%kAnn
+          end if
+          normal = flags(g)
+          first = o + 1
+          if(g.ne.gLast) then
+            if(gLast.ne.0) then
+              if(flags(gLast)) text = text//'}'
+              text = text//'|'
+            end if
+            if(normal) text = text//'{'
+          elseIf(.not.normal) then
+            text = text//','
+          end if
+          do k = first, o + n
+            i = opIds(k)
+            text = text//mqc_nef_map_op_token(NEFSpace%Map%trailHead(i)%basisRep,kinds(k:k),i)
+          end do
+          o = o + n
+          gLast = g
+        end do
+        if(gLast.ne.0) then
+          if(flags(gLast)) text = text//'}'
+        end if
+        text = text//']'
+      end if
+!
+      end function mqc_nef_space_print_string
+!
+!
+!     PROCEDURE MQC_NEF_Map_Op_Token
+!
+!>    \brief <b> MQC_NEF_Map_Op_Token (private) returns one operator token of
+!>    MQC_NEF_Space_Print_String: basisRep, kind, (trailHead index) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] basisRep
+!>    \verbatim
+!>        basisRep is Integer
+!>        Basis representation of the operator.
+!>    \endverbatim
+!>
+!>    \param[in] kind
+!>    \verbatim
+!>        kind is Character(Len=1)
+!>        'c' or 'a'.
+!>    \endverbatim
+!>
+!>    \param[in] id
+!>    \verbatim
+!>        id is Integer
+!>        TrailHead index.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_map_op_token(basisRep,kind,id) result(token)
+!
+      implicit none
+      integer,intent(in)::basisRep,id
+      character(len=1),intent(in)::kind
+      character(len=:),allocatable::token
+      character(len=32)::buf
+!
+      write(buf,'(I0,A,A,I0,A)') basisRep,kind,'(',id,')'
+      token = trim(buf)
+!
+      end function mqc_nef_map_op_token
+!
+!
+!     PROCEDURE MQC_NEF_Space_Orbital_Index
+!
+!>    \brief <b> MQC_NEF_Space_Orbital_Index returns the (plain) original orbital index of
+!>    one entry of an orbital (trailHead) MQC_NEF_Space </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        An orbital (trailHead) MQC_NEF_Space.
+!>    \endverbatim
+!>
+!>    \param[in] space
+!>    \verbatim
+!>        space is Integer
+!>        Block (space) number, 1..numSpace.
+!>    \endverbatim
+!>
+!>    \param[in] pos
+!>    \verbatim
+!>        pos is Integer
+!>        Position inside the block and slot, 1..block size of the slot.
+!>    \endverbatim
+!>
+!>    \param[in] spin
+!>    \verbatim
+!>        spin is Character(Len=*)
+!>        Spin: 'alpha'/'a' or 'beta'/'b' (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_orbital_index(NEFSpace,space,pos,spin) result(orbIndex)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,intent(in)::space,pos
+      character(len=*),intent(in)::spin
+      integer::orbIndex
+      integer,dimension(:),allocatable::idx
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_orbital_index')
+!
+      if(.not.NEFSpace%isTrailHead()) call mqc_error_i('mqc_nef_space_orbital_index: only '//&
+        'defined for orbital (trailHead) spaces',6,'kCre',NEFSpace%Map%kCre,'kAnn',&
+        NEFSpace%Map%kAnn)
+      idx = NEFSpace%Map%getBlaze(space,pos,spin)
+      orbIndex = abs(idx(1))
+!
+      end function mqc_nef_space_orbital_index
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Trail_Head
+!
+!>    \brief <b> MQC_NEF_Space_Get_Trail_Head returns the MQC_SCF_Eigenvalues orbital maps of
+!>    an orbital (trailHead) MQC_NEF_Space (what Map_Matrix* holds today) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        An orbital (trailHead) MQC_NEF_Space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_trail_head(NEFSpace) result(maps)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      type(mqc_scf_eigenvalues),dimension(:),allocatable::maps
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_get_trail_head')
+!
+      if(.not.NEFSpace%isTrailHead()) call mqc_error_i('mqc_nef_space_get_trail_head: only '//&
+        'defined for orbital (trailHead) spaces',6,'kCre',NEFSpace%Map%kCre,'kAnn',&
+        NEFSpace%Map%kAnn)
+      maps = NEFSpace%Map%trailHead(1)%orbitalMap
+!
+      end function mqc_nef_space_get_trail_head
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Space_Id
+!
+!>    \brief <b> MQC_NEF_Space_Get_Space_Id returns the original space ids of an orbital
+!>    (trailHead) MQC_NEF_Space </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        An orbital (trailHead) MQC_NEF_Space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_space_id(NEFSpace) result(ids)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:),allocatable::ids
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_get_space_id')
+!
+      if(.not.NEFSpace%isTrailHead()) call mqc_error_i('mqc_nef_space_get_space_id: only '//&
+        'defined for orbital (trailHead) spaces',6,'kCre',NEFSpace%Map%kCre,'kAnn',&
+        NEFSpace%Map%kAnn)
+      ids = NEFSpace%Map%trailHead(1)%spaceId
+!
+      end function mqc_nef_space_get_space_id
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_KCre
+!
+!>    \brief <b> MQC_NEF_Space_Get_KCre returns the number of creation orbitals kCre </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_kcre(NEFSpace) result(k)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer::k
+!
+      k = NEFSpace%Map%kCre
+!
+      end function mqc_nef_space_get_kcre
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_KAnn
+!
+!>    \brief <b> MQC_NEF_Space_Get_KAnn returns the number of annihilation orbitals kAnn </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_kann(NEFSpace) result(k)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer::k
+!
+      k = NEFSpace%Map%kAnn
+!
+      end function mqc_nef_space_get_kann
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Op_Direction
+!
+!>    \brief <b> MQC_NEF_Space_Get_Op_Direction returns the side label ('bra' or 'ket') </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_op_direction(NEFSpace) result(direction)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=3)::direction
+!
+      direction = NEFSpace%opDirection
+!
+      end function mqc_nef_space_get_op_direction
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Basis_Rep
+!
+!>    \brief <b> MQC_NEF_Space_Get_Basis_Rep returns the basis representation of every
+!>    orbital (creation first): 0 AO, < 0 common basis group, k > 0 MOs of |k> </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_basis_rep(NEFSpace) result(basisRep)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:),allocatable::basisRep
+      integer::i
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_get_basis_rep')
+!
+      allocate(basisRep(NEFSpace%Map%kCre+NEFSpace%Map%kAnn))
+      do i = 1, size(basisRep)
+        basisRep(i) = NEFSpace%Map%trailHead(NEFSpace%Map%trailHeadId(i))%basisRep
+      end do
+!
+      end function mqc_nef_space_get_basis_rep
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_N_Basis
+!
+!>    \brief <b> MQC_NEF_Space_Get_N_Basis returns the full basis size of every orbital
+!>    (creation first; 0 = not given) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_n_basis(NEFSpace) result(nBasis)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:),allocatable::nBasis
+      integer::i
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_get_n_basis')
+!
+      allocate(nBasis(NEFSpace%Map%kCre+NEFSpace%Map%kAnn))
+      do i = 1, size(nBasis)
+        nBasis(i) = NEFSpace%Map%trailHead(NEFSpace%Map%trailHeadId(i))%nBasis
+      end do
+!
+      end function mqc_nef_space_get_n_basis
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Ms_Change
+!
+!>    \brief <b> MQC_NEF_Space_Get_Ms_Change returns the allowed 2*dMs values (empty
+!>    array: no filter) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_ms_change(NEFSpace) result(msChange)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:),allocatable::msChange
+!
+      if(allocated(NEFSpace%msChange)) then
+        msChange = NEFSpace%msChange
+      else
+        allocate(msChange(0))
+      end if
+!
+      end function mqc_nef_space_get_ms_change
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Block_Origin
+!
+!>    \brief <b> MQC_NEF_Space_Get_Block_Origin returns origin(kCre+kAnn,numSpace): the
+!>    trailHead space position of every orbital of every block (creation first) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_block_origin(NEFSpace) result(origin)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      integer,dimension(:,:),allocatable::origin
+!
+      origin = NEFSpace%Map%blockOrigin
+!
+      end function mqc_nef_space_get_block_origin
+!
+!
+!     PROCEDURE MQC_NEF_Space_One_Sided
+!
+!>    \brief <b> MQC_NEF_Space_One_Sided (private) returns one side of a space as a one-sided
+!>    MQC_NEF_Space (same opDirection, no msChange) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Type(MQC_NEF_Space)
+!>        The MQC_NEF_Space.
+!>    \endverbatim
+!>
+!>    \param[in] isCre
+!>    \verbatim
+!>        isCre is Logical
+!>        .True.: the creation side; .False.: the annihilation side.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_one_sided(NEFSpace,isCre) result(sideSpace)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::NEFSpace
+      logical,intent(in)::isCre
+      type(mqc_nef_space)::sideSpace
+      type(mqc_nef_map)::Map
+!
+      if(isCre) then
+        call Map%init(mqc_nef_map_heads(NEFSpace%Map,.true.),mqc_nef_no_heads())
+      else
+        call Map%init(mqc_nef_no_heads(),mqc_nef_map_heads(NEFSpace%Map,.false.))
+      end if
+      call sideSpace%init(Map,opDirection=NEFSpace%opDirection)
+!
+      end function mqc_nef_space_one_sided
+!
+!
+!     PROCEDURE MQC_NEF_Space_Get_Generator
+!
+!>    \brief <b> MQC_NEF_Space_Get_Generator returns the creation ('cre') or annihilation
+!>    ('ann') side of a space as a one-sided MQC_NEF_Space </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!>
+!>    \param[in] side
+!>    \verbatim
+!>        side is Character(Len=*)
+!>        'cre': the creation side; 'ann': the annihilation side (case insensitive).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_get_generator(NEFSpace,side) result(generator)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      character(len=*),intent(in)::side
+      type(mqc_nef_space)::generator
+      character(len=64)::mySide
+      integer::nWith,f
+      call mqc_nef_space_one_copy(NEFSpace,'mqc_nef_space_get_generator')
+!
+      call string_change_case(side,'l',mySide)
+      if(allocated(NEFSpace%Map%factor)) then
+        nWith = 0
+        do f = 1, size(NEFSpace%Map%factor)
+          if(mySide.eq.'cre'.and.NEFSpace%Map%factor(f)%kCre.gt.0) nWith = nWith + 1
+          if(mySide.eq.'ann'.and.NEFSpace%Map%factor(f)%kAnn.gt.0) nWith = nWith + 1
+        end do
+        if(nWith.gt.1) call mqc_error_i('mqc_nef_space_get_generator: the operators of this '//&
+          'kind are in more than one factor (not one normal-ordered side)',6,'factors',nWith)
+      end if
+      select type(NEFSpace)
+      type is(mqc_nef_space)
+        select case(mySide)
+        case('cre')
+          if(NEFSpace%Map%kCre.eq.0) call mqc_error_i('mqc_nef_space_get_generator: no '//&
+            'creation side',6,'kCre',NEFSpace%Map%kCre,'kAnn',NEFSpace%Map%kAnn)
+          generator = mqc_nef_space_one_sided(NEFSpace,.true.)
+        case('ann')
+          if(NEFSpace%Map%kAnn.eq.0) call mqc_error_i('mqc_nef_space_get_generator: no '//&
+            'annihilation side',6,'kCre',NEFSpace%Map%kCre,'kAnn',NEFSpace%Map%kAnn)
+          generator = mqc_nef_space_one_sided(NEFSpace,.false.)
+        case default
+          call mqc_error_a('mqc_nef_space_get_generator: unrecognized side',6,'side',trim(side))
+        end select
+      class default
+        call mqc_error_a('mqc_nef_space_get_generator: extended types not supported',6,&
+          'type','class(mqc_nef_space)')
+      end select
+!
+      end function mqc_nef_space_get_generator
+!
+!
+!     PROCEDURE MQC_NEF_Space_Is_Trail_Head
+!
+!>    \brief <b> MQC_NEF_Space_Is_Trail_Head returns .true. for an orbital (trailHead) space,
+!>    (kCre,kAnn) = (1,0) or (0,1) </b>
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpace
+!>    \verbatim
+!>        NEFSpace is Class(MQC_NEF_Space)
+!>        The MQC_NEF_Space object.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_is_trail_head(NEFSpace) result(isTrailHead)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpace
+      logical::isTrailHead
+!
+!     a Space with copies (folded grid axis) is not a trailHead axis: its blocks run over the
+!     copies, not over the trailHead spaces
+      isTrailHead = (NEFSpace%Map%kCre+NEFSpace%Map%kAnn).eq.1.and..not.allocated(NEFSpace%copyOf)
+!
+      end function mqc_nef_space_is_trail_head
+!
+!
+!     PROCEDURE MQC_NEF_Space_Is_Equal
+!
+!>    \brief <b> MQC_NEF_Space_Is_Equal tests whether two MQC_NEF_Space objects describe
+!>    the same space </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Same opDirection, msChange (as a set) and Map: (kCre,kAnn), per orbital the same
+!>    trailHead contents (orbital maps, basisRep, nBasis; spaceId not compared) and the
+!>    same trailHead sharing pattern. Blocks and spin types follow from these.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] NEFSpaceA
+!>    \verbatim
+!>        NEFSpaceA is Class(MQC_NEF_Space)
+!>        First MQC_NEF_Space.
+!>    \endverbatim
+!>
+!>    \param[in] NEFSpaceB
+!>    \verbatim
+!>        NEFSpaceB is Type(MQC_NEF_Space)
+!>        Second MQC_NEF_Space.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_space_is_equal(NEFSpaceA,NEFSpaceB) result(same)
+!
+      implicit none
+      class(mqc_nef_space),intent(in)::NEFSpaceA
+      type(mqc_nef_space),intent(in)::NEFSpaceB
+      logical::same
+      integer::i
+!
+      same = NEFSpaceA%opDirection.eq.NEFSpaceB%opDirection.and.&
+        (allocated(NEFSpaceA%msChange).eqv.allocated(NEFSpaceB%msChange))
+      if(same.and.allocated(NEFSpaceA%msChange)) then
+        do i = 1, size(NEFSpaceA%msChange)
+          if(.not.any(NEFSpaceB%msChange.eq.NEFSpaceA%msChange(i))) same = .false.
+        end do
+        do i = 1, size(NEFSpaceB%msChange)
+          if(.not.any(NEFSpaceA%msChange.eq.NEFSpaceB%msChange(i))) same = .false.
+        end do
+      end if
+      if(same) same = (allocated(NEFSpaceA%copyOf).eqv.allocated(NEFSpaceB%copyOf)).and.&
+        (NEFSpaceA%copyMerged.eqv.NEFSpaceB%copyMerged)
+      if(same.and.allocated(NEFSpaceA%copyOf)) then
+        same = size(NEFSpaceA%copyOf).eq.size(NEFSpaceB%copyOf)
+        if(same) then
+          do i = 1, size(NEFSpaceA%copyOf)
+            if(.not.mqc_nef_map_equal(NEFSpaceA%copyMap(NEFSpaceA%copyOf(i))%p,&
+              NEFSpaceB%copyMap(NEFSpaceB%copyOf(i))%p)) same = .false.
+          end do
+        end if
+      elseIf(same) then
+        same = mqc_nef_map_equal(NEFSpaceA%Map,NEFSpaceB%Map)
+      end if
+!
+      end function mqc_nef_space_is_equal
       End Module MQC_NEF  

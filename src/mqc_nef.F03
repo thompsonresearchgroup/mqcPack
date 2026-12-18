@@ -75,7 +75,9 @@
       Private::mqc_nef_single_space,mqc_nef_axis_head,mqc_nef_head_space,mqc_nef_head_lookup
       Private::mqc_nef_single_row_col,mqc_nef_spin_slot,mqc_nef_spin_block,mqc_nef_axis_list_size
       Private::mqc_nef_set_allocate_axes,mqc_nef_axes_equal,mqc_nef_fold_axis,mqc_nef_unfold_axis
-      Private::mqc_nef_pair_kept,mqc_nef_valid_pair_type,mqc_nef_axis_block_map,mqc_nef_axis_orbital
+      Private::mqc_nef_pair_kept,mqc_nef_valid_pair_type,mqc_nef_axis_block_map,mqc_nef_axis_select,&
+        mqc_nef_join_kinds,mqc_nef_join_axes,mqc_nef_join_ms_sets,mqc_nef_join_spin_pairs,&
+        mqc_nef_join_fits,mqc_nef_axis_orbital
       Private::mqc_nef_out_axis,mqc_nef_map_axis,mqc_nef_axis_maps,mqc_nef_unmerge_cell_axis,&
         mqc_nef_unmerge_offset,mqc_nef_free_collapse,mqc_nef_free_expand,&
         mqc_nef_r4_pair_entries,mqc_nef_r4_free_collapse,mqc_nef_r4_pair_layout,&
@@ -123,6 +125,7 @@
       Private::mqc_nef_vector_init_core,mqc_nef_vector_maps,mqc_nef_vector_block_type
       Private::mqc_nef_vector_sizes,mqc_nef_matrix_init_core,mqc_nef_space_spin_resolved
       Private::mqc_nef_r4_init_core,mqc_nef_r4_set_axes,mqc_nef_r4_axes_equal,mqc_nef_r4_identity_axis
+      Private::mqc_nef_axis_eff_ann
       Private::mqc_nef_set_num_space
 !
 !----------------------------------------------------------------
@@ -377,6 +380,13 @@
         Procedure, Public::getSymm => mqc_nef_vector_get_symmetry
         Procedure, Public::fold => mqc_nef_vector_fold
         Procedure, Public::unfold => mqc_nef_vector_unfold
+        Procedure, Private::joinCore => mqc_nef_vector_join_core
+        Procedure, Private::join1 => mqc_nef_vector_join_1
+        Procedure, Private::join2 => mqc_nef_vector_join_2
+        Procedure, Private::join3 => mqc_nef_vector_join_3
+        Procedure, Private::join4 => mqc_nef_vector_join_4
+        Procedure, Private::joinR => mqc_nef_vector_join_r
+        Generic, Public::join => joinCore, join1, join2, join3, join4, joinR
       End Type
 !
 !        !!!! TODO:
@@ -442,6 +452,17 @@
         Procedure, Public::exp => mqc_nef_matrix_exp
         Procedure, Public::isBlockZero => mqc_nef_matrix_is_block_zero
         Procedure, Public::isSameBraKet => mqc_nef_matrix_is_same_braket
+        Procedure, Private::joinCore => mqc_nef_matrix_join_core
+        Procedure, Private::join1 => mqc_nef_matrix_join_1
+        Procedure, Private::join2 => mqc_nef_matrix_join_2
+        Procedure, Private::join3 => mqc_nef_matrix_join_3
+        Procedure, Private::join4 => mqc_nef_matrix_join_4
+        Procedure, Private::joinVM => mqc_nef_matrix_join_vm
+        Procedure, Private::joinRM => mqc_nef_matrix_join_rm
+        Procedure, Private::joinRR => mqc_nef_matrix_join_rr
+        Procedure, Private::joinVV => mqc_nef_matrix_join_vv
+        Generic, Public::join => joinCore, join1, join2, join3, join4, joinVM, joinRM, joinRR, &
+          joinVV
       End Type
 !
 !>    \brief <b> MQC_NEF_R4_Slot holds one NEF_R4 space block (P,Q,R,S). It is a way to
@@ -490,6 +511,12 @@
         Procedure, Public::isSameBraKet => mqc_nef_r4_is_same_braket
         Procedure, Public::getSymm => mqc_nef_r4_get_symmetry
         Procedure, Public::isMirrorSlot => mqc_nef_r4_is_mirror_slot
+        Procedure, Private::joinCore => mqc_nef_r4_join_core
+        Procedure, Private::join1 => mqc_nef_r4_join_1
+        Procedure, Private::join2 => mqc_nef_r4_join_2
+        Procedure, Private::join3 => mqc_nef_r4_join_3
+        Procedure, Private::join4 => mqc_nef_r4_join_4
+        Generic, Public::join => joinCore, join1, join2, join3, join4
       End Type
 !
 !>    \brief <b> Holds a dynamic (I,J)-indexed grid of exactly one NEF kind, determined lazily on first write </b>
@@ -538,6 +565,67 @@
         Procedure, Public::isSameBraKetSpace => mqc_nef_set_is_same_braket_space
         Procedure, Public::getSymm => mqc_nef_set_get_symmetry
         Procedure, Public::isMirrorCell => mqc_nef_set_is_mirror_cell
+      End Type
+!
+!>    \brief <b> MQC_NEF_Matrix_Pointer points to one NEF_Matrix factor of a join (no copy)
+!>    </b>
+!
+!     A join core takes an array of these, so any number of factors is passed without copying
+!     their data; the public join wrappers build the array from TARGET dummies. A factor is an
+!     NEF_Matrix (p, two axes), an NEF_R4 (r, four axes) or an NEF_Vector (v, one axis): set
+!     exactly one. The factor axes are numbered consecutively over the factors (factor f starts
+!     after the axes of factors 1..f-1), so an all-matrix join keeps axes 2f-1 (row) and 2f
+!     (column). A factor axis that is not a one-orbital axis (a string or free axis) is passed
+!     through: it fills one output axis alone and is read at the output entry's own path.
+!     TODO (b): split a string factor axis into its trailHeads, so its entries can be listed
+!     with other entries (lookup keyed on orbital tuples plus the reordering sign). Use that
+!     lookup only for the axes that need it; pass-through stays the fast path.
+      Type MQC_NEF_Matrix_Pointer
+        Type(MQC_NEF_Matrix),Pointer::p => null()
+        Type(MQC_NEF_R4),Pointer::r => null()
+        Type(MQC_NEF_Vector),Pointer::v => null()
+      End Type
+!
+!     Join lookup table (private): path(:,orb) of one factor axis by signed orbital id
+      Type,Private::MQC_NEF_Join_Lookup
+        Integer,Dimension(:,:),Allocatable::path
+      End Type
+!
+!     Join entry classes (private): the entries of one output-axis sector (block, spin)
+!     grouped by the factor block and spin of each of their orbitals (or their absence from
+!     the factor axis). perm(start(c):start(c+1)-1) are the entries of class c; every entry of
+!     a class meets the same factor blocks and spin sectors, so one zero-sector test per class
+!     combination decides whether its products can be nonzero. idx = the sector's getMap
+!     (orbital string per entry; not set for pass-through axes).
+      Type,Private::MQC_NEF_Join_Classes
+        Integer,Dimension(:),Allocatable::perm,start
+        Integer,Dimension(:,:),Allocatable::idx
+      End Type
+!
+!     Join cache (private): the factor block last read; an output block reads one block per
+!     factor, since it fixes the space of every orbital.
+      Type,Private::MQC_NEF_Join_Cache
+!       key = blocks of the cached factor block (2 used for a matrix, 4 for an R4)
+        Integer,Dimension(4)::key=0
+        Logical::zero=.true.
+!       orbital -> path lookup of each factor axis, built once per join call:
+!       tab(k)%path(:,orb) for a signed orbital id (+alpha/-beta), 0 when not on the axis
+        Logical::ready=.false.
+        Integer::rank=2,offset=0
+        Type(MQC_NEF_Join_Lookup),Dimension(4)::tab
+!       pass(k): axis k is passed through (read at the output entry's path, no lookup)
+        Logical,Dimension(4)::pass=.false.
+!       plain copy of the cached block; matrix: dat(i,j,kr,kc), vector: dat(i,1,k,1), R4:
+!       dat4(i,j,k,l,spin), spin =
+!       1 + sum over axes of (0 alpha / 1 beta) * 2**(4-axis); cplx when any element is complex
+        Complex(Kind=8),Dimension(:,:,:,:),Allocatable::dat
+        Complex(Kind=8),Dimension(:,:,:,:,:),Allocatable::dat4
+        Logical::cplx=.false.
+!       zero-sector table: nz(i) is .false. when the factor vanishes for every element whose
+!       axis k lies in block blk(k) with spin s(k) (1 alpha, 2 beta),
+!       i = 1 + sum_k ((blk(k)-1)*2 + s(k)-1)*nzStride(k); nzBlocks(k) = blocks of axis k
+        Logical,Dimension(:),Allocatable::nz
+        Integer,Dimension(4)::nzStride=0,nzBlocks=1
       End Type
 !
 !----------------------------------------------------------------
@@ -997,7 +1085,8 @@
         logical,intent(in),optional::sameBraKet
         type(mqc_nef_space)::axis
 !
-        call axis%init(Map,msChange,opDirection)
+  !     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
+      call axis%init(Map,msChange,opDirection)
         call mqc_nef_vector_init_core(NEFVec,axis,scalar,symmetry,sameBraKet)
 !
       end subroutine mqc_nef_vector_init_map
@@ -1818,6 +1907,7 @@
 !
 !       S1b: the maps become orbital MQC_NEF_Space axes, spin-resolved (legacy Matrix blocks
 !       hold alpha and beta even for 'space' maps; the sizes are the legacy ones)
+!     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
         call rowSpace%init(initial_map_matrix_row,spinFree=.false.)
         if(present(initial_map_matrix_col)) then
           call colSpace%init(initial_map_matrix_col,spinFree=.false.)
@@ -2264,7 +2354,8 @@
         integer::i
 !
         if(NEFMat%SpaceRow%isTrailHead().and.NEFMat%SpaceCol%isTrailHead()) then
-          same = (NEFMat%SpaceCol%numSpace().eq.NEFMat%SpaceRow%numSpace())
+          same = (NEFMat%SpaceCol%numSpace().eq.NEFMat%SpaceRow%numSpace()).and.&
+            (mqc_nef_axis_eff_ann(NEFMat%SpaceRow).neqv.mqc_nef_axis_eff_ann(NEFMat%SpaceCol))
           if(same) then
             do i = 1, NEFMat%SpaceCol%numSpace()
               if(NEFMat%SpaceCol%Map%trailHead(1)%orbitalMap(i).ne.NEFMat%SpaceRow%Map%trailHead(1)%orbitalMap(i)) then
@@ -3301,9 +3392,8 @@
 !       Operator label: equal labels are kept, mixed labels give 'asymmetric'.
         outSymm = NEFMatA%Symmetry
         if(NEFMatB%Symmetry.ne.outSymm) outSymm = 'asymmetric'
-        Map1 = NEFMatA%getMap(1)
-        Map2 = NEFMatA%getMap(2)
-        call NEFMatOut%init(Map1,initial_map_matrix_col=Map2,symmetry=outSymm,&
+        call NEFMatOut%init(mqc_nef_out_axis(NEFMatA%SpaceRow,.false.),&
+          colSpace=mqc_nef_out_axis(NEFMatA%SpaceCol,.false.),symmetry=outSymm,&
           sameBraKet=(NEFMatA%sameBraKet.and.NEFMatB%sameBraKet))
         do row = 1, NEFMatA%SpaceRow%numSpace()
           do col = 1, NEFMatA%SpaceCol%numSpace()
@@ -3531,8 +3621,8 @@
       integer(kind=int64)::row,col
 !
 !     Operator label and bra-ket flag are unchanged.
-      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
-           colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.,.true.),&
+           colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.,.true.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
       do row = 1, NEFMatOut%SpaceRow%numSpace()
         do col = 1, NEFMatOut%SpaceCol%numSpace()
@@ -3597,8 +3687,9 @@
           full_NEFR4 = mqc_nef_r4_full_storage(NEFR4)
           ref_NEFR4 => full_NEFR4
         end if
-        call NEFR4Out%init(mqc_nef_out_axis(NEFR4%Space(4),.false.),mqc_nef_out_axis(NEFR4%Space(3),.false.),&
-             mqc_nef_out_axis(NEFR4%Space(2),.false.),mqc_nef_out_axis(NEFR4%Space(1),.false.),&
+        call NEFR4Out%init(mqc_nef_out_axis(NEFR4%Space(4),.false.,.true.),&
+             mqc_nef_out_axis(NEFR4%Space(3),.false.,.true.),&
+             mqc_nef_out_axis(NEFR4%Space(2),.false.,.true.),mqc_nef_out_axis(NEFR4%Space(1),.false.,.true.),&
              symmetry=NEFR4%Symmetry,sameBraKet=NEFR4%sameBraKet)
 
         do id1 = 1, NEFR4Out%Space(1)%numSpace()
@@ -3652,8 +3743,8 @@
       integer(kind=int64)::row,col
 !
 !     Operator label and bra-ket flag are unchanged.
-      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
-           colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.,.true.),&
+           colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.,.true.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
       do row = 1, NEFMatOut%SpaceRow%numSpace()
         do col = 1, NEFMatOut%SpaceCol%numSpace()
@@ -3874,9 +3965,8 @@
         end select
 !      
 !       Operator label: real c keeps it, imaginary c swaps herm/antiherm.
-        Map1 = NEFMat%getMap(1)
-        Map2 = NEFMat%getMap(2)
-        call NEFMatOut%init(Map1,initial_map_matrix_col=Map2,&
+        call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
+          colSpace=mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
           symmetry=mqc_nef_scalar_symmetry(NEFMat%Symmetry,scalar),&
           sameBraKet=NEFMat%sameBraKet)
         absScalar = abs(scalar%cval())
@@ -4259,9 +4349,8 @@
 !       Operator label: equal labels are kept, mixed labels give 'asymmetric'.
         outSymm = NEFMatA%Symmetry
         if(NEFMatB%Symmetry.ne.outSymm) outSymm = 'asymmetric'
-        Map1 = NEFMatA%getMap(1)
-        Map2 = NEFMatA%getMap(2)
-        call NEFMatOut%init(Map1,initial_map_matrix_col=Map2,symmetry=outSymm,&
+        call NEFMatOut%init(mqc_nef_out_axis(NEFMatA%SpaceRow,.false.),&
+          colSpace=mqc_nef_out_axis(NEFMatA%SpaceCol,.false.),symmetry=outSymm,&
           sameBraKet=(NEFMatA%sameBraKet.and.NEFMatB%sameBraKet))
         do row = 1, NEFMatA%SpaceRow%numSpace()
           do col = 1, NEFMatA%SpaceCol%numSpace()
@@ -5165,9 +5254,8 @@
         end do
       end if
 !
-      Map_Matrix_Col = NEFR4A%blockMap(la)
-      Map_Matrix_Row = NEFR4A%blockMap(ka)
-      call output%init(Map_Matrix_Row,initial_map_matrix_col=Map_Matrix_Col,&
+      call output%init(mqc_nef_out_axis(NEFR4A%Space(ka),.false.),&
+           colSpace=mqc_nef_out_axis(NEFR4A%Space(la),.false.),&
            sameBraKet=(NEFR4A%sameBraKet.and.NEFMatB%sameBraKet))
       do id4 = 1, NEFR4A%blockSize(la)
         do id3 = 1, NEFR4A%blockSize(ka)
@@ -5331,9 +5419,6 @@
       end if
 !
 !     Operator label and bra-ket flag are kept (O8: index changes never affect them).
-      call NEFMatOut%init(New_Map_Row,&
-          initial_map_matrix_col=New_Map_Col,&
-          symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
       allocate(rowSel(size(New_Map_Row)),colSel(size(New_Map_Col)))
       if(full_row) then
         rowSel = [(id, id = 1, size(New_Map_Row))]
@@ -5345,6 +5430,9 @@
       else
         colSel = my_col
       end if
+      call NEFMatOut%init(mqc_nef_axis_select(NEFMat%SpaceRow,rowSel,New_Map_Row),&
+          colSpace=mqc_nef_axis_select(NEFMat%SpaceCol,colSel,New_Map_Col),&
+          symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
       lowerOnly = NEFMatOut%Mirrored
       do row = 1, size(rowSel)
         maxCol = size(colSel)
@@ -6279,9 +6367,8 @@
            'dim3',nefr4A%blockSize(ka)-nefr4B%blockSize(kb),&
            'dim4',nefr4A%blockSize(la)-nefr4B%blockSize(lb))
 
-      Map_Matrix_Col = NEFR4A%blockMap(la)
-      Map_Matrix_Row = NEFR4A%blockMap(ka)
-      call MatOut%init(Map_Matrix_Row,initial_map_matrix_col=Map_Matrix_Col,&
+      call MatOut%init(mqc_nef_out_axis(NEFR4A%Space(ka),.false.),&
+           colSpace=mqc_nef_out_axis(NEFR4A%Space(la),.false.),&
            sameBraKet=(NEFR4A%sameBraKet.and.NEFR4B%sameBraKet))
       do id3 = 1, nefr4A%blockSize(ka)
         do id4 = 1, nefr4A%blockSize(la)
@@ -7919,7 +8006,7 @@
 !
       T = MatMul(NEFMatA,NEFMatB)
       outMap = mqc_nef_axis_maps(NEFMatB%SpaceCol)
-      call NEFMatOut%init(mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMatB%SpaceCol,.false.,.true.),&
         colSpace=mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
            symmetry=NEFMatA%Symmetry,sameBraKet=NEFMatA%sameBraKet)
       do r = 1, NEFMatOut%SpaceRow%numSpace()
@@ -8028,7 +8115,7 @@
       end select
 !
       outMap = mqc_nef_axis_maps(NEFMatB%SpaceCol)
-      call NEFMatOut%init(mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMatB%SpaceCol,.false.,.true.),&
         colSpace=mqc_nef_out_axis(NEFMatB%SpaceCol,.false.),&
            symmetry=outSymm,sameBraKet=.true.)
       do c = 1, NEFMatOut%SpaceCol%numSpace()
@@ -8371,6 +8458,7 @@
       type(mqc_nef_space),dimension(4)::axes
 !
 !     S1c: the maps become orbital MQC_NEF_Space axes, spin-resolved (legacy sizes)
+!     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
       call axes(1)%init(map_matrix_1,spinFree=.false.)
       call axes(2)%init(map_matrix_2,spinFree=.false.)
       call axes(3)%init(map_matrix_3,spinFree=.false.)
@@ -8458,6 +8546,7 @@
       logical,intent(in),optional::sameBraKet
       type(mqc_nef_space),dimension(4)::axes
 !
+!     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
       call axes(1)%init(map1,msChange1,direction1)
       call axes(2)%init(map2,msChange2,direction2)
       call axes(3)%init(map3,msChange3,direction3)
@@ -8686,7 +8775,8 @@
 !
       if(NEFR4%Space(a)%isTrailHead().and.NEFR4%Space(b)%isTrailHead()) then
         same = mqc_nef_maps_equal(NEFR4%Space(a)%Map%trailHead(1)%orbitalMap,&
-          NEFR4%Space(b)%Map%trailHead(1)%orbitalMap)
+          NEFR4%Space(b)%Map%trailHead(1)%orbitalMap).and.&
+          (mqc_nef_axis_eff_ann(NEFR4%Space(a)).neqv.mqc_nef_axis_eff_ann(NEFR4%Space(b)))
       else
         same = NEFR4%Space(a)%isEqual(NEFR4%Space(b))
       end if
@@ -9936,6 +10026,7 @@
       mySwapOrder = .false.
       if(present(swapOrder)) mySwapOrder = swapOrder
       if(present(map_matrix_row).and.present(map_matrix_col)) then
+!     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
 !       legacy template: the layout is the single Space of the maps (default spinType all)
         call NEFMatOut%init(map_matrix_row,initial_map_matrix_col=map_matrix_col,&
           sameBraKet=NEFV%sameBraKet)
@@ -10313,6 +10404,7 @@
 
 
 
+!     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
       oldMat = MatIn
       call MatIn%init(tempMapRow, initial_map_matrix_col=tempMapCol)
       do i = 1, newNrow
@@ -11450,8 +11542,8 @@
         call MQC_Array_To_Matrix(wholeFull,bR,Classify=.false.)
       end if
 !     split back: output space (r,c) = rows of input column space r, columns of input row space c
-      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.),&
-          colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.),&
+      call NEFMatOut%init(mqc_nef_out_axis(NEFMat%SpaceCol,.false.,.true.),&
+          colSpace=mqc_nef_out_axis(NEFMat%SpaceRow,.false.,.true.),&
            symmetry=NEFMat%Symmetry,sameBraKet=NEFMat%sameBraKet)
       do r = 1, NEFMat%SpaceCol%numSpace()
         do c = 1, NEFMat%SpaceRow%numSpace()
@@ -15433,6 +15525,7 @@
 !
       call string_change_case(NEFType,'l',myType)
 !
+!     TODO (b): legacy maps entry point; SNOWMAN creation sites move to Space-based init
       select case(trim(myType))
       case('vector')
         if(.not.(present(Map_Matrix_1))) &
@@ -15475,12 +15568,12 @@
         select case(trim(myType))
         case('matrix')
           NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),&
-              NEFSet%Space(2))
+              NEFSet%Space(2),mirror=.true.)
         case('r4')
           NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),&
-              NEFSet%Space(4)).and.&
+              NEFSet%Space(4),mirror=.true.).and.&
                                 mqc_nef_axes_equal(NEFSet%Space(2),&
-                                    NEFSet%Space(3))
+                                    NEFSet%Space(3),mirror=.true.)
         end select
       end if
 !
@@ -15544,7 +15637,7 @@
 !     copied axes: kept as they are
       do k = 1, size(axes)
         if(axes(k)%isTrailHead()) then
-          call NEFSet%Space(k)%init(axes(k)%Map%trailHead(1)%orbitalMap,spinFree=.false.)
+          NEFSet%Space(k) = mqc_nef_out_axis(axes(k),.false.)
         else
           NEFSet%Space(k) = axes(k)
         end if
@@ -15557,10 +15650,10 @@
       if(NEFSet%GridMirrored) then
         select case(trim(NEFType))
         case('matrix')
-          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),NEFSet%Space(2))
+          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),NEFSet%Space(2),mirror=.true.)
         case('r4')
-          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),NEFSet%Space(4)).and.&
-            mqc_nef_axes_equal(NEFSet%Space(2),NEFSet%Space(3))
+          NEFSet%GridMirrored = mqc_nef_axes_equal(NEFSet%Space(1),NEFSet%Space(4),mirror=.true.).and.&
+            mqc_nef_axes_equal(NEFSet%Space(2),NEFSet%Space(3),mirror=.true.)
         end select
       end if
 !
@@ -15569,8 +15662,10 @@
 !
 !     PROCEDURE MQC_NEF_Axes_Equal
 !
-!>    \brief <b> MQC_NEF_Axes_Equal (private) compares two cell axes: orbital lists for two
-!>    orbital (trailHead) axes, as legacy maps; Space equality otherwise </b>
+!>    \brief <b> MQC_NEF_Axes_Equal (private) compares two cell axes: for two orbital
+!>    (trailHead) axes the orbital lists and the effective side (side flipped on the bra:
+!>    bra annihilation = ket creation); Space equality otherwise. mirror: the axes are dagger
+!>    partners, so the effective sides must be opposite </b>
 !
 !     Arguments:
 !     ==========
@@ -15591,16 +15686,20 @@
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_axes_equal(A,B) result(same)
+      function mqc_nef_axes_equal(A,B,mirror) result(same)
 !
       implicit none
       type(mqc_nef_space),intent(in)::A,B
-      logical::same
+      logical,intent(in),optional::mirror
+      logical::same,opposite
 !
+      opposite = .false.
+      if(present(mirror)) opposite = mirror
       if(A%numSpace().eq.0.and.B%numSpace().eq.0) then
         same = .true.
       else if(A%isTrailHead().and.B%isTrailHead()) then
         same = mqc_nef_maps_equal(A%Map%trailHead(1)%orbitalMap,B%Map%trailHead(1)%orbitalMap)
+        if(same) same = (mqc_nef_axis_eff_ann(A).neqv.mqc_nef_axis_eff_ann(B)).eqv.opposite
       else
         same = A%isEqual(B)
       end if
@@ -15739,6 +15838,34 @@
 !>    \brief <b> MQC_NEF_Axis_Block_Map (private) returns the legacy map of block b of an axis:
 !>    the trailHead orbital list of an orbital axis, a size-only map otherwise </b>
 !
+      function mqc_nef_axis_select(axis,blocks,blockMaps) result(outAxis)
+!
+!     The blocks 'blocks' of an axis as a new axis. Orbital axes keep side, opDirection,
+!     spaceId and basisRep (trailHead slice, spin-resolved); other axes fall back to the
+!     size-only block maps 'blockMaps' (as before).
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer(kind=int64),dimension(:),intent(in)::blocks
+      type(mqc_scf_eigenvalues),dimension(:),intent(in)::blockMaps
+      type(mqc_nef_space)::outAxis
+      type(mqc_nef_map_trailhead)::head
+      character(len=3)::side
+!
+      if(axis%isTrailHead()) then
+        head = axis%Map%trailHead(1)%slice(int(blocks))
+        side = 'cre'
+        if(axis%Map%kAnn.eq.1) side = 'ann'
+        call outAxis%init(head%orbitalMap,side=side,spaceId=head%spaceId,&
+          basisRep=head%basisRep,nBasis=head%nBasis,opDirection=axis%opDirection,&
+          spinFree=.false.)
+      else
+        call outAxis%init(blockMaps,spinFree=.false.)
+      end if
+!
+      end function mqc_nef_axis_select
+!
+!
       function mqc_nef_axis_block_map(axis,b) result(blockMap)
 !
       implicit none
@@ -15780,8 +15907,10 @@
 !     PROCEDURE MQC_NEF_Out_Axis
 !
 !>    \brief <b> MQC_NEF_Out_Axis (private) returns the axis an output object is built on:
-!>    an orbital (trailHead) axis rebuilt from its orbital lists as the legacy map
-!>    initializers do, any other axis (compound, copies, merged copies) unchanged </b>
+!>    an orbital (trailHead) axis rebuilt from its orbital lists, keeping its operator side
+!>    (creation/annihilation), spaceId, basisRep and nBasis (flipSide: the side is swapped,
+!>    for adjoint-like outputs), any other axis (compound, copies, merged copies) unchanged
+!>    </b>
 !>
 !>    \param[in] axis
 !>    \verbatim
@@ -15795,31 +15924,49 @@
 !>        Spin-free flag of the rebuilt orbital axis. Absent: the NEF_Vector map rule (spin
 !>        free when every map is a 'space' map). Matrix and R4 initializers use .false..
 !>    \endverbatim
+!>
+!>    \param[in] flipSide
+!>    \verbatim
+!>        flipSide is Logical,Optional
+!>        .True.: an orbital axis gets the opposite side (creation <-> annihilation), as the
+!>        adjoint (dagger) of the operator index. Default: .false. (side kept).
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      function mqc_nef_out_axis(axis,spinFree) result(outAxis)
+      function mqc_nef_out_axis(axis,spinFree,flipSide) result(outAxis)
 !
       implicit none
       type(mqc_nef_space),intent(in)::axis
-      logical,intent(in),optional::spinFree
+      logical,intent(in),optional::spinFree,flipSide
       type(mqc_nef_space)::outAxis
-      logical::mySpinFree
+      type(mqc_nef_map_trailhead)::head
+      character(len=3)::side
+      logical::mySpinFree,annSide
       integer::i
 !
       if(axis%isTrailHead()) then
+        head = axis%Map%trailHead(1)
         if(present(spinFree)) then
           mySpinFree = spinFree
         else
-          mySpinFree = size(axis%Map%trailHead(1)%orbitalMap).gt.0
-          do i = 1, size(axis%Map%trailHead(1)%orbitalMap)
-            if(axis%Map%trailHead(1)%orbitalMap(i)%type().ne.'space') mySpinFree = .false.
+          mySpinFree = size(head%orbitalMap).gt.0
+          do i = 1, size(head%orbitalMap)
+            if(head%orbitalMap(i)%type().ne.'space') mySpinFree = .false.
           end do
         end if
-        call outAxis%init(axis%Map%trailHead(1)%orbitalMap,spinFree=mySpinFree)
+        annSide = axis%Map%kAnn.eq.1
+        if(present(flipSide)) then
+          if(flipSide) annSide = .not.annSide
+        end if
+        side = 'cre'
+        if(annSide) side = 'ann'
+        call outAxis%init(head%orbitalMap,side=side,spaceId=head%spaceId,&
+          basisRep=head%basisRep,nBasis=head%nBasis,opDirection=axis%opDirection,&
+          spinFree=mySpinFree)
       else
         outAxis = axis
       end if
@@ -16298,12 +16445,13 @@
 !>    \author M. M. F. Moraes
 !>    \date 2026
 !
-      subroutine mqc_nef_head_locate(head,orb,space,pos)
+      subroutine mqc_nef_head_locate(head,orb,space,pos,found)
 !
       implicit none
       type(mqc_nef_map_trailhead),intent(in)::head
       integer,intent(in)::orb
       integer,intent(out)::space,pos
+      logical,intent(out),optional::found
       character(len=5)::spin
       integer::k,i,o
 !
@@ -16322,8 +16470,12 @@
         end do
         if(space.gt.0) exit
       end do
-      if(space.eq.0) call mqc_error_i('mqc_nef_head_locate: orbital not in the trailHead',6,&
-        'orbital (+alpha/-beta)',orb)
+      if(present(found)) then
+        found = space.gt.0
+      else if(space.eq.0) then
+        call mqc_error_i('mqc_nef_head_locate: orbital not in the trailHead',6,&
+          'orbital (+alpha/-beta)',orb)
+      end if
       if(orb.lt.0) pos = -pos
 !
       end subroutine mqc_nef_head_locate
@@ -17538,7 +17690,7 @@
            6,'Array_Type',NEFSet%Array_Type)
       if(NEFSet%isZero(I,J)) then
         if(NEFSet%Space(1)%isTrailHead()) then
-          call element%init(NEFSet%Space(1)%Map%trailHead(1)%orbitalMap,symmetry=NEFSet%Symmetry,&
+          call element%init(mqc_nef_out_axis(NEFSet%Space(1),.false.),symmetry=NEFSet%Symmetry,&
                sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
         else
           call element%init(NEFSet%Space(1),symmetry=NEFSet%Symmetry,&
@@ -31393,6 +31545,15 @@
       logical::same
       integer::i
 !
+      if(NEFSpaceA%isTrailHead().and.NEFSpaceB%isTrailHead()) then
+!       orbital axes: same orbitals and effective side (bra annihilation = ket creation)
+        same = mqc_nef_space_same_trail_head(NEFSpaceA%Map%trailHead(1),&
+          NEFSpaceB%Map%trailHead(1),.false.).and.&
+          (NEFSpaceA%Map%spinFree.eqv.NEFSpaceB%Map%spinFree).and.&
+          (mqc_nef_axis_eff_ann(NEFSpaceA).eqv.mqc_nef_axis_eff_ann(NEFSpaceB))
+        if(same.and.NEFSpaceA%Map%spinFree) same = &
+          NEFSpaceA%Map%flipParity.eq.NEFSpaceB%Map%flipParity
+      else
       same = NEFSpaceA%opDirection.eq.NEFSpaceB%opDirection.and.&
         (allocated(NEFSpaceA%msChange).eqv.allocated(NEFSpaceB%msChange))
       if(same.and.allocated(NEFSpaceA%msChange)) then
@@ -31416,6 +31577,2562 @@
       elseIf(same) then
         same = mqc_nef_map_equal(NEFSpaceA%Map,NEFSpaceB%Map)
       end if
+      end if
 !
       end function mqc_nef_space_is_equal
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Join_Core
+!
+!>    \brief <b> MQC_NEF_Matrix_Join_Core writes (or adds) the product of two-index NEF_Matrix
+!>    factors into a NEF_Matrix whose row and column axes are given by two index lists </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Factor axes are numbered 1..2n in factor order (factor f: row 2f-1, column 2f). Each
+!>    list is one output axis, its entries in operator string order: one entry = orbital
+!>    axis, more = compound axis in the unfolded product layout (every string factor
+!>    normalOrdered = .false.), [] or [0] = free axis of size 1. Every factor axis appears in
+!>    exactly one list. The operator kind of an entry ('c'/'a') is read from its factor axis
+!>    (creation or annihilation side of its Map); kinds overrides it. For every stored output
+!>    entry the orbitals are read from the output axes (getMap), scattered to the factor
+!>    axes, and out = coef * prod_f factor_f(row orbital, column orbital) (+ out with
+!>    accumulate). No sign is applied. Default layout: unfolded (every orientation stored);
+!>    normal-order signs and the antisymmetry check belong to fold(), called only on request.
+!>    normalOrdered(k) = .true.: the string factors of axis k are normal-ordered and only
+!>    their canonical entries are evaluated (linear picking). Valid only when the terms summed
+!>    into the output form a closed antisymmetric group (the caller's responsibility); then
+!>    the result is the folded group sum. Accumulating into an allocated output: its axes are
+!>    authoritative (caller-fixed axes; msChange, normalOrdered and opDirection arguments are
+!>    not used); every factor axis's orbitals must lie in the output's head for that operator
+!>    (same basis) and the kinds must match. Output orbitals outside a factor's head give a
+!>    zero factor, so sliced factors (e.g. unique excitations) fill full axes as a zero-block
+!>    pattern. Lists may mix bases.
+!>
+!>    msChange of a mixed compound axis (creations and annihilations): the maximal set
+!>    reachable from the factors, i.e. every 2*dMs the axis takes over the spin blocks the
+!>    factors hold (a factor with only 'space'/'spin' blocks conserves spin: alpha-alpha and
+!>    beta-beta). msChange1..4 enforce a set instead. Odd compounds (APO) need no input.
+!>    One-sided axes (creations only or annihilations only) store every spin combination.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] NEFMat
+!>    \verbatim
+!>        NEFMat is Class(MQC_NEF_Matrix)
+!>        The output. With accumulate, its axes must equal the join's axes.
+!>    \endverbatim
+!>
+!>    \param[in] factors
+!>    \verbatim
+!>        factors is Type(MQC_NEF_Matrix_Pointer),Dimension(:)
+!>        The two-index factors (orbital axes), pointed to, not copied.
+!>    \endverbatim
+!>
+!>    \param[in] list1, list2
+!>    \verbatim
+!>        list1, list2 are Integer,Dimension(:)
+!>        Factor axes of the row and column axis, in operator string order.
+!>    \endverbatim
+!>
+!>    \param[in] kinds1, kinds2
+!>    \verbatim
+!>        kinds1, kinds2 are Character(Len=*),Optional
+!>        'c'/'a' per entry, overriding the kinds read from the factor axes.
+!>    \endverbatim
+!>
+!>    \param[in] coef
+!>    \verbatim
+!>        coef is Type(MQC_Scalar),Optional
+!>        Factor of every term. Default: 1.
+!>    \endverbatim
+!>
+!>    \param[in] accumulate
+!>    \verbatim
+!>        accumulate is Logical,Optional
+!>        .True.: add to the output; .False. (default): overwrite.
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Dimension(:),Optional
+!>        'ket' or 'bra' per list (up to one entry per output axis). Missing entries: 'ket'.
+!>    \endverbatim
+!>
+!>    \param[in] msChange1, msChange2
+!>    \verbatim
+!>        msChange1, msChange2 are Integer,Dimension(:),Optional
+!>        Allowed 2*dMs of the row and column axis, overriding the maximal reachable set
+!>        (mixed compound axes only; ignored for one-sided and orbital axes).
+!>    \endverbatim
+!>
+!>    \param[in] normalOrdered
+!>    \verbatim
+!>        normalOrdered is Logical,Dimension(:),Optional
+!>        One flag per output axis (missing: .false.): normal-ordered string factors,
+!>        canonical entries only (closed antisymmetric groups only).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_core(NEFMat,factors,list1,list2,kinds1,kinds2,coef,&
+        accumulate,opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_space)::rowAxis,colAxis
+      type(mqc_nef_space),dimension(4)::ax
+      type(mqc_nef_join_cache),dimension(size(factors))::cache
+      type(mqc_nef_join_classes),dimension(:,:),allocatable::rowCls,colCls
+      type(mqc_scf_integral)::blkOut,blkEmpty
+      type(mqc_scalar)::val,myCoef
+      complex(kind=8)::zVal,zCoef
+      logical::cplx,coefCplx
+      integer,dimension(:),allocatable::ordR,ordC,orb
+      integer,dimension(:,:),allocatable::rowIdx,colIdx,pPath
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      integer,dimension(2),parameter::sgn = [1,-1]
+      character(len=3),dimension(4)::myDir
+      character(len=9)::label
+      logical,dimension(4)::myOrd
+      logical::myAcc,written,passR,passC,opened
+      integer::br,bc,kr,kc,qr,qc,cr,cc,ir,ic
+!
+      call mqc_nef_join_options(2,coef,accumulate,opDirection,normalOrdered,myCoef,myAcc,&
+        myDir,myOrd)
+      call mqc_nef_join_zscalar(myCoef,zCoef,coefCplx)
+      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),[list1,list2])
+      if(myAcc.and.allocated(NEFMat%Main_Matrix)) then
+!       the output's axes are authoritative: the factors must fit them
+        rowAxis = NEFMat%SpaceRow
+        colAxis = NEFMat%SpaceCol
+        call mqc_nef_join_fits(rowAxis,factors,list1,mqc_nef_join_kinds(factors,list1,kinds1),&
+          'mqc_nef_matrix_join (row axis)')
+        call mqc_nef_join_fits(colAxis,factors,list2,mqc_nef_join_kinds(factors,list2,kinds2),&
+          'mqc_nef_matrix_join (column axis)')
+      else
+        call mqc_nef_join_axes(factors,[list1,list2],[size(list1),size(list2)],&
+          mqc_nef_join_kinds(factors,list1,kinds1)//mqc_nef_join_kinds(factors,list2,kinds2),&
+          myDir,myOrd,ax,msChange1=msChange1,msChange2=msChange2)
+        rowAxis = ax(1)
+        colAxis = ax(2)
+        call NEFMat%init(rowAxis,colSpace=colAxis)
+      end if
+      passR = mqc_nef_join_pass_axis(factors,list1)
+      passC = mqc_nef_join_pass_axis(factors,list2)
+      allocate(ordR(0),ordC(0))
+      if(.not.passR) ordR = mqc_nef_join_order(rowAxis)
+      if(.not.passC) ordC = mqc_nef_join_order(colAxis)
+      allocate(orb(mqc_nef_join_n_axes(factors)),pPath(2,mqc_nef_join_n_axes(factors)))
+      orb = 0
+      pPath = 0
+!     zero-sector skip: factor tables, then the entry classes of every output-axis sector
+      call mqc_nef_join_prepare_all(factors,cache)
+      allocate(rowCls(rowAxis%numSpace(),2),colCls(colAxis%numSpace(),2))
+      do br = 1, rowAxis%numSpace()
+        do kr = 1, 2
+          call mqc_nef_join_group(cache,rowAxis,br,kr,list1,ordR,passR,rowCls(br,kr))
+        end do
+      end do
+      do bc = 1, colAxis%numSpace()
+        do kc = 1, 2
+          call mqc_nef_join_group(cache,colAxis,bc,kc,list2,ordC,passC,colCls(bc,kc))
+        end do
+      end do
+      do br = 1, rowAxis%numSpace()
+        do bc = 1, colAxis%numSpace()
+          opened = .false.
+          written = .false.
+          do kr = 1, 2
+            do kc = 1, 2
+              label = mqc_nef_spin_block(sgn(kr),sgn(kc))
+              do cr = 1, size(rowCls(br,kr)%start)-1
+                call mqc_nef_join_set_entry(rowCls(br,kr),list1,ordR,passR,br,kr,&
+                  rowCls(br,kr)%perm(rowCls(br,kr)%start(cr)),orb,pPath)
+                do cc = 1, size(colCls(bc,kc)%start)-1
+                  call mqc_nef_join_set_entry(colCls(bc,kc),list2,ordC,passC,bc,kc,&
+                    colCls(bc,kc)%perm(colCls(bc,kc)%start(cc)),orb,pPath)
+                  if(.not.mqc_nef_join_maybe(cache,orb,pPath)) cycle
+!                 open the output block at the first class pair that can be nonzero
+                  if(.not.opened) then
+                    blkOut = blkEmpty
+                    if(myAcc.and..not.NEFMat%isBlockZero(br,bc)) then
+                      blkOut = NEFMat%iat(br,bc)
+                    else
+                      call blkOut%init(rowAxis%storedSize(br,'a'),rowAxis%storedSize(br,'b'),&
+                        nAlpha2=colAxis%storedSize(bc,'a'),nBeta2=colAxis%storedSize(bc,'b'))
+                    end if
+!                   'space' blocks share alpha and beta: resolve them (beta = alpha copy) first
+                    if(blkOut%type().eq.'space') blkOut = blkOut%changeType('spin')
+                    opened = .true.
+                  end if
+                  do ir = rowCls(br,kr)%start(cr), rowCls(br,kr)%start(cr+1)-1
+                    qr = rowCls(br,kr)%perm(ir)
+                    call mqc_nef_join_set_entry(rowCls(br,kr),list1,ordR,passR,br,kr,qr,orb,pPath)
+                    do ic = colCls(bc,kc)%start(cc), colCls(bc,kc)%start(cc+1)-1
+                      qc = colCls(bc,kc)%perm(ic)
+                      call mqc_nef_join_set_entry(colCls(bc,kc),list2,ordC,passC,bc,kc,qc,orb,&
+                        pPath)
+                      zVal = mqc_nef_join_value(factors,cache,orb,pPath,cplx)
+                      if(zVal.eq.(0.0,0.0)) cycle
+                      val = mqc_nef_join_scalar(zCoef*zVal,cplx.or.coefCplx)
+                      if(myAcc) val = val + blkOut%at(qr,qc,trim(label))
+                      call blkOut%put(val,qr,qc,trim(label))
+                      written = .true.
+                    end do
+                  end do
+                end do
+              end do
+            end do
+          end do
+          if(written) call NEFMat%iput(blkOut,br,bc)
+        end do
+      end do
+!
+      end subroutine mqc_nef_matrix_join_core
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Join_Core
+!
+!>    \brief <b> MQC_NEF_Vector_Join_Core: MQC_NEF_Matrix_Join_Core with one index list
+!>    (Vector output) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_join_core(NEFV,factors,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_vector),intent(inout)::NEFV
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list1
+      character(len=*),intent(in),optional::kinds1
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_space)::axis
+      type(mqc_nef_space),dimension(4)::ax
+      type(mqc_nef_join_cache),dimension(size(factors))::cache
+      type(mqc_nef_join_classes),dimension(:,:),allocatable::cls
+      type(mqc_scf_eigenvalues)::blkOut,blkEmpty
+      type(mqc_scalar)::val,myCoef
+      complex(kind=8)::zVal,zCoef
+      logical::cplx,coefCplx
+      integer,dimension(:),allocatable::ord,orb
+      integer,dimension(:,:),allocatable::idx,pPath
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      character(len=3),dimension(4)::myDir
+      logical,dimension(4)::myOrd
+      logical::myAcc,written,pass,opened
+      integer::b,k,q,c,iq
+!
+      call mqc_nef_join_options(1,coef,accumulate,opDirection,normalOrdered,myCoef,myAcc,&
+        myDir,myOrd)
+      call mqc_nef_join_zscalar(myCoef,zCoef,coefCplx)
+      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),list1)
+      if(myAcc.and.allocated(NEFV%Main_Vector)) then
+!       the output's axis is authoritative: the factors must fit it
+        axis = NEFV%Space
+        call mqc_nef_join_fits(axis,factors,list1,mqc_nef_join_kinds(factors,list1,kinds1),&
+          'mqc_nef_vector_join')
+      else
+        call mqc_nef_join_axes(factors,list1,[size(list1)],&
+          mqc_nef_join_kinds(factors,list1,kinds1),myDir,myOrd,ax,msChange1=msChange1)
+        axis = ax(1)
+        call NEFV%init(axis)
+      end if
+      pass = mqc_nef_join_pass_axis(factors,list1)
+      allocate(ord(0))
+      if(.not.pass) ord = mqc_nef_join_order(axis)
+      allocate(orb(mqc_nef_join_n_axes(factors)),pPath(2,mqc_nef_join_n_axes(factors)))
+      orb = 0
+      pPath = 0
+!     zero-sector skip: factor tables, then the entry classes of every output sector
+      call mqc_nef_join_prepare_all(factors,cache)
+      allocate(cls(axis%numSpace(),2))
+      do b = 1, axis%numSpace()
+        do k = 1, 2
+          call mqc_nef_join_group(cache,axis,b,k,list1,ord,pass,cls(b,k))
+        end do
+      end do
+      do b = 1, axis%numSpace()
+        opened = .false.
+        written = .false.
+        do k = 1, 2
+          do c = 1, size(cls(b,k)%start)-1
+            call mqc_nef_join_set_entry(cls(b,k),list1,ord,pass,b,k,&
+              cls(b,k)%perm(cls(b,k)%start(c)),orb,pPath)
+            if(.not.mqc_nef_join_maybe(cache,orb,pPath)) cycle
+            if(.not.opened) then
+              blkOut = blkEmpty
+              if(myAcc.and..not.NEFV%isBlockZero(b)) then
+                blkOut = NEFV%iat(b)
+              else
+                call blkOut%init(axis%storedSize(b,'a'),lengthBeta=axis%storedSize(b,'b'))
+              end if
+              opened = .true.
+            end if
+            do iq = cls(b,k)%start(c), cls(b,k)%start(c+1)-1
+              q = cls(b,k)%perm(iq)
+              call mqc_nef_join_set_entry(cls(b,k),list1,ord,pass,b,k,q,orb,pPath)
+              zVal = mqc_nef_join_value(factors,cache,orb,pPath,cplx)
+              if(zVal.eq.(0.0,0.0)) cycle
+              val = mqc_nef_join_scalar(zCoef*zVal,cplx.or.coefCplx)
+              if(myAcc) val = val + blkOut%at(q,trim(spinName(k)))
+              call blkOut%put(val,q,trim(spinName(k)))
+              written = .true.
+            end do
+          end do
+        end do
+        if(written) call NEFV%iput(blkOut,b)
+      end do
+      end subroutine mqc_nef_vector_join_core
+!
+!
+!     PROCEDURE MQC_NEF_R4_Join_Core
+!
+!>    \brief <b> MQC_NEF_R4_Join_Core: MQC_NEF_Matrix_Join_Core with three or four index
+!>    lists (R4 output; three lists = free axis 4 of size 1) </b>
+!
+!     Element-wise R4 put (set = [axis, block, position, spin]); a block-wise put is a later
+!     fast path.
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_join_core(NEFR4,factors,list1,list2,list3,list4,kinds1,kinds2,&
+        kinds3,kinds4,coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inout)::NEFR4
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list1,list2,list3
+      integer,dimension(:),intent(in),optional::list4
+      character(len=*),intent(in),optional::kinds1,kinds2,kinds3,kinds4
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_space),dimension(4)::ax
+      type(mqc_nef_join_cache),dimension(size(factors))::cache
+      type(mqc_nef_join_classes),dimension(:,:),allocatable::cl1,cl2,cl3,cl4
+      type(mqc_scalar)::val,myCoef
+      complex(kind=8)::zVal,zCoef
+      logical::cplx,coefCplx
+      integer,dimension(:),allocatable::l4,o1,o2,o3,o4,orb
+      integer,dimension(:,:),allocatable::pPath
+      integer(kind=int64),dimension(4)::s1,s2,s3,s4
+      logical,dimension(4)::ps
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      integer,dimension(2),parameter::sgn = [1,-1]
+      character(len=3),dimension(4)::myDir
+      logical,dimension(4)::myOrd
+      integer::b1,b2,b3,b4,k1,k2,k3,k4,q1,q2,q3,q4,c1,c2,c3,c4,j1,j2,j3,j4
+      logical::myAcc
+!
+      call mqc_nef_join_options(4,coef,accumulate,opDirection,normalOrdered,myCoef,myAcc,&
+        myDir,myOrd)
+      call mqc_nef_join_zscalar(myCoef,zCoef,coefCplx)
+      if(present(list4)) then
+        l4 = list4
+      else
+        allocate(l4(0))
+      end if
+      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),[list1,list2,list3,l4])
+      if(myAcc.and.allocated(NEFR4%Main_R4)) then
+!       the output's axes are authoritative: the factors must fit them
+        ax = NEFR4%Space
+        call mqc_nef_join_fits(ax(1),factors,list1,mqc_nef_join_kinds(factors,list1,kinds1),&
+          'mqc_nef_r4_join (axis 1)')
+        call mqc_nef_join_fits(ax(2),factors,list2,mqc_nef_join_kinds(factors,list2,kinds2),&
+          'mqc_nef_r4_join (axis 2)')
+        call mqc_nef_join_fits(ax(3),factors,list3,mqc_nef_join_kinds(factors,list3,kinds3),&
+          'mqc_nef_r4_join (axis 3)')
+        call mqc_nef_join_fits(ax(4),factors,l4,mqc_nef_join_kinds(factors,l4,kinds4),&
+          'mqc_nef_r4_join (axis 4)')
+      else
+        call mqc_nef_join_axes(factors,[list1,list2,list3,l4],&
+          [size(list1),size(list2),size(list3),size(l4)],&
+          mqc_nef_join_kinds(factors,list1,kinds1)//mqc_nef_join_kinds(factors,list2,kinds2)//&
+          mqc_nef_join_kinds(factors,list3,kinds3)//mqc_nef_join_kinds(factors,l4,kinds4),&
+          myDir,myOrd,ax,msChange1,msChange2,msChange3,msChange4)
+        call NEFR4%init(ax(1),ax(2),ax(3),ax(4))
+      end if
+      ps(1) = mqc_nef_join_pass_axis(factors,list1)
+      ps(2) = mqc_nef_join_pass_axis(factors,list2)
+      ps(3) = mqc_nef_join_pass_axis(factors,list3)
+      ps(4) = mqc_nef_join_pass_axis(factors,l4)
+      allocate(o1(0),o2(0),o3(0),o4(0))
+      if(.not.ps(1)) o1 = mqc_nef_join_order(ax(1))
+      if(.not.ps(2)) o2 = mqc_nef_join_order(ax(2))
+      if(.not.ps(3)) o3 = mqc_nef_join_order(ax(3))
+      if(.not.ps(4)) o4 = mqc_nef_join_order(ax(4))
+      allocate(orb(mqc_nef_join_n_axes(factors)),pPath(2,mqc_nef_join_n_axes(factors)))
+      orb = 0
+      pPath = 0
+!     zero-sector skip: factor tables, then the entry classes of every output-axis sector
+      call mqc_nef_join_prepare_all(factors,cache)
+      allocate(cl1(ax(1)%numSpace(),2),cl2(ax(2)%numSpace(),2),cl3(ax(3)%numSpace(),2),&
+        cl4(ax(4)%numSpace(),2))
+      do k1 = 1, 2
+        do b1 = 1, ax(1)%numSpace()
+          call mqc_nef_join_group(cache,ax(1),b1,k1,list1,o1,ps(1),cl1(b1,k1))
+        end do
+        do b2 = 1, ax(2)%numSpace()
+          call mqc_nef_join_group(cache,ax(2),b2,k1,list2,o2,ps(2),cl2(b2,k1))
+        end do
+        do b3 = 1, ax(3)%numSpace()
+          call mqc_nef_join_group(cache,ax(3),b3,k1,list3,o3,ps(3),cl3(b3,k1))
+        end do
+        do b4 = 1, ax(4)%numSpace()
+          call mqc_nef_join_group(cache,ax(4),b4,k1,l4,o4,ps(4),cl4(b4,k1))
+        end do
+      end do
+      do b1 = 1, ax(1)%numSpace()
+      do b2 = 1, ax(2)%numSpace()
+      do b3 = 1, ax(3)%numSpace()
+      do b4 = 1, ax(4)%numSpace()
+        do k1 = 1, 2
+        do k2 = 1, 2
+        do k3 = 1, 2
+        do k4 = 1, 2
+          do c1 = 1, size(cl1(b1,k1)%start)-1
+          call mqc_nef_join_set_entry(cl1(b1,k1),list1,o1,ps(1),b1,k1,&
+            cl1(b1,k1)%perm(cl1(b1,k1)%start(c1)),orb,pPath)
+          do c2 = 1, size(cl2(b2,k2)%start)-1
+          call mqc_nef_join_set_entry(cl2(b2,k2),list2,o2,ps(2),b2,k2,&
+            cl2(b2,k2)%perm(cl2(b2,k2)%start(c2)),orb,pPath)
+          do c3 = 1, size(cl3(b3,k3)%start)-1
+          call mqc_nef_join_set_entry(cl3(b3,k3),list3,o3,ps(3),b3,k3,&
+            cl3(b3,k3)%perm(cl3(b3,k3)%start(c3)),orb,pPath)
+          do c4 = 1, size(cl4(b4,k4)%start)-1
+            call mqc_nef_join_set_entry(cl4(b4,k4),l4,o4,ps(4),b4,k4,&
+              cl4(b4,k4)%perm(cl4(b4,k4)%start(c4)),orb,pPath)
+            if(.not.mqc_nef_join_maybe(cache,orb,pPath)) cycle
+            do j1 = cl1(b1,k1)%start(c1), cl1(b1,k1)%start(c1+1)-1
+              q1 = cl1(b1,k1)%perm(j1)
+              call mqc_nef_join_set_entry(cl1(b1,k1),list1,o1,ps(1),b1,k1,q1,orb,pPath)
+              do j2 = cl2(b2,k2)%start(c2), cl2(b2,k2)%start(c2+1)-1
+                q2 = cl2(b2,k2)%perm(j2)
+                call mqc_nef_join_set_entry(cl2(b2,k2),list2,o2,ps(2),b2,k2,q2,orb,pPath)
+                do j3 = cl3(b3,k3)%start(c3), cl3(b3,k3)%start(c3+1)-1
+                  q3 = cl3(b3,k3)%perm(j3)
+                  call mqc_nef_join_set_entry(cl3(b3,k3),list3,o3,ps(3),b3,k3,q3,orb,pPath)
+                  do j4 = cl4(b4,k4)%start(c4), cl4(b4,k4)%start(c4+1)-1
+                    q4 = cl4(b4,k4)%perm(j4)
+                    call mqc_nef_join_set_entry(cl4(b4,k4),l4,o4,ps(4),b4,k4,q4,orb,pPath)
+                    zVal = mqc_nef_join_value(factors,cache,orb,pPath,cplx)
+                    if(zVal.eq.(0.0,0.0)) cycle
+                    val = mqc_nef_join_scalar(zCoef*zVal,cplx.or.coefCplx)
+                    s1 = int([1,b1,q1,sgn(k1)],kind=int64)
+                    s2 = int([2,b2,q2,sgn(k2)],kind=int64)
+                    s3 = int([3,b3,q3,sgn(k3)],kind=int64)
+                    s4 = int([4,b4,q4,sgn(k4)],kind=int64)
+                    if(myAcc) val = val + NEFR4%at(s1,s2,s3,s4)
+                    call NEFR4%put(s1,s2,s3,s4,val)
+                  end do
+                end do
+              end do
+            end do
+          end do
+          end do
+          end do
+          end do
+        end do
+        end do
+        end do
+        end do
+      end do
+      end do
+      end do
+      end do
+      end subroutine mqc_nef_r4_join_core
+!
+!
+!     PROCEDURE MQC_NEF_Join_Axis
+!
+!>    \brief <b> MQC_NEF_Join_Axis (private) builds one output axis of a join from its index
+!>    list: free axis of size 1 ([] or [0]), orbital axis (one entry) or unfolded compound
+!>    </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_axis(factors,list,myKinds,opDirection,msChange,ordered) result(axis)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list
+      character(len=*),intent(in)::myKinds,opDirection
+      integer,dimension(:),intent(in)::msChange
+      logical,intent(in)::ordered
+      type(mqc_nef_space)::axis
+      type(mqc_nef_map)::work
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      logical,dimension(:),allocatable::flags
+      character(len=1)::kind
+      integer::j,n
+!
+      n = size(list)
+      if(n.eq.0) then
+        call axis%initFree(1)
+      else if(all(list.eq.0)) then
+        if(n.gt.1) call mqc_error_i('mqc_nef_join_axis: a free axis is [] or [0]',6,'entries',n)
+        call axis%initFree(1)
+      else
+        if(any(list.eq.0)) call mqc_error('mqc_nef_join_axis: 0 mixed with factor axes',6)
+        allocate(heads(n))
+        do j = 1, n
+          call mqc_nef_join_head(mqc_nef_join_factor_axis(factors,list(j)),heads(j),kind)
+        end do
+        allocate(flags(mqc_nef_join_string_factors(heads,myKinds)))
+        flags = ordered
+        call work%init(heads,myKinds,normalOrdered=flags)
+        call axis%init(work,msChange=msChange,opDirection=opDirection)
+      end if
+!
+      end function mqc_nef_join_axis
+!
+!
+!     PROCEDURE MQC_NEF_Join_Factor_Axis
+!
+!>    \brief <b> MQC_NEF_Join_Factor_Axis (private) returns factor axis a: the axes are
+!>    numbered consecutively over the factors (matrix: row, column; R4: axes 1..4) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_factor_axis(factors,a) result(axis)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,intent(in)::a
+      type(mqc_nef_space)::axis
+      integer::f,k
+!
+      call mqc_nef_join_axis_owner(factors,a,f,k)
+      if(associated(factors(f)%r)) then
+        axis = factors(f)%r%getSpace(k)
+      else if(associated(factors(f)%v)) then
+        axis = factors(f)%v%getSpace()
+      else if(k.eq.1) then
+        axis = factors(f)%p%SpaceRow
+      else
+        axis = factors(f)%p%SpaceCol
+      end if
+!
+      end function mqc_nef_join_factor_axis
+!
+!
+!     PROCEDURE MQC_NEF_Join_Axis_Owner
+!
+!>    \brief <b> MQC_NEF_Join_Axis_Owner (private) returns the factor f and its local axis k
+!>    of factor axis a </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_axis_owner(factors,a,f,k)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,intent(in)::a
+      integer,intent(out)::f,k
+      integer::g,offset
+!
+      f = 0
+      k = 0
+      offset = 0
+      do g = 1, size(factors)
+        if(a.gt.offset.and.a.le.offset+mqc_nef_join_rank(factors(g))) then
+          f = g
+          k = a-offset
+          exit
+        end if
+        offset = offset+mqc_nef_join_rank(factors(g))
+      end do
+      if(f.eq.0) call mqc_error_i('mqc_nef_join_axis_owner: factor axis out of range',6,&
+        'axis',a,'axes',offset)
+!
+      end subroutine mqc_nef_join_axis_owner
+!
+!
+!     PROCEDURE MQC_NEF_Join_Rank
+!
+!>    \brief <b> MQC_NEF_Join_Rank (private) returns the number of axes of a join factor
+!>    (4 for an R4, 2 for a matrix, 1 for a vector) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_rank(factor) result(rank)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),intent(in)::factor
+      integer::rank
+!
+      if(associated(factor%r)) then
+        rank = 4
+      else if(associated(factor%v)) then
+        rank = 1
+      else
+        rank = 2
+      end if
+!
+      end function mqc_nef_join_rank
+!
+!
+!     PROCEDURE MQC_NEF_Join_N_Axes
+!
+!>    \brief <b> MQC_NEF_Join_N_Axes (private) returns the total number of factor axes </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_n_axes(factors) result(nAxes)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer::nAxes,f
+!
+      nAxes = 0
+      do f = 1, size(factors)
+        nAxes = nAxes+mqc_nef_join_rank(factors(f))
+      end do
+!
+      end function mqc_nef_join_n_axes
+!
+!
+!     PROCEDURE MQC_NEF_Join_Is_Pass
+!
+!>    \brief <b> MQC_NEF_Join_Is_Pass (private) is true when factor axis a is passed through:
+!>    it is not a one-orbital axis (a string or free axis) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_is_pass(factors,a) result(pass)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,intent(in)::a
+      logical::pass
+      type(mqc_nef_space)::axis
+!
+      pass = .false.
+      if(a.gt.0) then
+        axis = mqc_nef_join_factor_axis(factors,a)
+        pass = axis%getKCre()+axis%getKAnn().ne.1
+      end if
+!
+      end function mqc_nef_join_is_pass
+!
+!
+!     PROCEDURE MQC_NEF_Join_Pass_Axis
+!
+!>    \brief <b> MQC_NEF_Join_Pass_Axis (private) is true when an output axis list is one
+!>    passed-through factor axis; a passed-through axis listed with other entries is an
+!>    error (splitting a string axis is not supported) </b>
+!>
+!>    TODO (b): split a string factor axis into its trailHeads (lookup keyed on orbital
+!>    tuples plus the reordering sign), restricted to the axes that are listed with other
+!>    entries; whole-axis pass-through stays the fast path.
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_pass_axis(factors,list) result(pass)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list
+      logical::pass
+      integer::j
+      logical::anyPass
+!
+      anyPass = .false.
+      do j = 1, size(list)
+        if(mqc_nef_join_is_pass(factors,list(j))) anyPass = .true.
+      end do
+      pass = anyPass.and.size(list).eq.1
+      if(anyPass.and..not.pass) call mqc_error_i('mqc_nef_join_pass_axis: a string factor '//&
+        'axis must fill an output axis alone',6,'entries',size(list))
+!
+      end function mqc_nef_join_pass_axis
+!
+!
+!     PROCEDURE MQC_NEF_Join_Head
+!
+!>    \brief <b> MQC_NEF_Join_Head (private) returns the trailHead of an orbital axis and its
+!>    operator kind ('c' creation side, 'a' annihilation side) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_head(axis,head,kind)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      type(mqc_nef_map_trailhead),intent(out)::head
+      character(len=1),intent(out)::kind
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+!
+      if(axis%getKCre()+axis%getKAnn().ne.1) call mqc_error_i('mqc_nef_join_head: a factor '//&
+        'axis is not an orbital axis',6,'kCre',axis%getKCre(),'kAnn',axis%getKAnn())
+      if(axis%getKCre().eq.1) then
+        heads = axis%getTrailHeads('cre')
+        kind = 'c'
+      else
+        heads = axis%getTrailHeads('ann')
+        kind = 'a'
+      end if
+      head = heads(1)
+!
+      end subroutine mqc_nef_join_head
+!
+!
+!     PROCEDURE MQC_NEF_Join_Order
+!
+!>    \brief <b> MQC_NEF_Join_Order (private) returns the string position of each getMap row
+!>    of an axis (empty for a free axis) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_order(axis) result(ord)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer,dimension(:),allocatable::ord
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+!
+      if(axis%isFree()) then
+        allocate(ord(0))
+      else
+        call mqc_nef_space_blaze_order(axis,heads,ord)
+      end if
+!
+      end function mqc_nef_join_order
+!
+!
+!     PROCEDURE MQC_NEF_Join_Value
+!
+!>    \brief <b> MQC_NEF_Join_Value (private) returns prod_f factor_f(orb(2f-1),orb(2f)) as a
+!>    plain complex number; 0 when an orbital is not stored or a factor block is zero </b>
+!>
+!>    \verbatim
+!>    Factor elements are read from the cache's plain block copy (filled once per block
+!>    load); cplx is .true. when any factor block holds complex elements.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_value(factors,cache,orb,pPath,cplx) result(val)
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      type(mqc_nef_join_cache),dimension(:),intent(inout)::cache
+      integer,dimension(:),intent(in)::orb
+      integer,dimension(:,:),intent(in)::pPath
+      logical,intent(out)::cplx
+      complex(kind=8)::val
+      integer,dimension(3,4)::path
+      integer,dimension(4)::key
+      integer::f,k,o,rank,spin
+      val = (1.0,0.0)
+      cplx = .false.
+      do f = 1, size(factors)
+        if(.not.cache(f)%ready) call mqc_nef_join_prepare(factors,f,cache(f))
+        rank = cache(f)%rank
+        path = 0
+        do k = 1, rank
+          if(cache(f)%pass(k)) then
+            path(1:2,k) = pPath(:,cache(f)%offset+k)
+            path(3,k) = 1
+          else
+            o = orb(cache(f)%offset+k)
+            if(o.ge.lbound(cache(f)%tab(k)%path,2).and.o.le.ubound(cache(f)%tab(k)%path,2)) &
+              path(:,k) = cache(f)%tab(k)%path(:,o)
+          end if
+        end do
+        if(any(path(3,1:rank).eq.0)) then
+          val = (0.0,0.0)
+          exit
+        end if
+        key = 0
+        key(1:rank) = path(1,1:rank)
+        if(any(key.ne.cache(f)%key)) call mqc_nef_join_load(factors(f),key,cache(f))
+        if(cache(f)%zero) then
+          val = (0.0,0.0)
+          exit
+        end if
+        cplx = cplx.or.cache(f)%cplx
+        if(rank.eq.1) then
+          val = real(path(3,1))*val*cache(f)%dat(abs(path(2,1)),1,merge(1,2,path(2,1).gt.0),1)
+        else if(rank.eq.2) then
+          val = real(path(3,1)*path(3,2))*val*cache(f)%dat(abs(path(2,1)),abs(path(2,2)),&
+            merge(1,2,path(2,1).gt.0),merge(1,2,path(2,2).gt.0))
+        else
+          spin = 1
+          do k = 1, 4
+            if(path(2,k).lt.0) spin = spin+2**(4-k)
+          end do
+          val = real(product(path(3,1:4)))*val*cache(f)%dat4(abs(path(2,1)),abs(path(2,2)),&
+            abs(path(2,3)),abs(path(2,4)),spin)
+        end if
+        if(val.eq.(0.0,0.0)) exit
+      end do
+      end function mqc_nef_join_value
+!
+!
+!     PROCEDURE MQC_NEF_Join_Prepare
+!
+!>    \brief <b> MQC_NEF_Join_Prepare (private) sets a factor's rank and axis offset and
+!>    builds the orbital -> path lookup of each of its axes </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_prepare(factors,f,cache)
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,intent(in)::f
+      type(mqc_nef_join_cache),intent(inout)::cache
+      integer::g,k
+      cache%rank = mqc_nef_join_rank(factors(f))
+      cache%offset = 0
+      do g = 1, f-1
+        cache%offset = cache%offset+mqc_nef_join_rank(factors(g))
+      end do
+      do k = 1, cache%rank
+        cache%pass(k) = mqc_nef_join_is_pass(factors,cache%offset+k)
+        if(.not.cache%pass(k)) call mqc_nef_join_table(mqc_nef_join_factor_axis(factors,&
+          cache%offset+k),cache%tab(k)%path)
+      end do
+      cache%ready = .true.
+      end subroutine mqc_nef_join_prepare
+!
+!
+!     PROCEDURE MQC_NEF_Join_Prepare_All
+!
+!>    \brief <b> MQC_NEF_Join_Prepare_All (private) prepares every factor of a join: lookup
+!>    tables (MQC_NEF_Join_Prepare) and zero-sector table (MQC_NEF_Join_NZ_Prepare) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_prepare_all(factors,cache)
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      type(mqc_nef_join_cache),dimension(:),intent(inout)::cache
+      integer::f
+      do f = 1, size(factors)
+        if(.not.cache(f)%ready) call mqc_nef_join_prepare(factors,f,cache(f))
+        call mqc_nef_join_nz_prepare(factors,f,cache(f))
+      end do
+      end subroutine mqc_nef_join_prepare_all
+!
+!
+!     PROCEDURE MQC_NEF_Join_NZ_Prepare
+!
+!>    \brief <b> MQC_NEF_Join_NZ_Prepare (private) builds a factor's zero-sector table </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    cache%nz(i) = .true. when the factor has a nonzero element with every axis k in block
+!>    blk(k) and spin s(k): the block is not zero and its (s(1),...,s(rank)) spin sector holds
+!>    a nonzero value. Every block is read once (MQC_NEF_Join_Load); the cache keeps the last.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_nz_prepare(factors,f,cache)
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,intent(in)::f
+      type(mqc_nef_join_cache),intent(inout)::cache
+      type(mqc_nef_space)::ax
+      integer,dimension(4)::key,s
+      integer::k,rank,iKey,iSpin,i,rest,spin
+      logical::nonZero
+      rank = cache%rank
+      cache%nzBlocks = 1
+      do k = 1, rank
+        ax = mqc_nef_join_factor_axis(factors,cache%offset+k)
+        cache%nzBlocks(k) = max(1,ax%numSpace())
+      end do
+      cache%nzStride = 0
+      cache%nzStride(1) = 1
+      do k = 2, rank
+        cache%nzStride(k) = cache%nzStride(k-1)*2*cache%nzBlocks(k-1)
+      end do
+      if(allocated(cache%nz)) deallocate(cache%nz)
+      allocate(cache%nz(cache%nzStride(rank)*2*cache%nzBlocks(rank)))
+      cache%nz = .false.
+      do iKey = 0, product(cache%nzBlocks(1:rank))-1
+        key = 0
+        rest = iKey
+        do k = 1, rank
+          key(k) = 1+mod(rest,cache%nzBlocks(k))
+          rest = rest/cache%nzBlocks(k)
+        end do
+        call mqc_nef_join_load(factors(f),key,cache)
+        if(cache%zero) cycle
+        do iSpin = 0, 2**rank-1
+          s = 1
+          do k = 1, rank
+            s(k) = 1+ibits(iSpin,k-1,1)
+          end do
+          if(rank.eq.1) then
+            nonZero = any(cache%dat(:,1,s(1),1).ne.(0.0,0.0))
+          else if(rank.eq.2) then
+            nonZero = any(cache%dat(:,:,s(1),s(2)).ne.(0.0,0.0))
+          else
+            spin = 1+8*(s(1)-1)+4*(s(2)-1)+2*(s(3)-1)+(s(4)-1)
+            nonZero = any(cache%dat4(:,:,:,:,spin).ne.(0.0,0.0))
+          end if
+          i = 1
+          do k = 1, rank
+            i = i+((key(k)-1)*2+s(k)-1)*cache%nzStride(k)
+          end do
+          cache%nz(i) = nonZero
+        end do
+      end do
+      end subroutine mqc_nef_join_nz_prepare
+!
+!
+!     PROCEDURE MQC_NEF_Join_Maybe
+!
+!>    \brief <b> MQC_NEF_Join_Maybe (private) is .false. when some factor is zero in the
+!>    block and spin sector the entry (orb, pPath) reaches on each of its axes </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Tests the zero-sector tables only, no element reads: an orbital absent from a factor
+!>    axis, or a zero (block, spin) sector of any factor, makes the product zero for every
+!>    entry of the same classes (MQC_NEF_Join_Group).
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_maybe(cache,orb,pPath) result(nonZero)
+      implicit none
+      type(mqc_nef_join_cache),dimension(:),intent(in)::cache
+      integer,dimension(:),intent(in)::orb
+      integer,dimension(:,:),intent(in)::pPath
+      logical::nonZero
+      integer::f,k,i,o,blk,sp
+      nonZero = .true.
+      do f = 1, size(cache)
+        i = 1
+        do k = 1, cache(f)%rank
+          blk = 0
+          sp = 1
+          if(cache(f)%pass(k)) then
+            blk = pPath(1,cache(f)%offset+k)
+            sp = merge(1,2,pPath(2,cache(f)%offset+k).gt.0)
+          else
+            o = orb(cache(f)%offset+k)
+            if(o.ge.lbound(cache(f)%tab(k)%path,2).and.o.le.ubound(cache(f)%tab(k)%path,2)) then
+              if(cache(f)%tab(k)%path(3,o).ne.0) then
+                blk = cache(f)%tab(k)%path(1,o)
+                sp = merge(1,2,cache(f)%tab(k)%path(2,o).gt.0)
+              end if
+            end if
+          end if
+          if(blk.eq.0) then
+            nonZero = .false.
+            exit
+          end if
+          i = i+((blk-1)*2+sp-1)*cache(f)%nzStride(k)
+        end do
+        if(nonZero) nonZero = cache(f)%nz(i)
+        if(.not.nonZero) exit
+      end do
+      end function mqc_nef_join_maybe
+!
+!
+!     PROCEDURE MQC_NEF_Join_Group
+!
+!>    \brief <b> MQC_NEF_Join_Group (private) groups the entries of one output-axis sector
+!>    by the factor block and spin of each of their orbitals </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    Entry q of sector (b, k) carries orbital idx(i,q) on join axis list(ord(i)); its code is
+!>    the (block, spin) of that orbital on the owning factor axis, 0 when absent, packed over
+!>    i. Entries are sorted by code and each run is one class. A pass-through axis (one fixed
+!>    block and spin per sector) or an axis with no orbitals is one class.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_group(cache,axis,b,k,list,ord,pass,cls)
+      implicit none
+      type(mqc_nef_join_cache),dimension(:),intent(in)::cache
+      type(mqc_nef_space),intent(in)::axis
+      integer,intent(in)::b,k
+      integer,dimension(:),intent(in)::list,ord
+      logical,intent(in)::pass
+      type(mqc_nef_join_classes),intent(out)::cls
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      integer,dimension(:),allocatable::code,owner,local,start
+      integer::n,q,i,f,a,o,radix,comp,nClass
+      n = axis%storedSize(b,sl(k))
+      allocate(cls%perm(n))
+      cls%perm = [(q,q=1,n)]
+      if(n.eq.0) then
+        cls%start = [1]
+      else if(pass.or.size(ord).eq.0) then
+        cls%start = [1,n+1]
+      else
+        cls%idx = axis%getMap(b,sl(k))
+        allocate(owner(size(ord)),local(size(ord)))
+        owner = 0
+        local = 0
+        radix = 1
+        do i = 1, size(ord)
+          a = list(ord(i))
+          do f = 1, size(cache)
+            if(a.gt.cache(f)%offset.and.a.le.cache(f)%offset+cache(f)%rank) then
+              owner(i) = f
+              local(i) = a-cache(f)%offset
+            end if
+          end do
+          radix = max(radix,2*cache(owner(i))%nzBlocks(local(i))+1)
+        end do
+        allocate(code(n))
+        do q = 1, n
+          code(q) = 0
+          do i = size(ord), 1, -1
+            f = owner(i)
+            o = cls%idx(i,q)
+            comp = 0
+            if(o.ge.lbound(cache(f)%tab(local(i))%path,2).and.&
+              o.le.ubound(cache(f)%tab(local(i))%path,2)) then
+              if(cache(f)%tab(local(i))%path(3,o).ne.0) comp = &
+                (cache(f)%tab(local(i))%path(1,o)-1)*2+&
+                merge(1,2,cache(f)%tab(local(i))%path(2,o).gt.0)
+            end if
+            code(q) = code(q)*radix+comp
+          end do
+        end do
+        call mqc_nef_join_sort_by(code,cls%perm)
+        allocate(start(n+1))
+        nClass = 0
+        do q = 1, n
+          if(q.eq.1) then
+            nClass = 1
+            start(1) = 1
+          else if(code(cls%perm(q)).ne.code(cls%perm(q-1))) then
+            nClass = nClass+1
+            start(nClass) = q
+          end if
+        end do
+        start(nClass+1) = n+1
+        cls%start = start(1:nClass+1)
+      end if
+      end subroutine mqc_nef_join_group
+!
+!
+!     PROCEDURE MQC_NEF_Join_Set_Entry
+!
+!>    \brief <b> MQC_NEF_Join_Set_Entry (private) writes output entry q of sector (b, k) of
+!>    one output axis into the join's orbital (orb) or pass-through (pPath) indices </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_set_entry(cls,list,ord,pass,b,k,q,orb,pPath)
+      implicit none
+      type(mqc_nef_join_classes),intent(in)::cls
+      integer,dimension(:),intent(in)::list,ord
+      logical,intent(in)::pass
+      integer,intent(in)::b,k,q
+      integer,dimension(:),intent(inout)::orb
+      integer,dimension(:,:),intent(inout)::pPath
+      if(pass) then
+        pPath(:,list(1)) = [b,merge(q,-q,k.eq.1)]
+      else if(size(ord).gt.0) then
+        orb(list(ord)) = cls%idx(:,q)
+      end if
+      end subroutine mqc_nef_join_set_entry
+!
+!
+!     PROCEDURE MQC_NEF_Join_Sort_By
+!
+!>    \brief <b> MQC_NEF_Join_Sort_By (private) sorts perm by code(perm) (Shell sort) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_sort_by(code,perm)
+      implicit none
+      integer,dimension(:),intent(in)::code
+      integer,dimension(:),intent(inout)::perm
+      integer::gap,i,j,p
+      gap = 1
+      do while(gap.lt.size(perm)/3)
+        gap = 3*gap+1
+      end do
+      do while(gap.gt.0)
+        do i = gap+1, size(perm)
+          p = perm(i)
+          j = i
+          do while(j.gt.gap)
+            if(code(perm(j-gap)).le.code(p)) exit
+            perm(j) = perm(j-gap)
+            j = j-gap
+          end do
+          perm(j) = p
+        end do
+        gap = gap/3
+      end do
+      end subroutine mqc_nef_join_sort_by
+!
+!
+!     PROCEDURE MQC_NEF_Join_Load
+!
+!>    \brief <b> MQC_NEF_Join_Load (private) loads block key of a join factor into the
+!>    cache, with a plain complex copy of its spin sub-blocks (matrix 4, R4 16) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_load(factor,key,cache)
+      implicit none
+      type(mqc_nef_matrix_pointer),intent(in)::factor
+      integer,dimension(4),intent(in)::key
+      type(mqc_nef_join_cache),intent(inout)::cache
+      character(len=1),dimension(2),parameter::sl = ['a','b']
+      integer,dimension(2),parameter::sgn = [1,-1]
+      integer,dimension(4,2)::nAx
+      type(mqc_nef_space)::ax
+      type(mqc_scf_integral)::blk
+      type(mqc_scf_eigenvalues)::blkV
+      type(mqc_scalar)::el
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      integer::kr,kc,i,j,k,l,s1,s2,s3,s4,spin
+      cache%key = key
+      cache%cplx = .false.
+      if(associated(factor%v)) then
+        cache%zero = factor%v%isBlockZero(key(1))
+        if(.not.cache%zero) then
+          blkV = factor%v%iat(key(1))
+          ax = factor%v%getSpace()
+          do kr = 1, 2
+            nAx(1,kr) = ax%storedSize(key(1),sl(kr))
+          end do
+          if(allocated(cache%dat)) deallocate(cache%dat)
+          allocate(cache%dat(max(1,maxval(nAx(1,:))),1,2,1))
+          cache%dat = (0.0,0.0)
+          do kr = 1, 2
+            do i = 1, nAx(1,kr)
+              el = blkV%at(i,trim(spinName(kr)))
+              if(el%Data_Type.eq.'Complex') then
+                cache%dat(i,1,kr,1) = el%cval()
+                cache%cplx = .true.
+              else
+                cache%dat(i,1,kr,1) = cmplx(el%rval(),0.0,kind=8)
+              end if
+            end do
+          end do
+        end if
+      else if(associated(factor%r)) then
+        cache%zero = factor%r%isBlockZero(key(1),key(2),key(3),key(4))
+        if(.not.cache%zero) then
+          do k = 1, 4
+            ax = factor%r%getSpace(k)
+            do kr = 1, 2
+              nAx(k,kr) = ax%storedSize(key(k),sl(kr))
+            end do
+          end do
+          if(allocated(cache%dat4)) deallocate(cache%dat4)
+          allocate(cache%dat4(max(1,maxval(nAx(1,:))),max(1,maxval(nAx(2,:))),&
+            max(1,maxval(nAx(3,:))),max(1,maxval(nAx(4,:))),16))
+          cache%dat4 = (0.0,0.0)
+          do s1 = 1, 2
+          do s2 = 1, 2
+          do s3 = 1, 2
+          do s4 = 1, 2
+            spin = 1+8*(s1-1)+4*(s2-1)+2*(s3-1)+(s4-1)
+            do l = 1, nAx(4,s4)
+            do k = 1, nAx(3,s3)
+            do j = 1, nAx(2,s2)
+            do i = 1, nAx(1,s1)
+              el = factor%r%at([1,key(1),i,sgn(s1)],[2,key(2),j,sgn(s2)],&
+                [3,key(3),k,sgn(s3)],[4,key(4),l,sgn(s4)])
+              if(el%Data_Type.eq.'Complex') then
+                cache%dat4(i,j,k,l,spin) = el%cval()
+                cache%cplx = .true.
+              else
+                cache%dat4(i,j,k,l,spin) = cmplx(el%rval(),0.0,kind=8)
+              end if
+            end do
+            end do
+            end do
+            end do
+          end do
+          end do
+          end do
+          end do
+        end if
+      else
+        cache%zero = factor%p%isBlockZero(key(1),key(2))
+        if(.not.cache%zero) then
+          blk = factor%p%iat(key(1),key(2))
+          do kr = 1, 2
+            nAx(1,kr) = factor%p%SpaceRow%storedSize(key(1),sl(kr))
+            nAx(2,kr) = factor%p%SpaceCol%storedSize(key(2),sl(kr))
+          end do
+          if(allocated(cache%dat)) deallocate(cache%dat)
+          allocate(cache%dat(max(1,maxval(nAx(1,:))),max(1,maxval(nAx(2,:))),2,2))
+          cache%dat = (0.0,0.0)
+          do kr = 1, 2
+            do kc = 1, 2
+              do j = 1, nAx(2,kc)
+                do i = 1, nAx(1,kr)
+                  el = blk%at(i,j,trim(mqc_nef_spin_block(sgn(kr),sgn(kc))))
+                  if(el%Data_Type.eq.'Complex') then
+                    cache%dat(i,j,kr,kc) = el%cval()
+                    cache%cplx = .true.
+                  else
+                    cache%dat(i,j,kr,kc) = cmplx(el%rval(),0.0,kind=8)
+                  end if
+                end do
+              end do
+            end do
+          end do
+        end if
+      end if
+      end subroutine mqc_nef_join_load
+!
+!
+!     PROCEDURE MQC_NEF_Join_Table
+!
+!>    \brief <b> MQC_NEF_Join_Table builds the orbital -> path lookup of a
+!>    one-index factor axis</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    table(:,orb) = axis%getPath for the signed orbital id orb (+alpha /
+!>    -beta) of the axis' trailHead; 0 for ids not on the axis. Built once
+!>    per factor and join call, it replaces the per-entry trailHead copy and
+!>    search of MQC_NEF_Join_Locate (same paths).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] axis
+!>    \verbatim
+!>          axis is type(mqc_nef_space)
+!>          One-index (orbital) axis of a join factor.
+!>    \endverbatim
+!>
+!>    \param[out] table
+!>    \verbatim
+!>          table is integer, dimension(:,:), allocatable
+!>          Paths by signed orbital id, shape (3,-maxOrb:maxOrb).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_table(axis,table)
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer,dimension(:,:),allocatable,intent(out)::table
+      type(mqc_nef_map_trailhead)::head
+      character(len=1)::kind
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      integer,dimension(2),parameter::spinSign = [1,-1]
+      integer::k,i,s,o,maxOrb
+      call mqc_nef_join_head(axis,head,kind)
+      maxOrb = 0
+      do k = 1, size(head%orbitalMap)
+        do s = 1, 2
+          do i = 1, head%orbitalMap(k)%blockSize(trim(spinName(s)))
+            o = head%orbitalMap(k)%at(i,trim(spinName(s)))
+            maxOrb = max(maxOrb,o)
+          end do
+        end do
+      end do
+      allocate(table(3,-maxOrb:maxOrb))
+      table = 0
+      do k = 1, size(head%orbitalMap)
+        do s = 1, 2
+          do i = 1, head%orbitalMap(k)%blockSize(trim(spinName(s)))
+            o = head%orbitalMap(k)%at(i,trim(spinName(s)))
+            table(:,spinSign(s)*o) = axis%getPath([k],[spinSign(s)*i])
+          end do
+        end do
+      end do
+      end subroutine mqc_nef_join_table
+!
+!
+!     PROCEDURE MQC_NEF_Join_Locate
+!
+!>    \brief <b> MQC_NEF_Join_Locate (private) returns getPath of one orbital on a factor
+!>    axis </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_locate(axis,orb) result(path)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      integer,intent(in)::orb
+      integer,dimension(3)::path
+      type(mqc_nef_map_trailhead)::head
+      character(len=1)::kind
+      integer::sp,ps
+      logical::found
+!
+      call mqc_nef_join_head(axis,head,kind)
+      call mqc_nef_head_locate(head,orb,sp,ps,found)
+      if(found) then
+        path = axis%getPath([sp],[ps])
+      else
+!       orbital outside the factor's (e.g. sliced) head: zero factor
+        path = 0
+      end if
+!
+      end function mqc_nef_join_locate
+!
+!
+!     PROCEDURE MQC_NEF_Join_Check
+!
+!>    \brief <b> MQC_NEF_Join_Check (private) stops unless every factor axis 1..2n appears in
+!>    exactly one list (0 = free-axis marker, skipped) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_check(nAxes,entries)
+!
+      implicit none
+      integer,intent(in)::nAxes
+      integer,dimension(:),intent(in)::entries
+      integer,dimension(:),allocatable::seen
+      integer::i
+!
+      allocate(seen(nAxes))
+      seen = 0
+      do i = 1, size(entries)
+        if(entries(i).eq.0) cycle
+        if(entries(i).lt.1.or.entries(i).gt.nAxes) call mqc_error_i('mqc_nef_join_check: '//&
+          'factor axis out of range',6,'axis',entries(i),'nAxes',nAxes)
+        seen(entries(i)) = seen(entries(i)) + 1
+      end do
+      do i = 1, nAxes
+        if(seen(i).ne.1) call mqc_error_i('mqc_nef_join_check: each factor axis must appear '//&
+          'in exactly one list',6,'axis',i,'times',seen(i))
+      end do
+!
+      end subroutine mqc_nef_join_check
+!
+!
+!     PROCEDURE MQC_NEF_Join_String_Factors
+!
+!>    \brief <b> MQC_NEF_Join_String_Factors (private) counts the string factors of an
+!>    operator string: a run of creations then annihilations, cut at 'a'->'c' or at a basis
+!>    change (the rule of MQC_NEF_Space_Reflag) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_string_factors(heads,kinds) result(nFactor)
+!
+      implicit none
+      type(mqc_nef_map_trailhead),dimension(:),intent(in)::heads
+      character(len=*),intent(in)::kinds
+      integer::nFactor,i
+!
+      nFactor = 1
+      do i = 2, len(kinds)
+        if((kinds(i:i).eq.'c'.and.kinds(i-1:i-1).eq.'a').or.&
+          heads(i)%basisRep.ne.heads(i-1)%basisRep) nFactor = nFactor + 1
+      end do
+!
+      end function mqc_nef_join_string_factors
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Join_VM
+!
+!>    \brief <b> MQC_NEF_Matrix_Join_VM writes (or adds) the outer product of a NEF_Vector and a
+!>    two-index NEF_Matrix factor into a NEF_Matrix: row axis = the vector's axis, column axis
+!>    built from the factor's axes by list2 </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    out(row entry, column entry) = coef * vec(row entry) * mat(column orbitals) (+ out with
+!>    accumulate). The vector's axis (e.g. a normal-ordered double) is kept as it is, so its
+!>    entries are read directly. list2 numbers the factor's axes (1 row, 2 column) in operator
+!>    string order; kinds2, msChange2 and normalOrdered(2) as in MQC_NEF_Matrix_Join_Core
+!>    (normalOrdered(1) is ignored: the row axis is the vector's). opDirection(2) sets the
+!>    column axis direction.
+!>
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_vm(NEFMat,vec,mat,list2,kinds2,coef,accumulate,&
+        opDirection,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_vector),intent(in),target::vec
+      type(mqc_nef_matrix),intent(in),target::mat
+      integer,dimension(:),intent(in)::list2
+      character(len=*),intent(in),optional::kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+!     the vector is a one-axis factor whose (string) axis passes through to the output rows
+      if(any(list2.eq.0).or.size(list2).eq.0) call mqc_error('mqc_nef_matrix_join_vm: list2 '//&
+        'must name the factor axes',6)
+      fp(1)%v => vec
+      fp(2)%p => mat
+      call mqc_nef_matrix_join_core(NEFMat,fp,[1],list2+1,kinds2=kinds2,coef=coef,&
+        accumulate=accumulate,opDirection=opDirection,msChange2=msChange2,&
+        normalOrdered=normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_vm
+!
+!
+!     PROCEDURE MQC_NEF_String_Space
+!
+!>    \brief <b> MQC_NEF_String_Space builds the compound axis of an operator string whose every
+!>    operator runs over one orbital axis, e.g. a double u+ p+ q v ('ccaa') or a single m+ n
+!>    ('ca') over the natural orbitals </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The trailHead of the orbital axis is used for every operator; the Map is the string
+!>    (MQC_NEF_Map_Init_String) with every factor normal-ordered (default) or unfolded.
+!>    msChange (mixed strings only): default every 2*dMs the string can take, -n..n step 2 for
+!>    n operators. This is the axis join() builds for the same string from factors on that
+!>    orbital axis, so caller-fixed outputs (bd, bdk1, ...) share one D and one S axis.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] axis
+!>    \verbatim
+!>        axis is Type(MQC_NEF_Space)
+!>        An orbital axis (one operator).
+!>    \endverbatim
+!>
+!>    \param[in] kinds
+!>    \verbatim
+!>        kinds is Character(Len=*)
+!>        'c'/'a' per operator, in string order.
+!>    \endverbatim
+!>
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs (mixed strings). Default: all.
+!>    \endverbatim
+!>
+!>    \param[in] normalOrdered
+!>    \verbatim
+!>        normalOrdered is Logical,Optional
+!>        .true. (default): normal-ordered factors; .false.: unfolded.
+!>    \endverbatim
+!>
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_string_space(axis,kinds,msChange,normalOrdered,opDirection) &
+        result(outSpace)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      character(len=*),intent(in)::kinds
+      integer,dimension(:),intent(in),optional::msChange
+      logical,intent(in),optional::normalOrdered
+      character(len=*),intent(in),optional::opDirection
+      type(mqc_nef_space)::outSpace
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      type(mqc_nef_map)::work
+      logical,dimension(:),allocatable::flags
+      integer,dimension(:),allocatable::ms
+      character(len=len(kinds))::myKinds
+      character(len=3)::myDir
+      character(len=1)::kind
+      integer::j,n,m
+!
+      n = len_trim(kinds)
+      if(n.eq.0) call mqc_error('mqc_nef_string_space: empty kinds',6)
+      call string_change_case(trim(kinds),'l',myKinds)
+      if(verify(myKinds(1:n),'ca').ne.0) call mqc_error_a('mqc_nef_string_space: kinds are c '//&
+        'or a',6,'kinds',kinds)
+      allocate(heads(n))
+      do j = 1, n
+        call mqc_nef_join_head(axis,heads(j),kind)
+      end do
+      allocate(flags(mqc_nef_join_string_factors(heads,myKinds(1:n))))
+      flags = .true.
+      if(present(normalOrdered)) flags = normalOrdered
+      if(present(msChange)) then
+        ms = msChange
+      else
+        ms = [(m, m = -n, n, 2)]
+      end if
+      myDir = 'ket'
+      if(present(opDirection)) call string_change_case(trim(opDirection),'l',myDir)
+      call work%init(heads,myKinds(1:n),normalOrdered=flags)
+      call outSpace%init(work,msChange=ms,opDirection=myDir)
+!
+      end function mqc_nef_string_space
+!
+!
+!     PROCEDURE MQC_NEF_Join_Fits
+!
+!>    \brief <b> MQC_NEF_Join_Fits (private) checks that a join list fits an existing output
+!>    axis: same operator kinds in string order, and every orbital of each factor axis inside
+!>    the output's trailHead for that operator, in the same basis; a free list needs a free
+!>    axis </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_fits(outAxis,factors,list,myKinds,caller)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::outAxis
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list
+      character(len=*),intent(in)::myKinds,caller
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::outHeads
+      type(mqc_nef_map_trailhead)::head
+      character(len=:),allocatable::outKinds
+      character(len=5),dimension(2),parameter::spinName = ['alpha','beta ']
+      integer,dimension(2),parameter::sgn = [1,-1]
+      character(len=1)::kind
+      integer::j,k,s,i,o,sp,ps
+      logical::found
+!
+      if(mqc_nef_join_pass_axis(factors,list)) then
+        if(.not.outAxis%isEqual(mqc_nef_join_factor_axis(factors,list(1)))) call mqc_error_a(&
+          'mqc_nef_join_fits: a passed-through factor axis is not the output axis',6,'caller',&
+          caller)
+      else if(size(list).eq.0.or.all(list.eq.0)) then
+        if(.not.outAxis%isFree()) call mqc_error_a('mqc_nef_join_fits: a free list needs a '//&
+          'free output axis',6,'caller',caller)
+      else
+        if(outAxis%isFree().or.allocated(outAxis%copyOf)) call mqc_error_a('mqc_nef_join_fits: '//&
+          'the output axis is free or copied',6,'caller',caller)
+        outHeads = mqc_nef_space_string_heads(outAxis%Map)
+        outKinds = outAxis%Map%getKinds()
+        if(size(outHeads).ne.size(list).or.outKinds.ne.myKinds) call mqc_error_a(&
+          'mqc_nef_join_fits: the list does not fit the output axis (kinds)',6,'caller',caller,&
+          'output kinds',outKinds,'list kinds',myKinds)
+        do j = 1, size(list)
+          call mqc_nef_join_head(mqc_nef_join_factor_axis(factors,list(j)),head,kind)
+          if(head%basisRep.ne.outHeads(j)%basisRep) call mqc_error_a('mqc_nef_join_fits: '//&
+            'factor and output orbitals in different bases',6,'caller',caller)
+          do k = 1, size(head%orbitalMap)
+            do s = 1, 2
+              do i = 1, head%orbitalMap(k)%blockSize(trim(spinName(s)))
+                o = head%orbitalMap(k)%at(i,trim(spinName(s)))
+                call mqc_nef_head_locate(outHeads(j),sgn(s)*o,sp,ps,found)
+                if(.not.found) call mqc_error_i('mqc_nef_join_fits: a factor orbital is not '//&
+                  'in the output axis',6,'entry',j,'orbital (+alpha/-beta)',sgn(s)*o)
+              end do
+            end do
+          end do
+        end do
+      end if
+!
+      end subroutine mqc_nef_join_fits
+!
+!
+!     PROCEDURE MQC_NEF_Join_Kinds
+!
+!>    \brief <b> MQC_NEF_Join_Kinds (private) returns the operator kind ('c'/'a') of every
+!>    entry of a join list: read from the side of its factor axis, or from kinds; ' ' for a
+!>    free entry (0) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_kinds(factors,list,kinds) result(myKinds)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list
+      character(len=*),intent(in),optional::kinds
+      character(len=size(list))::myKinds
+      type(mqc_nef_map_trailhead)::head
+      integer::j
+!
+      myKinds = repeat(' ',size(list))
+      do j = 1, size(list)
+        if(mqc_nef_join_is_pass(factors,list(j))) then
+          myKinds(j:j) = 'p'
+        else if(list(j).ne.0) then
+          call mqc_nef_join_head(mqc_nef_join_factor_axis(factors,list(j)),head,myKinds(j:j))
+        end if
+      end do
+      if(present(kinds)) then
+        if(len_trim(kinds).ne.size(list)) call mqc_error_i('mqc_nef_join_kinds: kinds needs '//&
+          'one character per entry',6,'len(kinds)',len_trim(kinds),'entries',size(list))
+        do j = 1, size(list)
+          if(myKinds(j:j).ne.'p') call string_change_case(kinds(j:j),'l',myKinds(j:j))
+        end do
+        if(verify(myKinds,'cap').ne.0) call mqc_error_a('mqc_nef_join_kinds: kinds are c or a',&
+          6,'kinds',kinds)
+      end if
+!
+      end function mqc_nef_join_kinds
+!
+!
+!     PROCEDURE MQC_NEF_Join_Axes
+!
+!>    \brief <b> MQC_NEF_Join_Axes (private) builds the output axes of a join: the lists are
+!>    packed in entries (counts(k) entries for axis k); msChange per axis: msChangeK, else
+!>    the maximal reachable set; ordered(k): normal-ordered string factors; missing axes free
+!>    of size 1 </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_axes(factors,entries,counts,kinds,dirs,ordered,ax,msChange1,&
+        msChange2,msChange3,msChange4)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::entries,counts
+      character(len=*),intent(in)::kinds
+      character(len=3),dimension(4),intent(in)::dirs
+      logical,dimension(4),intent(in)::ordered
+      type(mqc_nef_space),dimension(4),intent(out)::ax
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      logical,dimension(-8:8,4)::msSets
+      integer,dimension(:),allocatable::entryAxis,ms
+      integer,dimension(17)::msRange
+      integer::k,first,last,m
+!
+      allocate(entryAxis(size(entries)))
+      last = 0
+      do k = 1, size(counts)
+        entryAxis(last+1:last+counts(k)) = k
+        last = last + counts(k)
+      end do
+      call mqc_nef_join_ms_sets(factors,entries,entryAxis,kinds,msSets)
+      msRange = [(m, m = -8, 8)]
+      last = 0
+      do k = 1, 4
+        if(k.le.size(counts)) then
+          first = last + 1
+          last = last + counts(k)
+          ms = pack(msRange,msSets(:,k))
+          select case(k)
+          case(1)
+            if(present(msChange1)) ms = msChange1
+          case(2)
+            if(present(msChange2)) ms = msChange2
+          case(3)
+            if(present(msChange3)) ms = msChange3
+          case(4)
+            if(present(msChange4)) ms = msChange4
+          end select
+          if(mqc_nef_join_pass_axis(factors,entries(first:last))) then
+!           a passed-through factor axis is the output axis as it is
+            ax(k) = mqc_nef_join_factor_axis(factors,entries(first))
+          else
+            ax(k) = mqc_nef_join_axis(factors,entries(first:last),kinds(first:last),dirs(k),ms,&
+              ordered(k))
+          end if
+        else
+          call ax(k)%initFree(1)
+        end if
+      end do
+!
+      end subroutine mqc_nef_join_axes
+!
+!
+!     PROCEDURE MQC_NEF_Join_Ms_Sets
+!
+!>    \brief <b> MQC_NEF_Join_Ms_Sets (private) collects, per output axis, every 2*dMs the
+!>    axis takes over the spin blocks of the factors (creation +spin, annihilation -spin,
+!>    alpha +1, beta -1) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_ms_sets(factors,entries,entryAxis,kinds,msSets)
+      implicit none
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::entries,entryAxis
+      character(len=*),intent(in)::kinds
+      logical,dimension(-8:8,4),intent(out)::msSets
+      logical,dimension(16,size(factors))::allowed
+      integer,dimension(size(factors))::base,radix
+      integer,dimension(4)::ms
+      integer::f,c,d,e,a,k,spin,nComb
+      logical::ok
+      nComb = 1
+      do f = 1, size(factors)
+        base(f) = 2**mqc_nef_join_rank(factors(f))
+        radix(f) = nComb
+        nComb = nComb*base(f)
+        allowed(:,f) = .false.
+        if(associated(factors(f)%r).or.associated(factors(f)%v)) then
+!         R4 or vector factor: every spin combination (a superset of its nonzero sectors)
+          allowed(:,f) = .true.
+        else
+          allowed(1:4,f) = mqc_nef_join_spin_pairs(factors(f))
+        end if
+      end do
+      msSets = .false.
+      do c = 0, nComb-1
+        ok = .true.
+        do f = 1, size(factors)
+          if(.not.allowed(mod(c/radix(f),base(f))+1,f)) ok = .false.
+        end do
+        if(.not.ok) cycle
+        ms = 0
+        do e = 1, size(entries)
+          a = entries(e)
+          if(a.eq.0.or.kinds(e:e).eq.'p') cycle
+          call mqc_nef_join_axis_owner(factors,a,f,k)
+          d = mod(c/radix(f),base(f))
+          spin = merge(1,-1,mod(d/2**(mqc_nef_join_rank(factors(f))-k),2).eq.0)
+          if(kinds(e:e).eq.'c') then
+            ms(entryAxis(e)) = ms(entryAxis(e)) + spin
+          else
+            ms(entryAxis(e)) = ms(entryAxis(e)) - spin
+          end if
+        end do
+        do a = 1, 4
+          msSets(ms(a),a) = .true.
+        end do
+      end do
+      end subroutine mqc_nef_join_ms_sets
+!
+!
+!     PROCEDURE MQC_NEF_Join_Spin_Pairs
+!
+!>    \brief <b> MQC_NEF_Join_Spin_Pairs (private) returns the spin blocks (aa, ab, ba, bb) a
+!>    factor can hold: aa and bb for 'space'/'spin' blocks, all four for 'general'; all four
+!>    for a zero factor (its products vanish anyway) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_spin_pairs(factor) result(allowed)
+!
+      implicit none
+      type(mqc_nef_matrix_pointer),intent(in)::factor
+      logical,dimension(4)::allowed
+      type(mqc_scf_integral)::blk
+      integer::br,bc
+!
+      allowed = .false.
+      do br = 1, factor%p%SpaceRow%numSpace()
+        do bc = 1, factor%p%SpaceCol%numSpace()
+          if(factor%p%isBlockZero(br,bc)) cycle
+          blk = factor%p%iat(br,bc)
+          allowed(1) = .true.
+          allowed(4) = .true.
+          if(blk%type().eq.'general') allowed(2:3) = .true.
+        end do
+      end do
+      if(.not.any(allowed)) allowed = .true.
+!
+      end function mqc_nef_join_spin_pairs
+!
+!
+!     PROCEDURE MQC_NEF_Join_ZScalar
+!
+!>    \brief <b> MQC_NEF_Join_ZScalar (private) returns an mqc_scalar as a plain complex
+!>    number and whether it is complex </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_zscalar(sc,z,cplx)
+      implicit none
+      type(mqc_scalar),intent(in)::sc
+      complex(kind=8),intent(out)::z
+      logical,intent(out)::cplx
+      cplx = sc%Data_Type.eq.'Complex'
+      if(cplx) then
+        z = sc%cval()
+      else
+        z = cmplx(sc%rval(),0.0,kind=8)
+      end if
+      end subroutine mqc_nef_join_zscalar
+!
+!
+!     PROCEDURE MQC_NEF_Join_Scalar
+!
+!>    \brief <b> MQC_NEF_Join_Scalar (private) returns a plain complex number as an
+!>    mqc_scalar: complex when cplx, else its real part </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_scalar(z,cplx) result(sc)
+      implicit none
+      complex(kind=8),intent(in)::z
+      logical,intent(in)::cplx
+      type(mqc_scalar)::sc
+      if(cplx) then
+        sc = z
+      else
+        sc = real(z)
+      end if
+      end function mqc_nef_join_scalar
+!
+!
+!     PROCEDURE MQC_NEF_Join_Options
+!
+!>    \brief <b> MQC_NEF_Join_Options (private) sets the defaults of coef, accumulate and
+!>    opDirection (one direction per output axis, missing entries 'ket') </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_options(nAxes,coef,accumulate,opDirection,normalOrdered,myCoef,&
+        myAcc,myDir,myOrd)
+!
+      implicit none
+      integer,intent(in)::nAxes
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_scalar),intent(out)::myCoef
+      logical,intent(out)::myAcc
+      character(len=3),dimension(4),intent(out)::myDir
+      logical,dimension(4),intent(out)::myOrd
+      integer::i
+!
+      myCoef = 1.0
+      if(present(coef)) myCoef = coef
+      myAcc = .false.
+      if(present(accumulate)) myAcc = accumulate
+      myDir = 'ket'
+      if(present(opDirection)) then
+        if(size(opDirection).gt.nAxes) call mqc_error_i('mqc_nef_join: more opDirection '//&
+          'entries than output axes',6,'entries',size(opDirection),'axes',nAxes)
+        do i = 1, size(opDirection)
+          call string_change_case(trim(opDirection(i)),'l',myDir(i))
+        end do
+      end if
+      myOrd = .false.
+      if(present(normalOrdered)) then
+        if(size(normalOrdered).gt.nAxes) call mqc_error_i('mqc_nef_join: more normalOrdered '//&
+          'entries than output axes',6,'entries',size(normalOrdered),'axes',nAxes)
+        myOrd(1:size(normalOrdered)) = normalOrdered
+      end if
+!
+      end subroutine mqc_nef_join_options
+!
+!
+!     PROCEDURE MQC_NEF_VECTOR_JOIN_1
+!
+!>    \brief <b> mqc_nef_vector_join_1: join with 1 factor(s), passed by pointer to mqc_nef_vector_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_join_1(NEFV,f1,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_vector),intent(inout)::NEFV
+      type(mqc_nef_matrix),intent(in),target::f1
+      integer,dimension(:),intent(in)::list1
+      character(len=*),intent(in),optional::kinds1
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(1)::fp
+!
+      fp(1)%p => f1
+      call mqc_nef_vector_join_core(NEFV,fp,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      end subroutine mqc_nef_vector_join_1
+!
+!
+!     PROCEDURE MQC_NEF_Vector_Join_R
+!
+!>    \brief <b> MQC_NEF_Vector_Join_R builds an NEF_Vector from one R4 factor </b>
+!>
+!>    \verbatim
+!>    Factor axes: an R4 factor has axes 1..4, a matrix row and column, numbered
+!>    consecutively over the factors (axes 1-4). Other
+!>    arguments as the matrix join (mqc_nef_matrix_join_core).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_join_r(NEFV,r1,list1,kinds1,coef,accumulate,opDirection,msChange1,&
+        normalOrdered)
+!
+      implicit none
+      class(mqc_nef_vector),intent(inout)::NEFV
+      type(mqc_nef_r4),intent(in),target::r1
+      integer,dimension(:),intent(in)::list1
+      character(len=*),intent(in),optional::kinds1
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(1)::fp
+!
+      fp(1)%r => r1
+      call mqc_nef_vector_join_core(NEFV,fp,list1,kinds1,coef,accumulate,opDirection,msChange1,&
+        normalOrdered)
+!
+      end subroutine mqc_nef_vector_join_r
+!
+!
+!     PROCEDURE MQC_NEF_VECTOR_JOIN_2
+!
+!>    \brief <b> mqc_nef_vector_join_2: join with 2 factor(s), passed by pointer to mqc_nef_vector_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_join_2(NEFV,f1,f2,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_vector),intent(inout)::NEFV
+      type(mqc_nef_matrix),intent(in),target::f1,f2
+      integer,dimension(:),intent(in)::list1
+      character(len=*),intent(in),optional::kinds1
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      call mqc_nef_vector_join_core(NEFV,fp,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      end subroutine mqc_nef_vector_join_2
+!
+!
+!     PROCEDURE MQC_NEF_VECTOR_JOIN_3
+!
+!>    \brief <b> mqc_nef_vector_join_3: join with 3 factor(s), passed by pointer to mqc_nef_vector_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_join_3(NEFV,f1,f2,f3,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_vector),intent(inout)::NEFV
+      type(mqc_nef_matrix),intent(in),target::f1,f2,f3
+      integer,dimension(:),intent(in)::list1
+      character(len=*),intent(in),optional::kinds1
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(3)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      fp(3)%p => f3
+      call mqc_nef_vector_join_core(NEFV,fp,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      end subroutine mqc_nef_vector_join_3
+!
+!
+!     PROCEDURE MQC_NEF_VECTOR_JOIN_4
+!
+!>    \brief <b> mqc_nef_vector_join_4: join with 4 factor(s), passed by pointer to mqc_nef_vector_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_vector_join_4(NEFV,f1,f2,f3,f4,list1,kinds1,coef,accumulate,&
+        opDirection,msChange1,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_vector),intent(inout)::NEFV
+      type(mqc_nef_matrix),intent(in),target::f1,f2,f3,f4
+      integer,dimension(:),intent(in)::list1
+      character(len=*),intent(in),optional::kinds1
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(4)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      fp(3)%p => f3
+      fp(4)%p => f4
+      call mqc_nef_vector_join_core(NEFV,fp,list1,kinds1,coef,accumulate,opDirection,msChange1,normalOrdered)
+!
+      end subroutine mqc_nef_vector_join_4
+!
+!
+!     PROCEDURE MQC_NEF_MATRIX_JOIN_1
+!
+!>    \brief <b> mqc_nef_matrix_join_1: join with 1 factor(s), passed by pointer to mqc_nef_matrix_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_1(NEFMat,f1,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_matrix),intent(in),target::f1
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(1)::fp
+!
+      fp(1)%p => f1
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_1
+!
+!
+!     PROCEDURE MQC_NEF_MATRIX_JOIN_2
+!
+!>    \brief <b> mqc_nef_matrix_join_2: join with 2 factor(s), passed by pointer to mqc_nef_matrix_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_2(NEFMat,f1,f2,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_matrix),intent(in),target::f1,f2
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_2
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Join_RM
+!
+!>    \brief <b> MQC_NEF_Matrix_Join_RM joins an R4 factor and a matrix factor into an NEF_Matrix </b>
+!>
+!>    \verbatim
+!>    Factor axes: an R4 factor has axes 1..4, a matrix row and column, numbered
+!>    consecutively over the factors (R4 first: axes 1-4, then 5-6 or 5-8). Other
+!>    arguments as the matrix join (mqc_nef_matrix_join_core).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_rm(NEFMat,r1,f2,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_r4),intent(in),target::r1
+      type(mqc_nef_matrix),intent(in),target::f2
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+      fp(1)%r => r1
+      fp(2)%p => f2
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_rm
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Join_RR
+!
+!>    \brief <b> MQC_NEF_Matrix_Join_RR joins two R4 factors into an NEF_Matrix </b>
+!>
+!>    \verbatim
+!>    Factor axes: an R4 factor has axes 1..4, a matrix row and column, numbered
+!>    consecutively over the factors (R4 first: axes 1-4, then 5-6 or 5-8). Other
+!>    arguments as the matrix join (mqc_nef_matrix_join_core).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_rr(NEFMat,r1,r2,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_r4),intent(in),target::r1,r2
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+      fp(1)%r => r1
+      fp(2)%r => r2
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_rr
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_Join_VV
+!
+!>    \brief <b> MQC_NEF_Matrix_Join_VV writes (or adds) the outer product of two NEF_Vectors
+!>    into an NEF_Matrix </b>
+!>
+!>    \verbatim
+!>    Factor axes: vector 1 is axis 1, vector 2 is axis 2. A string (or free) vector axis
+!>    passes through to the output axis it is listed on ([1],[2] for v1 x v2, [2],[1] for its
+!>    transpose); a one-orbital vector axis may also be listed with others. Other arguments
+!>    as the matrix join (mqc_nef_matrix_join_core).
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_vv(NEFMat,v1,v2,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_vector),intent(in),target::v1,v2
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+      fp(1)%v => v1
+      fp(2)%v => v2
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_vv
+!
+!
+!     PROCEDURE MQC_NEF_MATRIX_JOIN_3
+!
+!>    \brief <b> mqc_nef_matrix_join_3: join with 3 factor(s), passed by pointer to mqc_nef_matrix_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_3(NEFMat,f1,f2,f3,list1,list2,kinds1,kinds2,coef,&
+        accumulate,opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_matrix),intent(in),target::f1,f2,f3
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(3)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      fp(3)%p => f3
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_3
+!
+!
+!     PROCEDURE MQC_NEF_MATRIX_JOIN_4
+!
+!>    \brief <b> mqc_nef_matrix_join_4: join with 4 factor(s), passed by pointer to mqc_nef_matrix_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_matrix_join_4(NEFMat,f1,f2,f3,f4,list1,list2,kinds1,kinds2,coef,&
+        accumulate,opDirection,msChange1,msChange2,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_matrix),intent(inout)::NEFMat
+      type(mqc_nef_matrix),intent(in),target::f1,f2,f3,f4
+      integer,dimension(:),intent(in)::list1,list2
+      character(len=*),intent(in),optional::kinds1,kinds2
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(4)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      fp(3)%p => f3
+      fp(4)%p => f4
+      call mqc_nef_matrix_join_core(NEFMat,fp,list1,list2,kinds1,kinds2,coef,accumulate,&
+        opDirection,msChange1,msChange2,normalOrdered)
+!
+      end subroutine mqc_nef_matrix_join_4
+!
+!
+!     PROCEDURE MQC_NEF_R4_JOIN_1
+!
+!>    \brief <b> mqc_nef_r4_join_1: join with 1 factor(s), passed by pointer to mqc_nef_r4_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_join_1(NEFR4,f1,list1,list2,list3,list4,kinds1,kinds2,kinds3,&
+        kinds4,coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inout)::NEFR4
+      type(mqc_nef_matrix),intent(in),target::f1
+      integer,dimension(:),intent(in)::list1,list2,list3
+      integer,dimension(:),intent(in),optional::list4
+      character(len=*),intent(in),optional::kinds1,kinds2,kinds3,kinds4
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(1)::fp
+!
+      fp(1)%p => f1
+      call mqc_nef_r4_join_core(NEFR4,fp,list1,list2,list3,list4,kinds1,kinds2,kinds3,kinds4,&
+        coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      end subroutine mqc_nef_r4_join_1
+!
+!
+!     PROCEDURE MQC_NEF_R4_JOIN_2
+!
+!>    \brief <b> mqc_nef_r4_join_2: join with 2 factor(s), passed by pointer to mqc_nef_r4_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_join_2(NEFR4,f1,f2,list1,list2,list3,list4,kinds1,kinds2,kinds3,&
+        kinds4,coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inout)::NEFR4
+      type(mqc_nef_matrix),intent(in),target::f1,f2
+      integer,dimension(:),intent(in)::list1,list2,list3
+      integer,dimension(:),intent(in),optional::list4
+      character(len=*),intent(in),optional::kinds1,kinds2,kinds3,kinds4
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(2)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      call mqc_nef_r4_join_core(NEFR4,fp,list1,list2,list3,list4,kinds1,kinds2,kinds3,kinds4,&
+        coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      end subroutine mqc_nef_r4_join_2
+!
+!
+!     PROCEDURE MQC_NEF_R4_JOIN_3
+!
+!>    \brief <b> mqc_nef_r4_join_3: join with 3 factor(s), passed by pointer to mqc_nef_r4_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_join_3(NEFR4,f1,f2,f3,list1,list2,list3,list4,kinds1,kinds2,&
+        kinds3,kinds4,coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inout)::NEFR4
+      type(mqc_nef_matrix),intent(in),target::f1,f2,f3
+      integer,dimension(:),intent(in)::list1,list2,list3
+      integer,dimension(:),intent(in),optional::list4
+      character(len=*),intent(in),optional::kinds1,kinds2,kinds3,kinds4
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(3)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      fp(3)%p => f3
+      call mqc_nef_r4_join_core(NEFR4,fp,list1,list2,list3,list4,kinds1,kinds2,kinds3,kinds4,&
+        coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      end subroutine mqc_nef_r4_join_3
+!
+!
+!     PROCEDURE MQC_NEF_R4_JOIN_4
+!
+!>    \brief <b> mqc_nef_r4_join_4: join with 4 factor(s), passed by pointer to mqc_nef_r4_join_core
+!>    (no copy) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_r4_join_4(NEFR4,f1,f2,f3,f4,list1,list2,list3,list4,kinds1,kinds2,&
+        kinds3,kinds4,coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      implicit none
+      class(mqc_nef_r4),intent(inout)::NEFR4
+      type(mqc_nef_matrix),intent(in),target::f1,f2,f3,f4
+      integer,dimension(:),intent(in)::list1,list2,list3
+      integer,dimension(:),intent(in),optional::list4
+      character(len=*),intent(in),optional::kinds1,kinds2,kinds3,kinds4
+      type(mqc_scalar),intent(in),optional::coef
+      logical,intent(in),optional::accumulate
+      character(len=*),dimension(:),intent(in),optional::opDirection
+      integer,dimension(:),intent(in),optional::msChange1,msChange2,msChange3,msChange4
+      logical,dimension(:),intent(in),optional::normalOrdered
+      type(mqc_nef_matrix_pointer),dimension(4)::fp
+!
+      fp(1)%p => f1
+      fp(2)%p => f2
+      fp(3)%p => f3
+      fp(4)%p => f4
+      call mqc_nef_r4_join_core(NEFR4,fp,list1,list2,list3,list4,kinds1,kinds2,kinds3,kinds4,&
+        coef,accumulate,opDirection,msChange1,msChange2,msChange3,msChange4,normalOrdered)
+!
+      end subroutine mqc_nef_r4_join_4
+!
+!
+!
+!     PROCEDURE MQC_NEF_Axis_Eff_Ann
+!
+!>    \brief <b> MQC_NEF_Axis_Eff_Ann (private) is true when an orbital axis acts as an
+!>    annihilation index on the ket: annihilation side on the ket, or creation side on the
+!>    bra (bra annihilation = ket creation) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_axis_eff_ann(axis) result(effAnn)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::axis
+      logical::effAnn
+!
+      effAnn = (axis%Map%kAnn.eq.1).neqv.(axis%opDirection.eq.'bra')
+!
+      end function mqc_nef_axis_eff_ann
+!
       End Module MQC_NEF  

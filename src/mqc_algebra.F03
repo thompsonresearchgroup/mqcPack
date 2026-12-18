@@ -1317,7 +1317,7 @@
 !----------------------------------------------------------------
 !
 !
-      Private::MQC_Matrix_PInv_Sandwich,MQC_Tikhonov_Gain
+      Private::MQC_Matrix_PInv_Sandwich,MQC_Tikhonov_Gain,MQC_Matrix_Matrix_Put_Symm
       Private::MQC_Tri_Index,MQC_R4Symm_PairIndex,MQC_R4Symm_TwoPairHash, &
         MQC_R4Symm_Hash,MQC_R4Tensor_Slot,MQC_R4Symm_Element_Type,MQC_R4Tensor_Put_Raw, &
         MQC_R4Symm_ToChem,MQC_R4Symm_Is_Order,MQC_R4Tensor_Resolve_Conjg, &
@@ -16845,6 +16845,14 @@
 !>    If the value of an element specification is zero, the whole row/column is 
 !>    specified.
 !>
+!>    With Symmetry the submatrix and its mirror are written so that the square
+!>    matrix Mat obeys the requested symmetry (see MQC_Matrix_Matrix_Put_Symm):
+!>    when the storage of Mat agrees with Symmetry, or Mat is StorZero, or Mat is
+!>    StorDiag with a diagonal that obeys Symmetry, the put is done in the packed
+!>    storage of Symmetry; otherwise Mat is unpacked to StorFull and the block
+!>    and its mirror are written there. A diagonal element that breaks the
+!>    symmetry stops with an error.
+!>
 !>    \endverbatim
 !
 !     Arguments:
@@ -16883,21 +16891,32 @@
 !>          If (A,B)<0 column count is from last index
 !>        If = [0]: subvector of columns equivalent to [1,-1].
 !>    \endverbatim
+!>
+!>    \param[in] Symmetry
+!>    \verbatim
+!>        Symmetry is Character(len=*),Optional
+!>        = 'symmetric', 'antisymmetric', 'hermitian' or 'antihermitian':
+!>          the submatrix is written with its mirror so that Mat keeps that
+!>          symmetry (case-insensitive).
+!>        = '' or absent: the submatrix is stored as given (default).
+!>    \endverbatim
 !
 !     Authors:
 !     ========
 !>    \author L. M. Thompson
 !>    \date 2017
 !
-      Recursive Subroutine MQC_Matrix_Matrix_Put(Mat,MatrixInArg,Rows,Cols)
+      Recursive Subroutine MQC_Matrix_Matrix_Put(Mat,MatrixInArg,Rows,Cols,Symmetry)
 !
       Implicit None
       Class(MQC_Matrix),Intent(InOut)::Mat
       Type(MQC_Matrix),Intent(In)::MatrixInArg
       Type(MQC_Matrix)::MatrixIn
       Integer(kind=int64),Dimension(:),Intent(In)::Rows,Cols
+      Character(len=*),Optional,Intent(In)::Symmetry
       Integer(kind=int64)::IndI,IndJ,IndK,IndL,LenCol,LenRow
       Integer(kind=int64)::M,N,Cnt1,Cnt2,I,J,K,L
+      Character(len=64)::mySymmetry
 !
 !
 !     Do the work...
@@ -16998,15 +17017,22 @@
      'LenCol', LenCol, &
      'Mat%NCol', Mat%NCol )
 
+!     Symmetry: the symmetric put handles every target storage itself
+      mySymmetry = ''
+      If (Present(Symmetry)) Call String_Change_Case(Symmetry,'l',mySymmetry)
 !     target: a zero source keeps a zero matrix zero, otherwise full zero data first; a
 !     write into a square StorNoSym matrix may give it a symmetry: it becomes StorFull
-      If (Mat%Storage.eq.'StorZero') then
+      If (mySymmetry.ne.'') then
+        Continue
+      ElseIf (Mat%Storage.eq.'StorZero') then
         If (.not.MQC_Matrix_Check_Zeros(MatrixInArg,MQC_Matrix_Zero_Thresh())) &
           Call MQC_Matrix_Zero_To_Data(Mat,'element',.False.)
       ElseIf (Mat%Storage.eq.'StorNoSym'.and.Mat%NRow.eq.Mat%NCol) then
         Mat%Storage = 'StorFull'
       EndIf
-      If (Mat%Storage.eq.'StorZero') then
+      If (mySymmetry.ne.'') then
+        Call MQC_Matrix_Matrix_Put_Symm(Mat,MatrixIn,IndI,IndK,mySymmetry)
+      ElseIf (Mat%Storage.eq.'StorZero') then
         Continue
       ElseIf (Mat%Storage.eq.'StorFull'.or.Mat%Storage.eq.'StorNoSym') then
         If (Mat%Data_Type.eq.'Integer') then
@@ -17105,8 +17131,8 @@
               L = 1
               Do M = 1, LenCol
                 Do N = 1, M
-                  Mat%MatI(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
-                  Mat%MatI(IndI+N-1,IndK+M-1) = MatrixIn%MatC(L,1)
+                  Mat%MatC(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
+                  Mat%MatC(IndI+N-1,IndK+M-1) = MatrixIn%MatC(L,1)
                   L = L + 1
                 endDo
               endDo
@@ -17114,8 +17140,8 @@
               L = 1
               Do M = 1, LenCol
                 Do N = 1, M
-                  Mat%MatI(IndI+N-1,IndK+M-1) = (-1)*MatrixIn%MatC(L,1)
-                  Mat%MatI(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
+                  Mat%MatC(IndI+N-1,IndK+M-1) = (-1)*MatrixIn%MatC(L,1)
+                  Mat%MatC(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
                   L = L + 1
                 endDo
               endDo
@@ -17123,8 +17149,8 @@
               L = 1
               Do M = 1, LenCol
                 Do N = 1, M
-                  Mat%MatI(IndI+N-1,IndK+M-1) = conjg(MatrixIn%MatC(L,1))
-                  Mat%MatI(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
+                  Mat%MatC(IndI+N-1,IndK+M-1) = conjg(MatrixIn%MatC(L,1))
+                  Mat%MatC(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
                   L = L + 1
                 endDo
               endDo
@@ -17132,8 +17158,8 @@
               L = 1
               Do M = 1, LenCol
                 Do N = 1, M
-                  Mat%MatI(IndI+N-1,IndK+M-1) = (-1)*conjg(MatrixIn%MatC(L,1))
-                  Mat%MatI(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
+                  Mat%MatC(IndI+N-1,IndK+M-1) = (-1)*conjg(MatrixIn%MatC(L,1))
+                  Mat%MatC(IndI+M-1,IndK+N-1) = MatrixIn%MatC(L,1)
                   L = L + 1
                 endDo
               endDo
@@ -17502,6 +17528,330 @@
       EndIf
 
       End Subroutine MQC_Matrix_Matrix_Put
+!
+!
+!     PROCEDURE MQC_Matrix_Matrix_Put_Symm
+!
+!>    \brief <b> MQC_Matrix_Matrix_Put_Symm writes a submatrix and its mirror into
+!>    a square MQC matrix so that the requested symmetry is kept</b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    MQC_Matrix_Matrix_Put_Symm writes MatrixIn at rows IndI:IndI+NRow-1 and
+!>    columns IndK:IndK+NCol-1 of the square matrix Mat together with its mirror
+!>    under the requested symmetry Symm: an element v at (p,q) puts
+!>    s*v at (q,p), with s = -1 for 'antisymmetric'/'antihermitian' and +1
+!>    otherwise, and v conjugated for 'hermitian'/'antihermitian' complex data.
+!>    A diagonal element must obey the symmetry, and an element whose mirror
+!>    also lies in the block must agree with it; otherwise the routine stops
+!>    with an error. The threshold is MQC_very_small when it is positive and
+!>    1e-10 otherwise (exact for integer data).
+!>
+!>    Mat is first promoted to the data type of MatrixIn when that is wider.
+!>    When the storage of Mat agrees with Symm (StorSymm, StorAsym, StorHerm,
+!>    StorAhrm; for non-complex data symmetric = hermitian and antisymmetric =
+!>    antihermitian) the block is written in the packed data and the storage is
+!>    kept. A StorZero Mat takes the packed storage of Symm (a zero matrix has
+!>    every symmetry); a zero block into a StorZero Mat leaves it untouched.
+!>    A StorDiag Mat whose diagonal obeys Symm (any diagonal for 'symmetric',
+!>    real for 'hermitian', zero for 'antisymmetric', imaginary for
+!>    'antihermitian') takes the packed storage of Symm with its diagonal.
+!>    Any other storage of Mat (StorFull, StorNoSym, a StorDiag that breaks
+!>    Symm or a packed storage of another symmetry) is unpacked to StorFull and
+!>    the block and its mirror are written there. MatrixIn is unpacked to full storage in place.
+!>    The caller has checked the bounds of the block.
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in,out] Mat
+!>    \verbatim
+!>        Mat is Type(MQC_Matrix)
+!>        The square MQC matrix to update.
+!>    \endverbatim
+!>
+!>    \param[in,out] MatrixIn
+!>    \verbatim
+!>        MatrixIn is Type(MQC_Matrix)
+!>        The submatrix to write. On exit it is in full storage.
+!>    \endverbatim
+!>
+!>    \param[in] IndI
+!>    \verbatim
+!>        IndI is Integer(kind=int64)
+!>        The row of Mat that receives the first row of MatrixIn.
+!>    \endverbatim
+!>
+!>    \param[in] IndK
+!>    \verbatim
+!>        IndK is Integer(kind=int64)
+!>        The column of Mat that receives the first column of MatrixIn.
+!>    \endverbatim
+!>
+!>    \param[in] Symm
+!>    \verbatim
+!>        Symm is Character(len=*), lower case
+!>        'symmetric', 'antisymmetric', 'hermitian' or 'antihermitian'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      Subroutine MQC_Matrix_Matrix_Put_Symm(Mat,MatrixIn,IndI,IndK,Symm)
+!
+      Implicit None
+      Type(MQC_Matrix),Intent(InOut)::Mat,MatrixIn
+      Integer(kind=int64),Intent(In)::IndI,IndK
+      Character(len=*),Intent(In)::Symm
+      Integer(kind=int64)::I,J,P,Q,NRowIn,NColIn,Slot,sgn
+      Integer(kind=int64)::NDiag
+      Logical::doConj,mirrorIn,packed,doWrite,diagOk
+      Real(kind=real64)::Thresh
+      Character(len=64)::symmStor,symmStorReal,dType
+      Integer(kind=int64),Dimension(:),Allocatable::DiagI
+      Real(kind=real64),Dimension(:),Allocatable::DiagR
+      Complex(kind=real64),Dimension(:),Allocatable::DiagC
+      Integer(kind=int64),Dimension(:,:),Allocatable::BlockI
+      Real(kind=real64),Dimension(:,:),Allocatable::BlockR
+      Complex(kind=real64),Dimension(:,:),Allocatable::BlockC
+      Integer(kind=int64)::valI
+      Real(kind=real64)::valR
+      Complex(kind=real64)::valC
+!
+      If(MQC_very_small.gt.0.0) then
+        Thresh = MQC_very_small
+      Else
+        Thresh = 1e-10
+      EndIf
+!
+!     requested symmetry: packed storage and its real equivalent, sign of the mirror
+      Select Case (Symm)
+      Case ('symmetric')
+        symmStor = 'StorSymm'
+        symmStorReal = 'StorHerm'
+        sgn = 1
+      Case ('antisymmetric')
+        symmStor = 'StorAsym'
+        symmStorReal = 'StorAhrm'
+        sgn = -1
+      Case ('hermitian')
+        symmStor = 'StorHerm'
+        symmStorReal = 'StorSymm'
+        sgn = 1
+      Case ('antihermitian')
+        symmStor = 'StorAhrm'
+        symmStorReal = 'StorAsym'
+        sgn = -1
+      Case Default
+        Call MQC_Error_A('Symmetry not recognised in MQC_Matrix_Matrix_Put_Symm', 6, &
+             'Symm', Symm )
+      End Select
+      If(Mat%NRow.ne.Mat%NCol) Call MQC_Error_I('A symmetric put needs a square &
+     &matrix in MQC_Matrix_Matrix_Put_Symm', 6, 'Mat%NRow', Mat%NRow, 'Mat%NCol', Mat%NCol )
+!
+!     source in full storage; target promoted to the wider data type
+      If(MatrixIn%Storage.eq.'StorDiag') then
+        Call MQC_Matrix_Diag2Full(MatrixIn)
+      Else
+        Call MQC_Matrix_Symm2Full(MatrixIn)
+      EndIf
+      If(Mat%Data_Type.eq.'Integer'.and.MatrixIn%Data_Type.eq.'Real') then
+        Call MQC_Matrix_Copy_Int2Real(Mat)
+      ElseIf(Mat%Data_Type.eq.'Integer'.and.MatrixIn%Data_Type.eq.'Complex') then
+        Call MQC_Matrix_Copy_Int2Complex(Mat)
+      ElseIf(Mat%Data_Type.eq.'Real'.and.MatrixIn%Data_Type.eq.'Complex') then
+        Call MQC_Matrix_Copy_Real2Complex(Mat)
+      EndIf
+      doConj = (Mat%Data_Type.eq.'Complex'.and.(Symm.eq.'hermitian'.or.Symm.eq.'antihermitian'))
+!
+!     target storage: a zero matrix takes the requested packed storage (a zero block
+!     leaves it zero); an agreeing packed matrix is kept; anything else is unpacked
+      doWrite = .True.
+      If(Mat%Storage.eq.'StorZero') then
+        If(MQC_Matrix_Check_Zeros(MatrixIn,MQC_Matrix_Zero_Thresh())) then
+          doWrite = .False.
+        Else
+          Call MQC_Matrix_Zero_To_Data(Mat,Symm,.False.)
+        EndIf
+      EndIf
+!     a diagonal matrix whose diagonal obeys Symm has that symmetry: it takes the
+!     packed storage of Symm (through StorZero) and keeps its diagonal
+      If(doWrite.and.Mat%Storage.eq.'StorDiag') then
+        NDiag = Mat%NRow
+        dType = Mat%Data_Type
+        Select Case (dType)
+        Case ('Integer')
+          Allocate(DiagI(NDiag))
+          DiagI = Mat%MatI(1:NDiag,1)
+          diagOk = all(DiagI.eq.sgn*DiagI)
+        Case ('Real')
+          Allocate(DiagR(NDiag))
+          DiagR = Mat%MatR(1:NDiag,1)
+          diagOk = all(abs(DiagR-sgn*DiagR).le.Thresh)
+        Case ('Complex')
+          Allocate(DiagC(NDiag))
+          DiagC = Mat%MatC(1:NDiag,1)
+          If(doConj) then
+            diagOk = all(abs(DiagC-sgn*conjg(DiagC)).le.Thresh)
+          Else
+            diagOk = all(abs(DiagC-sgn*DiagC).le.Thresh)
+          EndIf
+        Case Default
+          Call MQC_Error_A('Mat type not defined in MQC_Matrix_Matrix_Put_Symm', 6, &
+               'Mat%Data_Type', Mat%Data_Type )
+        End Select
+        If(diagOk) then
+          Call MQC_Allocate_Matrix(NDiag,NDiag,Mat,dType,'StorZero')
+          Call MQC_Matrix_Zero_To_Data(Mat,Symm,.False.)
+          Do I = 1, NDiag
+            Slot = MQC_Tri_Index(I,I)
+            If(dType.eq.'Integer') then
+              Mat%MatI(Slot,1) = DiagI(I)
+            ElseIf(dType.eq.'Real') then
+              Mat%MatR(Slot,1) = DiagR(I)
+            Else
+              Mat%MatC(Slot,1) = DiagC(I)
+            EndIf
+          EndDo
+        EndIf
+      EndIf
+      packed = (Mat%Storage.eq.symmStor.or. &
+        (Mat%Data_Type.ne.'Complex'.and.Mat%Storage.eq.symmStorReal))
+      If(doWrite.and..not.packed) then
+        If(Mat%Storage.eq.'StorDiag') then
+          Call MQC_Matrix_Diag2Full(Mat)
+        ElseIf(Mat%Storage.eq.'StorNoSym') then
+          Mat%Storage = 'StorFull'
+        Else
+          Call MQC_Matrix_Symm2Full(Mat)
+        EndIf
+      EndIf
+!
+      NRowIn = MatrixIn%NRow
+      NColIn = MatrixIn%NCol
+      If(doWrite) then
+      Select Case (Mat%Data_Type)
+      Case ('Integer')
+        Allocate(BlockI(NRowIn,NColIn))
+        BlockI = MatrixIn%MatI
+        Do J = 1, NColIn
+          Q = IndK+J-1
+          Do I = 1, NRowIn
+            P = IndI+I-1
+!           valI: the value element (q,p) must hold
+            valI = sgn*BlockI(I,J)
+            mirrorIn = (Q.ge.IndI.and.Q.lt.IndI+NRowIn.and.P.ge.IndK.and.P.lt.IndK+NColIn)
+            If(P.eq.Q) then
+              If(BlockI(I,J).ne.valI) Call MQC_Error_I('Diagonal element does not obey &
+     &the requested symmetry in MQC_Matrix_Matrix_Put_Symm', 6, 'P', P, 'Q', Q)
+            ElseIf(P.lt.Q.and.mirrorIn) then
+              If(BlockI(Q-IndI+1,P-IndK+1).ne.valI) Call MQC_Error_I('Element and its &
+     &mirror in the submatrix disagree in MQC_Matrix_Matrix_Put_Symm', 6, 'P', P, 'Q', Q)
+            EndIf
+            If(packed) then
+              Slot = MQC_Tri_Index(P,Q)
+              If(P.ge.Q) then
+                Mat%MatI(Slot,1) = BlockI(I,J)
+              ElseIf(.not.mirrorIn) then
+                Mat%MatI(Slot,1) = valI
+              EndIf
+            Else
+              Mat%MatI(P,Q) = BlockI(I,J)
+              If(P.ne.Q.and..not.mirrorIn) Mat%MatI(Q,P) = valI
+            EndIf
+          EndDo
+        EndDo
+      Case ('Real')
+        Allocate(BlockR(NRowIn,NColIn))
+        If(MatrixIn%Data_Type.eq.'Integer') then
+          BlockR = MatrixIn%MatI
+        Else
+          BlockR = MatrixIn%MatR
+        EndIf
+        Do J = 1, NColIn
+          Q = IndK+J-1
+          Do I = 1, NRowIn
+            P = IndI+I-1
+!           valR: the value element (q,p) must hold
+            valR = sgn*BlockR(I,J)
+            mirrorIn = (Q.ge.IndI.and.Q.lt.IndI+NRowIn.and.P.ge.IndK.and.P.lt.IndK+NColIn)
+            If(P.eq.Q) then
+              If(abs(BlockR(I,J)-valR).gt.Thresh) Call MQC_Error_I('Diagonal element &
+     &does not obey the requested symmetry in MQC_Matrix_Matrix_Put_Symm', 6, &
+                'P', P, 'Q', Q)
+            ElseIf(P.lt.Q.and.mirrorIn) then
+              If(abs(BlockR(Q-IndI+1,P-IndK+1)-valR).gt.Thresh) Call MQC_Error_I('Element &
+     &and its mirror in the submatrix disagree in MQC_Matrix_Matrix_Put_Symm', 6, &
+                'P', P, 'Q', Q)
+            EndIf
+            If(packed) then
+              Slot = MQC_Tri_Index(P,Q)
+              If(P.ge.Q) then
+                Mat%MatR(Slot,1) = BlockR(I,J)
+              ElseIf(.not.mirrorIn) then
+                Mat%MatR(Slot,1) = valR
+              EndIf
+            Else
+              Mat%MatR(P,Q) = BlockR(I,J)
+              If(P.ne.Q.and..not.mirrorIn) Mat%MatR(Q,P) = valR
+            EndIf
+          EndDo
+        EndDo
+      Case ('Complex')
+        Allocate(BlockC(NRowIn,NColIn))
+        If(MatrixIn%Data_Type.eq.'Integer') then
+          BlockC = MatrixIn%MatI
+        ElseIf(MatrixIn%Data_Type.eq.'Real') then
+          BlockC = MatrixIn%MatR
+        Else
+          BlockC = MatrixIn%MatC
+        EndIf
+        Do J = 1, NColIn
+          Q = IndK+J-1
+          Do I = 1, NRowIn
+            P = IndI+I-1
+!           valC: the value element (q,p) must hold
+            If(doConj) then
+              valC = sgn*conjg(BlockC(I,J))
+            Else
+              valC = sgn*BlockC(I,J)
+            EndIf
+            mirrorIn = (Q.ge.IndI.and.Q.lt.IndI+NRowIn.and.P.ge.IndK.and.P.lt.IndK+NColIn)
+            If(P.eq.Q) then
+              If(abs(BlockC(I,J)-valC).gt.Thresh) Call MQC_Error_I('Diagonal element &
+     &does not obey the requested symmetry in MQC_Matrix_Matrix_Put_Symm', 6, &
+                'P', P, 'Q', Q)
+            ElseIf(P.lt.Q.and.mirrorIn) then
+              If(abs(BlockC(Q-IndI+1,P-IndK+1)-valC).gt.Thresh) Call MQC_Error_I('Element &
+     &and its mirror in the submatrix disagree in MQC_Matrix_Matrix_Put_Symm', 6, &
+                'P', P, 'Q', Q)
+            EndIf
+            If(packed) then
+              Slot = MQC_Tri_Index(P,Q)
+              If(P.ge.Q) then
+                Mat%MatC(Slot,1) = BlockC(I,J)
+              ElseIf(.not.mirrorIn) then
+                Mat%MatC(Slot,1) = valC
+              EndIf
+            Else
+              Mat%MatC(P,Q) = BlockC(I,J)
+              If(P.ne.Q.and..not.mirrorIn) Mat%MatC(Q,P) = valC
+            EndIf
+          EndDo
+        EndDo
+      Case Default
+        Call MQC_Error_A('Mat type not defined in MQC_Matrix_Matrix_Put_Symm', 6, &
+             'Mat%Data_Type', Mat%Data_Type )
+      End Select
+      EndIf
+!
+      End Subroutine MQC_Matrix_Matrix_Put_Symm
 !
 !
 !     PROCEDURE MQC_Matrix_Pad

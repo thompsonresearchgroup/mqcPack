@@ -492,6 +492,7 @@
 !
 !>    \brief <b> Returns the Hermitian conjugate</b>
 !     space-doublebar wrappers: the cores and helpers stay inside the module
+      Private::mqc_r4tensor_tput_nonempty,range_is_empty
       Private::mqc_eri_dimension_swap_core,mqc_eri_integral_contraction_core,&
         mqc_eri_eri_contraction_core,mqc_eri_eri_partial_contraction_core,&
         mqc_eri_eri_partial_contraction_2eri_core,TwoERI_Trans_Full_Core,&
@@ -7379,30 +7380,34 @@
           eris%type().eq.'raffenetti1'.or.eris%type().eq.'raffenetti2'.or.&
           eris%type().eq.'raffenetti3'.or.eris%type().eq.'space')) then
           call r4tOut%init(nDimAlpha1,nDimAlpha2,nDimAlpha3,nDimAlpha4)
-          if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call r4tOut%tput(eris%alpha,[1,nDimAlpha1],[1,nDimAlpha2], &
+          if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%alpha,[1,nDimAlpha1],[1,nDimAlpha2], &
             [1,nDimAlpha3],[1,nDimAlpha4]) 
         elseIf (eris%type().eq.'spin'.or.(eris%type().eq.'space'.and.&
           eris%intType().eq.'doublebar')) then
           call r4tOut%init(nDimTotal1,nDimTotal2,nDimTotal3,nDimTotal4)
-          if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call r4tOut%tput(eris%alpha,[1,nDimAlpha1],[1,nDimAlpha2], &
+          if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%alpha,[1,nDimAlpha1],[1,nDimAlpha2], &
             [1,nDimAlpha3],[1,nDimAlpha4]) 
           if(eris%type().eq.'space') then
-            if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call r4tOut%tput(eris%alpha,[nDimAlpha1+1,nDimTotal1],&
+            if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%alpha,[nDimAlpha1+1,nDimTotal1],&
             [nDimAlpha2+1,nDimTotal2],[nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4]) 
           else
-            if(eris%hasSpinBlock('bbbb',interactionIn='stored')) call r4tOut%tput(eris%beta,[nDimAlpha1+1,nDimTotal1],&
+            if(eris%hasSpinBlock('bbbb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%beta,[nDimAlpha1+1,nDimTotal1],&
             [nDimAlpha2+1,nDimTotal2],[nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4]) 
           endIf
           if(eris%hasSpinBlock('aabb',interactionIn='stored')) then
             select case (eris%intType())
             case('coulomb','doublebar','ms')
-              call r4tOut%tput(eris%alphaBeta,[1,nDimAlpha1],[1,nDimAlpha2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta,[1,nDimAlpha1],[1,nDimAlpha2], &
                 [nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4]) 
             case('exchange')
-              call r4tOut%tput(eris%alphaBeta,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
                 [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4]) 
             case('inverted')
-              call r4tOut%tput(eris%alphaBeta,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
                 [1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4]) 
             case default
               call mqc_error_a('Unrecognized interaction type in mqc_2ERIs_Output_Block',6,&
@@ -7413,17 +7418,17 @@
               case('coulomb','doublebar','ms')
                 if(eris%type().eq.'space') then
 !                 space: same orbitals for alpha and beta, bbaa = aabb at the same indices
-                  call r4tOut%tput(eris%alphaBeta,[nDimAlpha1+1,nDimTotal1],&
+                  call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta,[nDimAlpha1+1,nDimTotal1],&
                     [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[1,nDimAlpha4])
                 else
-                  call r4tOut%tput(eris%alphaBeta%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1],&
+                  call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1],&
                     [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[1,nDimAlpha4])
                 endIf
               case('exchange')
-                call r4tOut%tput(eris%alphaBeta%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1],&
+                call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1],&
                   [1,nDimAlpha2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4]) 
               case('inverted')
-                call r4tOut%tput(eris%alphaBeta%permute([2,1,4,3],.true.),[nDimAlpha1+1,nDimTotal1],&
+                call mqc_r4tensor_tput_nonempty(r4tOut,eris%alphaBeta%permute([2,1,4,3],.true.),[nDimAlpha1+1,nDimTotal1],&
                   [1,nDimAlpha2],[nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4]) 
               case default
                 call mqc_error_a('Unrecognized interaction type in mqc_2ERIs_Output_Block',6,&
@@ -7435,13 +7440,13 @@
             eris%hasSpinBlock('bbaa',interactionIn='stored')) then
             select case (eris%intType())
             case('coulomb','doublebar','ms')
-              call r4tOut%tput(eris%betaAlpha,[nDimAlpha1+1,nDimTotal1],&
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%betaAlpha,[nDimAlpha1+1,nDimTotal1],&
                 [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[1,nDimAlpha4])
             case('exchange')
-              call r4tOut%tput(eris%betaAlpha,[nDimAlpha1+1,nDimTotal1],&
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%betaAlpha,[nDimAlpha1+1,nDimTotal1],&
                 [1,nDimAlpha2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4]) 
             case('inverted')
-              call r4tOut%tput(eris%betaAlpha,[nDimAlpha1+1,nDimTotal1],&
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%betaAlpha,[nDimAlpha1+1,nDimTotal1],&
                 [1,nDimAlpha2],[nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4]) 
             case default
               call mqc_error_a('Unrecognized interaction type in mqc_2ERIs_Output_Block',6,&
@@ -7450,138 +7455,147 @@
           endIf
           if((eris%inttype().eq.'doublebar'.or.(eris%inttype().eq.'ms'.and..not.&
             eris%type().eq.'space')).and.eris%hasSpinBlock('abba',interactionIn='stored')) then
-            call r4tOut%tput(eris%abba,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%abba,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
               [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
             if(eris%type().eq.'space') then
 !             space: same orbitals for alpha and beta, baab = abba at the same indices
-              call r4tOut%tput(eris%abba,[nDimAlpha1+1,nDimTotal1],&
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%abba,[nDimAlpha1+1,nDimTotal1],&
                 [1,nDimAlpha2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
             elseIf(eris%storageType.eq.'symm') then
-              call r4tOut%tput(eris%abba%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1],&
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%abba%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1],&
                 [1,nDimAlpha2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
             endIf
           endIf
           if(eris%storageType.eq.'full'.and..not.eris%type().eq.'space'.and.&
             (eris%inttype().eq.'doublebar'.or.eris%inttype().eq.'ms').and.&
             eris%hasSpinBlock('baab',interactionIn='stored')) then
-            call r4tOut%tput(eris%baab,[nDimAlpha1+1,nDimTotal1],&
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%baab,[nDimAlpha1+1,nDimTotal1],&
               [1,nDimAlpha2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
           endIf
           if(eris%inttype().eq.'ms'.and.eris%hasSpinBlock('abab',interactionIn='stored')) then
-            call r4tOut%tput(eris%abab,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%abab,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
               [1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
             if(eris%storageType.eq.'symm') then
-              call r4tOut%tput(eris%abab%permute([2,1,4,3],.true.),[nDimAlpha1+1,nDimTotal1],&
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%abab%permute([2,1,4,3],.true.),[nDimAlpha1+1,nDimTotal1],&
                 [1,nDimAlpha2],[nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
             endIf
           endIf
           if((eris%storageType.eq.'full'.and.eris%inttype().eq.'ms').and.&
             eris%hasSpinBlock('baba',interactionIn='stored')) then
-            call r4tOut%tput(eris%baba,[nDimAlpha1+1,nDimTotal1],&
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%baba,[nDimAlpha1+1,nDimTotal1],&
               [1,nDimAlpha2],[nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           endIf
 
         elseIf (eris%type().eq.'general') then
           call r4tOut%init(nDimTotal1,nDimTotal2,nDimTotal3,nDimTotal4)
-          if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call r4tOut%tput(eris%alpha,[1,nDimAlpha1],[1,nDimAlpha2],&
+          if(eris%hasSpinBlock('aaaa',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%alpha,[1,nDimAlpha1],[1,nDimAlpha2],&
             [1,nDimAlpha3],[1,nDimAlpha4]) 
-          if(eris%hasSpinBlock('bbbb',interactionIn='stored')) call r4tOut%tput(eris%beta,[nDimAlpha1+1,nDimTotal1],&
+          if(eris%hasSpinBlock('bbbb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%beta,[nDimAlpha1+1,nDimTotal1],&
             [nDimAlpha2+1,nDimTotal2],[nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4]) 
-          if(eris%hasSpinBlock('aabb',interactionIn='stored')) call r4tOut%tput(eris%alphaBeta,[1,nDimAlpha1],[1,nDimAlpha2], &
+          if(eris%hasSpinBlock('aabb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%alphaBeta,[1,nDimAlpha1],[1,nDimAlpha2], &
             [nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4]) 
           if(eris%storageType.eq.'full') then
-            if(eris%hasSpinBlock('bbaa',interactionIn='stored')) call r4tOut%tput(eris%betaAlpha,[nDimAlpha1+1,nDimTotal1], &
+            if(eris%hasSpinBlock('bbaa',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%betaAlpha,[nDimAlpha1+1,nDimTotal1], &
               [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[1,nDimAlpha4]) 
           else
-            if(eris%hasSpinBlock('aabb',interactionIn='stored')) call r4tOut%tput( &
+            if(eris%hasSpinBlock('aabb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut, &
               eris%alphaBeta%permute([3,4,1,2],.false.),[nDimAlpha1+1,nDimTotal1], &
               [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[1,nDimAlpha4]) 
           endIf
           if(eris%hasSpinBlock('abab',interactionIn='stored')) &
-            call r4tOut%tput(eris%abab,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%abab,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
               [1,nDimAlpha3], [nDimAlpha4+1,nDimTotal4])
           if(eris%hasSpinBlock('abba',interactionIn='stored')) &
-            call r4tOut%tput(eris%abba,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%abba,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
               [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           if(eris%storageType.eq.'full') then
             if(eris%hasSpinBlock('baab',interactionIn='stored')) &
-              call r4tOut%tput(eris%baab,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%baab,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
           else
-            if(eris%hasSpinBlock('abba',interactionIn='stored')) call r4tOut%tput(&
+            if(eris%hasSpinBlock('abba',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
               eris%abba%permute([3,4,1,2],.false.),&
               [nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
           endIf
           if(eris%storageType.eq.'full') then
             if(eris%hasSpinBlock('baba',interactionIn='stored')) &
-              call r4tOut%tput(eris%baba,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%baba,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           else
-            if(eris%hasSpinBlock('abab',interactionIn='stored')) call r4tOut%tput(&
+            if(eris%hasSpinBlock('abab',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
               eris%abab%permute([2,1,4,3],.true.),&
               [nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           endIf
 
-          if(eris%hasSpinBlock('aaab',interactionIn='stored')) call r4tOut%tput(eris%aaab,[1,nDimAlpha1],[1,nDimAlpha2], &
+          if(eris%hasSpinBlock('aaab',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%aaab,[1,nDimAlpha1],[1,nDimAlpha2], &
               [1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
           if(eris%storageType.eq.'full') then
-            if(eris%hasSpinBlock('aaba',interactionIn='stored')) call r4tOut%tput(eris%aaba,[1,nDimAlpha1],[1,nDimAlpha2], &
+            if(eris%hasSpinBlock('aaba',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%aaba,[1,nDimAlpha1],[1,nDimAlpha2], &
               [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           else
-            if(eris%hasSpinBlock('aaab',interactionIn='stored')) call r4tOut%tput(&
+            if(eris%hasSpinBlock('aaab',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
               eris%aaab%permute([2,1,4,3],.true.),&
               [1,nDimAlpha1],[1,nDimAlpha2], &
               [nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           endIf
           if(eris%storageType.eq.'full') then
             if(eris%hasSpinBlock('abaa',interactionIn='stored')) &
-              call r4tOut%tput(eris%abaa,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%abaa,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
               [1,nDimAlpha3],[1,nDimAlpha4])
           else
-            if(eris%hasSpinBlock('aaab',interactionIn='stored')) call r4tOut%tput(&
+            if(eris%hasSpinBlock('aaab',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
               eris%aaab%permute([3,4,1,2],.false.),&
               [1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
               [1,nDimAlpha3],[1,nDimAlpha4])
           endIf
           if(eris%storageType.eq.'full') then
             if(eris%hasSpinBlock('baaa',interactionIn='stored')) &
-              call r4tOut%tput(eris%baaa,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%baaa,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [1,nDimAlpha3],[1,nDimAlpha4])
           else
-            if(eris%hasSpinBlock('aaab',interactionIn='stored')) call r4tOut%tput(dagger(eris%aaab),&
+            if(eris%hasSpinBlock('aaab',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,dagger(eris%aaab),&
               [nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [1,nDimAlpha3],[1,nDimAlpha4])
           endIf
           if(eris%storageType.eq.'full') then
-            if(eris%hasSpinBlock('bbba',interactionIn='stored')) call r4tOut%tput(eris%bbba,[nDimAlpha1+1,nDimTotal1], &
+            if(eris%hasSpinBlock('bbba',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%bbba,[nDimAlpha1+1,nDimTotal1], &
               [nDimAlpha2+1,nDimTotal2],[nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           else
-            if(eris%hasSpinBlock('abbb',interactionIn='stored')) call r4tOut%tput(dagger(eris%abbb),[nDimAlpha1+1,nDimTotal1], &
+            if(eris%hasSpinBlock('abbb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            dagger(eris%abbb),[nDimAlpha1+1,nDimTotal1], &
               [nDimAlpha2+1,nDimTotal2],[nDimAlpha3+1,nDimTotal3],[1,nDimAlpha4])
           endIf
           if(eris%storageType.eq.'full') then
-            if(eris%hasSpinBlock('bbab',interactionIn='stored')) call r4tOut%tput(eris%bbab,[nDimAlpha1+1,nDimTotal1], &
+            if(eris%hasSpinBlock('bbab',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
+            eris%bbab,[nDimAlpha1+1,nDimTotal1], &
               [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
           else
-            if(eris%hasSpinBlock('abbb',interactionIn='stored')) call r4tOut%tput(&
+            if(eris%hasSpinBlock('abbb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
               eris%abbb%permute([3,4,1,2],.false.),&
               [nDimAlpha1+1,nDimTotal1], &
               [nDimAlpha2+1,nDimTotal2],[1,nDimAlpha3],[nDimAlpha4+1,nDimTotal4])
           endIf
           if(eris%storageType.eq.'full') then
             if(eris%hasSpinBlock('babb',interactionIn='stored')) &
-              call r4tOut%tput(eris%babb,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
+              call mqc_r4tensor_tput_nonempty(r4tOut,eris%babb,[nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4])
           else
-            if(eris%hasSpinBlock('abbb',interactionIn='stored')) call r4tOut%tput(&
+            if(eris%hasSpinBlock('abbb',interactionIn='stored')) call mqc_r4tensor_tput_nonempty(r4tOut,&
               eris%abbb%permute([2,1,4,3],.true.),&
               [nDimAlpha1+1,nDimTotal1],[1,nDimAlpha2], &
               [nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4])
           endIf
           if(eris%hasSpinBlock('abbb',interactionIn='stored')) &
-            call r4tOut%tput(eris%abbb,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
+            call mqc_r4tensor_tput_nonempty(r4tOut,eris%abbb,[1,nDimAlpha1],[nDimAlpha2+1,nDimTotal2], &
             [nDimAlpha3+1,nDimTotal3],[nDimAlpha4+1,nDimTotal4])
         endIf
       case('alpha','aaaa','alpha-alpha')
@@ -7917,6 +7931,37 @@
       endIf
 !
       end function mqc_2ERIs_output_block
+!
+!     PROCEDURE mqc_r4tensor_tput_nonempty
+!
+!>    \brief <b> mqc_r4tensor_tput_nonempty puts TensorIn into the [lo,hi] ranges of Ten,
+!>    doing nothing when a range is empty (hi < lo, e.g. a spin with no orbitals in a
+!>    space: [1,0] would read as the whole-axis sentinel in tput) </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_r4tensor_tput_nonempty(Ten,TensorIn,D1,D2,D3,D4)
+      implicit none
+      type(mqc_r4tensor),intent(inout)::Ten
+      type(mqc_r4tensor),intent(in)::TensorIn
+      integer(kind=int64),dimension(:),intent(in)::D1,D2,D3,D4
+
+      if(.not.(range_is_empty(D1).or.range_is_empty(D2).or.range_is_empty(D3).or.&
+        range_is_empty(D4))) call Ten%tput(TensorIn,D1,D2,D3,D4)
+      end subroutine mqc_r4tensor_tput_nonempty
+!
+!     PROCEDURE range_is_empty: a two-entry [lo,hi] range with hi < lo
+!
+      logical function range_is_empty(D)
+      implicit none
+      integer(kind=int64),dimension(:),intent(in)::D
+
+      range_is_empty=.false.
+      if(size(D).eq.2) range_is_empty=D(2).lt.D(1)
+      end function range_is_empty
 !
 !     PROCEDURE MQC_TwoERIs_Ref
 !

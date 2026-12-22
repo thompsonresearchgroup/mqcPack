@@ -74,7 +74,8 @@
       Private::mqc_nef_space_slot,mqc_nef_space_same_trail_head,mqc_nef_no_heads
       Private::mqc_nef_single_space,mqc_nef_axis_head,mqc_nef_head_space,mqc_nef_head_lookup
       Private::mqc_nef_single_row_col,mqc_nef_spin_slot,mqc_nef_spin_block,mqc_nef_axis_list_size
-      Private::mqc_nef_set_allocate_axes,mqc_nef_axes_equal,mqc_nef_fold_axis,mqc_nef_unfold_axis
+      Private::mqc_nef_set_allocate_axes,mqc_nef_axes_equal,mqc_nef_string_axes_adjoint,mqc_nef_fold_axis,mqc_nef_unfold_axis
+      Private::mqc_nef_matrix_on_set_axes
       Private::mqc_nef_pair_kept,mqc_nef_valid_pair_type,mqc_nef_axis_block_map,mqc_nef_axis_select,&
         mqc_nef_join_kinds,mqc_nef_join_axes,mqc_nef_join_ms_sets,mqc_nef_join_spin_pairs,&
         mqc_nef_join_fits,mqc_nef_axis_orbital
@@ -659,6 +660,12 @@
       End Interface
 !
 !>    \brief <b> Returns the Hermitian conjugate</b>
+!     string axis over one orbital axis for every operator, or one axis per operator
+      Interface mqc_nef_string_space
+        Module Procedure mqc_nef_string_space
+        Module Procedure mqc_nef_string_space_axes
+      End Interface
+!
       Interface Dagger
         Module Procedure MQC_NEFMatrix_Conjugate_Transpose
         Module Procedure MQC_NEFR4_Conjugate_Transpose
@@ -13894,11 +13901,10 @@
       type(mqc_nef_r4)::NEFR4Out
       type(mqc_nef_r4),target::full_NEFR4A
       class(mqc_nef_r4),pointer::ref_NEFR4A
-      type(mqc_scf_eigenvalues),dimension(:),allocatable::outMap1,outMap2,outMap3,outMap4
       type(mqc_nef_matrix)::myCoeff_2,myCoeff_3,myCoeff_4
       type(mqc_nef_r4)::stageFull,finalFull
       character(len=15)::storageType,interactionType
-      logical::hasSpin,hasGeneral,anySpin,anyGeneral
+      logical::hasSpin,hasGeneral,anySpin,anyGeneral,mixedType
       integer(kind=int64)::P,Q,R,S
       integer(kind=int64)::nA1,nB1,nA2,nB2,nA3,nB3,nA4,nB4
       type(mqc_twoeris)::blkOut,blkEmpty
@@ -13931,7 +13937,7 @@
         full_NEFR4A = mqc_nef_r4_full_storage(NEFR4A)
         ref_NEFR4A => full_NEFR4A
       end if
-      call detectR4InteractionType(ref_NEFR4A,interactionType)
+      call detectR4InteractionType(ref_NEFR4A,interactionType,mixedType)
       call detectR4SpinGeneral(ref_NEFR4A,hasSpin,hasGeneral)
       anySpin = anySpin.or.hasSpin; anyGeneral = anyGeneral.or.hasGeneral
       call detectCoeffSpinGeneral(NEFCoeff_1,hasSpin,hasGeneral)
@@ -13943,6 +13949,14 @@
       call detectCoeffSpinGeneral(myCoeff_4,hasSpin,hasGeneral)
       anySpin = anySpin.or.hasSpin; anyGeneral = anyGeneral.or.hasGeneral
 !
+!     Source blocks of different interaction types (e.g. an outer product of excitation
+!     strings) are transformed on their full spin tensors like any other; the output is
+!     labelled 'ms', which stores every Ms-conserving spin block, and a restricted ('space')
+!     storage is promoted to 'spin', since one restricted block holds a single coupling.
+      if(mixedType) then
+        interactionType = 'ms'
+        anySpin = .true.
+      end if
       if(anyGeneral) then
         storageType = 'general'
       else if(anySpin) then
@@ -13957,10 +13971,6 @@
 !     Final assembly: wrap each output space-quadruple's merged 'full'
 !     result into the appropriately-typed mqc_twoeris block.
 !
-      outMap1 = NEFCoeff_1%getMap(2)
-      outMap2 = myCoeff_2%getMap(2)
-      outMap3 = myCoeff_3%getMap(2)
-      outMap4 = myCoeff_4%getMap(2)
 !     The orbital transform keeps the bra-ket flag (O8). It keeps the operator label
 !     when the dagger-paired axes use the same coefficients, C1 = C4 and C2 = C3 (T1, user),
 !     compared by content, real or complex: the two passes apply conjg(C1), C2, conjg(C3), C4,
@@ -13969,8 +13979,9 @@
       if(present(NEFCoeff_2).or.present(NEFCoeff_3).or.present(NEFCoeff_4)) &
         pairedCoeff = mqc_nef_matrix_equal(NEFCoeff_1,myCoeff_4).and.&
                       mqc_nef_matrix_equal(myCoeff_2,myCoeff_3)
-      call NEFR4Out%init(outMap1,outMap2,outMap3,outMap4,&
-           symmetry=merge(NEFR4A%Symmetry,'asymmetric      ',pairedCoeff),&
+!     output axis k is the column space of coefficient k, orbitals kept (as buildStage does)
+      call NEFR4Out%init(NEFCoeff_1%SpaceCol,myCoeff_2%SpaceCol,myCoeff_3%SpaceCol,&
+           myCoeff_4%SpaceCol,symmetry=merge(NEFR4A%Symmetry,'asymmetric      ',pairedCoeff),&
            sameBraKet=NEFR4A%sameBraKet)
 
 !
@@ -14056,14 +14067,16 @@
 !
       Contains
 !
-        subroutine detectR4InteractionType(R4In,interactionTypeOut)
+        subroutine detectR4InteractionType(R4In,interactionTypeOut,mixedOut)
         implicit none
         class(mqc_nef_r4),intent(in),target::R4In
         character(len=*),intent(out)::interactionTypeOut
+        logical,intent(out)::mixedOut
         character(len=64)::blockInteractionType
         integer(kind=int64)::i1,i2,i3,i4
         type(mqc_twoeris),pointer::block
         interactionTypeOut = ''
+        mixedOut = .false.
         do i1=1,R4In%blockSize(1)
           do i2=1,R4In%blockSize(2)
             do i3=1,R4In%blockSize(3)
@@ -14074,7 +14087,7 @@
                 if(len_trim(interactionTypeOut).eq.0) then
                   interactionTypeOut = trim(blockInteractionType)
                 else if(trim(interactionTypeOut).ne.trim(blockInteractionType)) then
-                  call mqc_error('mqc_nef_r4_full_transform: source blocks have mixed interaction types',6)
+                  mixedOut = .true.
                 end if
               end do
             end do
@@ -15665,7 +15678,10 @@
 !>    \brief <b> MQC_NEF_Axes_Equal (private) compares two cell axes: for two orbital
 !>    (trailHead) axes the orbital lists and the effective side (side flipped on the bra:
 !>    bra annihilation = ket creation); Space equality otherwise. mirror: the axes are dagger
-!>    partners, so the effective sides must be opposite </b>
+!>    partners, so the effective sides must be opposite. A string (compound) axis is the
+!>    mirror of an equal axis or of its adjoint: a bra string stores the adjoint Map of its
+!>    operators, so the adjoint is the same Map and msChange in the opposite opDirection
+!>    (bra [o,v] 'ca' <-> ket [v,o] 'ca') </b>
 !
 !     Arguments:
 !     ==========
@@ -15702,9 +15718,55 @@
         if(same) same = (mqc_nef_axis_eff_ann(A).neqv.mqc_nef_axis_eff_ann(B)).eqv.opposite
       else
         same = A%isEqual(B)
+        if(.not.same.and.opposite) same = mqc_nef_string_axes_adjoint(A,B)
       end if
 !
       end function mqc_nef_axes_equal
+!
+!
+!     PROCEDURE MQC_NEF_String_Axes_Adjoint
+!
+!>    \brief <b> MQC_NEF_String_Axes_Adjoint (private) is true when two string (compound)
+!>    axes are adjoint partners: opposite opDirection ('bra'/'ket'), otherwise equal (same
+!>    Map, msChange set and copy pattern, as MQC_NEF_Space_Is_Equal). A bra string stores the
+!>    adjoint Map of its operators (reversed, c <-> a), so the adjoint of a ket string is the
+!>    bra string with the same Map </b>
+!>
+!>    \param[in] A
+!>    \verbatim
+!>        A is Type(MQC_NEF_Space)
+!>        First string axis.
+!>    \endverbatim
+!>
+!>    \param[in] B
+!>    \verbatim
+!>        B is Type(MQC_NEF_Space)
+!>        Second string axis.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_string_axes_adjoint(A,B) result(adjoint)
+!
+      implicit none
+      type(mqc_nef_space),intent(in)::A,B
+      logical::adjoint
+      type(mqc_nef_space)::flipped
+!
+      adjoint = .false.
+      if(.not.(A%isTrailHead().or.B%isTrailHead())) then
+        if((A%opDirection.eq.'bra'.and.B%opDirection.eq.'ket').or.&
+           (A%opDirection.eq.'ket'.and.B%opDirection.eq.'bra')) then
+          flipped = A
+          flipped%opDirection = B%opDirection
+          adjoint = flipped%isEqual(B)
+        end if
+      end if
+!
+      end function mqc_nef_string_axes_adjoint
 !
 !
 !     PROCEDURE MQC_NEF_Fold_Axis
@@ -17521,9 +17583,9 @@
       if(NEFSet%GridMirrored.and.I.lt.J) then
 !       Grid symmetry: the stored (J,I) cell holds the +/- op of the (I,J) cell.
         if(NEFSet%Symmetry.eq.'hermitian') then
-          NEFSet%Set_Matrix(J,I) = dagger(element)
+          NEFSet%Set_Matrix(J,I) = mqc_nef_matrix_on_set_axes(dagger(element),NEFSet)
         else
-          NEFSet%Set_Matrix(J,I) = (-1.0)*dagger(element)
+          NEFSet%Set_Matrix(J,I) = mqc_nef_matrix_on_set_axes((-1.0)*dagger(element),NEFSet)
         end if
         NEFSet%Zero_Flag(J,I) = .false.
       else
@@ -17768,13 +17830,66 @@
              symmetry=NEFSet%Symmetry,sameBraKet=(NEFSet%sameBraKetSpace.and.(I.eq.J)))
       else if(NEFSet%GridMirrored.and.I.lt.J) then
 !       Grid symmetry: +/- dagger of the stored (J,I) cell.
-        element = dagger(NEFSet%Set_Matrix(J,I))
+        element = mqc_nef_matrix_on_set_axes(dagger(NEFSet%Set_Matrix(J,I)),NEFSet)
         if(NEFSet%Symmetry.eq.'antihermitian') element = (-1.0)*element
       else
         element = NEFSet%Set_Matrix(I,J)
       end if
 !
       end function mqc_nef_set_at_matrix
+!
+!
+!     PROCEDURE MQC_NEF_Matrix_On_Set_Axes
+!
+!>    \brief <b> MQC_NEF_Matrix_On_Set_Axes (private) puts the dagger of a grid-mirrored
+!>    cell on the set's established axes </b>
+!>
+!>    \par Purpose:
+!     =============
+!>
+!>    \verbatim
+!>
+!>    The dagger swaps the row and column axes and keeps a string (compound) axis as it is,
+!>    so the dagger of a cell on the adjoint pair (bra string, ket string) lands on (ket, bra).
+!>    The set's grid mirror requires the two axes to be equal or adjoint partners with the
+!>    same Map (MQC_NEF_Axes_Equal, mirror), so the block layout is the same: only the axes
+!>    are set back to Space(1) and Space(2).
+!>
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] cell
+!>    \verbatim
+!>        cell is Type(MQC_NEF_Matrix)
+!>        The daggered cell.
+!>    \endverbatim
+!>
+!>    \param[in] NEFSet
+!>    \verbatim
+!>        NEFSet is Type(MQC_NEF_Set)
+!>        The grid-mirrored set.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_matrix_on_set_axes(cell,NEFSet) result(cellOut)
+!
+      implicit none
+      type(mqc_nef_matrix),intent(in)::cell
+      type(mqc_nef_set),intent(in)::NEFSet
+      type(mqc_nef_matrix)::cellOut
+!
+      cellOut = cell
+      if(.not.(NEFSet%Space(1)%isTrailHead().or.NEFSet%Space(2)%isTrailHead())) then
+        cellOut%SpaceRow = NEFSet%Space(1)
+        cellOut%SpaceCol = NEFSet%Space(2)
+      end if
+!
+      end function mqc_nef_matrix_on_set_axes
 !
 !
 !     PROCEDURE MQC_NEF_Set_At_R4
@@ -31713,29 +31828,40 @@
       logical,dimension(4)::myOrd
       logical::myAcc,written,passR,passC,opened
       integer::br,bc,kr,kc,qr,qc,cr,cc,ir,ic
+      character(len=3),dimension(2)::dirOut
+      integer,dimension(:),allocatable::dl1
+      character(len=:),allocatable::dk1
+      integer,dimension(:),allocatable::dl2
+      character(len=:),allocatable::dk2
 !
       call mqc_nef_join_options(2,coef,accumulate,opDirection,normalOrdered,myCoef,myAcc,&
         myDir,myOrd)
+!     bra output axes take their lists in bra-string order (MQC_NEF_Join_Direct)
+      dirOut = myDir(1:2)
+      if(myAcc.and.allocated(NEFMat%Main_Matrix)) &
+        dirOut = [NEFMat%SpaceRow%opDirection,NEFMat%SpaceCol%opDirection]
+      call mqc_nef_join_direct(dirOut(1),factors,list1,kinds1,dl1,dk1)
+      call mqc_nef_join_direct(dirOut(2),factors,list2,kinds2,dl2,dk2)
       call mqc_nef_join_zscalar(myCoef,zCoef,coefCplx)
-      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),[list1,list2])
+      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),[dl1,dl2])
       if(myAcc.and.allocated(NEFMat%Main_Matrix)) then
 !       the output's axes are authoritative: the factors must fit them
         rowAxis = NEFMat%SpaceRow
         colAxis = NEFMat%SpaceCol
-        call mqc_nef_join_fits(rowAxis,factors,list1,mqc_nef_join_kinds(factors,list1,kinds1),&
+        call mqc_nef_join_fits(rowAxis,factors,dl1,dk1,&
           'mqc_nef_matrix_join (row axis)')
-        call mqc_nef_join_fits(colAxis,factors,list2,mqc_nef_join_kinds(factors,list2,kinds2),&
+        call mqc_nef_join_fits(colAxis,factors,dl2,dk2,&
           'mqc_nef_matrix_join (column axis)')
       else
-        call mqc_nef_join_axes(factors,[list1,list2],[size(list1),size(list2)],&
-          mqc_nef_join_kinds(factors,list1,kinds1)//mqc_nef_join_kinds(factors,list2,kinds2),&
+        call mqc_nef_join_axes(factors,[dl1,dl2],[size(dl1),size(dl2)],&
+          dk1//dk2,&
           myDir,myOrd,ax,msChange1=msChange1,msChange2=msChange2)
         rowAxis = ax(1)
         colAxis = ax(2)
         call NEFMat%init(rowAxis,colSpace=colAxis)
       end if
-      passR = mqc_nef_join_pass_axis(factors,list1)
-      passC = mqc_nef_join_pass_axis(factors,list2)
+      passR = mqc_nef_join_pass_axis(factors,dl1)
+      passC = mqc_nef_join_pass_axis(factors,dl2)
       allocate(ordR(0),ordC(0))
       if(.not.passR) ordR = mqc_nef_join_order(rowAxis)
       if(.not.passC) ordC = mqc_nef_join_order(colAxis)
@@ -31747,12 +31873,12 @@
       allocate(rowCls(rowAxis%numSpace(),2),colCls(colAxis%numSpace(),2))
       do br = 1, rowAxis%numSpace()
         do kr = 1, 2
-          call mqc_nef_join_group(cache,rowAxis,br,kr,list1,ordR,passR,rowCls(br,kr))
+          call mqc_nef_join_group(cache,rowAxis,br,kr,dl1,ordR,passR,rowCls(br,kr))
         end do
       end do
       do bc = 1, colAxis%numSpace()
         do kc = 1, 2
-          call mqc_nef_join_group(cache,colAxis,bc,kc,list2,ordC,passC,colCls(bc,kc))
+          call mqc_nef_join_group(cache,colAxis,bc,kc,dl2,ordC,passC,colCls(bc,kc))
         end do
       end do
       do br = 1, rowAxis%numSpace()
@@ -31763,10 +31889,10 @@
             do kc = 1, 2
               label = mqc_nef_spin_block(sgn(kr),sgn(kc))
               do cr = 1, size(rowCls(br,kr)%start)-1
-                call mqc_nef_join_set_entry(rowCls(br,kr),list1,ordR,passR,br,kr,&
+                call mqc_nef_join_set_entry(rowCls(br,kr),dl1,ordR,passR,br,kr,&
                   rowCls(br,kr)%perm(rowCls(br,kr)%start(cr)),orb,pPath)
                 do cc = 1, size(colCls(bc,kc)%start)-1
-                  call mqc_nef_join_set_entry(colCls(bc,kc),list2,ordC,passC,bc,kc,&
+                  call mqc_nef_join_set_entry(colCls(bc,kc),dl2,ordC,passC,bc,kc,&
                     colCls(bc,kc)%perm(colCls(bc,kc)%start(cc)),orb,pPath)
                   if(.not.mqc_nef_join_maybe(cache,orb,pPath)) cycle
 !                 open the output block at the first class pair that can be nonzero
@@ -31784,10 +31910,10 @@
                   end if
                   do ir = rowCls(br,kr)%start(cr), rowCls(br,kr)%start(cr+1)-1
                     qr = rowCls(br,kr)%perm(ir)
-                    call mqc_nef_join_set_entry(rowCls(br,kr),list1,ordR,passR,br,kr,qr,orb,pPath)
+                    call mqc_nef_join_set_entry(rowCls(br,kr),dl1,ordR,passR,br,kr,qr,orb,pPath)
                     do ic = colCls(bc,kc)%start(cc), colCls(bc,kc)%start(cc+1)-1
                       qc = colCls(bc,kc)%perm(ic)
-                      call mqc_nef_join_set_entry(colCls(bc,kc),list2,ordC,passC,bc,kc,qc,orb,&
+                      call mqc_nef_join_set_entry(colCls(bc,kc),dl2,ordC,passC,bc,kc,qc,orb,&
                         pPath)
                       zVal = mqc_nef_join_value(factors,cache,orb,pPath,cplx)
                       if(zVal.eq.(0.0,0.0)) cycle
@@ -31845,24 +31971,31 @@
       character(len=3),dimension(4)::myDir
       logical,dimension(4)::myOrd
       logical::myAcc,written,pass,opened
+      character(len=3)::dirOut
+      integer,dimension(:),allocatable::dl1
+      character(len=:),allocatable::dk1
       integer::b,k,q,c,iq
 !
       call mqc_nef_join_options(1,coef,accumulate,opDirection,normalOrdered,myCoef,myAcc,&
         myDir,myOrd)
+!     bra output axes take their lists in bra-string order (MQC_NEF_Join_Direct)
+      dirOut = myDir(1)
+      if(myAcc.and.allocated(NEFV%Main_Vector)) dirOut = NEFV%Space%opDirection
+      call mqc_nef_join_direct(dirOut,factors,list1,kinds1,dl1,dk1)
       call mqc_nef_join_zscalar(myCoef,zCoef,coefCplx)
-      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),list1)
+      call mqc_nef_join_check(mqc_nef_join_n_axes(factors),dl1)
       if(myAcc.and.allocated(NEFV%Main_Vector)) then
 !       the output's axis is authoritative: the factors must fit it
         axis = NEFV%Space
-        call mqc_nef_join_fits(axis,factors,list1,mqc_nef_join_kinds(factors,list1,kinds1),&
+        call mqc_nef_join_fits(axis,factors,dl1,dk1,&
           'mqc_nef_vector_join')
       else
-        call mqc_nef_join_axes(factors,list1,[size(list1)],&
-          mqc_nef_join_kinds(factors,list1,kinds1),myDir,myOrd,ax,msChange1=msChange1)
+        call mqc_nef_join_axes(factors,dl1,[size(dl1)],&
+          dk1,myDir,myOrd,ax,msChange1=msChange1)
         axis = ax(1)
         call NEFV%init(axis)
       end if
-      pass = mqc_nef_join_pass_axis(factors,list1)
+      pass = mqc_nef_join_pass_axis(factors,dl1)
       allocate(ord(0))
       if(.not.pass) ord = mqc_nef_join_order(axis)
       allocate(orb(mqc_nef_join_n_axes(factors)),pPath(2,mqc_nef_join_n_axes(factors)))
@@ -31873,7 +32006,7 @@
       allocate(cls(axis%numSpace(),2))
       do b = 1, axis%numSpace()
         do k = 1, 2
-          call mqc_nef_join_group(cache,axis,b,k,list1,ord,pass,cls(b,k))
+          call mqc_nef_join_group(cache,axis,b,k,dl1,ord,pass,cls(b,k))
         end do
       end do
       do b = 1, axis%numSpace()
@@ -31881,7 +32014,7 @@
         written = .false.
         do k = 1, 2
           do c = 1, size(cls(b,k)%start)-1
-            call mqc_nef_join_set_entry(cls(b,k),list1,ord,pass,b,k,&
+            call mqc_nef_join_set_entry(cls(b,k),dl1,ord,pass,b,k,&
               cls(b,k)%perm(cls(b,k)%start(c)),orb,pPath)
             if(.not.mqc_nef_join_maybe(cache,orb,pPath)) cycle
             if(.not.opened) then
@@ -31895,7 +32028,7 @@
             end if
             do iq = cls(b,k)%start(c), cls(b,k)%start(c+1)-1
               q = cls(b,k)%perm(iq)
-              call mqc_nef_join_set_entry(cls(b,k),list1,ord,pass,b,k,q,orb,pPath)
+              call mqc_nef_join_set_entry(cls(b,k),dl1,ord,pass,b,k,q,orb,pPath)
               zVal = mqc_nef_join_value(factors,cache,orb,pPath,cplx)
               if(zVal.eq.(0.0,0.0)) cycle
               val = mqc_nef_join_scalar(zCoef*zVal,cplx.or.coefCplx)
@@ -33178,6 +33311,10 @@
       call string_change_case(trim(kinds),'l',myKinds)
       if(verify(myKinds(1:n),'ca').ne.0) call mqc_error_a('mqc_nef_string_space: kinds are c '//&
         'or a',6,'kinds',kinds)
+      myDir = 'ket'
+      if(present(opDirection)) call string_change_case(trim(opDirection),'l',myDir)
+!     a bra string is given in bra order: its Map is the adjoint (reversed, c <-> a)
+      if(myDir.eq.'bra') myKinds(1:n) = mqc_nef_join_adjoint_kinds(myKinds(1:n))
       allocate(heads(n))
       do j = 1, n
         call mqc_nef_join_head(axis,heads(j),kind)
@@ -33190,12 +33327,111 @@
       else
         ms = [(m, m = -n, n, 2)]
       end if
-      myDir = 'ket'
-      if(present(opDirection)) call string_change_case(trim(opDirection),'l',myDir)
       call work%init(heads,myKinds(1:n),normalOrdered=flags)
       call outSpace%init(work,msChange=ms,opDirection=myDir)
 !
       end function mqc_nef_string_space
+!
+!
+!     PROCEDURE MQC_NEF_String_Space_Axes
+!
+!>    \brief <b> MQC_NEF_String_Space_Axes builds the compound axis of an operator string whose
+!>    operators run over their own orbital axes, e.g. a true double u+ p+ q v with u,p over
+!>    the occupied and q,v over the virtual orbitals of a determinant </b>
+!>    \par Purpose:
+!     =============
+!>    \verbatim
+!>    As MQC_NEF_String_Space, with the trailHead of axes(j) for operator j (opDirection
+!>    'bra': the axes and kinds of the bra string, in bra order; the Map is the adjoint
+!>    string, so string_space([occ,occ,virt,virt],'ccaa',opDirection='bra') and the ket
+!>    string_space([virt,virt,occ,occ],'ccaa') share one Map). Operators on
+!>    the same orbitals share a trailHead (normal order within them); a sliced factor axis
+!>    fits the string when its orbitals lie in the operator's axis (MQC_NEF_Join_Fits).
+!>    \endverbatim
+!
+!     Arguments:
+!     ==========
+!>    \param[in] axes
+!>    \verbatim
+!>        axes is Type(MQC_NEF_Space),Dimension(:)
+!>        One orbital axis per operator, in string order.
+!>    \endverbatim
+!>    \param[in] kinds
+!>    \verbatim
+!>        kinds is Character(Len=*)
+!>        'c'/'a' per operator, in string order; len_trim(kinds) = size(axes).
+!>    \endverbatim
+!>    \param[in] msChange
+!>    \verbatim
+!>        msChange is Integer,Dimension(:),Optional
+!>        Allowed 2*dMs (mixed strings). Default: all.
+!>    \endverbatim
+!>    \param[in] normalOrdered
+!>    \verbatim
+!>        normalOrdered is Logical,Optional
+!>        .true. (default): normal-ordered factors; .false.: unfolded.
+!>    \endverbatim
+!>    \param[in] opDirection
+!>    \verbatim
+!>        opDirection is Character(Len=*),Optional
+!>        'ket' (default) or 'bra'.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_string_space_axes(axes,kinds,msChange,normalOrdered,opDirection) &
+        result(outSpace)
+!
+      implicit none
+      type(mqc_nef_space),dimension(:),intent(in)::axes
+      character(len=*),intent(in)::kinds
+      integer,dimension(:),intent(in),optional::msChange
+      logical,intent(in),optional::normalOrdered
+      character(len=*),intent(in),optional::opDirection
+      type(mqc_nef_space)::outSpace
+      type(mqc_nef_map_trailhead),dimension(:),allocatable::heads
+      type(mqc_nef_map)::work
+      logical,dimension(:),allocatable::flags
+      integer,dimension(:),allocatable::ms
+      character(len=len(kinds))::myKinds
+      character(len=3)::myDir
+      character(len=1)::kind
+      integer::j,n,m
+!
+      n = len_trim(kinds)
+      if(n.eq.0) call mqc_error('mqc_nef_string_space_axes: empty kinds',6)
+      if(size(axes).ne.n) call mqc_error_i('mqc_nef_string_space_axes: one axis per operator',&
+        6,'axes',size(axes),'operators',n)
+      call string_change_case(trim(kinds),'l',myKinds)
+      if(verify(myKinds(1:n),'ca').ne.0) call mqc_error_a('mqc_nef_string_space_axes: kinds '//&
+        'are c or a',6,'kinds',kinds)
+      myDir = 'ket'
+      if(present(opDirection)) call string_change_case(trim(opDirection),'l',myDir)
+!     a bra string is given in bra order: its Map is the adjoint (reversed, c <-> a)
+      allocate(heads(n))
+      do j = 1, n
+        if(myDir.eq.'bra') then
+          call mqc_nef_join_head(axes(n-j+1),heads(j),kind)
+        else
+          call mqc_nef_join_head(axes(j),heads(j),kind)
+        end if
+      end do
+      if(myDir.eq.'bra') myKinds(1:n) = mqc_nef_join_adjoint_kinds(myKinds(1:n))
+      allocate(flags(mqc_nef_join_string_factors(heads,myKinds(1:n))))
+      flags = .true.
+      if(present(normalOrdered)) flags = normalOrdered
+      if(present(msChange)) then
+        ms = msChange
+      else
+        ms = [(m, m = -n, n, 2)]
+      end if
+      call work%init(heads,myKinds(1:n),normalOrdered=flags)
+      call outSpace%init(work,msChange=ms,opDirection=myDir)
+!
+      end function mqc_nef_string_space_axes
 !
 !
 !     PROCEDURE MQC_NEF_Join_Fits
@@ -33259,6 +33495,77 @@
       end if
 !
       end subroutine mqc_nef_join_fits
+!
+!
+!     PROCEDURE MQC_NEF_Join_Direct
+!
+!>    \brief <b> MQC_NEF_Join_Direct (private) returns the index list and operator kinds of one
+!>    output axis in its Map order </b>
+!>    \par Purpose:
+!     =============
+!>    \verbatim
+!>    A list names the operators of an output string in the axis's opDirection order. A bra
+!>    axis holds the adjoint string, so its Map order is the list reversed with 'c' <-> 'a':
+!>    a bra double <I|u+ p+ q v over [occ,occ,virt,virt] fills the Map of the ket double
+!>    v+ q+ p u over [virt,virt,occ,occ], and entry k of the bra axis is the adjoint of entry
+!>    k of the ket axis. Ket axes, free axes, single orbitals and passed-through string axes
+!>    are returned unchanged.
+!>    \endverbatim
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      subroutine mqc_nef_join_direct(dir,factors,list,kinds,dList,dKinds)
+!
+      implicit none
+      character(len=*),intent(in)::dir
+      type(mqc_nef_matrix_pointer),dimension(:),intent(in)::factors
+      integer,dimension(:),intent(in)::list
+      character(len=*),intent(in),optional::kinds
+      integer,dimension(:),allocatable,intent(out)::dList
+      character(len=:),allocatable,intent(out)::dKinds
+!
+      dList = list
+      dKinds = mqc_nef_join_kinds(factors,list,kinds)
+      if(trim(dir).eq.'bra'.and.size(list).gt.1) then
+        if(.not.any(list.eq.0).and..not.mqc_nef_join_pass_axis(factors,list)) then
+          dList = list(size(list):1:-1)
+          dKinds = mqc_nef_join_adjoint_kinds(dKinds)
+        end if
+      end if
+!
+      end subroutine mqc_nef_join_direct
+!
+!
+!     PROCEDURE MQC_NEF_Join_Adjoint_Kinds
+!
+!>    \brief <b> MQC_NEF_Join_Adjoint_Kinds (private) returns the operator kinds of the adjoint
+!>    string: reversed order, 'c' <-> 'a' </b>
+!
+!     Authors:
+!     ========
+!>    \author M. M. F. Moraes
+!>    \date 2026
+!
+      function mqc_nef_join_adjoint_kinds(kinds) result(adjKinds)
+!
+      implicit none
+      character(len=*),intent(in)::kinds
+      character(len=len(kinds))::adjKinds
+      integer::j,n
+!
+      n = len(kinds)
+      do j = 1, n
+        if(kinds(n-j+1:n-j+1).eq.'c') then
+          adjKinds(j:j) = 'a'
+        else
+          adjKinds(j:j) = 'c'
+        end if
+      end do
+!
+      end function mqc_nef_join_adjoint_kinds
 !
 !
 !     PROCEDURE MQC_NEF_Join_Kinds

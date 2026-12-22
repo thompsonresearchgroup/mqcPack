@@ -17612,7 +17612,7 @@
       Integer(kind=int64)::I,J,P,Q,NRowIn,NColIn,Slot,sgn
       Integer(kind=int64)::NDiag
       Logical::doConj,mirrorIn,packed,doWrite,diagOk
-      Real(kind=real64)::Thresh
+      Real(kind=real64)::Thresh,blockTol
       Character(len=64)::symmStor,symmStorReal,dType
       Integer(kind=int64),Dimension(:),Allocatable::DiagI
       Real(kind=real64),Dimension(:),Allocatable::DiagR
@@ -17774,6 +17774,9 @@
         Else
           BlockR = MatrixIn%MatR
         EndIf
+!       Hermiticity is tested at the scale of the block: values from cancelling terms
+!       carry rounding of order eps*max|Block|, however small the element (floor 1e-14)
+        blockTol = max(Thresh*maxval(abs(BlockR)),1e-14)
         Do J = 1, NColIn
           Q = IndK+J-1
           Do I = 1, NRowIn
@@ -17782,11 +17785,11 @@
             valR = sgn*BlockR(I,J)
             mirrorIn = (Q.ge.IndI.and.Q.lt.IndI+NRowIn.and.P.ge.IndK.and.P.lt.IndK+NColIn)
             If(P.eq.Q) then
-              If(abs(BlockR(I,J)-valR).gt.Thresh) Call MQC_Error_I('Diagonal element &
+              If(abs(BlockR(I,J)-valR).gt.blockTol) Call MQC_Error_I('Diagonal element &
      &does not obey the requested symmetry in MQC_Matrix_Matrix_Put_Symm', 6, &
                 'P', P, 'Q', Q)
             ElseIf(P.lt.Q.and.mirrorIn) then
-              If(abs(BlockR(Q-IndI+1,P-IndK+1)-valR).gt.Thresh) Call MQC_Error_I('Element &
+              If(abs(BlockR(Q-IndI+1,P-IndK+1)-valR).gt.blockTol) Call MQC_Error_I('Element &
      &and its mirror in the submatrix disagree in MQC_Matrix_Matrix_Put_Symm', 6, &
                 'P', P, 'Q', Q)
             EndIf
@@ -17812,6 +17815,8 @@
         Else
           BlockC = MatrixIn%MatC
         EndIf
+!       Hermiticity is tested at the scale of the block (see the real branch)
+        blockTol = max(Thresh*maxval(abs(BlockC)),1e-14)
         Do J = 1, NColIn
           Q = IndK+J-1
           Do I = 1, NRowIn
@@ -17824,11 +17829,11 @@
             EndIf
             mirrorIn = (Q.ge.IndI.and.Q.lt.IndI+NRowIn.and.P.ge.IndK.and.P.lt.IndK+NColIn)
             If(P.eq.Q) then
-              If(abs(BlockC(I,J)-valC).gt.Thresh) Call MQC_Error_I('Diagonal element &
+              If(abs(BlockC(I,J)-valC).gt.blockTol) Call MQC_Error_I('Diagonal element &
      &does not obey the requested symmetry in MQC_Matrix_Matrix_Put_Symm', 6, &
                 'P', P, 'Q', Q)
             ElseIf(P.lt.Q.and.mirrorIn) then
-              If(abs(BlockC(Q-IndI+1,P-IndK+1)-valC).gt.Thresh) Call MQC_Error_I('Element &
+              If(abs(BlockC(Q-IndI+1,P-IndK+1)-valC).gt.blockTol) Call MQC_Error_I('Element &
      &and its mirror in the submatrix disagree in MQC_Matrix_Matrix_Put_Symm', 6, &
                 'P', P, 'Q', Q)
             EndIf
